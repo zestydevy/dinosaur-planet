@@ -1,4 +1,10 @@
 #include "common.h"
+#include "dlls/engine/14_modgfx.h"
+#include "dlls/engine/15_projgfx.h"
+#include "sys/gfx/projgfx.h"
+#include "sys/gfx/modgfx.h"
+#include "sys/curves.h"
+#include "game/objects/setups/41_InvHit.h"
 
 /*0x0*/ static u32 data_0[] = {
     0xfc121603, 0xfffffff8, 0xfc121603, 0xfffffff8
@@ -426,69 +432,774 @@
     0x0000c00c, 0xf2000000, 0x0000c00c, 0x00040500, 0x05010105, 0x06010602, 0x02060702, 0x07030307, 
     0x04030400, 0x9696ffc8, 0x96ff96ff, 0x96ffff96, 0xff969600
 };
-/*0x1158*/ static u32 data_1158[] = {
-    0x00010300, 0x03020001, 0x03000302, 0x00010500, 0x05040203, 0x07020706, 0x00030400, 0x04010104, 
-    0x05010502, 0x02050302, 0x03000004, 0x03000301, 0x01030601, 0x06020206, 0x07020703, 0x03070403, 
-    0x04000006, 0x07000701, 0x01070801, 0x08020208, 0x09020903, 0x03090a03, 0x0a04040a, 0x0b040b05, 
-    0x050b0605, 0x06000001, 0x05000504, 0x02030702, 0x07060000
+/*0x1158*/ static u8 data_1158[] = {
+    0, 1, 3, 0, 3, 2,
+    0, 1, 3, 0, 3, 2,
+    0, 1, 5, 0, 5, 4,
+    2, 3, 7, 2, 7, 6,
+    0, 3, 4, 0, 4, 1,
+    1, 4, 5, 1, 5, 2,
+    2, 5, 3, 2, 3, 0,
+    0, 4, 3, 0, 3, 1,
+    1, 3, 6, 1, 6, 2,
+    2, 6, 7, 2, 7, 3,
+    3, 7, 4, 3, 4, 0,
+    0, 6, 7, 0, 7, 1,
+    1, 7, 8, 1, 8, 2,
+    2, 8, 9, 2, 9, 3,
+    3, 9, 10, 3, 10, 4,
+    4, 10, 11, 4, 11, 5,
+    5, 11, 6, 5, 6, 0,
+    0, 1, 5, 0, 5, 4,
+    2, 3, 7, 2, 7, 6
 };
 /*0x11CC*/ static u8 data_11CC[] = { 2, 2, 4, 6, 8, 12, 4, 0 };
-/*0x11D4*/ static u32 data_11D4[] = {
-    0x00020408, 0x0e160400
-};
-/*0x11DC*/ static u32 data_11DC[] = {
-    0xbf800000, 0x00000000, 0x00000000, 0x3f800000, 0x00000000, 0x00000000, 0x00000000, 0xbf800000, 
-    0x00000000, 0x00000000, 0x3f800000, 0x00000000, 0xbf800000, 0x00000000, 0x00000000, 0x3f800000, 
-    0x00000000, 0x00000000, 0x00000000, 0xbf800000, 0x00000000, 0x00000000, 0x3f800000, 0x00000000, 
-    0xbeddb22d, 0xbe800000, 0x00000000, 0x3eddb22d, 0xbe800000, 0x00000000, 0x00000000, 0x3f800000, 
-    0x00000000, 0xbf34fdf4, 0xbf34fdf4, 0x00000000, 0x3f34fdf4, 0xbf34fdf4, 0x00000000, 0x3f34fdf4, 
-    0x3f34fdf4, 0x00000000, 0xbf34fdf4, 0x3f34fdf4, 0x00000000, 0x00000000, 0xbf800000, 0x00000000, 
-    0x3f5db22d, 0xbf000000, 0x00000000, 0x3f5db22d, 0x3f000000, 0x00000000, 0x00000000, 0x3f800000, 
-    0x00000000, 0xbf5db22d, 0x3f000000, 0x00000000, 0xbf5db22d, 0xbf000000, 0x00000000, 0xbf800000, 
-    0x00000000, 0x00000000, 0x3f800000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0xbf800000, 
-    0x00000000, 0x00000000, 0x3f800000
+/*0x11D4*/ static u8 data_11D4[] = { 0, 2, 4, 8, 14, 22, 4, 0 };
+/*0x11DC*/ static f32 data_11DC[] = {
+    -1.0f, 0.0f, 0.0f,
+    1.0f, 0.0f, 0.0f,
+    0.0f, -1.0f, 0.0f,
+    0.0f, 1.0f, 0.0f,
+    -1.0f, 0.0f, 0.0f,
+    1.0f, 0.0f, 0.0f,
+    0.0f, -1.0f, 0.0f,
+    0.0f, 1.0f, 0.0f,
+    -0.433f, -0.25f, 0.0f,
+    0.433f, -0.25f, 0.0f,
+    0.0f, 1.0f, 0.0f,
+    -0.707f, -0.707f, 0.0f,
+    0.707f, -0.707f, 0.0f,
+    0.707f, 0.707f, 0.0f,
+    -0.707f, 0.707f, 0.0f,
+    0.0f, -1.0f, 0.0f,
+    0.866f, -0.5f, 0.0f,
+    0.866f, 0.5f, 0.0f,
+    0.0f, 1.0f, 0.0f,
+    -0.866f, 0.5f, 0.0f,
+    -0.866f, -0.5f, 0.0f,
+    -1.0f, 0.0f, 0.0f,
+    1.0f, 0.0f, 0.0f,
+    0.0f, 0.0f, -1.0f,
+    0.0f, 0.0f, 1.0f,
 };
 /*0x1308*/ static u8 data_1308[] = { 2, 2, 4, 3, 4, 6, 4, 0 };
-/*0x1310*/ static u32 data_1310[] = {
-    0x00020408, 0x0b0f1500, 0x00000000
-};
-/*0x131C*/ static u32 data_131C = 0x00000000;
-/*0x1320*/ static u32 data_1320 = 0x00000000;
-/*0x1324*/ static u32 data_1324 = 0x00000000;
-/*0x1328*/ static u32 data_1328 = 0x00000000;
-/*0x132C*/ static u32 data_132C = 0x00000000;
-/*0x1330*/ static u32 data_1330[] = {
-    0xbf800000, 0x00000000, 0x00000000, 0x3f800000, 0x00000000, 0x00000000, 0x00000000, 0x00000000
-};
+/*0x1310*/ static u8 data_1310[] = { 0, 2, 4, 8, 11, 15, 21, 0, 0, 0, 0, 0 };
+/*0x131C*/ static u8 data_131C = 0;
+/*0x1320*/ static u8 data_1320 = 0;
+/*0x1324*/ static u8 data_1324 = 0;
+/*0x1328*/ static u8 data_1328 = 0;
+/*0x132C*/ static u32 data_132C = 0;
 
 /*0x0*/ static ProjgfxStruct *bss_0[30];
 
-void dll_15_func_3BC8(Vec3f* arg0, Vec3f* arg1, Vec3f* arg2, f32* arg3, f32* arg4, f32* arg5, f32* arg6, f32* arg7, f32* arg8, s32 arg9);
-s32 dll_15_func_3B60(void);
-void dll_15_func_3774(ProjgfxStruct* arg0, s32 arg1, SRT* arg2);
+static void dll_15_func_344C(u8 arg0, s32 arg1);
+static void dll_15_func_3BC8(Vec3f* arg0, Vec3f* arg1, Vec3f* arg2, f32* arg3, f32* arg4, f32* arg5, f32* arg6, f32* arg7, f32* arg8, s32 arg9);
+static s32 dll_15_func_3B60(void);
+static void dll_15_func_3774(ProjgfxStruct* arg0, s32 arg1, SRT* arg2);
 
 // offset: 0x0 | ctor
-void dll_15_ctor(void* dll);
-#pragma GLOBAL_ASM("asm/nonmatchings/dlls/engine/15_projgfx/dll_15_ctor.s")
+void dll_15_ctor(void* dll) {
+    s32 i;
+    for (i = 0; i < ARRAYCOUNT(bss_0); i++) {
+        bss_0[i] = NULL;
+    }
+}
 
 // offset: 0x50 | dtor
-void dll_15_dtor(void* dll);
-#pragma GLOBAL_ASM("asm/nonmatchings/dlls/engine/15_projgfx/dll_15_dtor.s")
+void dll_15_dtor(void* dll) {
+    dll_15_func_344C(0, 1);
+}
 
 // offset: 0x98 | func: 0 | export: 0
-#pragma GLOBAL_ASM("asm/nonmatchings/dlls/engine/15_projgfx/dll_15_Func0.s")
+void dll_15_Func0(void) {
+    s32 i;
+
+    dll_15_func_344C(0, 1);
+    for (i = 0; i < ARRAYCOUNT(bss_0); i++) {
+        bss_0[i] = NULL;
+    }
+}
 
 // offset: 0x114 | func: 1 | export: 1
-#pragma GLOBAL_ASM("asm/nonmatchings/dlls/engine/15_projgfx/dll_15_Func1.s")
+s16 dll_15_Func1(ProjgfxStruct* arg0, Object* arg1, u32 arg2) {
+    u32 temp_v1_2;
+    s32 sp120;
+    s32 sp11C;
+    DLTri* var_v1;
+    Vtx_t* var_s0_2;
+    f32 var_fs0;
+    f32 var_fs1;
+    f32 var_fs2;
+    s16 sp106;
+    s16 sp104;
+    s16 sp102;
+    s16 sp100;
+    s32 temp_fp;
+    s32 spF8;
+    s32 temp_v0;
+    s32 var_s1_i;
+    s32 var_a0;
+    s32 var_a1;
+    s32 var_s0;
+    SRT spCC;
+    s32 var_s2;
+    s32 var_s4;
+    s32 temp_v1;
+    s32 var_v0;
+    s32 var_a3;
+    f32 spA0[6] = { -1.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f };
+    f32 sp94[3];
+
+    temp_v0 = dll_15_func_3B60();
+    if (temp_v0 == -1) {
+        return -1;
+    }
+    data_132C++;
+    bss_0[temp_v0] = NULL;
+    bss_0[temp_v0] = mmAlloc(sizeof(ProjgfxStruct), 0x16, NULL);
+    if (bss_0[temp_v0] == NULL) {
+        return -1;
+    }
+
+    data_131C++;
+    if (data_131C > 0x4E20) {
+        data_131C = 0;
+    }
+
+    bss_0[temp_v0]->unk148 = data_131C;
+    bss_0[temp_v0]->unkB0 = (Object* ) arg0->unk0;
+    bss_0[temp_v0]->unkB4 = arg1;
+    bss_0[temp_v0]->unk15C = arg0->unk78;
+    bss_0[temp_v0]->unk124 = arg0->unk48;
+    bss_0[temp_v0]->unk128 = arg0->unk4C;
+    bss_0[temp_v0]->unkEC.transl.x = arg0->unk4.transl.x;
+    bss_0[temp_v0]->unkEC.transl.f[1] = arg0->unk4.transl.f[1];
+    bss_0[temp_v0]->unkEC.transl.f[2] = arg0->unk4.transl.f[2];
+    bss_0[temp_v0]->unkEC.scale = arg0->unk4.scale;
+    bss_0[temp_v0]->unkEC.roll = arg0->unk4.roll;
+    bss_0[temp_v0]->unkEC.pitch = arg0->unk4.pitch;
+    bss_0[temp_v0]->unkEC.yaw = arg0->unk4.yaw;
+    bss_0[temp_v0]->unk10C.x = arg0->unk20.x;
+    bss_0[temp_v0]->unk10C.f[1] = arg0->unk20.f[1];
+    bss_0[temp_v0]->unk10C.f[2] = arg0->unk20.f[2];
+    bss_0[temp_v0]->unk134 = arg0->unk54;
+    bss_0[temp_v0]->unk136 = arg0->unk56;
+    bss_0[temp_v0]->unk138 = arg0->unk58;
+    bss_0[temp_v0]->unk15B = arg0->unk66;
+    bss_0[temp_v0]->unkE4 = 0.0f;
+    if (arg0->unk67 != 0) {
+        bss_0[temp_v0]->unkE8 = arg0->unk67 / 60.0f;
+    } else {
+        bss_0[temp_v0]->unkE8 = 0/*.0f*/;
+    }
+    bss_0[temp_v0]->unk118 = arg0->unk3C;
+    bss_0[temp_v0]->unk154 = arg0->unk6B;
+    if (bss_0[temp_v0]->unk154 < 3) {
+        bss_0[temp_v0]->unk154 = 3;
+    }
+    spF8 = bss_0[temp_v0]->unk154;
+    bss_0[temp_v0]->unk153 = arg0->unk6A - 3;
+    bss_0[temp_v0]->unk13E = arg0->unk50;
+    if (bss_0[temp_v0]->unk13E == 0) {
+        bss_0[temp_v0]->unk13E = 1;
+    }
+    bss_0[temp_v0]->unkB8 = texLoadTexture(arg0->unk5E);
+    bss_0[temp_v0]->unkB8->animSpeed = arg0->unk67;
+    bss_0[temp_v0]->unk13A = spF8 * bss_0[temp_v0]->unk153 * data_11CC[bss_0[temp_v0]->unk15B];
+    bss_0[temp_v0]->unk13C = spF8 * (bss_0[temp_v0]->unk153 + 1) * data_1308[bss_0[temp_v0]->unk15B];
+    bss_0[temp_v0]->unk155 = arg0->unk65;
+    bss_0[temp_v0]->unkE0 = arg0->unk40;
+    bss_0[temp_v0]->unk156 = arg0->unk6C;
+    bss_0[temp_v0]->unk157 = arg0->unk6D;
+    bss_0[temp_v0]->unk104 = 0.0f;
+    bss_0[temp_v0]->unk108 = 0.0f;
+    bss_0[temp_v0]->unk152 = 0;
+    bss_0[temp_v0]->unk120 = 0;
+    bss_0[temp_v0]->unk12C = 0;
+    bss_0[temp_v0]->unk11C = 0;
+    bss_0[temp_v0]->unkD8 = 0.0f;
+    bss_0[temp_v0]->unkDC = 0.0f;
+    bss_0[temp_v0]->unkAC = NULL;
+    bss_0[temp_v0]->unk140 = 0;
+    bss_0[temp_v0]->unk142 = bss_0[temp_v0]->unkB8->width - 1;
+    bss_0[temp_v0]->unk144 = 0;
+    bss_0[temp_v0]->unk146 = bss_0[temp_v0]->unkB8->height - 1;
+    bss_0[temp_v0]->unk150 = arg0->unk5A;
+    bss_0[temp_v0]->unk151 = arg0->unk5C;
+    if (bss_0[temp_v0]->unk124 & 0x1000) {
+        bss_0[temp_v0]->unk12E = bss_0[temp_v0]->unkEC.roll;
+        bss_0[temp_v0]->unk130 = bss_0[temp_v0]->unkEC.pitch;
+        bss_0[temp_v0]->unk132 = bss_0[temp_v0]->unkEC.yaw;
+        bss_0[temp_v0]->unkEC.roll = 0;
+        bss_0[temp_v0]->unkEC.pitch = 0;
+        bss_0[temp_v0]->unkEC.yaw = 0;
+    }
+    bss_0[temp_v0]->unkC0 = NULL;
+    bss_0[temp_v0]->unkC4 = NULL;
+    bss_0[temp_v0]->unkC8 = NULL;
+    bss_0[temp_v0]->unkCC = NULL;
+    bss_0[temp_v0]->unkD0 = 0;
+    bss_0[temp_v0]->unkD4 = NULL;
+    bss_0[temp_v0]->unkA8 = NULL;
+    bss_0[temp_v0]->unk0 = NULL;
+    bss_0[temp_v0]->unk4_ptr = NULL;
+    bss_0[temp_v0]->unk14C = NULL;
+    var_v0 = (bss_0[temp_v0]->unk13A) << 4 << 1;
+    var_v0 += (bss_0[temp_v0]->unk13C << 4);
+    // FAKE 0,
+    temp_v1 = bss_0[temp_v0]->unk153 * (0, spF8);
+    temp_v1 = (temp_v1 + 1) * 4;
+    var_v0 += temp_v1;
+    var_v0 += temp_v1;
+    var_v0 += temp_v1;
+    var_v0 += temp_v1;
+    var_v0 += temp_v1;
+    var_v0 += temp_v1;
+    temp_v1_2 = (u32)mmAlloc(var_v0 + 0x28, 0x16, NULL);
+    if (temp_v1_2 == NULL) {
+        return -1;
+    }
+    bss_0[temp_v0]->unk14C = (DLTri*) temp_v1_2;
+    bss_0[temp_v0]->unk0 = (DLTri*) temp_v1_2;
+    temp_v1_2 += bss_0[temp_v0]->unk13A * sizeof(DLTri);
+    bss_0[temp_v0]->unk4_ptr = (void*) temp_v1_2;
+    temp_v1_2 += bss_0[temp_v0]->unk13A * sizeof(Vtx_t);
+    bss_0[temp_v0]->unkA8 = (Vtx_t*) temp_v1_2;
+    temp_v1_2 += bss_0[temp_v0]->unk13C * sizeof(Vtx_t);
+    bss_0[temp_v0]->unkC0 = (f32* ) temp_v1_2;
+    temp_v1_2 += ((spF8 * bss_0[temp_v0]->unk153 + 1) * sizeof(f32));
+    bss_0[temp_v0]->unkC4 = (f32*) temp_v1_2;
+    temp_v1_2 += ((spF8 * bss_0[temp_v0]->unk153 + 1) * sizeof(f32));
+    bss_0[temp_v0]->unkC8 = (f32*) temp_v1_2;
+    temp_v1_2 += ((spF8 * bss_0[temp_v0]->unk153 + 1) * sizeof(f32));
+    bss_0[temp_v0]->unkCC = (f32*) temp_v1_2;
+    temp_v1_2 += ((spF8 * bss_0[temp_v0]->unk153 + 1) * sizeof(f32));
+    bss_0[temp_v0]->unkD0 = (f32*) temp_v1_2;
+    temp_v1_2 += ((spF8 * bss_0[temp_v0]->unk153 + 1) * sizeof(f32));
+    bss_0[temp_v0]->unkD4 = (f32*) temp_v1_2;
+    for (sp120 = 0, var_s0 = 0; sp120 < bss_0[temp_v0]->unk153; sp120++, var_s0 += spF8) {
+        if (bss_0[temp_v0]->unk124 & 0x04000000) {
+            curves_func_80005E60(
+                &arg0->unk1C[sp120],
+                &arg0->unk1C[arg0->unk6A + sp120],
+                &arg0->unk1C[(arg0->unk6A * 2) + sp120],
+                &bss_0[temp_v0]->unkC0[var_s0],
+                &bss_0[temp_v0]->unkC4[var_s0],
+                &bss_0[temp_v0]->unkC8[var_s0],
+                &bss_0[temp_v0]->unkCC[var_s0],
+                &bss_0[temp_v0]->unkD0[var_s0],
+                &bss_0[temp_v0]->unkD4[var_s0],
+                spF8,
+                (void (*)(f32*, f32*, f32*, f32*)) curvesBSplineConverter
+            );
+        } else if (bss_0[temp_v0]->unk124 & 0x08000000) {
+            dll_15_func_3BC8(
+                (Vec3f* ) &arg0->unk1C[sp120],
+                (Vec3f* ) &arg0->unk1C[arg0->unk6A + sp120],
+                (Vec3f* ) &arg0->unk1C[(arg0->unk6A * 2) + sp120],
+                &bss_0[temp_v0]->unkC0[var_s0],
+                &bss_0[temp_v0]->unkC4[var_s0],
+                &bss_0[temp_v0]->unkC8[var_s0],
+                &bss_0[temp_v0]->unkCC[var_s0],
+                &bss_0[temp_v0]->unkD0[var_s0],
+                &bss_0[temp_v0]->unkD4[var_s0],
+                spF8
+            );
+        } else {
+            curves_func_80005E60(
+                &arg0->unk1C[sp120],
+                &arg0->unk1C[arg0->unk6A + sp120],
+                &arg0->unk1C[(arg0->unk6A * 2) + sp120],
+                &bss_0[temp_v0]->unkC0[var_s0],
+                &bss_0[temp_v0]->unkC4[var_s0],
+                &bss_0[temp_v0]->unkC8[var_s0],
+                &bss_0[temp_v0]->unkCC[var_s0],
+                &bss_0[temp_v0]->unkD0[var_s0],
+                &bss_0[temp_v0]->unkD4[var_s0],
+                spF8,
+                (void (*)(f32*, f32*, f32*, f32*)) curvesCatmullRomConverter
+            );
+        }
+    }
+
+    var_s2 = bss_0[temp_v0]->unk153 * spF8;
+    if (bss_0[temp_v0]->unkC0[var_s2] == 0.0f) {
+        bss_0[temp_v0]->unkC0[var_s2] = 1.0f;
+    }
+
+    var_a0 = 0;
+    if (bss_0[temp_v0]->unkC4[var_s2] == 0.0f) {
+        bss_0[temp_v0]->unkC4[var_s2] = 1.0f;
+    }
+
+    if (bss_0[temp_v0]->unkC8[var_s2] == 0.0f) {
+        bss_0[temp_v0]->unkC8[var_s2] = 1.0f;
+    }
+    var_v1 = bss_0[temp_v0]->unk0;
+    for (sp120 = 0; sp120 < spF8; sp120++) {
+        var_a3 = data_11D4[bss_0[temp_v0]->unk15B] * 3;
+        for (var_s2 = 0; var_s2 < data_11CC[bss_0[temp_v0]->unk15B] / 2; var_s2++) {
+            var_v1->v0 = data_1158[var_a3 + 0] + var_a0;
+            var_v1->v1 = data_1158[var_a3 + 1] + var_a0;
+            var_v1->v2 = data_1158[var_a3 + 2] + var_a0;
+            var_v1->unk0 = 0;
+            var_v1++;
+            var_v1->v0 = data_1158[var_a3 + 3] + var_a0;
+            var_v1->v1 = data_1158[var_a3 + 4] + var_a0;
+            var_v1->v2 = data_1158[var_a3 + 5] + var_a0;
+            var_v1->unk0 = 0;
+            var_v1++;
+            var_a3 += 6;
+        }
+        var_a0 += data_1308[bss_0[temp_v0]->unk15B];
+    }
+    sp106 = bss_0[temp_v0]->unk140;
+    sp104 = bss_0[temp_v0]->unk142;
+    sp102 = bss_0[temp_v0]->unk144;
+    sp100 = bss_0[temp_v0]->unk146;
+    spA0[0] *= arg0->unk44;
+    spA0[1] *= arg0->unk44;
+    spA0[2] *= arg0->unk44;
+    for (sp120 = 0; sp120 <= 0; sp120++) {
+        var_s0_2 = bss_0[temp_v0]->unkA8;
+        var_fs0 = 0.0f;
+        var_s4 = 0;
+        // FAKE 0,
+        var_fs1 = 1.0f / ((bss_0[temp_v0]->unk153 * spF8) + 1);
+        for (sp11C = 0; sp11C < ((bss_0[temp_v0]->unk153 * spF8) + 1); sp11C++) {
+            var_s1_i = data_1310[bss_0[temp_v0]->unk15B] * 3;
+            temp_fp = mathAtan2f(bss_0[temp_v0]->unkCC[var_s4], bss_0[temp_v0]->unkD4[var_s4]);
+            for (var_s2 = 0; var_s2 < data_1308[bss_0[temp_v0]->unk15B]; var_s0_2++, var_s2++) {
+                sp94[0] = data_11DC[var_s1_i + (var_s2 * 3) + 0] * arg0->unk44;
+                sp94[1] = data_11DC[var_s1_i + (var_s2 * 3) + 1] * arg0->unk44;
+                sp94[2] = data_11DC[var_s1_i + (var_s2 * 3) + 2] * arg0->unk44;
+                if (bss_0[temp_v0]->unk15B < 4) {
+                    spCC.yaw = temp_fp;
+                } else {
+                    spCC.yaw = 0;
+                }
+                spCC.pitch = 0;
+                spCC.roll = 0;
+                mathRotateRPY(&spCC, sp94);
+                if (sp11C % 2) {
+                    var_s0_2->tc[0] = sp104 << 5;
+                } else {
+                    var_s0_2->tc[0] = sp106 << 5;
+                }
+                if (var_s2 % 2) {
+                    var_s0_2->tc[1] = sp100 << 5;
+                } else {
+                    var_s0_2->tc[1] = sp102 << 5;
+                }
+                var_s0_2->ob[0] = bss_0[temp_v0]->unkC0[var_s4] + sp94[0];
+                var_s0_2->ob[1] = bss_0[temp_v0]->unkC4[var_s4] + sp94[1];
+                var_s0_2->ob[2] = bss_0[temp_v0]->unkC8[var_s4] + sp94[2];
+                var_s0_2->cn[0] = (s16) arg0->unk70 + (var_fs0 * (arg0->unk74 - arg0->unk70));
+                var_s0_2->cn[1] = (s16) arg0->unk71 + (var_fs0 * (arg0->unk75 - arg0->unk71));
+                var_s0_2->cn[2] = (s16) arg0->unk72 + (var_fs0 * (arg0->unk76 - arg0->unk72));
+                var_s0_2->cn[3] = 0;
+            }
+            var_s4++;
+            var_fs0 += var_fs1;
+        }
+    }
+
+    if ((bss_0[temp_v0]->unk124 & 0x8000) && (data_1324 == 0)) {
+        spCC.scale = 1.0f;
+        spCC.roll = 0;
+        spCC.pitch = 0;
+        spCC.yaw = 0;
+        if (bss_0[temp_v0]->unk124 & 1) {
+            var_fs0 = bss_0[temp_v0]->unkB0->globalPosition.x + bss_0[temp_v0]->unkEC.transl.x;
+            var_fs1 = bss_0[temp_v0]->unkB0->globalPosition.f[1] + bss_0[temp_v0]->unkEC.transl.f[1];
+            var_fs2 = bss_0[temp_v0]->unkB0->globalPosition.f[2] + bss_0[temp_v0]->unkEC.transl.f[2];
+        } else {
+            var_fs0 = bss_0[temp_v0]->unkEC.transl.x;
+            var_fs1 = bss_0[temp_v0]->unkEC.transl.f[1];
+            var_fs2 = bss_0[temp_v0]->unkEC.transl.f[2];
+        }
+        var_s4 = 0;
+        for (sp11C = 0; sp11C < ((spF8 * bss_0[temp_v0]->unk153) - 2); sp11C += 3) {
+            spCC.transl.f[0] = bss_0[temp_v0]->unkC0[var_s4] + var_fs0;
+            spCC.transl.f[1] = bss_0[temp_v0]->unkC4[var_s4] + var_fs1;
+            spCC.transl.f[2] = bss_0[temp_v0]->unkC8[var_s4] + var_fs2;
+            for (sp120 = 0; sp120 < bss_0[temp_v0]->unk157; sp120++) {
+                if (bss_0[temp_v0]->unkB0 != NULL) {
+                    gDLL_17_partfx->vtbl->spawn(bss_0[temp_v0]->unkB0, bss_0[temp_v0]->unk156, &spCC, 0x200001U, -1, NULL);
+                }
+            }
+            var_s4 += 3;
+        }
+    } else if ((bss_0[temp_v0]->unk124 & 0x20000) && (data_1324 == 0)) {
+        spCC.scale = 1.0f;
+        spCC.roll = 0;
+        spCC.pitch = 0;
+        spCC.yaw = 0;
+        if ((bss_0[temp_v0]->unk124 & 1) && bss_0[temp_v0]->unkB0 != NULL) {
+            var_fs0 = bss_0[temp_v0]->unkB0->globalPosition.x + bss_0[temp_v0]->unkEC.transl.x;
+            var_fs1 = bss_0[temp_v0]->unkB0->globalPosition.f[1] + bss_0[temp_v0]->unkEC.transl.f[1];
+            var_fs2 = bss_0[temp_v0]->unkB0->globalPosition.f[2] + bss_0[temp_v0]->unkEC.transl.f[2];
+        } else {
+            var_fs0 = bss_0[temp_v0]->unkEC.transl.x;
+            var_fs1 = bss_0[temp_v0]->unkEC.transl.f[1];
+            var_fs2 = bss_0[temp_v0]->unkEC.transl.f[2];
+        }
+
+        spCC.transl.f[0] = *bss_0[temp_v0]->unkC0 + var_fs0;
+        spCC.transl.f[1] = *bss_0[temp_v0]->unkC4 + var_fs1;
+        spCC.transl.f[2] = *bss_0[temp_v0]->unkC8 + var_fs2;
+        for (sp120 = 0; sp120 < bss_0[temp_v0]->unk157; sp120++) {
+            if (bss_0[temp_v0]->unkB0 != NULL) {
+                gDLL_17_partfx->vtbl->spawn(bss_0[temp_v0]->unkB0, bss_0[temp_v0]->unk156, &spCC, 0x200001U, -1, NULL);
+            }
+        }
+    }
+    bss_0[temp_v0]->unkBC = NULL;
+    if (bss_0[temp_v0]->unk124 & 0x40000) {
+        dll_15_func_3774(bss_0[temp_v0], 0, &bss_0[temp_v0]->unkEC);
+    }
+    bss_0[temp_v0]->unk14A = arg0->unk60;
+    bss_0[temp_v0]->unk158 = arg0->unk6E;
+    bss_0[temp_v0]->unk159 = arg0->unk6F;
+    bss_0[temp_v0]->unk15A = 0;
+    if (bss_0[temp_v0]->unk124 & 0x80000) {
+        gDLL_6_AMSFX->vtbl->Play(NULL, bss_0[temp_v0]->unk14A, 0x7FU, NULL, NULL, 0, NULL);
+    }
+    return bss_0[temp_v0]->unk148;
+}
 
 // offset: 0x1464 | func: 2 | export: 2
+void dll_15_Func2(s32 updateRate, Object* arg1);
+#ifndef NON_MATCHING
 #pragma GLOBAL_ASM("asm/nonmatchings/dlls/engine/15_projgfx/dll_15_Func2.s")
+#else
+// https://decomp.me/scratch/rMc1F
+void dll_15_Func2(s32 updateRate, Object* arg1) {
+    InvHit_Setup* temp_v0;
+    Vtx_t* var_v0_2;
+    s32 i2; // spBC
+    s32 var_v1;
+    DLL_IModgfx* modgfxDll;
+    f32 var_fa0;
+    s16 temp_a0;
+    s16 var_t1;
+    s16 var_a2;
+    s16 var_a3;
+    s16 var_t2;
+    s32 var_s2;
+    SRT sp88;
+    s32 var_t0;
+    s32 i;
+    DLL_IProjgfx* projgfxDll;
+
+    for (i = 0; i < 0x1E; i++) {
+        i2 = i;
+        // early continue changes codegen!
+        if (bss_0[i2] != NULL && bss_0[i2]->unk148 >= 0 && (arg1 == NULL || arg1 == bss_0[i2]->unkB4)) {
+            bss_0[i2]->unk142 += bss_0[i2]->unk150;
+            if (bss_0[i2]->unk142 >= ((bss_0[i2]->unkB8->width * 2) - 1)) {
+                bss_0[i2]->unk142 = bss_0[i2]->unkB8->width - 1;
+            } else if (bss_0[i2]->unk142 < 2) {
+                bss_0[i2]->unk142 = bss_0[i2]->unkB8->width - 1;
+            }
+
+            bss_0[i2]->unk140 = (bss_0[i2]->unk142 - bss_0[i2]->unkB8->width) + 1;
+            bss_0[i2]->unk146 += bss_0[i2]->unk151;
+            if (bss_0[i2]->unk146 >= ((bss_0[i2]->unkB8->height * 2) - 1)) {
+                bss_0[i2]->unk146 = bss_0[i2]->unkB8->height - 1;
+            } else if (bss_0[i2]->unk146 <= 0) {
+                bss_0[i2]->unk146 = bss_0[i2]->unkB8->height - 1;
+            }
+
+            bss_0[i2]->unk144 = (bss_0[i2]->unk146 - bss_0[i2]->unkB8->height) + 1;
+            var_t1 = 1;
+            var_t2 = 0;
+            var_a2 = bss_0[i2]->unk140;
+            var_a3 = bss_0[i2]->unk142;
+            temp_a0 = bss_0[i2]->unk144;
+            var_v0_2 = bss_0[i2]->unkA8;
+            for (var_t0 = 0; var_t0 < bss_0[i2]->unk153 * data_1308[bss_0[i2]->unk15B]; var_t0++) {
+                for (var_v1 = 0; var_v1 < data_1308[bss_0[i2]->unk15B]; var_v1++) {
+                    if (var_v1 % 2) {
+                        var_v0_2->tc[1] = var_a2 << 5;
+                    } else {
+                        var_v0_2->tc[1] = var_a3 << 5;
+                    }
+                    if (var_t0 % 2) {
+                        var_v0_2->tc[0] = ((bss_0[i2]->unkB8->width * var_t0) + temp_a0) << 5;
+                    } else {
+                        var_v0_2->tc[0] = ((bss_0[i2]->unkB8->width * var_t0) + temp_a0) << 5;
+                    }
+                    var_v0_2++;
+                }
+            }
+
+            if (bss_0[i2]->unk124 & 0x1000) {
+                bss_0[i2]->unkEC.roll += bss_0[i2]->unk12E;
+                bss_0[i2]->unkEC.pitch += bss_0[i2]->unk130;
+                bss_0[i2]->unkEC.yaw += bss_0[i2]->unk132;
+            }
+
+            var_v0_2 = bss_0[i2]->unkA8;
+            for (var_t0 = 0; var_t0 < (s16)bss_0[i2]->unkDC; var_t0++) {
+                if (data_1320 == 0) {
+                    for (var_v1 = 0; var_v1 < data_1308[bss_0[i2]->unk15B]; var_v1++) {
+                        var_v0_2->cn[3] = 0;
+                        var_v0_2++;
+                    }
+                }
+            }
+
+            var_v0_2 = bss_0[i2]->unkA8;
+            var_v0_2 += (s16) (bss_0[i2]->unkDC * data_1308[bss_0[i2]->unk15B]);
+            for (var_t0 = 0; var_t0 < ((s16) (bss_0[i2]->unkD8 - bss_0[i2]->unkDC) * data_1308[bss_0[i2]->unk15B]); var_t0 += data_1308[bss_0[i2]->unk15B]) {
+                if (bss_0[i2]->unk124 & 0x80) {
+                    for (var_v1 = 0; var_v1 < data_1308[bss_0[i2]->unk15B]; var_v1++) {
+                        if (var_t1 != 0) {
+                            var_v0_2->cn[3] = 0xFF;
+                        }
+                        var_v0_2++;
+                        var_t1 = 1 - var_t1;
+                    }
+                } else {
+                    for (var_v1 = 0; var_v1 < data_1308[bss_0[i2]->unk15B]; var_v1++, var_t2++) {
+                        var_v0_2->cn[3] = 0xFF;
+                        var_v0_2++;
+                    }
+                }
+            }
+            var_v0_2 = bss_0[i2]->unkA8;
+            var_v0_2 += (s16)bss_0[i2]->unkD8 * data_1308[bss_0[i2]->unk15B];
+            var_fa0 = bss_0[i2]->unkD8 - (s16)bss_0[i2]->unkD8;
+            for (var_v1 = 0; var_v1 < data_1308[bss_0[i2]->unk15B]; var_v1++) {
+                var_v0_2->cn[3] = (s16) (255.0f * var_fa0);
+                var_v0_2++;
+            }
+            var_v0_2 = bss_0[i2]->unkA8;
+            var_v0_2 += (s16)bss_0[i2]->unkDC * data_1308[bss_0[i2]->unk15B];
+            var_fa0 = bss_0[i2]->unkDC - (s16)bss_0[i2]->unkDC;
+            for (var_v1 = 0; var_v1 < data_1308[bss_0[i2]->unk15B]; var_v1++) {
+                var_v0_2->cn[3] = 0xFF - (s16) (255.0f * var_fa0);
+                var_v0_2++;
+            }
+            var_v0_2 = bss_0[i2]->unkA8;
+            for (var_v1 = 0; var_v1 < data_1308[bss_0[i2]->unk15B]; var_v1++) {
+                var_v0_2->cn[3] = 0;
+                var_v0_2++;
+            }
+            var_v0_2 = bss_0[i2]->unkA8;
+            var_v0_2 += data_1308[bss_0[i2]->unk15B] * 9;
+            for (var_v1 = 0; var_v1 < data_1308[bss_0[i2]->unk15B]; var_v1++) {
+                var_v0_2->cn[3] = 0;
+                var_v0_2++;
+            }
+            sp88.scale = 1.0f;
+            sp88.roll = 0;
+            sp88.yaw = 0;
+            sp88.pitch = 0;
+            if (bss_0[i2]->unk155 <= bss_0[i2]->unkD8) {
+                if (((bss_0[i2]->unk13C / data_1308[bss_0[i2]->unk15B]) != 0 && bss_0[i2]->unk15A == 0) <= bss_0[i2]->unkD8) {
+                    bss_0[i2]->unk15A = 1;
+                    if (bss_0[i2]->unk124 & 1) {
+                        sp88.transl.f[0] = bss_0[i2]->unkEC.transl.f[0] + bss_0[i2]->unkC0[bss_0[i2]->unk154 * bss_0[i2]->unk153];
+                        sp88.transl.f[1] = bss_0[i2]->unkEC.transl.f[1] + bss_0[i2]->unkC4[bss_0[i2]->unk154 * bss_0[i2]->unk153];
+                        sp88.transl.f[2] = bss_0[i2]->unkEC.transl.f[2] + bss_0[i2]->unkC8[bss_0[i2]->unk154 * bss_0[i2]->unk153];
+                    } else {
+                        sp88.transl.f[0] = bss_0[i2]->unkEC.transl.f[0] + bss_0[i2]->unkB0->globalPosition.f[0] + bss_0[i2]->unkC0[bss_0[i2]->unk154 * bss_0[i2]->unk153 - 1];
+                        sp88.transl.f[1] = bss_0[i2]->unkEC.transl.f[1] + bss_0[i2]->unkB0->globalPosition.f[1] + bss_0[i2]->unkC4[bss_0[i2]->unk154 * bss_0[i2]->unk153 - 1];
+                        sp88.transl.f[2] = bss_0[i2]->unkEC.transl.f[2] + bss_0[i2]->unkB0->globalPosition.f[2] + bss_0[i2]->unkC8[bss_0[i2]->unk154 * bss_0[i2]->unk153 - 1];
+                    }
+
+                    if (bss_0[i2]->unkB0 != NULL) {
+                        sp88.yaw = bss_0[i2]->unkB0->srt.yaw;
+                        sp88.pitch = bss_0[i2]->unkB0->srt.pitch;
+                        sp88.roll = bss_0[i2]->unkB0->srt.roll;
+                    } else {
+                        sp88.yaw = bss_0[i2]->unkEC.yaw;
+                        sp88.pitch = bss_0[i2]->unkEC.pitch;
+                        sp88.roll = bss_0[i2]->unkEC.roll;
+                    }
+
+                    if ((bss_0[i2]->unk124 & 0x4000) && (data_1324 == 0)) {
+                        for (var_s2 = 0; var_s2 < bss_0[i2]->unk157; var_s2++) {
+                            if (bss_0[i2]->unkB0 != NULL) {
+                                gDLL_17_partfx->vtbl->spawn(bss_0[i2]->unkB0, bss_0[i2]->unk156, &sp88, 0x200001U, -1, NULL);
+                            }
+                        }
+                    }
+
+                    if ((bss_0[i2]->unk124 & 0x200000) && (data_1328 == 0)) {
+                        modgfxDll = dllLoad((bss_0[i2]->unk158 + 0x1000), 1U);
+                        for (var_s2 = 0; var_s2 < bss_0[i2]->unk159; var_s2++) {
+                            modgfxDll->vtbl->Spawn(NULL, bss_0[i2]->unk158, &sp88, 1, -1, NULL);
+                        }
+
+                        dllFree(modgfxDll);
+                    } else if ((bss_0[i2]->unk124 & 0x20000000) && (data_1328 == 0)) {
+                        projgfxDll = dllLoad((bss_0[i2]->unk158 + 0x2000), 1U);
+                        for (var_s2 = 0; var_s2 < bss_0[i2]->unk159; var_s2++) {
+                            projgfxDll->vtbl->func0(NULL, 0, &sp88, 1, -1, bss_0[i2]->unk158, NULL);
+                        }
+
+                        dllFree(projgfxDll);
+                    }
+
+                    if ((bss_0[i2]->unk124 & 0x400000) && (data_1328 == 0)) {
+                        if ((bss_0[i2]->unkAC != NULL) && (bss_0[i2]->unkAC != NULL)) {
+                            bss_0[i2]->unkAC->globalPosition.f[0] = sp88.transl.f[0];
+                            bss_0[i2]->unkAC->globalPosition.f[1] = sp88.transl.f[1];
+                            bss_0[i2]->unkAC->globalPosition.f[2] = sp88.transl.f[2];
+                            bss_0[i2]->unkAC->srt.transl.f[0] = sp88.transl.f[0];
+                            bss_0[i2]->unkAC->srt.transl.f[1] = sp88.transl.f[1];
+                            bss_0[i2]->unkAC->srt.transl.f[2] = sp88.transl.f[2];
+                        }
+                    }
+
+                    sp88.yaw = 0;
+                    sp88.pitch = 0;
+                    sp88.roll = 0;
+                    if ((bss_0[i2]->unk124 & 0x800000) && (data_1320 == 0)) {
+                        temp_v0 = objAllocSetup(sizeof(InvHit_Setup), OBJ_InvHit);
+                        temp_v0->base.x = sp88.transl.f[0];
+                        temp_v0->base.y = sp88.transl.f[1];
+                        temp_v0->base.z = sp88.transl.f[2];
+                        temp_v0->unk18 = 0x23;
+                        temp_v0->unk19 = bss_0[i2]->unk15C;
+                        objSetupObject(&temp_v0->base, 5U, -1, -1, NULL);
+                    }
+                }
+
+                if ((bss_0[i2]->unk13C / data_1308[bss_0[i2]->unk15B]) <= bss_0[i2]->unkDC) {
+                    bss_0[i2]->unkDC = 0.0f;
+                    bss_0[i2]->unkD8 = 0.0f;
+                    bss_0[i2]->unk15A = 0;
+                    bss_0[i2]->unk13E--;
+                    if (bss_0[i2]->unk13E <= 0) {
+                        dll_15_func_344C(bss_0[i2]->unk148, 0);
+                        continue;
+                    }
+                }
+
+                bss_0[i2]->unkDC += bss_0[i2]->unkE0;
+                if (bss_0[i2]->unk13C / data_1308[bss_0[i2]->unk15B] < bss_0[i2]->unkDC) {
+                    bss_0[i2]->unkDC = bss_0[i2]->unk13C / data_1308[bss_0[i2]->unk15B];
+                }
+                if (bss_0[i2]->unkD8 < bss_0[i2]->unk13C / data_1308[bss_0[i2]->unk15B]) {
+                    bss_0[i2]->unkD8 += bss_0[i2]->unkE0;
+                }
+                if (bss_0[i2]->unk13C / data_1308[bss_0[i2]->unk15B] < bss_0[i2]->unkD8) {
+                    bss_0[i2]->unkD8 = bss_0[i2]->unk13C / data_1308[bss_0[i2]->unk15B];
+                }
+            } else {
+                bss_0[i2]->unkD8 += bss_0[i2]->unkE0;
+                if ((bss_0[i2]->unk13C / data_1308[bss_0[i2]->unk15B]) < bss_0[i2]->unkD8) {
+                    bss_0[i2]->unkD8 = bss_0[i2]->unk13C / data_1308[bss_0[i2]->unk15B];
+                }
+            }
+
+            if ((data_1324 == 0) && ((bss_0[i2]->unk124 & 0x10000) || (bss_0[i2]->unk124 & 0x400000) || (bss_0[i2]->unk124 & 0x10000000))) {
+                if (bss_0[i2]->unkD8 >= 1.0f) {
+                    if ((bss_0[i2]->unkD8 - bss_0[i2]->unkE0) <= (bss_0[i2]->unk13C / data_1308[bss_0[i2]->unk15B])) {
+                        if (bss_0[i2]->unk124 & 1) {
+                            sp88.transl.f[0] = bss_0[i2]->unkEC.transl.f[0] + bss_0[i2]->unkC0[(s16) (bss_0[i2]->unkD8 - bss_0[i2]->unkE0)];
+                            sp88.transl.f[1] = bss_0[i2]->unkEC.transl.f[1] + bss_0[i2]->unkC4[(s16) (bss_0[i2]->unkD8 - bss_0[i2]->unkE0)];
+                            sp88.transl.f[2] = bss_0[i2]->unkEC.transl.f[2] + bss_0[i2]->unkC8[(s16) (bss_0[i2]->unkD8 - bss_0[i2]->unkE0)];
+                        } else {
+                            sp88.transl.f[0] = bss_0[i2]->unkEC.transl.f[0] + bss_0[i2]->unkB0->globalPosition.f[0] + bss_0[i2]->unkC0[(s16) bss_0[i2]->unkD8];
+                            sp88.transl.f[1] = bss_0[i2]->unkEC.transl.f[1] + bss_0[i2]->unkB0->globalPosition.f[1] + bss_0[i2]->unkC4[(s16) bss_0[i2]->unkD8];
+                            sp88.transl.f[2] = bss_0[i2]->unkEC.transl.f[2] + bss_0[i2]->unkB0->globalPosition.f[2] + bss_0[i2]->unkC8[(s16) bss_0[i2]->unkD8];
+                        }
+                        if ((bss_0[i2]->unk124 & 0x400000) || (bss_0[i2]->unk124 & 0x10000000)) {
+                            if ((bss_0[i2]->unkD8 - bss_0[i2]->unkE0) < 1.0f) {
+                                temp_v0 = objAllocSetup(sizeof(InvHit_Setup), OBJ_InvHit);
+                                temp_v0->unk19 = 0x10;
+                                temp_v0->unk18 = 0x1E;
+                                temp_v0->base.x = sp88.transl.f[0];
+                                temp_v0->base.y = sp88.transl.f[1];
+                                temp_v0->base.z = sp88.transl.f[2];
+                                if (bss_0[i2]->unk124 & 0x400000) {
+                                    temp_v0->unk1A = 6;
+                                } else if (bss_0[i2]->unk124 & 0x10000000) {
+                                    temp_v0->unk1A = 5;
+                                }
+                                bss_0[i2]->unkAC = objSetupObject(&temp_v0->base, 5U, -1, -1, NULL);
+                            } else if (bss_0[i2]->unkAC != NULL) {
+                                bss_0[i2]->unkAC->globalPosition.f[0] = sp88.transl.f[0];
+                                bss_0[i2]->unkAC->globalPosition.f[1] = sp88.transl.f[1];
+                                bss_0[i2]->unkAC->globalPosition.f[2] = sp88.transl.f[2];
+                                bss_0[i2]->unkAC->srt.transl.f[0] = sp88.transl.f[0];
+                                bss_0[i2]->unkAC->srt.transl.f[1] = sp88.transl.f[1];
+                                bss_0[i2]->unkAC->srt.transl.f[2] = sp88.transl.f[2];
+                            }
+                            if (bss_0[i2]->unkAC != NULL) {
+                                if (bss_0[i2]->unk124 & 0x400000) {
+                                    if (bss_0[i2]->unkAC->unkDC == 0xFF) {
+                                        objFreeObject(bss_0[i2]->unkAC);
+                                        bss_0[i2]->unkAC = NULL;
+                                        bss_0[i2]->unk124 ^= 0x400000;
+                                    }
+                                } else if ((bss_0[i2]->unk124 & 0x10000000) && (bss_0[i2]->unkAC->unkDC == 0xFF)) {
+                                    objFreeObject(bss_0[i2]->unkAC);
+                                    bss_0[i2]->unkAC = NULL;
+                                    bss_0[i2]->unk124 ^= 0x10000000;
+                                }
+                            }
+                        }
+                        if (bss_0[i2]->unk124 & 1) {
+                            sp88.transl.f[0] = bss_0[i2]->unkEC.transl.f[0] + bss_0[i2]->unkC0[(s16)bss_0[i2]->unkD8 - 1];
+                            sp88.transl.f[1] = bss_0[i2]->unkEC.transl.f[1] + bss_0[i2]->unkC4[(s16)bss_0[i2]->unkD8 - 1];
+                            sp88.transl.f[2] = bss_0[i2]->unkEC.transl.f[2] + bss_0[i2]->unkC8[(s16)bss_0[i2]->unkD8 - 1];
+                        } else {
+                            sp88.transl.f[0] = bss_0[i2]->unkEC.transl.f[0] + bss_0[i2]->unkB0->globalPosition.f[0] + bss_0[i2]->unkC0[(s16)bss_0[i2]->unkD8 - 1];
+                            sp88.transl.f[1] = bss_0[i2]->unkEC.transl.f[1] + bss_0[i2]->unkB0->globalPosition.f[1] + bss_0[i2]->unkC4[(s16)bss_0[i2]->unkD8 - 1];
+                            sp88.transl.f[2] = bss_0[i2]->unkEC.transl.f[2] + bss_0[i2]->unkB0->globalPosition.f[2] + bss_0[i2]->unkC8[(s16)bss_0[i2]->unkD8 - 1];
+                        }
+                        if (bss_0[i2]->unk124 & 0x10000) {
+                            sp88.scale = 1.0f;
+                            sp88.roll = 0;
+                            sp88.pitch = 0;
+                            sp88.yaw = 0;
+                            for (var_s2 = 0; var_s2 < bss_0[i2]->unk157; var_s2++) {
+                                gDLL_17_partfx->vtbl->spawn(bss_0[i2]->unkB0, bss_0[i2]->unk156, &sp88, 0x200001U, -1, NULL);
+                            }
+                        }
+                    }
+                }
+            }
+
+            if (bss_0[i2]->unk124 & 0x40000) {
+                if ((bss_0[i2]->unkD8 >= 1.0f) && (bss_0[i2]->unkD8 < (bss_0[i2]->unk13C / data_1308[bss_0[i2]->unk15B]))) {
+                    sp88.transl.f[0] = bss_0[i2]->unkC0[(s16)bss_0[i2]->unkD8 - 1];
+                    sp88.transl.f[1] = bss_0[i2]->unkC4[(s16)bss_0[i2]->unkD8 - 1];
+                    sp88.transl.f[2] = bss_0[i2]->unkC8[(s16)bss_0[i2]->unkD8 - 1];
+                    sp88.scale = 1.0f;
+                    sp88.roll = 0;
+                    sp88.pitch = 0;
+                    sp88.yaw = 0;
+                    dll_15_func_3774(bss_0[i2], 1, &sp88);
+                }
+            }
+        }
+    }
+}
+
+#endif
 
 // offset: 0x2BE4 | func: 3 | export: 3
-#pragma GLOBAL_ASM("asm/nonmatchings/dlls/engine/15_projgfx/dll_15_Func3.s")
+void dll_15_Func3(void) {
+}
+
 
 // offset: 0x2BEC | func: 4 | export: 4
-#pragma GLOBAL_ASM("asm/nonmatchings/dlls/engine/15_projgfx/dll_15_Func4.s")
+void dll_15_Func4(Object* arg0) {
+    s32 i;
+
+    for (i = 0; i < ARRAYCOUNT(bss_0); i++) {
+        if ((bss_0[i] != NULL) && (arg0 == bss_0[i]->unkB0)) {
+            dll_15_func_344C(bss_0[i]->unk148, 0);
+        }
+    }
+}
 
 // offset: 0x2C7C | func: 5 | export: 5
 s32 dll_15_Func5(Gfx** gdl, Mtx** arg1, Vtx** arg2, s32 arg3) {
@@ -513,7 +1224,7 @@ s32 dll_15_Func5(Gfx** gdl, Mtx** arg1, Vtx** arg2, s32 arg3) {
     if (gdl) {}
 
     for (i = 0; i < ARRAYCOUNT(bss_0); i++) {
-        i2 = i; // FAKE ????
+        i2 = i;
         if (bss_0[i2] == NULL || bss_0[i2]->unk148 < 0) {
             continue;
         }
@@ -576,23 +1287,23 @@ s32 dll_15_Func5(Gfx** gdl, Mtx** arg1, Vtx** arg2, s32 arg3) {
                 dlApplyCombine(gdl);
             }
             texAnimateTexture(bss_0[i2]->unkB8, &spA0, &bss_0[i2]->unk11C);
-            texDPTextures(gdl, bss_0[i2]->unkB8, NULL, 0, bss_0[i2]->unk11C << 8, 0U, 0U);
+            texDPTextures(gdl, bss_0[i2]->unkB8, NULL, 0, bss_0[i2]->unk11C << 8, 0, 0);
             if (!(bss_0[i2]->unk124 & 1) && (bss_0[i2]->unk124 & 0x100)) {
-                spA8.f[0] = bss_0[i2]->unkF8.f[0];
-                spA8.f[1] = bss_0[i2]->unkF8.f[1];
-                spA8.f[2] = bss_0[i2]->unkF8.f[2];
+                spA8.f[0] = bss_0[i2]->unkEC.transl.f[0];
+                spA8.f[1] = bss_0[i2]->unkEC.transl.f[1];
+                spA8.f[2] = bss_0[i2]->unkEC.transl.f[2];
                 spD0.transl.f[0] = 0.0f;
                 spD0.transl.f[1] = 0.0f;
                 spD0.transl.f[2] = 0.0f;
                 spD0.scale = 1.0f;
-                spD0.roll = bss_0[i2]->unkF0;
-                spD0.pitch = bss_0[i2]->unkEE;
-                spD0.yaw = bss_0[i2]->unkEC;
+                spD0.roll = bss_0[i2]->unkEC.roll;
+                spD0.pitch = bss_0[i2]->unkEC.pitch;
+                spD0.yaw = bss_0[i2]->unkEC.yaw;
             }
             if ((bss_0[i2]->unk124 & 1)) {
-                spB8.transl.f[0] = bss_0[i2]->unkF8.f[0];
-                spB8.transl.f[1] = bss_0[i2]->unkF8.f[1];
-                spB8.transl.f[2] = bss_0[i2]->unkF8.f[2];
+                spB8.transl.f[0] = bss_0[i2]->unkEC.transl.f[0];
+                spB8.transl.f[1] = bss_0[i2]->unkEC.transl.f[1];
+                spB8.transl.f[2] = bss_0[i2]->unkEC.transl.f[2];
                 spB8.scale = 1.0f;
                 spB8.roll = 0;
                 spB8.pitch = 0;
@@ -605,16 +1316,16 @@ s32 dll_15_Func5(Gfx** gdl, Mtx** arg1, Vtx** arg2, s32 arg3) {
                     spD0.transl.f[2] = bss_0[i2]->unkB0->globalPosition.f[2] + spA8.f[2];
                     spD0.scale = 1.0f;
                     if (bss_0[i2]->unk124 & 0x100) {
-                        spD0.roll = bss_0[i2]->unkF0;
-                        spD0.pitch = bss_0[i2]->unkEE;
-                        spD0.yaw = bss_0[i2]->unkEC;
+                        spD0.roll = bss_0[i2]->unkEC.roll;
+                        spD0.pitch = bss_0[i2]->unkEC.pitch;
+                        spD0.yaw = bss_0[i2]->unkEC.yaw;
                     } else if (bss_0[i2]->unk124 & 0x2000) {
-                        spD0.roll = bss_0[i2]->unk134 + bss_0[i2]->unkF0;
-                        spD0.pitch = bss_0[i2]->unk136 + bss_0[i2]->unkEE;
-                        spD0.yaw = bss_0[i2]->unk138 + bss_0[i2]->unkEC;
-                        spD0.transl.f[0] += bss_0[i2]->unkF8.f[0];
-                        spD0.transl.f[1] += bss_0[i2]->unkF8.f[1];
-                        spD0.transl.f[2] += bss_0[i2]->unkF8.f[2];
+                        spD0.roll = bss_0[i2]->unk134 + bss_0[i2]->unkEC.roll;
+                        spD0.pitch = bss_0[i2]->unk136 + bss_0[i2]->unkEC.pitch;
+                        spD0.yaw = bss_0[i2]->unk138 + bss_0[i2]->unkEC.yaw;
+                        spD0.transl.f[0] += bss_0[i2]->unkEC.transl.f[0];
+                        spD0.transl.f[1] += bss_0[i2]->unkEC.transl.f[1];
+                        spD0.transl.f[2] += bss_0[i2]->unkEC.transl.f[2];
                     } else {
                         spD0.roll = 0;
                         spD0.pitch = 0;
@@ -653,11 +1364,11 @@ s32 dll_15_Func5(Gfx** gdl, Mtx** arg1, Vtx** arg2, s32 arg3) {
 }
 
 // offset: 0x344C | func: 6
-void dll_15_func_344C(u8 arg0, s32 arg1) {
+static void dll_15_func_344C(u8 arg0, s32 arg1) {
     s32 i;
     SRT sp54;
 
-    for (i = 0; i < ARRAYCOUNT(bss_0) - 1; i++) {
+    for (i = 0; i < ARRAYCOUNT(bss_0); i++) {
         if ((bss_0[i] != NULL) && ((arg0 == bss_0[i]->unk148) || (arg1 != 0))) {
             if (bss_0[i]->unkBC != NULL) {
                 bss_0[i]->unkBC->flags = 0x42;
@@ -717,7 +1428,7 @@ s32 dll_15_Func7(UNK_TYPE_32 arg0, Vec3f* arg1, Vec3f* arg2, UNK_TYPE_32 arg3) {
 }
 
 // offset: 0x3774 | func: 9
-void dll_15_func_3774(ProjgfxStruct* arg0, s32 arg1, SRT* arg2) {
+static void dll_15_func_3774(ProjgfxStruct* arg0, s32 arg1, SRT* arg2) {
     Object* var_s1;
 
     if (arg0->unkB0 != NULL) {
@@ -802,7 +1513,7 @@ void dll_15_func_3774(ProjgfxStruct* arg0, s32 arg1, SRT* arg2) {
 }
 
 // offset: 0x3B60 | func: 10
-s32 dll_15_func_3B60(void) {
+static s32 dll_15_func_3B60(void) {
     s32 stop;
     s32 i;
 
@@ -825,7 +1536,7 @@ s32 dll_15_func_3B60(void) {
 }
 
 // offset: 0x3BC8 | func: 11
-void dll_15_func_3BC8(Vec3f* arg0, Vec3f* arg1, Vec3f* arg2, f32* arg3, f32* arg4, f32* arg5, f32* arg6, f32* arg7, f32* arg8, s32 arg9) {
+static void dll_15_func_3BC8(Vec3f* arg0, Vec3f* arg1, Vec3f* arg2, f32* arg3, f32* arg4, f32* arg5, f32* arg6, f32* arg7, f32* arg8, s32 arg9) {
     f32 var_fv0;
     f32 var_fv1;
     s32 i;
