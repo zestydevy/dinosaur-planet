@@ -1,9 +1,8 @@
 #include "PR/gbi.h"
-#include "dlls/engine/74_picmenu.h"
-
 #include "PR/os.h"
 #include "PR/ultratypes.h"
-#include "dll.h"
+#include "dlls/engine/74_picmenu.h"
+#include "game/gamebits.h"
 #include "sys/joypad.h"
 #include "sys/menu.h"
 #include "sys/rand.h"
@@ -11,18 +10,13 @@
 #include "sys/fonts.h"
 #include "sys/gfx/texture.h"
 #include "sys/gfx/textable.h"
-#include "game/gamebits.h"
-#include "macros.h"
 #include "sys/rcp.h"
+#include "macros.h"
+#include "dll.h"
 
 #include "prevent_bss_reordering.h"
 
-static const char str_1[] = "PICMENU: maxitems exceeded\n";
-static const char str_2[] = "UPLINK overflow=%d\n";
-static const char str_3[] = "DOWNLINK overflow=%d\n";
-static const char str_4[] = "LEFTLINK overflow=%d\n";
-static const char str_5[] = "RIGHTLINK overflow=%d\n";
-static const char str_6[] = "PICMENU: tex overflow\n";
+/** @file official filename: "picmenu.c" */
 
 /*0*/ static PicMenuSounds sDefaultSounds = {
     /*move*/    SOUND_PICMENU_MOVE, 
@@ -57,8 +51,8 @@ static const char str_6[] = "PICMENU: tex overflow\n";
 
 static u16 picmenu_calculate_auto_width(const char *text, s32 fontID);
 static void picmenu_generate_item_background(PicMenuItem *item);
-void picmenu_calculate_redraw_area();
-void picmenu_calculate_items_to_redraw();
+static void picmenu_calculate_redraw_area(void);
+static void picmenu_calculate_items_to_redraw(void);
 
 void picmenu_ctor(void *self) {
     s32 i;
@@ -89,6 +83,7 @@ void picmenu_set_items(PicMenuItem *items, s32 count,
     PicMenuItem *leftItem;
 
     if (count > ARRAYCOUNT_S(sItems)) {
+        STUBBED_PRINTF("PICMENU: maxitems exceeded\n");
         return;
     }
 
@@ -103,6 +98,19 @@ void picmenu_set_items(PicMenuItem *items, s32 count,
     for (i = 0; i < count; i++) {
         item = &sItems[i];
 
+        if (item->upLink < -1 || item->upLink >= count) {
+            STUBBED_PRINTF("UPLINK overflow=%d\n", item->upLink);   
+        }
+        if (item->downLink < -1 || item->downLink >= count) {
+            STUBBED_PRINTF("DOWNLINK overflow=%d\n", item->downLink);   
+        }
+        if (item->leftLink < -1 || item->leftLink >= count) {
+            STUBBED_PRINTF("LEFTLINK overflow=%d\n", item->leftLink);   
+        }
+        if (item->rightLink < -1 || item->rightLink >= count) {
+            STUBBED_PRINTF("RIGHTLINK overflow=%d\n", item->rightLink);   
+        }
+
         if (items[i].texture.asID != -1) {
             item->texture.asPtr = texLoadTexture(items[i].texture.asID);
         } else {
@@ -110,8 +118,6 @@ void picmenu_set_items(PicMenuItem *items, s32 count,
         }
 
         if (item->flags & PICMENU_AUTO_WIDTH) {
-            if (((!count) && (!count)) && (!count)){} // fakematch
-
             width = picmenu_calculate_auto_width(item->text, item->fontID);
             item->outerWidth = width;
             item->innerWidth = width;
@@ -128,8 +134,6 @@ void picmenu_set_items(PicMenuItem *items, s32 count,
         }
 
         if (item->flags & PICMENU_ALIGN_ITEM_CENTER) {
-            if (1) { } if (1) { } if (1) { } if (1) { } if (1) { } if (1) { } // fakematch
-
             item->itemX -= (item->outerWidth >> 1);
             item->textX = item->itemX;
         }
@@ -163,10 +167,7 @@ void picmenu_clear_items(void) {
     sItemCount = 0;
 }
 
-// just needs picmenu_calculate_items_to_redraw and picmenu_calculate_redraw_area to be static
-#ifdef NON_MATCHING
-// export 2
-PicMenuAction picmenu_update() {
+PicMenuAction picmenu_update(void) {
     s32 buttons;
     s32 ret;
     s8 joyXSign;
@@ -291,9 +292,6 @@ PicMenuAction picmenu_update() {
 
     return ret;
 }
-#else
-#pragma GLOBAL_ASM("asm/nonmatchings/dlls/engine/74_picmenu/picmenu_update.s")
-#endif
 
 // export 3
 void picmenu_draw(Gfx **gdl) {
@@ -415,7 +413,7 @@ void picmenu_draw(Gfx **gdl) {
 }
 
 // export 4
-s32 picmenu_get_selected_item() {
+s32 picmenu_get_selected_item(void) {
     return sSelectedItem;
 }
 
@@ -450,7 +448,7 @@ void picmenu_update_text(PicMenuItem *items) {
 }
 
 // export 9
-u8 picmenu_get_highlight_alpha() {
+u8 picmenu_get_highlight_alpha(void) {
     return sHighlightAlpha;
 }
 
@@ -464,7 +462,7 @@ void picmenu_update_flags(PicMenuItem *items) {
 }
 
 // export 12
-void picmenu_redraw_all() {
+void picmenu_redraw_all(void) {
     s32 i;
 
     for (i = 0; i < sItemCount; i++) {
@@ -472,7 +470,7 @@ void picmenu_redraw_all() {
     }
 }
 
-void picmenu_calculate_redraw_area() {
+static void picmenu_calculate_redraw_area(void) {
     s32 minY;
     s32 maxY;
     s32 i;
@@ -515,65 +513,60 @@ void picmenu_calculate_redraw_area() {
     menu_func_800100D4(0, 640, minY, maxY);
 }
 
-// this is just missing some optimized-out control flow i think
-#ifdef NON_MATCHING
-void picmenu_calculate_items_to_redraw() {
-    Texture *tex;
-    s32 selectedItemHeight;
-    s32 selectedItemY;
+static void picmenu_calculate_items_to_redraw(void) {
+    s32 height;
+    s32 selectedItemMinY;
+    s32 selectedItemMaxY;
+    s32 otherItemMinY;
+    s32 otherItemMaxY;
     s32 i;
-    Texture *tex2;
-    s32 otherItemHeight;
-    s32 otherItemY;
-    PicMenuItem *item1;
-    PicMenuItem *item2;
+    Texture *tex;
+    PicMenuItem *item;
 
     sItems[sSelectedItem].redrawFrames = 4;
 
-    item1 = &sItems[sSelectedItem];
+    item = &sItems[sSelectedItem];
 
-    if (item1->flags & PICMENU_HAS_BACKGROUND && item1->bgTextureIndices[0] != -1) {
-        tex = sTextures[item1->bgTextureIndices[0]].texture;
+    if (item->flags & PICMENU_HAS_BACKGROUND && item->bgTextureIndices[0] != -1) {
+        tex = sTextures[item->bgTextureIndices[0]].texture;
     } else {
-        tex = item1->texture.asPtr;
+        tex = item->texture.asPtr;
     }
 
     if (tex != NULL) {
-        selectedItemHeight = tex->height | ((tex->widthHeightHi & 0xF) << 8);
-        selectedItemY = item1->itemY;
+        height = tex->height | ((tex->widthHeightHi & 0xF) << 8);
+        selectedItemMinY = item->itemY;
     } else {
-        selectedItemHeight = fontGetYSpacing(item1->fontID) + 2;
-        selectedItemY = item1->textY - 2;
+        height = fontGetYSpacing(item->fontID) + 2;
+        selectedItemMinY = item->textY - 2;
     }
+    selectedItemMaxY = selectedItemMinY + height;
 
     for (i = 0; i < sItemCount; i++) {
-        item2 = &sItems[i];
-
         if (i != sSelectedItem) {
-            if (item2->flags & PICMENU_HAS_BACKGROUND && item2->bgTextureIndices[0] != -1) {
-                tex2 = sTextures[item2->bgTextureIndices[0]].texture;
+            item = &sItems[i];
+
+            if (item->flags & PICMENU_HAS_BACKGROUND && item->bgTextureIndices[0] != -1) {
+                tex = sTextures[item->bgTextureIndices[0]].texture;
             } else {
-                tex2 = item2->texture.asPtr;
+                tex = item->texture.asPtr;
             }
 
-            if (tex2 != NULL) {
-                otherItemHeight = tex2->height | ((tex2->widthHeightHi & 0xF) << 8);
-                otherItemY = item2->itemY;
+            if (tex != NULL) {
+                height = tex->height | ((tex->widthHeightHi & 0xF) << 8);
+                otherItemMinY = item->itemY;
             } else {
-                otherItemHeight = fontGetYSpacing(item2->fontID) + 2;
-                otherItemY = item2->textY - 2;
+                height = fontGetYSpacing(item->fontID) + 2;
+                otherItemMinY = item->textY - 2;   
             }
+            otherItemMaxY = otherItemMinY + height;
 
-            if (otherItemY < (selectedItemY + selectedItemHeight) && 
-                    (otherItemY + otherItemHeight) > selectedItemY) {
-                item2->redrawFrames = 4;
+            if (otherItemMinY < selectedItemMaxY && otherItemMaxY > selectedItemMinY) {
+                item->redrawFrames = 4;
             }
         }
     }
 }
-#else
-#pragma GLOBAL_ASM("asm/nonmatchings/dlls/engine/74_picmenu/picmenu_calculate_items_to_redraw.s")
-#endif
 
 static u16 picmenu_calculate_auto_width(const char *text, s32 fontID) {
     u16 width;
@@ -619,4 +612,8 @@ static void picmenu_generate_item_background(PicMenuItem *item) {
     }
 
     item->bgTextureIndices[i] = 1;
+
+    if (i >= ARRAYCOUNT_S(item->bgTextureIndices)) {
+        STUBBED_PRINTF("PICMENU: tex overflow\n");
+    }
 }
