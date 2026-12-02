@@ -493,7 +493,7 @@
 /*0x0*/ static ProjgfxStruct *bss_0[30];
 
 static void dll_15_func_344C(u8 arg0, s32 arg1);
-static void dll_15_func_3BC8(Vec3f* arg0, Vec3f* arg1, Vec3f* arg2, f32* arg3, f32* arg4, f32* arg5, f32* arg6, f32* arg7, f32* arg8, s32 arg9);
+static void dll_15_func_3BC8(f32* arg0, f32* arg1, f32* arg2, f32* arg3, f32* arg4, f32* arg5, f32* arg6, f32* arg7, f32* arg8, s32 arg9);
 static s32 dll_15_func_3B60(void);
 static void dll_15_func_3774(ProjgfxStruct* arg0, s32 arg1, SRT* arg2);
 
@@ -521,7 +521,7 @@ void dll_15_Func0(void) {
 }
 
 // offset: 0x114 | func: 1 | export: 1
-s16 dll_15_Func1(ProjgfxStruct* arg0, Object* arg1, u32 arg2) {
+s16 dll_15_Func1(ProjgfxStruct* arg0, Object* arg1, UNK_TYPE_32 arg2) {
     u32 temp_v1_2;
     s32 sp120;
     s32 sp11C;
@@ -694,9 +694,9 @@ s16 dll_15_Func1(ProjgfxStruct* arg0, Object* arg1, u32 arg2) {
             );
         } else if (bss_0[temp_v0]->unk124 & 0x08000000) {
             dll_15_func_3BC8(
-                (Vec3f* ) &arg0->unk1C[sp120],
-                (Vec3f* ) &arg0->unk1C[arg0->unk6A + sp120],
-                (Vec3f* ) &arg0->unk1C[(arg0->unk6A * 2) + sp120],
+                &arg0->unk1C[sp120],
+                &arg0->unk1C[arg0->unk6A + sp120],
+                &arg0->unk1C[(arg0->unk6A * 2) + sp120],
                 &bss_0[temp_v0]->unkC0[var_s0],
                 &bss_0[temp_v0]->unkC4[var_s0],
                 &bss_0[temp_v0]->unkC8[var_s0],
@@ -1536,7 +1536,7 @@ static s32 dll_15_func_3B60(void) {
 }
 
 // offset: 0x3BC8 | func: 11
-static void dll_15_func_3BC8(Vec3f* arg0, Vec3f* arg1, Vec3f* arg2, f32* arg3, f32* arg4, f32* arg5, f32* arg6, f32* arg7, f32* arg8, s32 arg9) {
+static void dll_15_func_3BC8(f32* arg0, f32* arg1, f32* arg2, f32* arg3, f32* arg4, f32* arg5, f32* arg6, f32* arg7, f32* arg8, s32 arg9) {
     f32 var_fv0;
     f32 var_fv1;
     s32 i;
@@ -1544,9 +1544,9 @@ static void dll_15_func_3BC8(Vec3f* arg0, Vec3f* arg1, Vec3f* arg2, f32* arg3, f
     var_fv0 = 1.0f / (arg9 - 1);
     var_fv1 = 0.0f;
     for (i = 0; i < arg9; i++) {
-        arg3[i] = ((arg0->z - arg0->y) * var_fv1) + arg0->y;
-        arg4[i] = ((arg1->z - arg1->y) * var_fv1) + arg1->y;
-        arg5[i] = ((arg2->z - arg2->y) * var_fv1) + arg2->y;
+        arg3[i] = arg0[1] + ((arg0[2] - arg0[1]) * var_fv1);
+        arg4[i] = arg1[1] + ((arg1[2] - arg1[1]) * var_fv1);
+        arg5[i] = arg2[1] + ((arg2[2] - arg2[1]) * var_fv1);
         arg6[i] = 0.0f;
         arg7[i] = 0.0f;
         arg8[i] = 0.0f;
