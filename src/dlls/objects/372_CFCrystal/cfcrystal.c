@@ -44,8 +44,8 @@ typedef struct {
     u8 unk16B;
 } CFCrystal_Data;
 
-void CFCrystal_func_288(Object* self);
-void CFCrystal_func_11B8(Object* self);
+static void CFCrystal_func_288(Object* self);
+static void CFCrystal_func_11B8(Object* self);
 
 /*0x0*/ static u32 data_0[] = {
     0x00000000, 0x00000000, 0x00000000
@@ -83,10 +83,6 @@ void CFCrystal_obj_Setup(Object* self, Generic_Setup* setup, s32 reset) {
 }
 
 // offset: 0xE8 | func: 1 | export: 1
-#ifndef NON_MATCHING
-void CFCrystal_obj_Control(Object* self);
-#pragma GLOBAL_ASM("asm/nonmatchings/dlls/objects/372_CFCrystal/CFCrystal_obj_Control.s")
-#else
 void CFCrystal_obj_Control(Object* self) {
     Generic_Setup* setup = (Generic_Setup*)self->setup;
 
@@ -99,7 +95,6 @@ void CFCrystal_obj_Control(Object* self) {
         break;
     }
 }
-#endif
 
 // offset: 0x160 | func: 2 | export: 2
 void CFCrystal_obj_Update(Object* self) { }
@@ -134,13 +129,7 @@ u32 CFCrystal_obj_GetDataSize(Object* self, u32 offsetAddr) {
 }
 
 // offset: 0x288 | func: 7
-#ifndef NON_MATCHING
-/*0x0*/ static const char str_0[] = "Setting  FY %f \n";
-/*0x14*/ static const char str_14[] = " Cry action %d\n";
-/*0x24*/ static const char str_24[] = " Cry action %d\n";
-#pragma GLOBAL_ASM("asm/nonmatchings/dlls/objects/372_CFCrystal/CFCrystal_func_288.s")
-#else
-void CFCrystal_func_288(Object* self) {
+static void CFCrystal_func_288(Object* self) {
     f32 var_fv0;
     Object* sender;
     CFCrystal_Data* objdata;
@@ -209,7 +198,6 @@ void CFCrystal_func_288(Object* self) {
             break;
         }
     }
-    var_fv0++; var_fv0--; // @fake
     if (objdata->unk30[3] == 0) {
         objSendMesgMany(OBJ_CFMainCrystal, OBJMSG_SEND_FILTER_ID | OBJMSG_SEND_IGNORE_SENDER, self, MSG_110004, NULL);
     }
@@ -228,13 +216,13 @@ void CFCrystal_func_288(Object* self) {
     if (objdata->unk30[3] != 0) {
         if (mainGetBits(BIT_CRF_WindLifts_Powered) != 0) {
             if (objdata->unk30[0] != 0) {
-                objdata->unk30[0] = 0x78;
+                objdata->unk30[0] = 120;
             }
             if (objdata->unk30[1] != 0) {
-                objdata->unk30[1] = 0x78;
+                objdata->unk30[1] = 120;
             }
             if (objdata->unk30[2] != 0) {
-                objdata->unk30[2] = 0x78;
+                objdata->unk30[2] = 120;
             }
             objdata->unk150 = 90;
         }
@@ -247,13 +235,14 @@ void CFCrystal_func_288(Object* self) {
             }
             temp = &objdata->unk38[var_s5++];
             temp->unk1B = 1;
-            if (objdata->unk30[i] > 30.0f) { // default.dol
-                
+            // @fake: second half of condition does not exist in either this build or default.dol
+            if (objdata->unk30[i] > 30.0f && objdata->unk30[i] > 30.0f) { // default.dol
+
             }
             temp->unk18 = 0x7F;
             temp->unk19 = 0x7F;
             temp->unk1A = 0xFF;
-            if ((objdata->unk168 & 0xFF) > 100) { // @fake
+            if (objdata->unk168 > 100) {
                 temp->unk0 = objdata->unk0[3];
                 temp->unk8 = (objdata->unk10[3] + 15.0f);
                 temp->unk10 = objdata->unk20[3];
@@ -397,10 +386,9 @@ void CFCrystal_func_288(Object* self) {
     }
     self->srt.yaw += gUpdateRate * 0x2A;
 }
-#endif
 
 // offset: 0x11B8 | func: 8
-void CFCrystal_func_11B8(Object* self) {
+static void CFCrystal_func_11B8(Object* self) {
     Object* sender;
     u32 mesgID;
     void* mesgArg;
