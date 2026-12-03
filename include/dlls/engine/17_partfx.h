@@ -38,6 +38,7 @@ enum ParticleID {
     PARTICLE_8A = 0x8A,
     PARTICLE_8C = 0x8C,
     PARTICLE_8D = 0x8D,
+    PARTICLE_9B = 0x9B,
     PARTICLE_9D = 0x9D,
     PARTICLE_9F = 0x9F,
     PARTICLE_A0 = 0xA0,

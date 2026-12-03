@@ -48,46 +48,42 @@ void SB_ShipGun_setup(Object *self, Generic_Setup *setup, s32 arg2) {
     objdata->unk10 = 0;
 }
 
-#ifndef NON_MATCHING
 // offset: 0x3C | func: 1 | export: 1
-#pragma GLOBAL_ASM("asm/nonmatchings/dlls/objects/577_SB_ShipGun/SB_ShipGun_control.s")
-#else
-// regalloc+stack
-// https://decomp.me/scratch/pTrdM
 void SB_ShipGun_control(Object *self) {
-    f32 *new_var3;
-    f32 new_var;
-    f32 spA4;
+    s32 _pad7;
+    s32 _pad6;
+    s32 _pad8;
     Object *parent;
     Object *player;
-    f32 spA0;
+    s32 _pad9;
     Generic_Setup *setup;
-    f32 sp9C;
+    s32 _pad10;
     ObjSetup *cannonballSetup;
     ObjSetup *debrisSetup;
     Object **objects;
     Object *cannonballObj;
-    f32 temp_fa0;
-    f32 temp_fa1;
+    s32 _pad11;
+    s32 _pad12;
     s32 var_s0_2;
-    f32 temp_ft0;
-    f32 dx1;
-    f32 dy1;
-    f32 dz1;
+    s32 _pad13;
+    f32 dx;
+    f32 dy;
+    f32 dz;
     f32 sp98;
     f32 sp94;
     f32 sp90;
     Vec3f sp84;
-    f32 dy;
-    f32 dx;
-    f32 dz;
+    s32 _pad;
+    s32 _pad3;
+    s32 _pad4;
     s32 objIndex;
     s32 objCount;
-    s32 _pad[2];
+    s32 _pad5;
     s32 i;
     SB_ShipGun_Data *objdata;
+    s32 _pad2;
     SRT transform;
-    SeqJoint* sp44;
+    SeqJoint *sp44;
 
     player = objGetPlayer();
     objdata = self->data;
@@ -149,7 +145,7 @@ void SB_ShipGun_control(Object *self) {
         if (objAnimAdvance(self, 0.01f, gUpdateRate, NULL) != 0) {
             objdata->state = STATE_2;
         }
-        objdata->unk8 = 0x50;
+        objdata->unk8 = 80;
         break;
     case STATE_2:
         if (self->curModAnimId != 0) {
@@ -157,7 +153,7 @@ void SB_ShipGun_control(Object *self) {
         }
         self->objhitInfo->unk58 |= 1;
         if (func_80025F40(self, NULL, NULL, NULL) != 0) {
-            objdata->unkA = 0xFF;
+            objdata->unkA = 255;
             dll_amSfx->Play(NULL, SOUND_176_Explosion_A, MAX_VOLUME, NULL, NULL, 0, NULL);
             objdata->unkD++;
             if (objdata->unkD == 2) {
@@ -169,7 +165,7 @@ void SB_ShipGun_control(Object *self) {
                 dll_amSfx->Play(NULL, SOUND_177_Explosion_B, MAX_VOLUME, NULL, NULL, 0, NULL);
                 objdata->state = STATE_3;
                 for (i = 5; i != 0; i--) {
-                    gDLL_17_partfx->vtbl->spawn(self, 0x9B, NULL, 2, -1, NULL);
+                    dll_partfx->spawn(self, PARTICLE_9B, NULL, PARTFXFLAG_2, -1, NULL);
                 }
                 if (parent != NULL) {
                     ((DLL_572_SB_Galleon*)parent->dll)->vtbl->func7(parent);
@@ -179,12 +175,11 @@ void SB_ShipGun_control(Object *self) {
         if ((parent != NULL) && (((DLL_572_SB_Galleon*)parent->dll)->vtbl->func9(parent) != 0)) {
             objdata->state = STATE_3;
         }
-        dx1 = player->globalPosition.f[0] - self->globalPosition.f[0];
-        dz1 = player->globalPosition.f[2] - self->globalPosition.f[2];
-        self->srt.yaw = mathAtan2f(-dz1, dx1) * 2;
-        new_var = self->globalPosition.f[1];
-        dy1 = player->globalPosition.f[1] - new_var;
-        objdata->unk6 = mathAtan2f(-dy1, sqrtf((dx1 * dx1) + (dz1 * dz1)));
+        dx = player->globalPosition.f[0] - self->globalPosition.f[0];
+        dz = player->globalPosition.f[2] - self->globalPosition.f[2];
+        self->srt.yaw = mathAtan2f(-dz, dx) * 2;
+        dy = player->globalPosition.f[1] - self->globalPosition.f[1];
+        objdata->unk6 = mathAtan2f(-dy, sqrtf((dx * dx) + (dz * dz)));
         if (objdata->unk6 >= 0x1F41) {
             objdata->unk6 = 0x1F40;
         } else if (objdata->unk6 < (-0x1F40)) {
@@ -204,28 +199,25 @@ void SB_ShipGun_control(Object *self) {
             sp84.x = 100.0f;
             sp84.y = 135.f;
             sp84.z = 0.0f;
-            mathRotateRPY(&transform, (f32*)(&sp84));
+            mathRotateRPY(&transform, sp84.f);
             cannonballSetup = objAllocSetup(sizeof(ObjSetup), OBJ_SB_CannonBall);
             cannonballSetup->x = sp84.x + sp98;
             cannonballSetup->y = sp84.y + sp94;
             cannonballSetup->z = sp84.z + sp90;
-            cannonballSetup->loadFlags = 2;
-            cannonballSetup->fadeFlags = 1;
-            cannonballSetup->loadDistance = 0xFF;
-            cannonballSetup->fadeDistance = 0xFF;
+            cannonballSetup->loadFlags = OBJSETUP_LOAD_MANUAL;
+            cannonballSetup->fadeFlags = OBJSETUP_FADE_MANUAL;
+            cannonballSetup->loadDistance = 255;
+            cannonballSetup->fadeDistance = 255;
             cannonballObj = objSetupObject(cannonballSetup, OBJINIT_STANDALONE | OBJINIT_FLAG4, -1, -1, NULL);
-            if (0) { }
-            dx = (dx1 = objdata->cloudrunner->globalPosition.x - self->globalPosition.x);
+            if (0) { } // @fake
+            dx = objdata->cloudrunner->globalPosition.x - self->globalPosition.x;
             dy = objdata->cloudrunner->globalPosition.y - (self->globalPosition.y + 100.0f);
-            dz1 = objdata->cloudrunner->globalPosition.z - self->globalPosition.z;
-            dz = dz1;
-            temp_ft0 = 10.0f / sqrtf(((dx * dx) + (dy * dy)) + (dz * dz));
-            new_var3 = &temp_ft0;
-            cannonballObj->velocity.x = dx * (*new_var3);
-            cannonballObj->velocity.y = dy * (*(&temp_ft0));
-            dy = cannonballObj->velocity.x;
-            cannonballObj->velocity.z = dz * (*(&temp_ft0));
-            cannonballObj->srt.transl.x += dy * 8.0f;
+            dz = objdata->cloudrunner->globalPosition.z - self->globalPosition.z;
+            sp98 = 10.0f / sqrtf(SQ(dx) + SQ(dy) + SQ(dz));
+            cannonballObj->velocity.x = dx * sp98;
+            cannonballObj->velocity.y = dy * sp98;
+            cannonballObj->velocity.z = dz * sp98;
+            cannonballObj->srt.transl.x += cannonballObj->velocity.x * 8.0f;
             cannonballObj->srt.transl.y += cannonballObj->velocity.y * 8.0f;
             cannonballObj->srt.transl.z += cannonballObj->velocity.z * 8.0f;
             cannonballObj->srt.yaw = mathAtan2f(cannonballObj->velocity.x, cannonballObj->velocity.z);
@@ -236,10 +228,10 @@ void SB_ShipGun_control(Object *self) {
             dll_amSfx->Play(NULL, SOUND_96_Cannon, MAX_VOLUME, NULL, NULL, 0, NULL);
             objdata->unk10++;
             if (objdata->unk10 == 3) {
-                objdata->unk8 = 0x10E;
-                objdata->unk10 = 0U;
+                objdata->unk8 = 270;
+                objdata->unk10 = 0;
             } else {
-                objdata->unk8 = 0xA0;
+                objdata->unk8 = 160;
             }
         }
         break;
@@ -253,19 +245,19 @@ void SB_ShipGun_control(Object *self) {
                     debrisSetup->x = sp98;
                     debrisSetup->y = sp94 + 135.0f;
                     debrisSetup->z = sp90;
-                    debrisSetup->loadFlags = 2;
-                    debrisSetup->fadeFlags = 2;
-                    debrisSetup->loadDistance = 0xFF;
-                    debrisSetup->fadeDistance = 0xFF;
+                    debrisSetup->loadFlags = OBJSETUP_LOAD_MANUAL;
+                    debrisSetup->fadeFlags = OBJSETUP_FADE_MAIN;
+                    debrisSetup->loadDistance = 255;
+                    debrisSetup->fadeDistance = 255;
                     objSetupObject(debrisSetup, OBJINIT_STANDALONE | OBJINIT_FLAG4, -1, -1, NULL);
                 }
-                gDLL_17_partfx->vtbl->spawn(self, 0x9B, NULL, PARTFXFLAG_2, -1, NULL);
+                gDLL_17_partfx->vtbl->spawn(self, PARTICLE_9B, NULL, PARTFXFLAG_2, -1, NULL);
                 mainSetBits(setup->type + BIT_SB_Destroyed_Right_Gun, 1);
             }
             if (objdata->unkE > 0) {
                 objdata->unkE--;
             }
-            objAnimSet(self, 1, 1.0f, 0U);
+            objAnimSet(self, 1, 1.0f, 0);
             dll_amSfx->Play(NULL, SOUND_175_Machinery_Move_B, MAX_VOLUME, NULL, NULL, 0, NULL);
         }
         if (objAnimAdvance(self, -0.01f, gUpdateRate, NULL) != 0) {
@@ -277,7 +269,6 @@ void SB_ShipGun_control(Object *self) {
         break;
     }
 }
-#endif
 
 // offset: 0xB40 | func: 2 | export: 2
 void SB_ShipGun_update(Object *self) {
@@ -301,7 +292,7 @@ void SB_ShipGun_print(Object *self, Gfx **gdl, Mtx **mtxs, Vtx **vtxs, DLTri **p
         return;
     if (visibility && objdata->unkE != 0 && objdata->unkF != 0) {
         if (objdata->unkA != 0) {
-            objprintSetMultiplierColor(0xFF, 0xFF - objdata->unkA, 0xFF - objdata->unkA);
+            objprintSetMultiplierColor(255, 255 - objdata->unkA, 255 - objdata->unkA);
         }
         objprintDrawModel(self, gdl, mtxs, vtxs, pols, 1.0f);
     }
