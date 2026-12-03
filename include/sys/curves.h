@@ -155,6 +155,6 @@ f32 curves_func_80006E04(Unk80006784 *, f32);
 f32 curves_func_80006CFC(Unk80006784 *, f32, f32);
 s32 curves_func_800053B0(CurvesStruct* arg0, f32 arg1);
 void curves_func_8000598C(f32* arg0, f32* arg1, f32* arg2, f32* arg3, f32* arg4, f32* arg5, s32 arg6, SplineConverterFunc arg7);
-void curves_func_80005E60(f32 *arg0, f32 *arg1, f32* arg2, f32* arg3, f32 *arg4, f32 *arg5, f32 *arg6, f32 *arg7, f32 *arg8, s32 arg9, void (*arg10)(f32*, f32*, f32*, f32*));
+void curves_func_80005E60(f32 *arg0, f32 *arg1, f32* arg2, f32* arg3, f32 *arg4, f32 *arg5, f32 *arg6, f32 *arg7, f32 *arg8, s32 arg9, SplineConverterFunc arg10);
 
 #endif

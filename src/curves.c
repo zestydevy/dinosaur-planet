@@ -432,7 +432,7 @@ void curves_func_8000598C(f32* arg0, f32* arg1, f32* arg2, f32* arg3, f32* arg4,
     }
 }
 
-void curves_func_80005E60(f32 *arg0, f32 *arg1, f32* arg2, f32* arg3, f32 *arg4, f32 *arg5, f32 *arg6, f32 *arg7, f32 *arg8, s32 arg9, void (*arg10)(f32*, f32*, f32*, f32*)) {
+void curves_func_80005E60(f32 *arg0, f32 *arg1, f32* arg2, f32* arg3, f32 *arg4, f32 *arg5, f32 *arg6, f32 *arg7, f32 *arg8, s32 arg9, SplineConverterFunc arg10) {
     static s32 D_8008C7D4 = -1;
     static f32 D_800A7C48[7];
     static f32 D_800A7C64;
@@ -465,21 +465,21 @@ void curves_func_80005E60(f32 *arg0, f32 *arg1, f32* arg2, f32* arg3, f32 *arg4,
         D_8008C7D4 = arg9;
     }
     if (arg0 != NULL) {
-        arg10(arg0, spC0, D_800A7C48, arg3);
+        arg10(arg0, spC0);
         sp9C = spC0[3];
         sp98 = (D_800A7C48[2] * spC0[0]) + (D_800A7C48[0] * spC0[1]) + (D_800A7C64 * spC0[2]);
         sp94 = (D_800A7C48[3] * spC0[0]) + (D_800A7C48[1] * spC0[1]);
         sp90 = D_800A7C48[3] * spC0[0];
     }
     if (arg1 != NULL) {
-        arg10(arg1, spB0, D_800A7C48, arg3);
+        arg10(arg1, spB0);
         sp8C = spB0[3];
         sp88 = (D_800A7C48[2] * spB0[0]) + (D_800A7C48[0] * spB0[1]) + (D_800A7C64 * spB0[2]);
         sp84 = (D_800A7C48[3] * spB0[0]) + (D_800A7C48[1] * spB0[1]);
         sp80 = D_800A7C48[3] * spB0[0];
     }
     if (arg2 != NULL) {
-        arg10(arg2, spA0, D_800A7C48, arg3);
+        arg10(arg2, spA0);
         sp7C = spA0[3];
         sp78 = (D_800A7C48[2] * spA0[0]) + (D_800A7C48[0] * spA0[1]) + (D_800A7C64 * spA0[2]);
         sp74 = (D_800A7C48[3] * spA0[0]) + (D_800A7C48[1] * spA0[1]);

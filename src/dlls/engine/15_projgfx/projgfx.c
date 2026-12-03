@@ -484,7 +484,7 @@
 };
 /*0x1308*/ static u8 data_1308[] = { 2, 2, 4, 3, 4, 6, 4, 0 };
 /*0x1310*/ static u8 data_1310[] = { 0, 2, 4, 8, 11, 15, 21, 0, 0, 0, 0, 0 };
-/*0x131C*/ static u8 data_131C = 0;
+/*0x131C*/ static u8 data_131C = 0; // @bug: should be s16
 /*0x1320*/ static u8 data_1320 = 0;
 /*0x1324*/ static u8 data_1324 = 0;
 /*0x1328*/ static u8 data_1328 = 0;
@@ -500,7 +500,7 @@ static void dll_15_func_3774(ProjgfxStruct* arg0, s32 arg1, SRT* arg2);
 // offset: 0x0 | ctor
 void dll_15_ctor(void* dll) {
     s32 i;
-    for (i = 0; i < ARRAYCOUNT(bss_0); i++) {
+    for (i = 0; i < ARRAYCOUNT_S(bss_0); i++) {
         bss_0[i] = NULL;
     }
 }
@@ -515,7 +515,7 @@ void dll_15_Func0(void) {
     s32 i;
 
     dll_15_func_344C(0, 1);
-    for (i = 0; i < ARRAYCOUNT(bss_0); i++) {
+    for (i = 0; i < ARRAYCOUNT_S(bss_0); i++) {
         bss_0[i] = NULL;
     }
 }
@@ -552,17 +552,19 @@ s16 dll_15_Func1(ProjgfxStruct* arg0, Object* arg1, UNK_TYPE_32 arg2) {
 
     temp_v0 = dll_15_func_3B60();
     if (temp_v0 == -1) {
+        STUBBED_PRINTF("no free magic effects\n");
         return -1;
     }
     data_132C++;
     bss_0[temp_v0] = NULL;
-    bss_0[temp_v0] = mmAlloc(sizeof(ProjgfxStruct), 0x16, NULL);
+    bss_0[temp_v0] = mmAlloc(sizeof(ProjgfxStruct), ALLOC_TAG_PROJGFX_COL, ALLOC_NAME("pgfx:mlist"));
     if (bss_0[temp_v0] == NULL) {
+        STUBBED_PRINTF("warning in projgfx dll no spare memory available\n");
         return -1;
     }
 
     data_131C++;
-    if (data_131C > 0x4E20) {
+    if (data_131C > 20000) {
         data_131C = 0;
     }
 
@@ -655,8 +657,9 @@ s16 dll_15_Func1(ProjgfxStruct* arg0, Object* arg1, UNK_TYPE_32 arg2) {
     var_v0 += temp_v1;
     var_v0 += temp_v1;
     var_v0 += temp_v1;
-    temp_v1_2 = (u32)mmAlloc(var_v0 + 0x28, 0x16, NULL);
+    temp_v1_2 = (u32)mmAlloc(var_v0 + 0x28, ALLOC_TAG_PROJGFX_COL, ALLOC_NAME("pgfx:mempos"));
     if (temp_v1_2 == NULL) {
+        STUBBED_PRINTF("warning in projgfx dll no spare memory available\n");
         return -1;
     }
     bss_0[temp_v0]->unk14C = (DLTri*) temp_v1_2;
@@ -690,7 +693,7 @@ s16 dll_15_Func1(ProjgfxStruct* arg0, Object* arg1, UNK_TYPE_32 arg2) {
                 &bss_0[temp_v0]->unkD0[var_s0],
                 &bss_0[temp_v0]->unkD4[var_s0],
                 spF8,
-                (void (*)(f32*, f32*, f32*, f32*)) curvesBSplineConverter
+                curvesBSplineConverter
             );
         } else if (bss_0[temp_v0]->unk124 & 0x08000000) {
             dll_15_func_3BC8(
@@ -717,7 +720,7 @@ s16 dll_15_Func1(ProjgfxStruct* arg0, Object* arg1, UNK_TYPE_32 arg2) {
                 &bss_0[temp_v0]->unkD0[var_s0],
                 &bss_0[temp_v0]->unkD4[var_s0],
                 spF8,
-                (void (*)(f32*, f32*, f32*, f32*)) curvesCatmullRomConverter
+                curvesCatmullRomConverter
             );
         }
     }
@@ -869,15 +872,10 @@ s16 dll_15_Func1(ProjgfxStruct* arg0, Object* arg1, UNK_TYPE_32 arg2) {
 }
 
 // offset: 0x1464 | func: 2 | export: 2
-void dll_15_Func2(s32 updateRate, Object* arg1);
-#ifndef NON_MATCHING
-#pragma GLOBAL_ASM("asm/nonmatchings/dlls/engine/15_projgfx/dll_15_Func2.s")
-#else
-// https://decomp.me/scratch/rMc1F
 void dll_15_Func2(s32 updateRate, Object* arg1) {
     InvHit_Setup* temp_v0;
     Vtx_t* var_v0_2;
-    s32 i2; // spBC
+    s32 i2;
     s32 var_v1;
     DLL_IModgfx* modgfxDll;
     f32 var_fa0;
@@ -892,14 +890,13 @@ void dll_15_Func2(s32 updateRate, Object* arg1) {
     s32 i;
     DLL_IProjgfx* projgfxDll;
 
-    for (i = 0; i < 0x1E; i++) {
+    for (i = 0; i < 30; i++) {
         i2 = i;
-        // early continue changes codegen!
-        if (bss_0[i2] != NULL && bss_0[i2]->unk148 >= 0 && (arg1 == NULL || arg1 == bss_0[i2]->unkB4)) {
+        if (bss_0[i2] != NULL && bss_0[i2]->unk148 > -1 && (arg1 == NULL || arg1 == bss_0[i2]->unkB4)) {
             bss_0[i2]->unk142 += bss_0[i2]->unk150;
             if (bss_0[i2]->unk142 >= ((bss_0[i2]->unkB8->width * 2) - 1)) {
                 bss_0[i2]->unk142 = bss_0[i2]->unkB8->width - 1;
-            } else if (bss_0[i2]->unk142 < 2) {
+            } else if (bss_0[i2]->unk142 <= 1) {
                 bss_0[i2]->unk142 = bss_0[i2]->unkB8->width - 1;
             }
 
@@ -945,6 +942,10 @@ void dll_15_Func2(s32 updateRate, Object* arg1) {
                 if (data_1320 == 0) {
                     for (var_v1 = 0; var_v1 < data_1308[bss_0[i2]->unk15B]; var_v1++) {
                         var_v0_2->cn[3] = 0;
+                        // from default.dol
+                        if (((var_v0_2 - bss_0[i2]->unkA8) / sizeof(Vtx) >= 48)) {
+                            STUBBED_PRINTF("ERRROR 3 %d \n", ((var_v0_2 - bss_0[i2]->unkA8) / sizeof(Vtx)));
+                        }
                         var_v0_2++;
                     }
                 }
@@ -955,6 +956,10 @@ void dll_15_Func2(s32 updateRate, Object* arg1) {
             for (var_t0 = 0; var_t0 < ((s16) (bss_0[i2]->unkD8 - bss_0[i2]->unkDC) * data_1308[bss_0[i2]->unk15B]); var_t0 += data_1308[bss_0[i2]->unk15B]) {
                 if (bss_0[i2]->unk124 & 0x80) {
                     for (var_v1 = 0; var_v1 < data_1308[bss_0[i2]->unk15B]; var_v1++) {
+                        // from default.dol
+                        if (((var_v0_2 - bss_0[i2]->unkA8) / sizeof(Vtx) >= 48)) {
+                            STUBBED_PRINTF("ERRROR 1 %d\n", ((var_v0_2 - bss_0[i2]->unkA8) / sizeof(Vtx)));
+                        }
                         if (var_t1 != 0) {
                             var_v0_2->cn[3] = 0xFF;
                         }
@@ -963,6 +968,13 @@ void dll_15_Func2(s32 updateRate, Object* arg1) {
                     }
                 } else {
                     for (var_v1 = 0; var_v1 < data_1308[bss_0[i2]->unk15B]; var_v1++, var_t2++) {
+                        // from default.dol
+                        if (((var_v0_2 - bss_0[i2]->unkA8) / sizeof(Vtx) >= 48)) {
+                            STUBBED_PRINTF("ERRROR 2 %d  a1 %f a2 %f\n", 
+                                ((var_v0_2 - bss_0[i2]->unkA8) / sizeof(Vtx)),
+                                bss_0[i2]->unkD8,
+                                bss_0[i2]->unkDC);
+                        }
                         var_v0_2->cn[3] = 0xFF;
                         var_v0_2++;
                     }
@@ -1183,8 +1195,6 @@ void dll_15_Func2(s32 updateRate, Object* arg1) {
     }
 }
 
-#endif
-
 // offset: 0x2BE4 | func: 3 | export: 3
 void dll_15_Func3(void) {
 }
@@ -1194,7 +1204,7 @@ void dll_15_Func3(void) {
 void dll_15_Func4(Object* arg0) {
     s32 i;
 
-    for (i = 0; i < ARRAYCOUNT(bss_0); i++) {
+    for (i = 0; i < ARRAYCOUNT_S(bss_0); i++) {
         if ((bss_0[i] != NULL) && (arg0 == bss_0[i]->unkB0)) {
             dll_15_func_344C(bss_0[i]->unk148, 0);
         }
@@ -1223,7 +1233,7 @@ s32 dll_15_Func5(Gfx** gdl, Mtx** arg1, Vtx** arg2, s32 arg3) {
     // FAKE
     if (gdl) {}
 
-    for (i = 0; i < ARRAYCOUNT(bss_0); i++) {
+    for (i = 0; i < ARRAYCOUNT_S(bss_0); i++) {
         i2 = i;
         if (bss_0[i2] == NULL || bss_0[i2]->unk148 < 0) {
             continue;
@@ -1368,7 +1378,7 @@ static void dll_15_func_344C(u8 arg0, s32 arg1) {
     s32 i;
     SRT sp54;
 
-    for (i = 0; i < ARRAYCOUNT(bss_0); i++) {
+    for (i = 0; i < ARRAYCOUNT_S(bss_0); i++) {
         if ((bss_0[i] != NULL) && ((arg0 == bss_0[i]->unk148) || (arg1 != 0))) {
             if (bss_0[i]->unkBC != NULL) {
                 bss_0[i]->unkBC->flags = 0x42;
@@ -1405,7 +1415,7 @@ s16 dll_15_Func6(s16 arg0, f32 arg1) {
 
     i = 0;
     found = FALSE;
-    for (; i < ARRAYCOUNT(bss_0) - 1; i++) {
+    for (; i < ARRAYCOUNT_S(bss_0) - 1; i++) {
         if (bss_0[i] != NULL && (arg0 == bss_0[i]->unk148)) {
             bss_0[i]->unk118 = arg1;
             found = TRUE;
@@ -1439,8 +1449,9 @@ static void dll_15_func_3774(ProjgfxStruct* arg0, s32 arg1, SRT* arg2) {
 
     if (arg1 == 0) {
         arg0->unkBC = NULL;
-        arg0->unkBC = mmAlloc(sizeof(LightAction), ALLOC_TAG_LFX_COL, NULL);
+        arg0->unkBC = mmAlloc(sizeof(LightAction), ALLOC_TAG_LFX_COL, ALLOC_NAME("pgfx:mlight1"));
         if (arg0->unkBC == NULL) {
+            STUBBED_PRINTF("warning in projgfx dll no spare memory available\n");
             return;
         }
 
@@ -1553,11 +1564,3 @@ static void dll_15_func_3BC8(f32* arg0, f32* arg1, f32* arg2, f32* arg3, f32* ar
         var_fv1 += var_fv0;
     }
 }
-
-/*0x0*/ static const char str_0[] = "no free magic effects\n";
-/*0x18*/ static const char str_18[] = "warning in projgfx dll no spare memory available\n";
-/*0x4C*/ static const char str_4C[] = "warning in projgfx dll no spare memory available\n";
-/*0x80*/ static const char str_80[] = "ERRROR 3 %d \n";
-/*0x90*/ static const char str_90[] = "ERRROR 1 %d\n";
-/*0xA0*/ static const char str_A0[] = "ERRROR 2 %d  a1 %f a2 %f\n";
-/*0xBC*/ static const char str_BC[] = "warning in projgfx dll no spare memory available\n";
