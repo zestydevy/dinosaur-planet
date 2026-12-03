@@ -111,10 +111,10 @@ typedef struct {
 DLL_INTERFACE(DLL_15_projgfx) {
 /*:*/ DLL_INTERFACE_BASE(DLL);
 /*0*/ void (*Func0)(void);
-/*1*/ s16 (*Func1)(ProjgfxStruct*, struct Object*, UNK_TYPE_32);
-/*2*/ void (*Func2)(s32 updateRate, struct Object*);
+/*1*/ s16 (*Func1)(ProjgfxStruct*, Object*, UNK_TYPE_32);
+/*2*/ void (*Func2)(s32 updateRate, Object*);
 /*3*/ void (*Func3)(void);
-/*4*/ void (*Func4)(struct Object*);
+/*4*/ void (*Func4)(Object*);
 /*5*/ void (*Func5)(Gfx **, Mtx **, Vtx **, s32);
 /*6*/ s16 (*Func6)(s16 arg0, f32 arg1);
 /*7*/ s32 (*Func7)(UNK_TYPE_32 arg0, Vec3f* arg1, Vec3f* arg2, UNK_TYPE_32 arg3);

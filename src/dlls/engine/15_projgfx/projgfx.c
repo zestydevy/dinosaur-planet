@@ -492,13 +492,13 @@
 
 /*0x0*/ static ProjgfxStruct *bss_0[30];
 
-static void dll_15_func_344C(u8 arg0, s32 arg1);
-static void dll_15_func_3BC8(f32* arg0, f32* arg1, f32* arg2, f32* arg3, f32* arg4, f32* arg5, f32* arg6, f32* arg7, f32* arg8, s32 arg9);
-static s32 dll_15_func_3B60(void);
-static void dll_15_func_3774(ProjgfxStruct* arg0, s32 arg1, SRT* arg2);
+static void projgfx_func_344C(u8 arg0, s32 arg1);
+static void projgfx_func_3BC8(f32* arg0, f32* arg1, f32* arg2, f32* arg3, f32* arg4, f32* arg5, f32* arg6, f32* arg7, f32* arg8, s32 arg9);
+static s32 projgfx_func_3B60(void);
+static void projgfx_func_3774(ProjgfxStruct* arg0, s32 arg1, SRT* arg2);
 
 // offset: 0x0 | ctor
-void dll_15_ctor(void* dll) {
+void projgfx_ctor(void* dll) {
     s32 i;
     for (i = 0; i < ARRAYCOUNT_S(bss_0); i++) {
         bss_0[i] = NULL;
@@ -506,22 +506,22 @@ void dll_15_ctor(void* dll) {
 }
 
 // offset: 0x50 | dtor
-void dll_15_dtor(void* dll) {
-    dll_15_func_344C(0, 1);
+void projgfx_dtor(void* dll) {
+    projgfx_func_344C(0, 1);
 }
 
 // offset: 0x98 | func: 0 | export: 0
-void dll_15_Func0(void) {
+void projgfx_Func0(void) {
     s32 i;
 
-    dll_15_func_344C(0, 1);
+    projgfx_func_344C(0, 1);
     for (i = 0; i < ARRAYCOUNT_S(bss_0); i++) {
         bss_0[i] = NULL;
     }
 }
 
 // offset: 0x114 | func: 1 | export: 1
-s16 dll_15_Func1(ProjgfxStruct* arg0, Object* arg1, UNK_TYPE_32 arg2) {
+s16 projgfx_Func1(ProjgfxStruct* arg0, Object* arg1, UNK_TYPE_32 arg2) {
     u32 temp_v1_2;
     s32 sp120;
     s32 sp11C;
@@ -550,7 +550,7 @@ s16 dll_15_Func1(ProjgfxStruct* arg0, Object* arg1, UNK_TYPE_32 arg2) {
     f32 spA0[6] = { -1.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f };
     f32 sp94[3];
 
-    temp_v0 = dll_15_func_3B60();
+    temp_v0 = projgfx_func_3B60();
     if (temp_v0 == -1) {
         STUBBED_PRINTF("no free magic effects\n");
         return -1;
@@ -696,7 +696,7 @@ s16 dll_15_Func1(ProjgfxStruct* arg0, Object* arg1, UNK_TYPE_32 arg2) {
                 curvesBSplineConverter
             );
         } else if (bss_0[temp_v0]->unk124 & 0x08000000) {
-            dll_15_func_3BC8(
+            projgfx_func_3BC8(
                 &arg0->unk1C[sp120],
                 &arg0->unk1C[arg0->unk6A + sp120],
                 &arg0->unk1C[(arg0->unk6A * 2) + sp120],
@@ -859,7 +859,7 @@ s16 dll_15_Func1(ProjgfxStruct* arg0, Object* arg1, UNK_TYPE_32 arg2) {
     }
     bss_0[temp_v0]->unkBC = NULL;
     if (bss_0[temp_v0]->unk124 & 0x40000) {
-        dll_15_func_3774(bss_0[temp_v0], 0, &bss_0[temp_v0]->unkEC);
+        projgfx_func_3774(bss_0[temp_v0], 0, &bss_0[temp_v0]->unkEC);
     }
     bss_0[temp_v0]->unk14A = arg0->unk60;
     bss_0[temp_v0]->unk158 = arg0->unk6E;
@@ -872,7 +872,7 @@ s16 dll_15_Func1(ProjgfxStruct* arg0, Object* arg1, UNK_TYPE_32 arg2) {
 }
 
 // offset: 0x1464 | func: 2 | export: 2
-void dll_15_Func2(s32 updateRate, Object* arg1) {
+void projgfx_Func2(s32 updateRate, Object* arg1) {
     InvHit_Setup* temp_v0;
     Vtx_t* var_v0_2;
     s32 i2;
@@ -1087,7 +1087,7 @@ void dll_15_Func2(s32 updateRate, Object* arg1) {
                     bss_0[i2]->unk15A = 0;
                     bss_0[i2]->unk13E--;
                     if (bss_0[i2]->unk13E <= 0) {
-                        dll_15_func_344C(bss_0[i2]->unk148, 0);
+                        projgfx_func_344C(bss_0[i2]->unk148, 0);
                         continue;
                     }
                 }
@@ -1188,7 +1188,7 @@ void dll_15_Func2(s32 updateRate, Object* arg1) {
                     sp88.roll = 0;
                     sp88.pitch = 0;
                     sp88.yaw = 0;
-                    dll_15_func_3774(bss_0[i2], 1, &sp88);
+                    projgfx_func_3774(bss_0[i2], 1, &sp88);
                 }
             }
         }
@@ -1196,23 +1196,23 @@ void dll_15_Func2(s32 updateRate, Object* arg1) {
 }
 
 // offset: 0x2BE4 | func: 3 | export: 3
-void dll_15_Func3(void) {
+void projgfx_Func3(void) {
 }
 
 
 // offset: 0x2BEC | func: 4 | export: 4
-void dll_15_Func4(Object* arg0) {
+void projgfx_Func4(Object* arg0) {
     s32 i;
 
     for (i = 0; i < ARRAYCOUNT_S(bss_0); i++) {
         if ((bss_0[i] != NULL) && (arg0 == bss_0[i]->unkB0)) {
-            dll_15_func_344C(bss_0[i]->unk148, 0);
+            projgfx_func_344C(bss_0[i]->unk148, 0);
         }
     }
 }
 
 // offset: 0x2C7C | func: 5 | export: 5
-s32 dll_15_Func5(Gfx** gdl, Mtx** arg1, Vtx** arg2, s32 arg3) {
+s32 projgfx_Func5(Gfx** gdl, Mtx** arg1, Vtx** arg2, s32 arg3) {
     s32 pad[1];
     s32 i2;
     DLTri* var_s1;
@@ -1374,7 +1374,7 @@ s32 dll_15_Func5(Gfx** gdl, Mtx** arg1, Vtx** arg2, s32 arg3) {
 }
 
 // offset: 0x344C | func: 6
-static void dll_15_func_344C(u8 arg0, s32 arg1) {
+static void projgfx_func_344C(u8 arg0, s32 arg1) {
     s32 i;
     SRT sp54;
 
@@ -1409,7 +1409,7 @@ static void dll_15_func_344C(u8 arg0, s32 arg1) {
 
 
 // offset: 0x3654 | func: 7 | export: 6
-s16 dll_15_Func6(s16 arg0, f32 arg1) {
+s16 projgfx_Func6(s16 arg0, f32 arg1) {
     s32 found;
     s32 i;
 
@@ -1430,7 +1430,7 @@ s16 dll_15_Func6(s16 arg0, f32 arg1) {
 }
 
 // offset: 0x3748 | func: 8 | export: 7
-s32 dll_15_Func7(UNK_TYPE_32 arg0, Vec3f* arg1, Vec3f* arg2, UNK_TYPE_32 arg3) {
+s32 projgfx_Func7(UNK_TYPE_32 arg0, Vec3f* arg1, Vec3f* arg2, UNK_TYPE_32 arg3) {
     arg2->f[0] = arg1->f[0];
     arg2->f[1] = arg1->f[1];
     arg2->f[2] = arg1->f[2];
@@ -1438,7 +1438,7 @@ s32 dll_15_Func7(UNK_TYPE_32 arg0, Vec3f* arg1, Vec3f* arg2, UNK_TYPE_32 arg3) {
 }
 
 // offset: 0x3774 | func: 9
-static void dll_15_func_3774(ProjgfxStruct* arg0, s32 arg1, SRT* arg2) {
+static void projgfx_func_3774(ProjgfxStruct* arg0, s32 arg1, SRT* arg2) {
     Object* var_s1;
 
     if (arg0->unkB0 != NULL) {
@@ -1524,7 +1524,7 @@ static void dll_15_func_3774(ProjgfxStruct* arg0, s32 arg1, SRT* arg2) {
 }
 
 // offset: 0x3B60 | func: 10
-static s32 dll_15_func_3B60(void) {
+static s32 projgfx_func_3B60(void) {
     s32 stop;
     s32 i;
 
@@ -1547,7 +1547,7 @@ static s32 dll_15_func_3B60(void) {
 }
 
 // offset: 0x3BC8 | func: 11
-static void dll_15_func_3BC8(f32* arg0, f32* arg1, f32* arg2, f32* arg3, f32* arg4, f32* arg5, f32* arg6, f32* arg7, f32* arg8, s32 arg9) {
+static void projgfx_func_3BC8(f32* arg0, f32* arg1, f32* arg2, f32* arg3, f32* arg4, f32* arg5, f32* arg6, f32* arg7, f32* arg8, s32 arg9) {
     f32 var_fv0;
     f32 var_fv1;
     s32 i;
