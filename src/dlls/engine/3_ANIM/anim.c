@@ -822,7 +822,7 @@ s32 anim_tick_obj(Object* animObj, s32 updateRate) {
         animObj->srt.yaw += st->seqYaw;
         anim_update_actor_transform(animObj, actor, st);
         anim_process_envfx_queue(st, actor, FALSE);
-        gDLL_15_Projgfx->vtbl->func2(st->time - st->prevTime, actor);
+        dll_projgfx->Func2(st->time - st->prevTime, actor);
         // Process pending code events
         for (i = 0; i < sCodeEvtQueueCount; i++) {
             if (anim_do_code_event(animObj, actor, st, 

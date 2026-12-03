@@ -126,7 +126,7 @@ void WMwallpower_print(Object *self, Gfx **gdl, Mtx **mtxs, Vtx **vtxs, DLTri **
 void WMwallpower_free(Object* self, s32 arg1) {
     WMwallpower_Data *objdata = self->data;
 
-    gDLL_15_Projgfx->vtbl->func4(self);
+    dll_projgfx->Func4(self);
     gDLL_13_Expgfx->vtbl->func5(self);
 
     if (objdata) {

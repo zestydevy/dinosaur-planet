@@ -748,7 +748,7 @@ void trackDrawMain(void) {
     gBlocksToDrawIdx = 0;
     diRcpTrace(gMainDL, 0, "track/track.c", 1341);
     gDLL_9_Newclouds->vtbl->func6(&gMainDL, gUpdateRate, 0);
-    gDLL_15_Projgfx->vtbl->func5(&gMainDL, &gWorldRSPMatrices, &D_800B51D4, 3);
+    dll_projgfx->Func5(&gMainDL, &gWorldRSPMatrices, &D_800B51D4, 3);
     if (gTrackFlags & TRACKFLAG_SKY) {
         gDLL_12_Minic->vtbl->func3(&gMainDL, &gWorldRSPMatrices);
     }
@@ -831,12 +831,12 @@ void trackDrawMain(void) {
     // Draw blocks and objects
     trackDrawRenderList(rspMtxs, objVisibilities);
     diRcpTrace(gMainDL, 0, "track/track.c", 1458);
-    gDLL_15_Projgfx->vtbl->func5(&gMainDL, &gWorldRSPMatrices, &D_800B51D4, 2);
-    gDLL_15_Projgfx->vtbl->func5(&gMainDL, &gWorldRSPMatrices, &D_800B51D4, 1);
+    dll_projgfx->Func5(&gMainDL, &gWorldRSPMatrices, &D_800B51D4, 2);
+    dll_projgfx->Func5(&gMainDL, &gWorldRSPMatrices, &D_800B51D4, 1);
     dll_modgfx->Func11(objVisibilities);
     dll_modgfx->Func6(&gMainDL, &gWorldRSPMatrices, &D_800B51D4, 0, 0);
     gDLL_24_Waterfx->vtbl->print(&gMainDL, &gWorldRSPMatrices);
-    gDLL_15_Projgfx->vtbl->func5(&gMainDL, &gWorldRSPMatrices, &D_800B51D4, 0);
+    dll_projgfx->Func5(&gMainDL, &gWorldRSPMatrices, &D_800B51D4, 0);
     gDLL_2_Camera->vtbl->lock_icon_print(&gMainDL, &gWorldRSPMatrices, &D_800B51D4, &D_800B51D8);
     gDLL_59_Minimap->vtbl->func1(&gMainDL, &gWorldRSPMatrices);
     shadows_func_8004D974(0);
@@ -2833,7 +2833,7 @@ void map_func_8004773C(void) {
     dll_newlfx->Free();
     dll_trklight->Init();
     dll_skylight->Init();
-    gDLL_15_Projgfx->vtbl->func0();
+    dll_projgfx->Func0();
     dll_modgfx->Func0();
     gDLL_13_Expgfx->vtbl->func0();
     gDLL_17_partfx->vtbl->func0();
