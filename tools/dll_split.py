@@ -217,6 +217,10 @@ class DLLSplitter:
         "Spawn",
     ]
 
+    PROJGFX_INTERFACE = [
+        "Spawn",
+    ]
+
     def __default_symbol_names(self, dll: AnalyzedDLL, prefix: str):
         # Defaults to cover static functions
         for sym in dll.context.globalSegment.symbols.values():
@@ -248,14 +252,14 @@ class DLLSplitter:
             addr = sym.vram - dll.text.vram
             func_name = f"Func_{addr:X}"
             
-            # TODO: projgfx support
             if dll.number >= 210:
                 # Object DLL
                 if i < len(self.OBJECT_INTERFACE):
                     func_name = f"obj_{self.OBJECT_INTERFACE[i]}"
             elif dll.number >= 186:
                 # projgfx DLL
-                pass
+                if i < len(self.MODGFX_INTERFACE):
+                    func_name = f"projgfx_{self.MODGFX_INTERFACE[i]}"
             elif dll.number >= 104:
                 # modgfx DLL
                 if i < len(self.MODGFX_INTERFACE):
@@ -686,7 +690,8 @@ class DLLSplitter:
                     c_file.write(f'u32 {func.getName()}(Object* self, u32 offsetAddr);\n')
         elif dll.number >= 186:
             # Projgfx DLL
-            pass
+            if export_idx == 0:
+                c_file.write(f's32 {func.getName()}(Object* obj, s32 type, SRT* transform, u32 flags, s32 arg4, s32 arg5, void* data);\n')
         elif dll.number >= 104:
             # Modgfx DLL, check for function defaults
             if export_idx == 0:

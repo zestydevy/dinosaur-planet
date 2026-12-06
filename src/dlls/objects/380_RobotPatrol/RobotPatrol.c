@@ -872,7 +872,7 @@ static void RobotPatrol_fireGun(Object* self, RobotPatrol_Gun* gun) {
         startSRT.scale = 1.0f;
         laserProj = dllLoad(DLL_ID_193, 1);
         gDLL_17_partfx->vtbl->spawn(self, PARTICLE_86, &startSRT, PARTFXFLAG_1, -1, NULL);
-        laserProj->vtbl->func0(objGetPlayer(), 0, &startSRT, 1, -1, 7, &endSRT);
+        laserProj->vtbl->Spawn(objGetPlayer(), 0, &startSRT, 1, -1, 7, &endSRT);
         if (laserProj != NULL) {
             dllFree(laserProj);
         }

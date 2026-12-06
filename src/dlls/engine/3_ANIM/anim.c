@@ -1858,7 +1858,7 @@ static void anim_process_envfx_queue(AnimObj_Data* st, Object* actor, u8 skippin
             if (skipping) { break; }
             projgfx = dllLoad((value + DLL_ID_PROJGFX_BASE), 1);
             if (projgfx != NULL) {
-                projgfx->vtbl->func0(envfxActor, 0, 0, 1, -1, value, 0);
+                projgfx->vtbl->Spawn(envfxActor, 0, 0, 1, -1, value, 0);
             }
             if (projgfx != NULL) {
                 dllFree(projgfx);

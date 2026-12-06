@@ -1050,7 +1050,7 @@ void projgfx_Func2(s32 updateRate, Object* arg1) {
                     } else if ((bss_0[i2]->unk124 & 0x20000000) && (data_1328 == 0)) {
                         projgfxDll = dllLoad((bss_0[i2]->unk158 + 0x2000), 1U);
                         for (var_s2 = 0; var_s2 < bss_0[i2]->unk159; var_s2++) {
-                            projgfxDll->vtbl->func0(NULL, 0, &sp88, 1, -1, bss_0[i2]->unk158, NULL);
+                            projgfxDll->vtbl->Spawn(NULL, 0, &sp88, 1, -1, bss_0[i2]->unk158, NULL);
                         }
 
                         dllFree(projgfxDll);
