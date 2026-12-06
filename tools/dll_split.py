@@ -607,6 +607,7 @@ class DLLSplitter:
 
     EMPTY_CTOR_DTOR = [0xAFA40000, 0x03E00008, 0x00000000]
     DEFAULT_MODGFX_SPAWN = [0xAFA40000, 0xAFA50004, 0xAFA60008, 0xAFA7000C, 0x00001025, 0x03E00008, 0x00000000, 0x00000000, 0x00000000, 0x00000000]
+    DEFAULT_PROJGFX_SPAWN = [0xAFA40000, 0xAFA50004, 0xAFA60008, 0xAFA7000C, 0x00001025, 0x03E00008, 0x00000000, 0x00000000, 0x00000000, 0x00000000]
     DEFAULT_OBJ_SETUP = [0xAFA40000, 0xAFA50004,  0xAFA60008, 0x03E00008, 0x000000]
     DEFAULT_OBJ_CONTROL = [0xAFA40000, 0x03E00008, 0x00000000]
     DEFAULT_OBJ_UPDATE = [0xAFA40000, 0x03E00008, 0x00000000]
@@ -689,9 +690,13 @@ class DLLSplitter:
                 else:
                     c_file.write(f'u32 {func.getName()}(Object* self, u32 offsetAddr);\n')
         elif dll.number >= 186:
-            # Projgfx DLL
+            # Projgfx DLL, check for function defaults
             if export_idx == 0:
-                c_file.write(f's32 {func.getName()}(Object* obj, s32 type, SRT* transform, u32 flags, s32 arg4, s32 arg5, void* data);\n')
+                if self.__instructions_equal(func, self.DEFAULT_PROJGFX_SPAWN):
+                    c_file.write(f's32 {func.getName()}(Object* obj, s32 type, SRT* transform, u32 flags, s32 arg4, s32 arg5, void* data) {{\n    return 0;\n}}\n')
+                    return True
+                else:
+                    c_file.write(f's32 {func.getName()}(Object* obj, s32 type, SRT* transform, u32 flags, s32 arg4, s32 arg5, void* data);\n')
         elif dll.number >= 104:
             # Modgfx DLL, check for function defaults
             if export_idx == 0:
