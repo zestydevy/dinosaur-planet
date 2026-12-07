@@ -227,7 +227,7 @@ void BigScorpionRobot_print(Object* self, Gfx** gdl, Mtx** mtxs, Vtx** vtxs, DLT
             dstSRT.roll = 0;
             dstSRT.pitch = 0;
             dstSRT.scale = 1.0f;
-            projgfx->vtbl->func0(baddie->fsa.target, 0, &srcSRT, 1, -1, 7, &dstSRT);
+            projgfx->vtbl->Spawn(baddie->fsa.target, 0, &srcSRT, 1, -1, 7, &dstSRT);
             if (projgfx != NULL) {
                 dllFree(projgfx);
             }

@@ -520,16 +520,16 @@ static s32 CFLevelControl_entranceControl(Object* self) {
     if (mainGetBits(BIT_CF_Entrance_Trigger_Passed) != sTriggerPassed) {
         // Do a sneaky lightning flash to distract from hiding the stairwell while the real thing loads 
         gDLL_28_ScreenFade->vtbl->func3(10, SCREEN_FADE_WHITE, 0.3f);
-        sLightningProjgfx->vtbl->func0(self, 2, &transform, 1, -1, 4, 0);
-        sLightningProjgfx->vtbl->func0(self, 2, &transform, 1, -1, 4, 0);
-        sLightningProjgfx->vtbl->func0(self, 2, &transform, 1, -1, 4, 0);
+        sLightningProjgfx->vtbl->Spawn(self, 2, &transform, 1, -1, 4, 0);
+        sLightningProjgfx->vtbl->Spawn(self, 2, &transform, 1, -1, 4, 0);
+        sLightningProjgfx->vtbl->Spawn(self, 2, &transform, 1, -1, 4, 0);
         dll_amSfx->Play(self, SOUND_73_Thunder, MAX_VOLUME, NULL, NULL, 0, NULL);
         STUBBED_PRINTF(" you have Passed "); // guessed location
         sTriggerPassed = mainGetBits(BIT_CF_Entrance_Trigger_Passed);
     } else if ((mathRnd(0, 100) == 0) && (mainGetBits(BIT_CRF_Lightning_Enabled))) {
         rand = mathRnd(5, 10);
         gDLL_28_ScreenFade->vtbl->func3(rand, SCREEN_FADE_WHITE, 0.1f + rand * 0.05f);
-        sLightningProjgfx->vtbl->func0(self, 2, NULL, 1, -1, 4, 0);
+        sLightningProjgfx->vtbl->Spawn(self, 2, NULL, 1, -1, 4, 0);
         dll_amSfx->Play(self, SOUND_73_Thunder, 77 + rand * 10 , NULL, NULL, 0, NULL);
         STUBBED_PRINTF(" Lighting Flash "); // guessed location
     }

@@ -334,7 +334,7 @@ void WL_Crystal_control(Object* self) {
                 camSetShakeOffset(2.8f);
             }
             if ((fxTimer5 < 700) && !mathRnd(0, 5)) {
-                objData->sunFX->vtbl->func0(self, 0, 0, 0x10000, -1, 0x12, 0);
+                objData->sunFX->vtbl->Spawn(self, 0, 0, 0x10000, -1, 0x12, 0);
             }
             if (fxTimer5 > 0) {
                 fxTimer5 -= gUpdateRate;

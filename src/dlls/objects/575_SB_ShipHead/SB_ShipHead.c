@@ -1,10 +1,10 @@
 #include "dlls/engine/6_amsfx.h"
 #include "dlls/objects/572_SB_Galleon.h"
-#include "dlls/projgfx/194.h"
 #include "game/objects/object.h"
 #include "game/objects/object_id.h"
 #include "sys/dll.h"
 #include "sys/gfx/model.h"
+#include "sys/gfx/projgfx.h"
 #include "sys/main.h"
 #include "sys/objtype.h"
 #include "sys/objmsg.h"
@@ -57,7 +57,7 @@ void SB_ShipHead_control(Object *self) {
     SB_ShipHead_Data *objdata;
     u32 outMesgID;
     void *outMesgArg;
-    void **dll;
+    DLL_IProjgfx *dll;
     u8 sp3B;
 
     sp3B = 0;
@@ -91,7 +91,7 @@ void SB_ShipHead_control(Object *self) {
         switch (outMesgID) {
         case MSG_AnimMesg21:
             dll = dllLoad(DLL_ID_194, 1);
-            ((DLL_194*)dll)->vtbl->base.func0(self, 0, NULL, 1, -1, 8, 0);
+            dll->vtbl->Spawn(self, 0, NULL, 1, -1, 8, 0);
             if (dll != NULL) {
                 dllFree(dll);
             }

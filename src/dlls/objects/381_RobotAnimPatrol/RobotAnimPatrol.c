@@ -671,7 +671,7 @@ static void RobotAnimPatrol_fireGun(Object* self, RobotAnimPatrol_Data* objdata)
     startSRT.pitch = 0;
     startSRT.scale = 1.0f;
     laserProj = dllLoad(DLL_ID_193, 1);
-    laserProj->vtbl->func0(objGetPlayer(), 0, &startSRT, 1, -1, 7, &endSRT);
+    laserProj->vtbl->Spawn(objGetPlayer(), 0, &startSRT, 1, -1, 7, &endSRT);
     gDLL_17_partfx->vtbl->spawn(self, PARTICLE_86, &startSRT, 1, -1, NULL);
     if (laserProj != NULL) {
         dllFree(laserProj);

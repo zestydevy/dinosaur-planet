@@ -249,13 +249,13 @@ static void CFCrystal_func_288(Object* self) {
                 sp64.transl.x = objdata->unk0[i] - temp->unk0;
                 sp64.transl.y = (objdata->unk10[i] + 85.0f) - temp->unk8;
                 sp64.transl.z = objdata->unk20[i] - temp->unk10;
-                data_C->vtbl->func0(self, i, &sp64, 1, -1, 3, NULL);
+                data_C->vtbl->Spawn(self, i, &sp64, 1, -1, 3, NULL);
             }
             if (objdata->unk169 > 100) {
                 sp64.transl.x = objdata->unk0[i] - bss_0->srt.transl.x;
                 sp64.transl.y = objdata->unk10[i] - bss_0->srt.transl.y;
                 sp64.transl.z = objdata->unk20[i] - bss_0->srt.transl.z;
-                data_C->vtbl->func0(bss_0, i + 3, &sp64, 1, -1, 3, NULL);
+                data_C->vtbl->Spawn(bss_0, i + 3, &sp64, 1, -1, 3, NULL);
                 sp64.transl.x = objdata->unk0[i];
                 sp64.transl.y = objdata->unk10[i];
                 sp64.transl.z = objdata->unk20[i];

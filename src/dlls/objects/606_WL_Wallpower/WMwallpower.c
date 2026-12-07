@@ -86,7 +86,7 @@ void WMwallpower_control(Object* self) {
         if (sqrtf(SQ(delta.f[0]) + SQ(delta.f[2])) <= objdata->fxRadius) { //@optimisation: could use distanceSquared
             if (objdata->timerAndFXCount > 0) {
                 for (i = 0; i < objdata->timerAndFXCount; i++){
-                    dataDLLProjGfx->vtbl->func0(self, 0, NULL, 4, -1, 0x10, 0);
+                    dataDLLProjGfx->vtbl->Spawn(self, 0, NULL, 4, -1, 0x10, 0);
                 }
 
                 dataDLLModGfx->vtbl->Spawn(self, 7, NULL, 1, -1, 0);
@@ -94,7 +94,7 @@ void WMwallpower_control(Object* self) {
             } else {
                 dataTickCounter++;
 
-                dataDLLProjGfx->vtbl->func0(self, 0, NULL, 4, -1, 0x10, 0);
+                dataDLLProjGfx->vtbl->Spawn(self, 0, NULL, 4, -1, 0x10, 0);
 
                 //Load and call modgfx (@bug?: DLL should already be loaded?)
                 dataDLLModGfx = dllLoad(DLL_ID_133, 1);

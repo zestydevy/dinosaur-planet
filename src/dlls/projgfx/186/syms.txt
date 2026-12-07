@@ -1,0 +1,4 @@
+.text = 0x0:
+dll_186_ctor = 0x0;
+dll_186_dtor = 0xC;
+dll_186_projgfx_Spawn = 0x18;

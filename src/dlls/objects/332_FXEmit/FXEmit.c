@@ -344,10 +344,10 @@ static void FXEmit_emit(Object *self) {
             projfxDLL = dllLoad((objdata->indexInBank + 0x2000), 1);
             if (objdata->fxRate > 0) {
                 for (i = 0; i < objdata->fxRate; i++) {
-                    projfxDLL->vtbl->func0(self, 0, 0, flags, -1, objdata->indexInBank, 0);
+                    projfxDLL->vtbl->Spawn(self, 0, 0, flags, -1, objdata->indexInBank, 0);
                 }
             } else {
-                projfxDLL->vtbl->func0(self, 0, 0, flags, -1, objdata->indexInBank, 0);
+                projfxDLL->vtbl->Spawn(self, 0, 0, flags, -1, objdata->indexInBank, 0);
             }
             dllFree(projfxDLL);
         }
