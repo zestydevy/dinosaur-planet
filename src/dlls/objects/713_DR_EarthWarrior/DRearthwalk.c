@@ -117,12 +117,12 @@ enum DREWSeq {
 /*0xAC*/ static f32 _data_AC[] = {
     0.0031f, /*0x00030003*/2.7551e-40f // hmm
 };
-/*0xB4*/ static f32 _data_B4[][2] = {
-    {0.0f, 0.03f}, 
-    {0.05f, 0.7f}, 
-    {0.6f, 1.2f}, 
-    {0.8f, 1.93f}, 
-    {1.72f, 2.7f}
+/*0xB4*/ static f32 _data_B4[] = {
+    0.0f, 0.03f, 
+    0.05f, 0.7f, 
+    0.6f, 1.2f, 
+    0.8f, 1.93f, 
+    1.72f, 2.7f
 };
 /*0xDC*/ static s16 _data_DC[] = {
     0x0002, 0x0003, 0x0017, 0x0016, 0x0004, 0x0000
@@ -139,22 +139,19 @@ static int DRearthwalk_func_1EBC(Object* actor, Object* animObj, AnimObj_Data* a
 static void DRearthwalk_func_3210(Object* self, s16 arg1, s16 arg2);
 static s32 DRearthwalk_func_32EC(Object* self, u8 arg1);
 
-/*static*/ s32 DRearthwalk_func_21A8(Object* self, ObjFSA_Data* fsa, f32 updateRate);
-/*static*/ s32 DRearthwalk_func_21DC(Object* self, ObjFSA_Data* fsa, f32 updateRate);
-/*static*/ s32 DRearthwalk_func_2454(Object* self, ObjFSA_Data* fsa, f32 updateRate);
-/*static*/ s32 DRearthwalk_func_2704(Object* self, ObjFSA_Data* fsa, f32 updateRate);
-/*static*/ s32 DRearthwalk_func_2860(Object* self, ObjFSA_Data* fsa, f32 updateRate);
-/*static*/ s32 DRearthwalk_func_2D80(Object* self, ObjFSA_Data* fsa, f32 updateRate);
-/*static*/ s32 DRearthwalk_func_2F90(Object* self, ObjFSA_Data* fsa, f32 updateRate);
-/*static*/ s32 DRearthwalk_func_311C(Object* self, ObjFSA_Data* fsa, f32 updateRate);
+static s32 DRearthwalk_func_21A8(Object* self, ObjFSA_Data* fsa, f32 updateRate);
+static s32 DRearthwalk_func_21DC(Object* self, ObjFSA_Data* fsa, f32 updateRate);
+static s32 DRearthwalk_func_2454(Object* self, ObjFSA_Data* fsa, f32 updateRate);
+static s32 DRearthwalk_func_2704(Object* self, ObjFSA_Data* fsa, f32 updateRate);
+static s32 DRearthwalk_func_2860(Object* self, ObjFSA_Data* fsa, f32 updateRate);
+static s32 DRearthwalk_func_2D80(Object* self, ObjFSA_Data* fsa, f32 updateRate);
+static s32 DRearthwalk_func_2F90(Object* self, ObjFSA_Data* fsa, f32 updateRate);
+static s32 DRearthwalk_func_311C(Object* self, ObjFSA_Data* fsa, f32 updateRate);
 
-/*static*/ s32 DRearthwalk_func_31F8(Object *self, ObjFSA_Data *fsa, f32 updateRate);
+static s32 DRearthwalk_func_31F8(Object *self, ObjFSA_Data *fsa, f32 updateRate);
 
 // offset: 0x0 | func: 0
-#ifndef NON_MATCHING
-#pragma GLOBAL_ASM("asm/nonmatchings/dlls/objects/713_DR_EarthWarrior/DRearthwalk_func_0.s")
-#else
-void DRearthwalk_func_0(void) {
+static void DRearthwalk_func_0(void) {
     sAnimStateCallbacks[0] = DRearthwalk_func_21A8;
     sAnimStateCallbacks[1] = DRearthwalk_func_21DC;
     sAnimStateCallbacks[2] = DRearthwalk_func_2454;
@@ -166,17 +163,11 @@ void DRearthwalk_func_0(void) {
 
     sLogicStateCallbacks[0] = DRearthwalk_func_31F8;
 }
-#endif
 
 // offset: 0x8C | ctor
-#ifndef NON_MATCHING
-void DRearthwalk_ctor(void *dll);
-#pragma GLOBAL_ASM("asm/nonmatchings/dlls/objects/713_DR_EarthWarrior/DRearthwalk_ctor.s")
-#else
 void DRearthwalk_ctor(void* dll) {
     DRearthwalk_func_0();
 }
-#endif
 
 // offset: 0xCC | dtor
 void DRearthwalk_dtor(void *dll) { }
@@ -775,7 +766,7 @@ static void DRearthwalk_func_2174(Object* self, ObjFSA_Data* fsa) {
 }
 
 // offset: 0x21A8 | func: 26 | anim state 0
-s32 DRearthwalk_func_21A8(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
+static s32 DRearthwalk_func_21A8(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     DRearthwalk_Data* objdata = self->data;
     if (objdata->unkA5C != 1) {
         objdata->unkA58 |= 0x20;
@@ -784,7 +775,7 @@ s32 DRearthwalk_func_21A8(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
 }
 
 // offset: 0x21DC | func: 27 | anim state 1
-s32 DRearthwalk_func_21DC(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
+static s32 DRearthwalk_func_21DC(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     DRearthwalk_Data* objdata = self->data;
     s16 var_a1;
     s32 temp_v0;
@@ -834,7 +825,7 @@ s32 DRearthwalk_func_21DC(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
 }
 
 // offset: 0x2454 | func: 28 | anim state 2
-s32 DRearthwalk_func_2454(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
+static s32 DRearthwalk_func_2454(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     DRearthwalk_Data* objdata = self->data;
 
     fsa->flags |= OBJFSA_FLAG_200000;
@@ -895,7 +886,7 @@ s32 DRearthwalk_func_2454(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
 }
 
 // offset: 0x2704 | func: 29 | anim state 3
-s32 DRearthwalk_func_2704(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
+static s32 DRearthwalk_func_2704(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     DRearthwalk_Data* objdata = self->data;
     s16 temp_ft1;
     
@@ -921,11 +912,7 @@ s32 DRearthwalk_func_2704(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
 }
 
 // offset: 0x2860 | func: 30 | anim state 4
-#ifndef NON_MATCHING
-s32 DRearthwalk_func_2860(Object *self, ObjFSA_Data *fsa, f32 updateRate);
-#pragma GLOBAL_ASM("asm/nonmatchings/dlls/objects/713_DR_EarthWarrior/DRearthwalk_func_2860.s")
-#else
-s32 DRearthwalk_func_2860(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
+static s32 DRearthwalk_func_2860(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     u32 var_v1_3;
     s16 temp2;
     u32 var_t0;
@@ -933,7 +920,7 @@ s32 DRearthwalk_func_2860(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     f32 temp_fv1;
     s32 _pad2;
     DRearthwalk_Data* sp2C;
-    s32 _pad3;
+    u32 idx;
     s32 _pad4;
     s32 sp20;
     f32 var_fv0;
@@ -952,12 +939,7 @@ s32 DRearthwalk_func_2860(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
         fsa->analogInputPower = 0.0f;
     }
     fsa->unk32A = CLAMP_EXPR(fsa->unk32A, -0x1000, 0x1000);
-    if (fsa->unk32A >= 0) {
-        temp = fsa->unk32A;
-    } else {
-        temp = -fsa->unk32A;
-    }
-    if (sp2C->unkA52 < temp) {
+    if (sp2C->unkA52 < M_ABS(fsa->unk32A)) {
         temp2 = (f32) fsa->unk32A * updateRate * 182.04f;
         self->srt.yaw += temp2 >> 5;
     } else {
@@ -991,22 +973,25 @@ s32 DRearthwalk_func_2860(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     if (var_v1_3 >= 5) {
         var_v1_3 = 0;
     }
-    if (mathRnd(0, 0x46 - (s32) ((fsa->speed / 2.7f) * 50.0f)) == 0) {
+    temp = 70 - (s32) ((fsa->speed / 2.7f) * 50.0f);
+    if (mathRnd(0, temp) == 0) {
         objExpr_func_80034B54(self, &sp2C->unk394, _data_8[mathRnd(0, 3)], 0);
     }
-
+    idx = var_v1_3 << 1;
     while (sp20) {
-        if (fsa->speed < _data_B4[var_v1_3][0]) {
+        if (fsa->speed < _data_B4[idx]) {
             if (var_v1_3 == 1) {
                 return 1 + 1;
             }
             var_v1_3 -= 1;
+            idx -= 2;
             var_t0 = 1;
-        } else if (_data_B4[var_v1_3][1] <= fsa->speed) {
+        } else if (fsa->speed >= _data_B4[idx + 1]) {
             if (var_v1_3 == 0) {
                 temp_fv1 = 0.0f;
             }
             var_v1_3 += 1;
+            idx += 2;
             var_t0 = 1;
         } else {
             sp20 = 0;
@@ -1024,10 +1009,9 @@ s32 DRearthwalk_func_2860(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     }
     return 0;
 }
-#endif
 
 // offset: 0x2D80 | func: 31 | anim state 5
-s32 DRearthwalk_func_2D80(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
+static s32 DRearthwalk_func_2D80(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     ObjectHitInfo* hit;
     DRearthwalk_Data* objdata;
 
@@ -1066,7 +1050,7 @@ s32 DRearthwalk_func_2D80(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
 }
 
 // offset: 0x2F90 | func: 32 | anim state 6
-s32 DRearthwalk_func_2F90(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
+static s32 DRearthwalk_func_2F90(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     DRearthwalk_Data* objdata = self->data;
 
     DRearthwalk_func_2174(self, fsa);
@@ -1102,7 +1086,7 @@ s32 DRearthwalk_func_2F90(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
 }
 
 // offset: 0x311C | func: 33 | anim state 7
-s32 DRearthwalk_func_311C(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
+static s32 DRearthwalk_func_311C(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     DRearthwalk_Data* objdata = self->data;
     
     if (fsa->enteredAnimState != 0) {
@@ -1118,7 +1102,7 @@ s32 DRearthwalk_func_311C(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
 }
 
 // offset: 0x31F8 | func: 34 | logic state 0
-s32 DRearthwalk_func_31F8(Object *self, ObjFSA_Data *fsa, f32 updateRate) {
+static s32 DRearthwalk_func_31F8(Object *self, ObjFSA_Data *fsa, f32 updateRate) {
     return 0;
 }
 
