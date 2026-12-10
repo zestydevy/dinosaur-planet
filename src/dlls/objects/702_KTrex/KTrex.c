@@ -294,7 +294,7 @@ static s32 dll_702_get_player_segment_bitfield(void);
 static u8 dll_702_get_self_segment_bitfield(u16 ktflags);
 static f32 dll_702_get_obj_segment_pos(Object* obj, KTrex_Data* ktdata);
 static s32 dll_702_get_laser_wall_bitfield(u8 segmentBitfield);
-/*static*/ int dll_702_func_119C(Object* a0, Object* a1, AnimObj_Data* a2, s8 a3);
+static int dll_702_func_119C(Object* a0, Object* a1, AnimObj_Data* a2, s8 a3);
 static void dll_702_fx_tick(Object* self);
 static void dll_702_func_1EF0(Object* self, ObjFSA_Data* fsa);
 
@@ -333,11 +333,6 @@ void dll_702_ctor(void *dll) {
 void dll_702_dtor(void *dll) { }
 
 // offset: 0x16C | func: 1 | export: 0
-#ifndef NON_MATCHING
-void dll_702_setup(Object *self, ObjSetup *setup, s32 arg2);
-#pragma GLOBAL_ASM("asm/nonmatchings/dlls/objects/702_KTrex/dll_702_setup.s")
-#else
-// missing static refs
 void dll_702_setup(Object* self, KTrex_Setup* setup, s32 arg2) {
     CurveSetup* curve;
     s32 i;
@@ -395,7 +390,6 @@ void dll_702_setup(Object* self, KTrex_Setup* setup, s32 arg2) {
     ktdata->health = 4;
     _data_E4 = (DLL_IModgfx*)dllLoad(DLL_ID_106, 1);
 }
-#endif
 
 // offset: 0x448 | func: 2 | export: 1
 void dll_702_control(Object* self) {
@@ -662,10 +656,7 @@ static s32 dll_702_move_and_check_turn(ObjFSA_Data* fsa, KTrex_Data* ktdata) {
 }
 
 // offset: 0x119C | func: 18
-#ifndef NON_MATCHING
-#pragma GLOBAL_ASM("asm/nonmatchings/dlls/objects/702_KTrex/dll_702_func_119C.s")
-#else
-/*static*/ int dll_702_func_119C(Object* a0, Object* a1, AnimObj_Data* a2, s8 a3) {
+static int dll_702_func_119C(Object* a0, Object* a1, AnimObj_Data* a2, s8 a3) {
     s32 i;
 
     a2->unk62 = 0;
@@ -694,7 +685,6 @@ static s32 dll_702_move_and_check_turn(ObjFSA_Data* fsa, KTrex_Data* ktdata) {
     dll_702_fx_tick(a0);
     return 0;
 }
-#endif
 
 // offset: 0x12DC | func: 19
 static void dll_702_fx_tick(Object *self) {
