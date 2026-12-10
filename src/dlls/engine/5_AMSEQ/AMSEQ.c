@@ -76,16 +76,16 @@ typedef struct {
 /*0x2C*/ static u16 sCurrGlobalVolume;
 
 void amseq_play_ex(u8 playerNo, u8 seqID, s16 bpm, s16 volume, u16 arg4);
-/*static*/ void amseq_update_dist_falloff(void);
-/*static*/ void amseq_start_next_sequence(u8 arg0);
-/*static*/ void amseq_update_fade(u8 arg0);
+static void amseq_update_dist_falloff(void);
+static void amseq_start_next_sequence(u8 arg0);
+static void amseq_update_fade(u8 arg0);
 static void amseq_determine_vols(u8 arg0, u8 arg1, u16 arg2, u16 arg3, u16 arg4, s8* arg5);
 static void amseq_func_14A0(AMSEQPlayer *arg0);
 /*static*/ AMSEQPlayer* amseq_func_135C(s32 arg0, s32 maxChannels, s32 maxVoices, s32 arg3, s32 maxEvents);
-/*static*/ ALMicroTime amseq_initOscMain(void **oscState,f32 *initVal, u8 oscType,
+static ALMicroTime amseq_initOscMain(void **oscState,f32 *initVal, u8 oscType,
                                    u8 oscRate, u8 oscDepth, u8 oscDelay, u8 unk07);
-/*static*/ ALMicroTime amseq_updateOscMain(void *oscState, f32 *updateVal);
-/*static*/ void amseq_stopOscMain(void *oscState);
+static ALMicroTime amseq_updateOscMain(void *oscState, f32 *updateVal);
+static void amseq_stopOscMain(void *oscState);
 static s32 amseq_func_1E8C(MusicAction *action, s8 a1, s16 actionNo);
 
 // offset: 0x0 | ctor
@@ -414,10 +414,6 @@ void amseq_func_1170(UNK_TYPE_32 arg0, UNK_TYPE_32 arg1) {
 }
 
 // offset: 0x1180 | func: 16 | export: 18
-#ifndef NON_MATCHING
-#pragma GLOBAL_ASM("asm/nonmatchings/dlls/engine/5_AMSEQ/amseq_tick.s")
-#else
-// needs amseq_update_fade, amseq_start_next_sequence, amseq_update_dist_falloff to be static
 void amseq_tick(void) {
     s32 i;
 
@@ -429,7 +425,6 @@ void amseq_tick(void) {
         amseq_update_dist_falloff();
     }
 }
-#endif
 
 // offset: 0x1228 | func: 17 | export: 3
 void amseq_set_focus_obj(Object *obj) {
@@ -522,10 +517,6 @@ void amseq_func_1348(UNK_TYPE_32 arg0, UNK_TYPE_32 arg1, UNK_TYPE_32 arg2) {
 }
 
 // offset: 0x135C | func: 35
-#ifndef NON_MATCHING
-#pragma GLOBAL_ASM("asm/nonmatchings/dlls/engine/5_AMSEQ/amseq_func_135C.s")
-#else
-// needs amseq_initOscMain, amseq_updateOscMain, amseq_stopOscMain to be static
 AMSEQPlayer* amseq_func_135C(s32 bankFileIdx, s32 maxChannels, s32 maxVoices, s32 arg3, s32 maxEvents) {
     AMSEQPlayer* player;
     ALSeqpConfig config;
@@ -538,11 +529,11 @@ AMSEQPlayer* amseq_func_135C(s32 bankFileIdx, s32 maxChannels, s32 maxVoices, s3
     config.maxEvents = maxEvents;
     config.unk1C = arg3;
     config.maxChannels = maxChannels;
-    config.initOsc = &amseq_initOscMain;
-    config.updateOsc = &amseq_updateOscMain;
-    config.stopOsc = &amseq_stopOscMain;
+    config.initOsc = amseq_initOscMain;
+    config.updateOsc = amseq_updateOscMain;
+    config.stopOsc = amseq_stopOscMain;
     n_alCSPNew(&player->seqp, &config);
-    n_alCSPSetBank(&player->seqp, (ALBank*)sBankFiles[bankFileIdx]->bankArray);
+    n_alCSPSetBank(&player->seqp, sBankFiles[bankFileIdx]->bankArray[0]);
     player->midiData = 0;
     player->currentSeqID = 0;
     player->seqp.chanMask = 0xFFFF;
@@ -551,7 +542,6 @@ AMSEQPlayer* amseq_func_135C(s32 bankFileIdx, s32 maxChannels, s32 maxVoices, s3
     }
     return player;
 }
-#endif
 
 // offset: 0x14A0 | func: 36
 static void amseq_func_14A0(AMSEQPlayer *player) {
@@ -563,7 +553,7 @@ static void amseq_func_14A0(AMSEQPlayer *player) {
 }
 
 // offset: 0x1514 | func: 37
-void amseq_start_next_sequence(u8 playerNo) {
+static void amseq_start_next_sequence(u8 playerNo) {
     AMSEQPlayer* player;
     N_ALCSPlayer* seqp;
     s32 idx;
@@ -654,7 +644,7 @@ void amseq_start_next_sequence(u8 playerNo) {
 }
 
 // offset: 0x1924 | func: 38
-void amseq_update_fade(u8 playerNo) {
+static void amseq_update_fade(u8 playerNo) {
     AMSEQPlayer* player;
     N_ALCSPlayer* seqp;
     s32 volume;
@@ -916,7 +906,7 @@ static s32 amseq_func_1E8C(MusicAction *action, s8 a1, s16 actionNo) {
 }
 
 // offset: 0x26D0 | func: 42
-void amseq_update_dist_falloff(void) {
+static void amseq_update_dist_falloff(void) {
     Camera* camera;
     MusicAction* musicAction;
     Object* focus;
@@ -1089,11 +1079,7 @@ static void amseq_determine_vols(u8 arg0, u8 maxChannels, u16 arg2, u16 arg3, u1
 }
 
 // offset: 0x2C44 | func: 44
-#ifndef NON_MATCHING
-#pragma GLOBAL_ASM("asm/nonmatchings/dlls/engine/5_AMSEQ/amseq_initOscMain.s")
-#else
-// https://decomp.me/scratch/Kmu7i
-ALMicroTime amseq_initOscMain(void** oscState, f32* initVal, u8 oscType, u8 oscRate, u8 oscDepth, u8 oscDelay, u8 oscRiseTime) {
+static ALMicroTime amseq_initOscMain(void** oscState, f32* initVal, u8 oscType, u8 oscRate, u8 oscDepth, u8 oscDelay, u8 oscRiseTime) {
     struct oscstate* state;
     f32 oscDepthf;
 
@@ -1178,10 +1164,9 @@ ALMicroTime amseq_initOscMain(void** oscState, f32* initVal, u8 oscType, u8 oscR
     
     return AL_USEC_PER_FRAME;
 }
-#endif
 
 // offset: 0x3038 | func: 45
-ALMicroTime amseq_updateOscMain(void *oscState_, f32* updateVal) {
+static ALMicroTime amseq_updateOscMain(void *oscState_, f32* updateVal) {
     f32 var_fa0;
     f32 sp28;
     f32 sp24;
@@ -1270,7 +1255,7 @@ ALMicroTime amseq_updateOscMain(void *oscState_, f32* updateVal) {
 }
 
 // offset: 0x3434 | func: 46
-void amseq_stopOscMain(void *oscState) {
+static void amseq_stopOscMain(void *oscState) {
     ((struct oscstate *)oscState)->next = (struct oscstate *)sFreeOscStateList;
     sFreeOscStateList = (struct oscstate *)oscState;
 }
