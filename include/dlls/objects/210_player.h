@@ -142,7 +142,11 @@ typedef struct UnkArg2 {
     u8 pad2F;
 } UnkArg2;
 
-typedef struct {
+struct Player_Data;
+
+typedef void (*Player3BCCallback)(Object* self, struct Player_Data* objdata, f32 updateRate);
+
+typedef struct Player_Data {
 /*000*/ ObjFSA_Data unk0;
 /*34C*/ PlayerStats* stats; //health, Dusters, etc!
 /*350*/ s32 flags;
@@ -152,7 +156,7 @@ typedef struct {
 /*3A8*/ u8 pad3A8[0x3B4 - 0x3A8];
 /*3B4*/ Player_Data3B4* unk3B4;
 /*3B8*/ s16 *unk3B8; //soundIDs
-/*3BC*/ void *unk3BC; // callback with prototype (void (*)(Object*, Player_Data*, f32))
+/*3BC*/ Player3BCCallback unk3BC;
 /*3C0*/ s16* modAnims; //current modanim index array?
 /*3C4*/ f32* unk3C4; //array of floats - seem to be speed thresholds for different walking animations?
 /*3C8*/ f32 unk3C8;
@@ -251,10 +255,10 @@ typedef struct {
 /*88A*/ u16 unk88A;
 /*88C*/ u16 pad88C;
 /*88E*/ u16 unk88E;
-/*890*/ UNK_PTR *unk890;
-/*894*/ UNK_PTR *unk894;
-/*898*/ s16 *unk898; //soundIDs
-/*89C*/ UNK_PTR *unk89C;
+/*890*/ u16* unk890; // sounds IDs
+/*894*/ u16* unk894; // sounds IDs
+/*898*/ u16* unk898; // sounds IDs
+/*89C*/ u16* unk89C; // sounds IDs
 /*8A0*/ u8 unk8A0;
 /*8A1*/ u8 unk8A1;
 /*8A2*/ u8 lateralAttackSelector; // 0 or 1 to select left -> right attack swing or right -> left

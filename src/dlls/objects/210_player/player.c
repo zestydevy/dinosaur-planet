@@ -226,18 +226,6 @@ void dll_210_add_magic(Object* player, s32 amount);
     VEC3F(-14.5f, -7.0f, 14.5f),
     VEC3F(14.5f, -7.0f, 14.5f)
 };
-/*0x120*/ static const u32 _rodata_120[] = {
-    0x7a627566, 0x74202566, 0x2025660a, 0x00000000, 0x574f424a, 0x20636861, 0x6e67650a, 0x00000000, 
-    0x574f424a, 0x20636861, 0x6e676520, 0x320a0000, 0x20484944, 0x44454e20, 0x00000000, 0x554e4b4e, 
-    0x4f574e20, 0x6d61696e, 0x47657420, 0x56414c55, 0x45202564, 0x0a000000, 0x20466972, 0x65696e67, 
-    0x204f626a, 0x65637420, 0x4d696e64, 0x20526561, 0x64204269, 0x74202569, 0x20000000, 0x204d696e, 
-    0x64205245, 0x41442053, 0x7065656c, 0x6c200000, 0x20486176, 0x65204c6f, 0x636b2000, 0x20536574, 
-    0x696e6720, 0x53747566, 0x66200000, 0x20616e67, 0x20256920, 0x00000000, 0x20506f72, 0x74616c20, 
-    0x52454144, 0x20537065, 0x656c6c20, 0x00000000, 0x20486176, 0x65204c6f, 0x636b2000, 0x20536574, 
-    0x696e6720, 0x53747566, 0x66200000, 0x20616e67, 0x20256920, 0x00000000, 0x706f7765, 0x72202564, 
-    0x0a000000, 0x20466972, 0x696e6720, 0x4d6f6465, 0x6c206678, 0x20000000, 0x20686974, 0x20736f6d, 
-    0x6574696d, 0x65200000
-};
 
 /*0x0*/ static s16 _data_0 = 0;
 /*0x4*/ static f32 _data_4[] = { 0.4f };
@@ -447,12 +435,12 @@ static void dll_210_func_0(void) {
 }
 
 // offset: 0x3F8 | ctor
-void dll_210_ctor(s32 arg0) {
+void dll_210_ctor(void* dll) {
     dll_210_func_0();
 }
 
 // offset: 0x438 | dtor
-void dll_210_dtor(void *dll) { }
+void dll_210_dtor(void* dll) { }
 
 // offset: 0x444 | func: 1 | export: 0
 void dll_210_setup(Object* player, u32 arg1) {
@@ -490,10 +478,10 @@ void dll_210_setup(Object* player, u32 arg1) {
         DLL27MODE_1);
     gDLL_27->vtbl->setup_hits_collider(collider, 1, _data_7C, _data_88, 1);
     gDLL_27->vtbl->setup_terrain_collider(collider, 2, _data_3C, _data_6C, _data_20);
-    collider->boundsYExtension = 0x64;
+    collider->boundsYExtension = 100;
     dll_210_func_7260(player, data);
     player->objhitInfo->unkA1 = 0x29;
-    player->opacity = 0xFF;
+    player->opacity = 255;
     _bss_1A0 = 0;
     if (player->shadow != NULL) {
         player->shadow->flags |= (OBJ_SHADOW_FLAG_4000 | OBJ_SHADOW_FLAG_DYNAMIC_TEX | OBJ_SHADOW_FLAG_MAKE_TEX_SLOT(0));
@@ -507,21 +495,21 @@ void dll_210_setup(Object* player, u32 arg1) {
         data->unk3B4 = _data_2F8;
         data->unk3B8 = _data_490;
         data->unk3BC = dll_210_func_692C;
-        data->unk8A0 = 6U;
+        data->unk8A0 = 6;
     } else {
         data->unk3B4 = _data_190;
         data->unk3B8 = _data_460;
         data->unk3BC = dll_210_func_64B4;
-        data->unk8A0 = 6U;
+        data->unk8A0 = 6;
     }
     for (i = 0; i < data->unk8A0; i++) {
-        data->unk3B4[i].unk34.data = mmAlloc(0x320, 0x1A, NULL);
+        data->unk3B4[i].unk34.data = mmAlloc(0x320, ALLOC_TAG_TEST_COL, ALLOC_NAME("chara:weapondata"));
         objLoadWeapondata(player, player->id, &data->unk3B4[i].unk34, data->unk3B4[i].unk0, /*yieldLoad=*/FALSE);
     }
     data->spirits = mainGetBits(BIT_Spirit_Bits);
     for (i = 0; i < 7; i++) {
         if (mainGetBits(_data_4E0[i]) != 0) {
-            data->unk8BB = (u8) (data->unk8BB | (1 << i));
+            data->unk8BB |= (1 << i);
         }
     }
     dll_210_func_A058(player);
@@ -531,6 +519,7 @@ void dll_210_setup(Object* player, u32 arg1) {
 
 // offset: 0x934 | func: 2 | export: 1
 #ifndef NON_MATCHING
+static const char rodata_120_0[] = "zbuft %f %f\n";
 /*0x4F0*/ static s32 _data_4F0[] = { 0, 1, 2, 3, 4, 5 };
 #pragma GLOBAL_ASM("asm/nonmatchings/dlls/objects/210_player/dll_210_control.s")
 #else
@@ -661,11 +650,11 @@ void dll_210_control(Object* player) {
             data->unk844 = 0;
             data->unk840 = 0.2f;
         }
-        diPrintf(_rodata_120, &data->unk844, &data->unk840);
+        diPrintf("zbuft %f %f\n", &data->unk844, &data->unk840);
     }
     gDLL_2_Camera->vtbl->apply_highlight_flags(data->unk8BD);
     data->unk870 = 0;
-    data->unk8AD = 0U;
+    data->unk8AD = 0;
     dll_210_func_2534(player, data, &data->unk0);
     gDLL_27->vtbl->func_1E8(player, &data->unk0.unk4, gUpdateRateF);
     gDLL_27->vtbl->func_5A8(player, &data->unk0.unk4);
@@ -675,6 +664,23 @@ void dll_210_control(Object* player) {
     }
 }
 #endif
+
+static const char rodata_120_1[] = "WOBJ change\n";
+static const char rodata_120_2[] = "WOBJ change 2\n";
+static const char rodata_120_3[] = " HIDDEN ";
+static const char rodata_120_4[] = "UNKNOWN mainGet VALUE %d\n";
+static const char rodata_120_5[] = " Fireing Object Mind Read Bit %i ";
+static const char rodata_120_6[] = " Mind READ Speell ";
+static const char rodata_120_7[] = " Have Lock ";
+static const char rodata_120_8[] = " Seting Stuff ";
+static const char rodata_120_9[] = " ang %i ";
+static const char rodata_120_10[] = " Portal READ Speell ";
+static const char rodata_120_11[] = " Have Lock ";
+static const char rodata_120_12[] = " Seting Stuff ";
+static const char rodata_120_13[] = " ang %i ";
+static const char rodata_120_14[] = "power %d\n";
+static const char rodata_120_15[] = " Firing Model fx ";
+static const char rodata_120_16[] = " hit sometime ";
 
 // offset: 0x11A0 | func: 3
 void dll_210_func_11A0(Object* player, Player_Data* arg1, f32 arg2) {
@@ -1509,8 +1515,8 @@ void dll_210_func_363C(Object* player, Player_Data* arg1, Gfx** arg2, Mtx** arg3
 // https://decomp.me/scratch/oPG0g
 void dll_210_func_3B40(Object* player, Gfx** arg1, Mtx** arg2, Vtx** arg3, DLTri **arg4) {
     Vtx* sp74;
-    Vtx_t *curVtx;
-    Vtx_t* sp70;
+    Vtx *curVtx;
+    Vtx* sp70;
     s32 var_v0_2;
     f32 sp64;
     s32 i;
@@ -1535,21 +1541,21 @@ void dll_210_func_3B40(Object* player, Gfx** arg1, Mtx** arg2, Vtx** arg3, DLTri
 
     for (i = 0; i < 8; i++) {
         if (i < 4) {
-            curVtx->ob[1] = 800;
+            curVtx->v.ob[1] = 800;
         } else {
-            curVtx->ob[1] = ((40.0f - sp64) * 20.0f);
+            curVtx->v.ob[1] = ((40.0f - sp64) * 20.0f);
         }
         if (i < 4) {
-            curVtx->ob[0] = _rodata_C0[i].x * 20.0f;
-            curVtx->ob[2] = _rodata_C0[i].z * 20.0f;
+            curVtx->v.ob[0] = _rodata_C0[i].x * 20.0f;
+            curVtx->v.ob[2] = _rodata_C0[i].z * 20.0f;
         } else {
-            curVtx->ob[0] = _rodata_C0[i].x * 20.0f;
-            curVtx->ob[2] = _rodata_C0[i].z * 20.0f;
+            curVtx->v.ob[0] = _rodata_C0[i].x * 20.0f;
+            curVtx->v.ob[2] = _rodata_C0[i].z * 20.0f;
         }
-        curVtx->cn[0] = 0xFF;
-        curVtx->cn[1] = 0;
-        curVtx->cn[2] = 0;
-        curVtx->cn[3] = 0x40;
+        curVtx->v.cn[0] = 0xFF;
+        curVtx->v.cn[1] = 0;
+        curVtx->v.cn[2] = 0;
+        curVtx->v.cn[3] = 0x40;
         curVtx++;
     }
     if (curVtx) {}
@@ -1900,23 +1906,21 @@ static int dll_210_func_4910(Object* arg0, Object* arg1, AnimObj_Data* arg2, s8 
     SeqJoint* seqJoint;
     s32 temp_t1;
     s32 temp_v1_8;
-    Object* vehicle; // sp8C
+    Object* vehicle;
     s32 var_s1;
     Player_Data* objdata;
     Vec3f* temp_s0;
     Object* temp_v0_6;
-    void *pad;
-    //f32 *temp_data_528 = &_data_528;
+    s32 _pad;
     f32 sp6C[3];
     s16 sp6A;
-    //s8 *temp_data_52C = &_data_52C;
     Object *tempObj;
     f32 sp60;
 
     objdata = arg0->data;
     animSetup = (AnimObj_Setup*)arg1->setup;
     spC8 = 0;
-    arg2->unkF4 = (AnimObj_DataF4Callback)dll_210_func_60A8;
+    arg2->unkF4 = dll_210_func_60A8;
     objdata->unk818 = 0.0f;
     _bss_1AC = dll_210_func_63F0(objdata, gUpdateRateF);
     if (_bss_1AC > 4.0f) {
@@ -1931,15 +1935,15 @@ static int dll_210_func_4910(Object* arg0, Object* arg1, AnimObj_Data* arg2, s8 
         return 1;
     }
     if (arg0->linkedObject == NULL) {
-        arg0->linkedObject = objSetupObject(objAllocSetup(0x18, _data_24[objdata->unk8B4]), OBJINIT_FLAG4, -1, -1, arg0->parent);
+        arg0->linkedObject = objSetupObject(objAllocSetup(sizeof(ObjSetup), _data_24[objdata->unk8B4]), OBJINIT_FLAG4, -1, -1, arg0->parent);
     } else {
         arg0->linkedObject->parent = arg0->parent;
     }
     func_800267A4(arg0);
     objdata->flags &= ~2;
-    if (objdata->unk8A9 == OBJ_DIMSnowHorn1) {} // 0x18F
-    if (objdata->unk8A9 == OBJ_DR_CloudRunner) {} // 0x419
-    if (objdata->unk8A9 == OBJ_DR_EarthWarrior) {} // 0x416
+    if (arg1->id == OBJ_DIMSnowHorn1) {} // 0x18F // @fake
+    if (arg1->id == OBJ_DR_CloudRunner) {} // 0x419 // @fake
+    if (arg1->id == OBJ_DR_EarthWarrior) {} // 0x416 // @fake
     if (arg2->unk62 != 0) {
         objdata->unk8A9 = 1;
         objdata->flags &= ~0x400;
@@ -1964,7 +1968,7 @@ static int dll_210_func_4910(Object* arg0, Object* arg1, AnimObj_Data* arg2, s8 
         } else if (arg2->unk62 == 4) {
             arg2->unk7A &= ~0xC;
             arg2->unk7C &= ~0x8;
-            temp_v0_6 = (Object *)gDLL_2_Camera->vtbl->get_highlighted_object();
+            temp_v0_6 = gDLL_2_Camera->vtbl->get_highlighted_object();
             if (temp_v0_6 == NULL || temp_v0_6->unk74 == NULL) {
                 return 0;
             }
@@ -2055,9 +2059,7 @@ static int dll_210_func_4910(Object* arg0, Object* arg1, AnimObj_Data* arg2, s8 
             if ((temp_fv0_4 <= sp9C) || (_data_52C >= 6)) {
                 var_v0 = arg0->srt.yaw - (arg1->srt.yaw & 0xFFFF);
                 CIRCLE_WRAP(var_v0)
-                // CLAMP
-                if (var_v0 > 0x4000) { var_v0 = 0x4000; }
-                if (var_v0 < -0x4000) { var_v0 = -0x4000; }
+                CLAMP(var_v0, -0x4000, 0x4000);
 
                 arg0->srt.yaw -= (var_v0 * gUpdateRate) >> 3;
                 if (_data_52C >= 7) {
@@ -2302,7 +2304,7 @@ static int dll_210_func_4910(Object* arg0, Object* arg1, AnimObj_Data* arg2, s8 
         (dll_vehicle(objdata->vehicle)->GetMountState(objdata->vehicle) == VEHICLE_Mounted)) {
         arg2->unk7A &= ~0x3;
     }
-    ((void (*)(Object*, Player_Data*, f32)) objdata->unk3BC)(arg0, objdata, gUpdateRateF);
+    objdata->unk3BC(arg0, objdata, gUpdateRateF);
     dll_210_func_1BC0(arg0, objdata);
     return spC8;
 }
@@ -2361,7 +2363,7 @@ static void dll_210_func_618C(Object* player, Player_Data* arg1, s32 arg2, f32 a
     }
     gDLL_18_objfsa->vtbl->tick(player, &arg1->unk0, arg3, _bss_1AC, _bss_58, _bss_19C);
     arg1->unk0.flags &= ~0x01000000;
-    ((void (*)(Object*, Player_Data*, f32))arg1->unk3BC)(player, arg1, gUpdateRateF);
+    arg1->unk3BC(player, arg1, gUpdateRateF);
 }
 
 // offset: 0x63F0 | func: 30
@@ -6841,7 +6843,6 @@ s32 dll_210_func_13524(Object* player, ObjFSA_Data* fsa, f32 arg2) {
         } else {
             var_fs1 = -temp_fv1;
         }
-        sp120 = sp120;
         dll_210_func_128F4(player->velocity.f, &player->velocity.f[2], arg2, player);
         temp_fs0 = mathSinfInterp(player->srt.yaw);
         temp_fv0 = mathCosfInterp(player->srt.yaw);
@@ -7047,6 +7048,7 @@ s32 dll_210_func_142C4(Object* player, ObjFSA_Data* fsa, f32 arg2) {
         if (objData->unk76C == NULL) {
             objData->unk76C = (s16 *)_data_158;
         }
+        // @bug: sp30 may be uninitialized
         if (objData->unk770 & 2) {
             sp30 = 8;
             objAnimSetLayered(player, *objData->unk76C, 0.0f, 0);
@@ -8234,8 +8236,7 @@ s32 dll_210_func_17DA8(Object* player, ObjFSA_Data* fsa, f32 arg2) {
     sp24 = player->data;
     fsa->unk341 = 3;
     if (fsa->enteredAnimState != 0) {
-        sp24 = sp24;
-        objAnimSet(player, 0x44C, 0.0f, 0U);
+        objAnimSet(player, 0x44C, 0.0f, 0);
         fsa->animTickDelta = 0.013f;
     }
     switch (player->curModAnimId) {
@@ -8244,7 +8245,7 @@ s32 dll_210_func_17DA8(Object* player, ObjFSA_Data* fsa, f32 arg2) {
             if (sp24->stats->health <= 0) {
                 return 0x35;
             }
-            objAnimSet(player, 0x44D, 0.0f, 0U);
+            objAnimSet(player, 0x44D, 0.0f, 0);
             fsa->animTickDelta = 0.02f;
         }
         break;
@@ -8276,7 +8277,7 @@ s32 dll_210_func_17F90(Object* player, ObjFSA_Data* fsa, f32 arg2) {
     s32 temp_v0;
 
     if (fsa->enteredAnimState != 0) {
-        objAnimSet(player, 0x89, 0.0f, 0U);
+        objAnimSet(player, 0x89, 0.0f, 0);
         dll_210_func_A024(player, fsa);
     }
     fsa->animTickDelta = 0.012f;
@@ -8617,7 +8618,7 @@ s32 dll_210_func_18EAC(Object* player, ObjFSA_Data* fsa, f32 arg2) {
     case 0x448: // entering aim and pulling out weapon
         if ((player->animProgress > 0.4f) && (temp_s1->unk8A8 == 0)) {
             dll_amSfx->Play(player, temp_s1->unk3B8[4], MAX_VOLUME, NULL, NULL, 0, NULL);
-            temp_s1->unk8A8 = 2U;
+            temp_s1->unk8A8 = 2;
             temp_s1->unk8A9 = 2;
             weapon = player->linkedObject;
             ((DLL_Unknown*)weapon->dll)->vtbl->func[7].withOneS32OneF32((s32)weapon, 0.15f);
@@ -8632,16 +8633,16 @@ s32 dll_210_func_18EAC(Object* player, ObjFSA_Data* fsa, f32 arg2) {
     case 0x43E: // aiming
         if (fsa->target != NULL) {
             if (fsa->target->unk74 != NULL) {
-                var_fv0 = ((f32 *)fsa->target->unk74)[3] - player->srt.transl.x;
-                sp8C = ((f32 *)fsa->target->unk74)[4] - player->srt.transl.y;
-                var_fv1 = ((f32 *)fsa->target->unk74)[5] - player->srt.transl.z;
+                var_fv0 = fsa->target->unk74->refPoint.x - player->srt.transl.x;
+                sp8C = fsa->target->unk74->refPoint.y - player->srt.transl.y;
+                var_fv1 = fsa->target->unk74->refPoint.z - player->srt.transl.z;
             } else {
                 var_fv0 = fsa->target->srt.transl.x - player->srt.transl.x;
                 sp8C = fsa->target->srt.transl.y - player->srt.transl.y;
                 var_fv1 = fsa->target->srt.transl.z - player->srt.transl.z;
             }
-            var_fv0 = (s16) (mathAtan2f(sp8C, sqrtf(SQ(var_fv0) + SQ(var_fv1))) - 0x800) / 5461.0f;
-            var_fv0 = var_fv0; // required to match?
+            var_fv0 = (s16) (mathAtan2f(sp8C, sqrtf(SQ(var_fv0) + SQ(var_fv1))) - 0x800);
+            var_fv0 /= 5461.0f;
             if (var_fv0 < -1.0f) {
                 var_fv0 = -1.0f;
             } else if (var_fv0 > 1.0f) {
