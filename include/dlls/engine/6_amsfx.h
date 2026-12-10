@@ -527,6 +527,7 @@ enum SoundID {
     SOUND_57D = 0x57D, //tesla.c
     SOUND_57E = 0x57E, //tesla.c
     
+    SOUND_5B4 = 0x5B4,
     SOUND_5B5_Explosion_Debris_Crash = 0x5B5,
 
     SOUND_5B7 = 0x5B7,

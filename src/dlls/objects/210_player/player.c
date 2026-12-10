@@ -51,8 +51,11 @@
 #include "sys/objexpr.h"
 #include "dongle.h"
 
+typedef void (*UnkPlayerCallback)(Object* obj, ObjFSA_Data* fsa, f32 arg2);
+
 static void dll_210_func_1BC0(Object* player, Player_Data* arg1);
 static void dll_210_func_618C(Object* player, Player_Data* arg1, s32 arg2, f32 arg3);
+static void dll_210_func_6DD8(Object* player, Player_Data* data, s32 arg2);
 static void dll_210_func_7260(Object* player, Player_Data* arg1);
 static s32 dll_210_func_7300(Object* player, Player_Data* arg1, TrackLineIntersectResult* arg2, Player_Data490* arg3, Vec3f* arg4, f32 arg5);
 static s32 dll_210_func_7AAC(Object* player, Player_Data* arg1, TrackLineIntersectResult* arg2, Vec3f* arg3, Player_Data430* arg4, s32 arg5);
@@ -61,6 +64,9 @@ static void dll_210_func_7CF8(ObjFSA_Data* fsa, Vec3f* arg1);
 static void dll_210_func_7DA0(Object* player, ObjFSA_Data* fsa, Vec3f* arg2);
 static s32 dll_210_func_7E6C(Object* player, Player_Data* arg1, ObjFSA_Data* fsa, Player_Data3B4* arg3, f32 arg4, s32 arg5);
 static void dll_210_func_8EA4(Object* player, Player_Data* arg1, Object* vehicle, Gfx** arg3, Mtx** arg4, Vtx** arg5, DLTri** arg6, s32 arg7);
+static void dll_210_func_90A0(Object* player, ObjFSA_Data* fsa, f32 arg2);
+static void dll_210_func_955C(Object* player, ObjFSA_Data* fsa, f32 arg2);
+static void dll_210_func_98CC(Object* player, ObjFSA_Data* fsa, f32 arg2);
 static void dll_210_func_9F1C(Object* player, s32 arg1);
 static void dll_210_func_A024(Object* player, ObjFSA_Data* fsa);
 static s32 dll_210_func_BA38(Object* player, ObjFSA_Data* fsa, f32 arg2);
@@ -79,6 +85,8 @@ static s32 dll_210_func_18E80(Object* player, ObjFSA_Data* fsa, f32 arg2);
 static void dll_210_func_1BAC8(Object* player, ObjFSA_Data *fsa);
 static void dll_210_func_1BF8C(Object* player, ObjFSA_Data *fsa);
 static void dll_210_func_1DAB0(Object *player);
+static void dll_210_func_1DE50(Object *player, UNK_TYPE_32 *arg1, s32 arg2);
+static void dll_210_func_1DE64(UNK_TYPE_32 *player);
 
 // These funcs are partially matched but other funcs requires these are static
 /* static */ void dll_210_func_1D8EC(Object* player, Player_Data* arg1, s32 arg2);
@@ -89,12 +97,6 @@ static void dll_210_func_1DAB0(Object *player);
 /* static */ void dll_210_func_1DB6C(Object* player, f32 arg1);
 /* static */ f32 dll_210_func_63F0(Player_Data* player, f32 updateRate);
 /* static */ void dll_210_func_60A8(Object* player, Object* animObj, AnimObj_Data* animData);
-/* static */ void dll_210_func_1DE64(UNK_TYPE_32 *player);
-/* static */ void dll_210_func_1DE50(Object *player, UNK_TYPE_32 *arg1, s32 arg2);
-/* static */ void dll_210_func_90A0(Object* player, ObjFSA_Data* fsa, f32 arg2);
-/* static */ void dll_210_func_955C(Object* player, ObjFSA_Data* fsa, f32 arg2);
-/* static */ void dll_210_func_98CC(Object* player, ObjFSA_Data* fsa, f32 arg2);
-/* static */ void dll_210_func_6DD8(Object* player, Player_Data* data, s32 arg2);
 /* static */ void dll_210_func_1AAD8(Object* player, ObjFSA_Data *fsa);
 /* static */ s32 dll_210_func_1A9D4(Object* player, s32* arg1, s32* arg2, s32* arg3, f32 arg4, f32 arg5);
 /* static */ Object *dll_210_func_1DD94(Object* player, s32 arg1);
@@ -235,14 +237,12 @@ void dll_210_add_magic(Object* player, s32 amount);
     0x6574696d, 0x65200000
 };
 
-/*0x0*/ static u32 _data_0[] = {
-    0x00000000
-};
+/*0x0*/ static s16 _data_0 = 0;
 /*0x4*/ static f32 _data_4[] = { 0.4f };
 /*0x8*/ static f32 _data_8[] = { 0.6f };
 /*0xC*/ static f32 _data_C[] = { 0.0f, 0.0f };
-/*0x14*/ static u8 _data_14[4] = { 0, 0, 0, 0 };
-/*0x18*/ static s16 _data_18[2] = { -1, 0 };
+/*0x14*/ static u8 _data_14 = 0;
+/*0x18*/ static s16 _data_18 = -1;
 /*0x1C*/ static f32 _data_1C = 0.0f;
 /*0x20*/ static u8 _data_20[] = {
     0x01, 0x02, 0x00, 0x00
@@ -323,26 +323,27 @@ void dll_210_add_magic(Object* player, s32 amount);
 /*0x4D8*/ static u16 _data_4D8[] = { SOUND_B22_Climb_Sound_A, SOUND_B1E_Climb_Sound_B, SOUND_B22_Climb_Sound_A, 0x0000 };
 /*0x4E0*/ static s16 _data_4E0[] = { BIT_Spell_Projectile, BIT_Spell_Illusion, BIT_Spell_Forcefield, BIT_Spell_Portal, BIT_Spell_Ice_Blast, BIT_Spell_Mind_Read, BIT_Spell_Grenade, BIT_0 };
 
-/*0x0*/ static u8 _bss_0[0x2];
-/*0x2*/ static u8 _bss_2[0x2];
-/*0x4*/ static f32 _bss_4[1];
-/*0x8*/ static f32 _bss_8[2];
+/*0x0*/ static u8 _bss_0[0x2]; // dll_210_func_4910
+/*0x2*/ static u8 _bss_2[0x2]; // dll_210_func_4910
+/*0x4*/ static f32 _bss_4[1]; // dll_210_func_C3D0
+/*0x8*/ static f32 _bss_8[2]; // dll_210_func_C3D0
 /*0x10*/ static u8 _bss_10[0x4];
-/*0x14*/ static u8 _bss_14[0x4];
+/*0x14*/ static u8 _bss_14[0x4]; // dll_210_func_C3D0 (probably)
 /*0x18*/ static u8 _bss_18[0x4];
-/*0x1C*/ static f32 _bss_1C;
-/*0x20*/ static f32 _bss_20;
-/*0x24*/ static f32 _bss_24;
-/*0x28*/ static f32 _bss_28;
-/*0x2C*/ static f32 _bss_2C;
-/*0x30*/ static f32 _bss_30;
-/*0x34*/ static s8 _bss_34;
-/*0x38*/ static f32 _bss_38;
-/*0x3C*/ static f32 _bss_3C;
-/*0x40*/ static u8 _bss_40[0xc]; // srt *?
-/*0x4C*/ static f32 _bss_4C; // obj x
-/*0x50*/ static f32 _bss_50; // obj y
-/*0x54*/ static f32 _bss_54; // obj z
+/*0x1C*/ static f32 _bss_1C; // dll_210_func_18630 (probably)
+/*0x20*/ static f32 _bss_20; // dll_210_func_18EAC
+/*0x24*/ static f32 _bss_24; // dll_210_func_18EAC
+/*0x28*/ static f32 _bss_28; // dll_210_func_18EAC
+/*0x2C*/ static f32 _bss_2C; // dll_210_func_18EAC
+/*0x30*/ static f32 _bss_30; // dll_210_func_18EAC
+/*0x34*/ static s8 _bss_34; // dll_210_func_18EAC
+/*0x38*/ static f32 _bss_38; // dll_210_func_1034C
+/*0x3C*/ static f32 _bss_3C; // dll_210_func_9E00
+/*0x40*/ static u8 _bss_40[0xc]; // srt *? dll_210_func_363C
+/*0x4C*/ static f32 _bss_4C; // obj x dll_210_func_363C
+/*0x50*/ static f32 _bss_50; // obj y dll_210_func_363C
+/*0x54*/ static f32 _bss_54; // obj z dll_210_func_363C
+/* END OF BSS FUNC STATICS */
 /*0x58*/ static ObjFSA_StateCallback _bss_58[81];
 /*0x19C*/ static ObjFSA_StateCallback _bss_19C[1];
 /*0x1A0*/ static s16 _bss_1A0[2];
@@ -363,9 +364,9 @@ void dll_210_add_magic(Object* player, s32 amount);
 /*0x208*/ static f32 _bss_208;
 /*0x20C*/ static Camera *_bss_20C;
 /*0x210*/ static Object *_bss_210[4];
-/*0x220*/ static s16 _bss_220[2];
-/*0x224*/ static ObjFSA_StateCallback _bss_224[1];
-/*0x228*/ static u8 _bss_228[0x8];
+/*0x220*/ static s16 _bss_220;
+/*0x224*/ static UnkPlayerCallback _bss_224;
+/*0x228*/ //static u8 _bss_228[0x8]; // probably bss padding
 
 // offset: 0x0 | func: 0
 #ifndef NON_MATCHING
@@ -553,8 +554,8 @@ void dll_210_setup(Object* player, u32 arg1) {
         }
     }
     dll_210_func_A058(player);
-    *_bss_220 = BIT_Spell_Projectile;
-    _bss_224[0] = dll_210_func_90A0;
+    _bss_220 = BIT_Spell_Projectile;
+    _bss_224 = dll_210_func_90A0;
 }
 #endif
 
@@ -1985,7 +1986,7 @@ int dll_210_func_4910(Object* arg0, Object* arg1, AnimObj_Data* arg2, s8 arg3) {
             if (temp_v0_6 == NULL || temp_v0_6->unk74 == NULL) {
                 return 0;
             }
-            temp_s0 = temp_v0_6->unk74;
+            temp_s0 = &temp_v0_6->unk74->drawPoint;
             spB4 = arg0->srt.transl.x - temp_s0->x;
             spB0 = arg0->srt.transl.z - temp_s0->z;
             spA4 = (arg0->srt.transl.y + 30.0f) - temp_s0->y;
@@ -1999,8 +2000,8 @@ int dll_210_func_4910(Object* arg0, Object* arg1, AnimObj_Data* arg2, s8 arg3) {
             arg2->unk24 = 0.083333336f;
             arg2->unk62 = 5;
             objdata->unk354.headStartAngle = objExpr_func_80034804(arg0, 0)->yaw;
-            objdata->unk378.headStartAngle = 0;
             objdata->unk354.headGoalAngle = arg2->yawDiff;
+            objdata->unk378.headStartAngle = 0;
             objdata->unk378.headGoalAngle = arg2->pitchDiff;
             _bss_0 = 0;
             sp6C[0] = temp_s0->x;
@@ -2060,7 +2061,9 @@ int dll_210_func_4910(Object* arg0, Object* arg1, AnimObj_Data* arg2, s8 arg3) {
             spC8 = 1;
             arg2->unk7A = 0;
             arg2->unk62 = 1;
-            sp9C = sqrtf(SQ(arg2->unk4C.x - arg0->srt.transl.x) + SQ(arg2->unk4C.z - arg0->srt.transl.z));
+            spB4 = arg2->unk4C.x - arg0->srt.transl.x;
+            spB0 = arg2->unk4C.z - arg0->srt.transl.z;
+            sp9C = sqrtf(SQ(spB4) + SQ(spB0));
             spAC = arg1->srt.transl.x - arg2->unk4C.x;
             spA8 = arg1->srt.transl.z - arg2->unk4C.z;
             temp_fv0_4 = sqrtf(SQ(spAC) + SQ(spA8));
@@ -2081,6 +2084,9 @@ int dll_210_func_4910(Object* arg0, Object* arg1, AnimObj_Data* arg2, s8 arg3) {
                 if ((var_v0 < 0x100) && (var_v0 >= -0xFF)) {
                     arg2->unk7A = arg2->unk7C;
                     arg2->unk62 = 0;
+                    // @fake
+                    if (1) { }
+                    if (1) { }
                     arg2->prevTime = arg2->time - 1;
                     arg0->curModAnimIdLayered = -1;
                     spC8 = 0;
@@ -2243,19 +2249,18 @@ int dll_210_func_4910(Object* arg0, Object* arg1, AnimObj_Data* arg2, s8 arg3) {
                 gDLL_3_Animation->vtbl->start_obj_sequence(arg0->unkDC, arg0, -1);
                 break;
             case 14:
-                if (*_data_14 == 1) {
-                    *_data_18 = -1;
-                    tempObj = objdata->foodbag;
-                    ((DLL_IFoodbag*)tempObj->dll)->vtbl->delete_food_by_gamebit(tempObj, arg0->unkE0);
+                if (_data_14 == 1) {
+                    _data_18 = -1;
+                    ((DLL_IFoodbag*)objdata->foodbag->dll)->vtbl->delete_food_by_gamebit(objdata->foodbag, arg0->unkE0);
                     arg2->unk9D |= 4;
                     arg0->unkC4 = NULL;
                     return 4;
                 }
-                if (*_data_14 != 0 || arg0->unkDC < 0) {
+                if (_data_14 != 0 || arg0->unkDC < 0) {
                     arg2->unk9D |= 4;
                     arg0->unkC4 = NULL;
                 } else {
-                    *_data_18 = arg0->unkE0;
+                    _data_18 = arg0->unkE0;
                 }
                 arg0->unkDC -= 1;
                 break;
@@ -2638,19 +2643,9 @@ void dll_210_func_692C(Object* player, Player_Data* arg1, f32 arg2) {
 }
 
 // offset: 0x6DD8 | func: 33
-#ifndef NON_MATCHING
-#pragma GLOBAL_ASM("asm/nonmatchings/dlls/objects/210_player/dll_210_func_6DD8.s")
-#else
-// Matches but requires these as static
-// dll_210_func_1DE64 (matched)
-// dll_210_func_1DE50 (matched)
-// dll_210_func_90A0
-// dll_210_func_955C (matched)
-// dll_210_func_98CC (matched)
-void dll_210_func_6DD8(Object* player, Player_Data* objdata, s32 arg2) {
-    Object* sp3C;
-    Vec3f* temp_v1;
-    ObjDefLockData* def40;
+static void dll_210_func_6DD8(Object* player, Player_Data* objdata, s32 arg2) {
+    Object* lockobj;
+    ObjDefLockData* lockdata;
     s16 temp;
 
     if (objdata->stats->magic == 0) {
@@ -2659,12 +2654,12 @@ void dll_210_func_6DD8(Object* player, Player_Data* objdata, s32 arg2) {
 
     switch (arg2) {
         case BIT_Spell_Grenade:
-            *_bss_220 = BIT_Spell_Grenade;
-            _bss_224[0] = &dll_210_func_955C;
+            _bss_220 = BIT_Spell_Grenade;
+            _bss_224 = dll_210_func_955C;
             break;
         case BIT_Spell_Projectile:
-            *_bss_220 = BIT_Spell_Projectile;
-            _bss_224[0] = &dll_210_func_90A0;
+            _bss_220 = BIT_Spell_Projectile;
+            _bss_224 = dll_210_func_90A0;
             break;
         case BIT_Spell_Illusion:
             if (objdata->unk87C == BIT_Spell_Illusion) {
@@ -2675,56 +2670,51 @@ void dll_210_func_6DD8(Object* player, Player_Data* objdata, s32 arg2) {
                 objdata->unk8BF = 1;
                 dll_210_func_1DE50(player, _data_38, 1);
                 objSetModel(player, 2);
-                *_data_0 = 0;
+                _data_0 = 0;
                 gDLL_18_objfsa->vtbl->set_anim_state(player, &objdata->unk0, PLAYER_ASTATE_Standing);
             }
-            dll_amSfx->Play(player, SOUND_6B4_Basket_Carry, MAX_VOLUME, NULL, NULL, 0, NULL);
+            dll_amSfx->Play(player, SOUND_5B4, MAX_VOLUME, NULL, NULL, 0, NULL);
             break;
         case BIT_Spell_Forcefield:
             if (objdata->unk87C == BIT_Spell_Forcefield) {
                 arg2 = -1;
                 break;
             }
-            *_data_0 = 0;
+            _data_0 = 0;
             break;
         case BIT_Spell_Ice_Blast:
-            *_bss_220 = BIT_Spell_Ice_Blast;
-            _bss_224[0] = &dll_210_func_98CC;
+            _bss_220 = BIT_Spell_Ice_Blast;
+            _bss_224 = dll_210_func_98CC;
             break;
         case BIT_Spell_Mind_Read:
             arg2 = -1;
-            sp3C = gDLL_2_Camera->vtbl->get_highlighted_object();
-            // @fake
-            if (temp_v1) {}
-            if (sp3C == NULL) {
+            lockobj = gDLL_2_Camera->vtbl->get_highlighted_object();
+            if (lockobj == NULL) {
                 break;
             }
-            def40 = sp3C->def->lockdata;
-            if ((def40->flags & 0xF) == 3) {
+            lockdata = lockobj->def->lockdata;
+            if ((lockdata->flags & 0xF) == 3) {
                 player->unkDC = 4;
                 gDLL_3_Animation->vtbl->start_obj_sequence(3, player, -1);
-                temp_v1 = sp3C->unk74;
-                if (temp_v1 != NULL) {
-                    temp = mathAtan2f(temp_v1->f[0] - player->srt.transl.f[0], temp_v1->z - player->srt.transl.z) + 0x8000;
+                if (lockobj->unk74 != NULL) {
+                    temp = mathAtan2f(lockobj->unk74->drawPoint.x - player->srt.transl.x, lockobj->unk74->drawPoint.z - player->srt.transl.z) + 0x8000;
                     gDLL_3_Animation->vtbl->func28(player->seqSlot, temp);
                 }
-                player->unkC4 = sp3C;
+                player->unkC4 = lockobj;
             }
         case BIT_Spell_Portal:
             arg2 = -1;
-            sp3C = (Object *)gDLL_2_Camera->vtbl->get_highlighted_object();
-            if ((sp3C != NULL) && (sp3C->id == OBJ_PortalSpellDoor || sp3C->id == OBJ_DR_SupPortal)) {
+            lockobj = (Object *)gDLL_2_Camera->vtbl->get_highlighted_object();
+            if ((lockobj != NULL) && (lockobj->id == OBJ_PortalSpellDoor || lockobj->id == OBJ_DR_SupPortal)) {
                 gDLL_3_Animation->vtbl->start_obj_sequence(5, player, -1);
                 arg2 = BIT_Spell_Portal;
-                temp_v1 = sp3C->unk74;
-                temp = mathAtan2f(temp_v1->f[0] - player->srt.transl.f[0], temp_v1->z - player->srt.transl.z) + 0x8000;
+                temp = mathAtan2f(lockobj->unk74->drawPoint.x - player->srt.transl.x, lockobj->unk74->drawPoint.z - player->srt.transl.z) + 0x8000;
                 gDLL_3_Animation->vtbl->func28(player->seqSlot, temp);
             }
             break;
     }
     objdata->unk87C = arg2;
 }
-#endif
 
 // offset: 0x7180 | func: 34
 void dll_210_func_7180(Object* player, Player_Data* objData, f32 updateRate) {
@@ -3512,7 +3502,7 @@ static void dll_210_func_8EA4(Object* player, Player_Data* arg1, Object* vehicle
 }
 
 // offset: 0x90A0 | func: 48
-void dll_210_func_90A0(Object* player, ObjFSA_Data* fsa, f32 updateRate) {
+static void dll_210_func_90A0(Object* player, ObjFSA_Data* fsa, f32 updateRate) {
     f32 ratio;
     f32 fovAngle;
     f32 factorX;
@@ -3628,7 +3618,7 @@ void dll_210_func_90A0(Object* player, ObjFSA_Data* fsa, f32 updateRate) {
 }
 
 // offset: 0x955C | func: 49
-void dll_210_func_955C(Object* player, ObjFSA_Data* fsa, f32 arg2) {
+static void dll_210_func_955C(Object* player, ObjFSA_Data* fsa, f32 arg2) {
     SRT spE8;
     ObjSetup* temp_v0;
     Object* temp_a0;
@@ -3698,7 +3688,7 @@ void dll_210_func_955C(Object* player, ObjFSA_Data* fsa, f32 arg2) {
 }
 
 // offset: 0x98CC | func: 50
-void dll_210_func_98CC(Object* player, ObjFSA_Data* fsa, f32 arg2) {
+static void dll_210_func_98CC(Object* player, ObjFSA_Data* fsa, f32 arg2) {
     SRT spF8;
     SRT spE0;
     Projectile_Setup* temp_v0;
@@ -4547,8 +4537,8 @@ static s32 dll_210_func_BA38(Object* player, ObjFSA_Data* fsa, f32 arg2) {
                 gDLL_3_Animation->vtbl->set_variable_obj(sp8C, sp88, 1);
                 gDLL_3_Animation->vtbl->start_obj_sequence(2, player, -1);
                 player->unkC4 = sp88;
-                *_data_18 = -1;
-                *_data_14 = 0;
+                _data_18 = -1;
+                _data_14 = 0;
                 player->unkDC = 3;
             }
         }
@@ -4578,10 +4568,6 @@ static s32 dll_210_func_BA38(Object* player, ObjFSA_Data* fsa, f32 arg2) {
 }
 
 /*0x7BC*/ static s8 _data_7BC = 0;
-/*0x7C0*/ static DLL_IModgfx *_data_7C0 = NULL;
-/*0x7C4*/ static s16 _data_7C4[2] = { 0, 0 };
-/*0x7C8*/ static u8 _data_7C8[] = { 0x40, 0x40, 0x40, 0x40, 0x40, 0x40, 0x40, 0x40, 0xFF, 0x00, 0x00, 0x00 };
-/*0x7D4*/ static u8 _data_7D4[] = { 0x03, 0x03, 0x03, 0x03, 0x03, 0x03, 0x03, 0x03, 0x08, 0x00, 0x00, 0x00 };
 
 // offset: 0xC1F4 | func: 66
 static s32 dll_210_func_C1F4(Object* player, ObjFSA_Data* fsa, f32 arg2) {
@@ -8587,6 +8573,8 @@ static s32 dll_210_func_18E80(Object* player, ObjFSA_Data* fsa, f32 arg2) {
 
 // offset: 0x18EAC | func: 123
 #ifndef NON_MATCHING
+/*0x7C0*/ static DLL_IModgfx *_data_7C0 = NULL;
+
 s32 dll_210_func_18EAC(Object* player, ObjFSA_Data* fsa, f32 arg2);
 #pragma GLOBAL_ASM("asm/nonmatchings/dlls/objects/210_player/dll_210_func_18EAC.s")
 #else
@@ -8628,7 +8616,7 @@ s32 dll_210_func_18EAC(Object* player, ObjFSA_Data* fsa, f32 arg2) {
     if (fsa->enteredAnimState != 0) {
         if (fsa->target != NULL) {
             objAnimSet(player, 0x43E, 0.0f, 0);
-            dll_210_func_6DD8(player, temp_s1, *_bss_220);
+            dll_210_func_6DD8(player, temp_s1, _bss_220);
             fsa->animTickDelta = 0.015f;
         } else if (temp_s1->unk8A8 != 0) {
             objAnimSet(player, 0x43D, 0.0f, 0);
@@ -8706,7 +8694,7 @@ s32 dll_210_func_18EAC(Object* player, ObjFSA_Data* fsa, f32 arg2) {
             var_fv1 += (var_fv0) * 0.01f * arg2;
             _bss_28 = var_fv1;
         } else {
-            if (*_bss_220 == BIT_Spell_Grenade) {
+            if (_bss_220 == BIT_Spell_Grenade) {
                 var_fa0 = fsa->yAnalogInput / 50.0f;
                 if (var_fa0 < -1.45f) {
                     var_fa0 = -1.45f;
@@ -8766,7 +8754,7 @@ s32 dll_210_func_18EAC(Object* player, ObjFSA_Data* fsa, f32 arg2) {
                     _bss_34 ^= 1;
                 }
             }
-            if (*_bss_220 != 0x5CE) { // 5ce = ice blast
+            if (_bss_220 != 0x5CE) { // 5ce = ice blast
                 if ((_bss_2C >= 10.0f) && (temp_s1->unk848 == 0)) {
                     dll_amSfx->Play(player, SOUND_6AB_Electric_Arcing_Loop, 1U, &temp_s1->unk848, NULL, 0, NULL);
                     dll_amSfx->SetPitch(temp_s1->unk848, 0.5f);
@@ -8814,7 +8802,7 @@ s32 dll_210_func_18EAC(Object* player, ObjFSA_Data* fsa, f32 arg2) {
                     if (sp80 > 1.0f) {
                         sp80 = 1.0f;
                     }
-                    if (*_bss_220 == BIT_Spell_Grenade) {
+                    if (_bss_220 == BIT_Spell_Grenade) {
                         temp_ft5 = ((sp80 - 0.5f) * 127.0f);
                         diPrintf("throwdist %d\n", temp_ft5);
                         weapon = player->linkedObject;
@@ -8835,7 +8823,7 @@ s32 dll_210_func_18EAC(Object* player, ObjFSA_Data* fsa, f32 arg2) {
                     }
                 }
             } else {
-                if (*_bss_220 == BIT_Spell_Ice_Blast) {
+                if (_bss_220 == BIT_Spell_Ice_Blast) {
                     //Using Ice Blast Spell
                     if (temp_s1->unk848 == 0) {
                         dll_amSfx->Play(player->linkedObject, SOUND_95A_Frigid_Air_Loop, 1U, &temp_s1->unk848, NULL, 0, NULL);
@@ -8894,7 +8882,7 @@ s32 dll_210_func_18EAC(Object* player, ObjFSA_Data* fsa, f32 arg2) {
         if ((fsa->target == NULL) && (dll_210_func_1A9D4(player, &temp_s1->aimX, &temp_s1->aimY, &temp_s1->aimZ, temp_s1->unk82C, temp_s1->unk830) != 0)) {
             temp_s1->flags |= 0x400;
         }
-        if ((((fsa->target != NULL) && !(temp_s1->unk764 & 0x8000)) || ((fsa->target == NULL) && (temp_s1->unk768 & 0x8000))) && (magic != 0) && (*_bss_220 != BIT_Spell_Ice_Blast)) {
+        if ((((fsa->target != NULL) && !(temp_s1->unk764 & 0x8000)) || ((fsa->target == NULL) && (temp_s1->unk768 & 0x8000))) && (magic != 0) && (_bss_220 != BIT_Spell_Ice_Blast)) {
             gDLL_13_Expgfx->vtbl->func4(player->linkedObject);
             fxTransform.transl.x = player->linkedObject->srt.transl.x;
             fxTransform.transl.y = player->linkedObject->srt.transl.y;
@@ -8910,7 +8898,7 @@ s32 dll_210_func_18EAC(Object* player, ObjFSA_Data* fsa, f32 arg2) {
                 magic = 9;
             }
             dll_210_add_magic(player, -magic);
-            _bss_224[0](player, fsa, temp_s1->unk830);
+            _bss_224(player, fsa, temp_s1->unk830);
             fsa->animTickDelta = 0.02f;
             objAnimSet(player, 0x43F, 0.0f, 0);
             if (temp_s1->unk830 > 0.0f) {
@@ -8933,7 +8921,7 @@ s32 dll_210_func_18EAC(Object* player, ObjFSA_Data* fsa, f32 arg2) {
             _bss_2C = 0.0f;
             ((DLL_Unknown*)weapon->dll)->vtbl->func[14].withTwoArgs((s32)weapon, 0);
             temp_s1->flags &= ~0x400;
-        } else if ((temp_s1->unk768 & 0x8000) && (magic != 0) && (*_bss_220 == BIT_Spell_Ice_Blast)) {
+        } else if ((temp_s1->unk768 & 0x8000) && (magic != 0) && (_bss_220 == BIT_Spell_Ice_Blast)) {
             if (_data_7C0 != 0) {
                 dllFree(_data_7C0);
             }
@@ -8963,7 +8951,7 @@ s32 dll_210_func_18EAC(Object* player, ObjFSA_Data* fsa, f32 arg2) {
         }
         if (fsa->unk33A != 0) {
             _bss_34--;
-            if (_bss_34 < 0 || *_bss_220 == BIT_Spell_Grenade) {
+            if (_bss_34 < 0 || _bss_220 == BIT_Spell_Grenade) {
                 _bss_34 = 0;
                 if (fsa->target != NULL) {
                     return 0x36;
@@ -8983,7 +8971,7 @@ s32 dll_210_func_18EAC(Object* player, ObjFSA_Data* fsa, f32 arg2) {
                 for (sp9C = 0; sp9C < 0x14; sp9C++) {
                     gDLL_17_partfx->vtbl->spawn(player->linkedObject, PARTICLE_3ED, &fxTransform, PARTFXFLAG_200000 | PARTFXFLAG_1, -1, NULL);
                 }
-                _bss_224[0](player, fsa, temp_s1->unk830);
+                _bss_224(player, fsa, temp_s1->unk830);
                 fsa->animTickDelta = 0.02f;
                 objAnimSet(player, 0x43F, 0.0f, 0);
             }
@@ -9013,6 +9001,10 @@ static const char str2[] = " Light Created ";
 static const char str3[] = " WARNING: Screen Overlay already used \n";
 static const char str4[] = " WARNING: Screen Overlay already Killed \n";
 #endif
+
+/*0x7C4*/ static s16 _data_7C4[2] = { 0, 0 };
+/*0x7C8*/ static u8 _data_7C8[] = { 0x40, 0x40, 0x40, 0x40, 0x40, 0x40, 0x40, 0x40, 0xFF, 0x00, 0x00, 0x00 };
+/*0x7D4*/ static u8 _data_7D4[] = { 0x03, 0x03, 0x03, 0x03, 0x03, 0x03, 0x03, 0x03, 0x08, 0x00, 0x00, 0x00 };
 
 // offset: 0x1A9D4 | func: 124
 s32 dll_210_func_1A9D4(Object* player, s32* arg1, s32* arg2, s32* arg3, f32 arg4, f32 arg5) {
@@ -9746,14 +9738,9 @@ s32 dll_210_func_1CCB0(Object* player) {
 }
 
 // offset: 0x1CCC0 | func: 155 | export: 51
-#ifndef NON_MATCHING
-#pragma GLOBAL_ASM("asm/nonmatchings/dlls/objects/210_player/dll_210_func_1CCC0.s")
-#else
-// Match but requires dll_210_func_6DD8 as static
 void dll_210_func_1CCC0(Object* player, s32 arg1) {
     dll_210_func_6DD8(player, player->data, arg1);
 }
-#endif
 
 // offset: 0x1CD04 | func: 156 | export: 22
 void dll_210_set_health(Object* player, s32 health) {
@@ -10344,8 +10331,8 @@ void dll_210_func_1D7F0(s32 arg0, f32 arg1, f32 arg2) {
 s16 dll_210_func_1D820(s32 player) {
     s16 var_v1;
 
-    if (_data_14[0] == 0) {
-        var_v1 = _data_18[0];
+    if (_data_14 == 0) {
+        var_v1 = _data_18;
     } else {
         var_v1 = -1;
     }
@@ -10354,7 +10341,7 @@ s16 dll_210_func_1D820(s32 player) {
 
 // offset: 0x1D85C | func: 212 | export: 75
 s32 dll_210_func_1D85C(s32 player, s32 arg1) {
-    _data_14[0] = arg1;
+    _data_14 = arg1;
     return 0;
 }
 
@@ -10514,7 +10501,7 @@ Object *dll_210_func_1DD94(Object* player, s32 arg1) {
 }
 
 // offset: 0x1DE50 | func: 220
-void dll_210_func_1DE50(Object *player, UNK_TYPE_32 *arg1, s32 arg2) { }
+static void dll_210_func_1DE50(Object *player, UNK_TYPE_32 *arg1, s32 arg2) { }
 
 // offset: 0x1DE64 | func: 221
-void dll_210_func_1DE64(UNK_TYPE_32 *player) { }
+static void dll_210_func_1DE64(UNK_TYPE_32 *player) { }
