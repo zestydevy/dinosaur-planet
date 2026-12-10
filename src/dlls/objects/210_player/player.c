@@ -99,88 +99,88 @@ static void player_func_1DE50(Object *player, UNK_TYPE_32 *arg1, s32 arg2);
 static void player_func_1DE64(UNK_TYPE_32 *player);
 
 // FSA callbacks
-static s32 player_func_A3E4(Object *player, ObjFSA_Data *fsa, f32 arg2);
-static s32 player_func_A3FC(Object *player, ObjFSA_Data *fsa, f32 arg2);
-static s32 player_func_A8CC(Object *player, ObjFSA_Data *fsa, f32 arg2);
-static s32 player_func_AA80(Object *player, ObjFSA_Data *fsa, f32 arg2);
-static s32 player_func_AE34(Object *player, ObjFSA_Data *fsa, f32 arg2);
-static s32 player_func_B4E0(Object *player, ObjFSA_Data *fsa, f32 arg2);
-static s32 player_func_B73C(Object *player, ObjFSA_Data *fsa, f32 arg2);
-static s32 player_func_B864(Object *player, ObjFSA_Data *fsa, f32 arg2);
-static s32 player_func_BA38(Object* player, ObjFSA_Data* fsa, f32 arg2);
-static s32 player_func_C1F4(Object* player, ObjFSA_Data* fsa, f32 arg2);
-static s32 player_func_C264(Object* player, ObjFSA_Data* fsa, f32 updateRate);
-static s32 player_func_C3D0(Object *player, ObjFSA_Data *fsa, f32 arg2);
-static s32 player_func_CAA8(Object *player, ObjFSA_Data *fsa, f32 arg2);
-static s32 player_func_CC24(Object *player, ObjFSA_Data *fsa, f32 arg2);
-static s32 player_func_D3E4(Object *player, ObjFSA_Data *fsa, f32 arg2);
-static s32 player_func_D480(Object *player, ObjFSA_Data *fsa, f32 arg2);
-static s32 player_func_D5F0(Object *player, ObjFSA_Data *fsa, f32 arg2);
-static s32 player_func_D788(Object *player, ObjFSA_Data *fsa, f32 arg2);
-static s32 player_func_DC10(Object *player, ObjFSA_Data *fsa, f32 arg2);
-static s32 player_func_E14C(Object *player, ObjFSA_Data *fsa, f32 arg2);
-static s32 player_func_EB1C(Object *player, ObjFSA_Data *fsa, f32 arg2);
-static s32 player_func_EF9C(Object *player, ObjFSA_Data *fsa, f32 arg2);
-static s32 player_func_EFB4(Object* player, ObjFSA_Data* fsa, f32 arg2);
-static s32 player_func_F00C(Object *player, ObjFSA_Data *fsa, f32 arg2);
-static s32 player_func_F690(Object *player, ObjFSA_Data *fsa, f32 arg2);
-static s32 player_func_1034C(Object *player, ObjFSA_Data *fsa, f32 arg2);
-static s32 player_func_10898(Object *player, ObjFSA_Data *fsa, f32 arg2);
-static s32 player_func_10A0C(Object *player, ObjFSA_Data *fsa, f32 arg2);
-static s32 player_func_10E94(Object *player, ObjFSA_Data *fsa, f32 arg2);
-static s32 player_func_11C60(Object *player, ObjFSA_Data *fsa, f32 arg2);
-static s32 player_func_1209C(Object *player, ObjFSA_Data *fsa, f32 arg2);
-static s32 player_func_125BC(Object *player, ObjFSA_Data *fsa, f32 arg2);
-static s32 player_func_12BF0(Object *player, ObjFSA_Data *fsa, f32 arg2);
-static s32 player_func_13524(Object *player, ObjFSA_Data *fsa, f32 arg2);
-static s32 player_func_13D08(Object *player, ObjFSA_Data *fsa, f32 arg2);
-static s32 player_func_1426C(Object *player, ObjFSA_Data *fsa, f32 arg2);
-static s32 player_func_142C4(Object *player, ObjFSA_Data *fsa, f32 arg2);
-static s32 player_func_146D8(Object *player, ObjFSA_Data *fsa, f32 arg2);
-static s32 player_func_14BE8(Object *player, ObjFSA_Data *fsa, f32 arg2);
-static s32 player_func_151A0(Object *player, ObjFSA_Data *fsa, f32 arg2);
-static s32 player_func_15744(Object *player, ObjFSA_Data *fsa, f32 arg2);
-static s32 player_func_158E0(Object *player, ObjFSA_Data *fsa, f32 arg2);
-static s32 player_func_16220(Object *player, ObjFSA_Data *fsa, f32 arg2);
-static s32 player_func_164DC(Object *player, ObjFSA_Data *fsa, f32 arg2);
-static s32 player_func_16648(Object *player, ObjFSA_Data *fsa, f32 arg2);
-static s32 player_func_16EB4(Object *player, ObjFSA_Data *fsa, f32 arg2);
-static s32 player_func_178A0(Object *player, ObjFSA_Data *fsa, f32 arg2);
-static s32 player_func_178EC(Object *player, ObjFSA_Data *fsa, f32 arg2);
-static s32 player_func_17A88(Object *player, ObjFSA_Data *fsa, f32 arg2);
-static s32 player_func_17B5C(Object *player, ObjFSA_Data *fsa, f32 arg2);
-static s32 player_func_17C14(Object *player, ObjFSA_Data *fsa, f32 arg2);
-static s32 player_func_17DA8(Object *player, ObjFSA_Data *fsa, f32 arg2);
-static s32 player_func_17EF0(Object *player, ObjFSA_Data *fsa, f32 arg2);
-static s32 player_func_17F90(Object *player, ObjFSA_Data *fsa, f32 arg2);
-static s32 player_func_180D4(Object *player, ObjFSA_Data *fsa, f32 arg2);
-static s32 player_func_18630(Object *player, ObjFSA_Data *fsa, f32 arg2);
-static s32 player_func_18E10(Object *player, ObjFSA_Data *fsa, f32 arg2);
-static s32 player_func_18E80(Object* player, ObjFSA_Data* fsa, f32 arg2);
-static s32 player_func_18EAC(Object *player, ObjFSA_Data *fsa, f32 arg2);
-static s32 player_func_1AC3C(Object *player, ObjFSA_Data *fsa, f32 arg2);
-static s32 player_func_1ADA4(Object *player, ObjFSA_Data *fsa, f32 arg2);
-static s32 player_func_1AFF8(Object *player, ObjFSA_Data *fsa, f32 arg2);
-static s32 player_func_1B0A8(Object *player, ObjFSA_Data *fsa, f32 arg2);
-static s32 player_func_1B1E8(Object *player, ObjFSA_Data *fsa, f32 arg2);
-static s32 player_func_1B414(Object *player, ObjFSA_Data *fsa, f32 arg2);
-static s32 player_func_1B640(Object *player, ObjFSA_Data *fsa, f32 arg2);
-static s32 player_func_1B878(Object *player, ObjFSA_Data *fsa, f32 arg2);
-static s32 player_func_1BAE8(Object *player, ObjFSA_Data *fsa, f32 arg2);
-static s32 player_func_1BC14(Object *player, ObjFSA_Data *fsa, f32 arg2);
-static s32 player_func_1BC2C(Object *player, ObjFSA_Data *fsa, f32 arg2);
-static s32 player_func_1BEBC(Object *player, ObjFSA_Data *fsa, f32 arg2);
-static s32 player_func_1BFAC(Object *player, ObjFSA_Data *fsa, f32 arg2);
-static s32 player_func_1C02C(Object *player, ObjFSA_Data *fsa, f32 arg2);
-static s32 player_func_1C07C(Object *player, ObjFSA_Data *fsa, f32 arg2);
-static s32 player_func_1C230(Object *player, ObjFSA_Data *fsa, f32 arg2);
-static s32 player_func_1C460(Object *player, ObjFSA_Data *fsa, f32 arg2);
-static s32 player_func_1C564(Object *player, ObjFSA_Data *fsa, f32 arg2);
-static s32 player_func_1C620(Object *player, ObjFSA_Data *fsa, f32 arg2);
-static s32 player_func_1C9D8(Object *player, ObjFSA_Data *fsa, f32 arg2);
-static s32 player_func_1CA44(Object *player, ObjFSA_Data *fsa, f32 arg2);
-static s32 player_func_1CB3C(Object *player, ObjFSA_Data *fsa, f32 arg2);
-static s32 player_func_1CC34(Object *player, ObjFSA_Data *fsa, f32 arg2);
+static s32 player_state0(Object* self, ObjFSA_Data* fsa, f32 updateRate);
+static s32 player_stateStanding(Object* self, ObjFSA_Data* fsa, f32 updateRate);
+static s32 player_stateIdleFidget(Object* self, ObjFSA_Data* fsa, f32 updateRate);
+static s32 player_stateTurningOnSpot(Object* self, ObjFSA_Data* fsa, f32 updateRate);
+static s32 player_stateWalking(Object* self, ObjFSA_Data* fsa, f32 updateRate);
+static s32 player_statePickingUp(Object* self, ObjFSA_Data* fsa, f32 updateRate);
+static s32 player_statePlacingDown(Object* self, ObjFSA_Data* fsa, f32 updateRate);
+static s32 player_stateThrow(Object* self, ObjFSA_Data* fsa, f32 updateRate);
+static s32 player_state8(Object* self, ObjFSA_Data* fsa, f32 updateRate);
+static s32 player_state9(Object* self, ObjFSA_Data* fsa, f32 updateRate);
+static s32 player_stateHop(Object* self, ObjFSA_Data* fsa, f32 updateRate);
+static s32 player_stateJump(Object* self, ObjFSA_Data* fsa, f32 updateRate);
+static s32 player_stateFallReset(Object* self, ObjFSA_Data* fsa, f32 updateRate);
+static s32 player_stateFalling(Object* self, ObjFSA_Data* fsa, f32 updateRate);
+static s32 player_state14(Object* self, ObjFSA_Data* fsa, f32 updateRate);
+static s32 player_state15(Object* self, ObjFSA_Data* fsa, f32 updateRate);
+static s32 player_stateLedgeGrabFromJump(Object* self, ObjFSA_Data* fsa, f32 updateRate);
+static s32 player_stateLedgeGrabStart(Object* self, ObjFSA_Data* fsa, f32 updateRate);
+static s32 player_stateLedgeClimbOver(Object* self, ObjFSA_Data* fsa, f32 updateRate);
+static s32 player_stateLedgeGrabHolding(Object* self, ObjFSA_Data* fsa, f32 updateRate);
+static s32 player_stateLedgeGrabLetGo(Object* self, ObjFSA_Data* fsa, f32 updateRate);
+static s32 player_state21(Object* self, ObjFSA_Data* fsa, f32 updateRate);
+static s32 player_state22(Object* self, ObjFSA_Data* fsa, f32 updateRate);
+static s32 player_stateLadderGetOn(Object* self, ObjFSA_Data* fsa, f32 updateRate);
+static s32 player_stateLadderClimbing(Object* self, ObjFSA_Data* fsa, f32 updateRate);
+static s32 player_stateLadderSlideDown(Object* self, ObjFSA_Data* fsa, f32 updateRate);
+static s32 player_state26(Object* self, ObjFSA_Data* fsa, f32 updateRate);
+static s32 player_stateWallClamberingStart(Object* self, ObjFSA_Data* fsa, f32 updateRate);
+static s32 player_stateWallClambering(Object* self, ObjFSA_Data* fsa, f32 updateRate);
+static s32 player_stateWallClamberingClimbOver(Object* self, ObjFSA_Data* fsa, f32 updateRate);
+static s32 player_stateWallClamberingDropDown(Object* self, ObjFSA_Data* fsa, f32 updateRate);
+static s32 player_state31(Object* self, ObjFSA_Data* fsa, f32 updateRate);
+static s32 player_stateSwimTreadingInPlace(Object* self, ObjFSA_Data* fsa, f32 updateRate);
+static s32 player_stateSwimForward(Object* self, ObjFSA_Data* fsa, f32 updateRate);
+static s32 player_stateVehicleGettingOn(Object* self, ObjFSA_Data* fsa, f32 updateRate);
+static s32 player_state35(Object* self, ObjFSA_Data* fsa, f32 updateRate);
+static s32 player_stateVehicleRiding(Object* self, ObjFSA_Data* fsa, f32 updateRate);
+static s32 player_stateLogRiding(Object* self, ObjFSA_Data* fsa, f32 updateRate);
+static s32 player_stateVehicleGettingOff(Object* self, ObjFSA_Data* fsa, f32 updateRate);
+static s32 player_stateCrawl(Object* self, ObjFSA_Data* fsa, f32 updateRate);
+static s32 player_statePushBlockAway(Object* self, ObjFSA_Data* fsa, f32 updateRate);
+static s32 player_stateBlockPushing(Object* self, ObjFSA_Data* fsa, f32 updateRate);
+static s32 player_state42(Object* self, ObjFSA_Data* fsa, f32 updateRate);
+static s32 player_stateCollecting(Object* self, ObjFSA_Data* fsa, f32 updateRate);
+static s32 player_stateRopeClimbStart(Object* self, ObjFSA_Data* fsa, f32 updateRate);
+static s32 player_stateRopeClimb(Object* self, ObjFSA_Data* fsa, f32 updateRate);
+static s32 player_stateRopeEnd(Object* self, ObjFSA_Data* fsa, f32 updateRate);
+static s32 player_state47(Object* self, ObjFSA_Data* fsa, f32 updateRate);
+static s32 player_stateHurtTumbling(Object* self, ObjFSA_Data* fsa, f32 updateRate);
+static s32 player_stateHurtStunned(Object* self, ObjFSA_Data* fsa, f32 updateRate);
+static s32 player_stateHurtFlattened(Object* self, ObjFSA_Data* fsa, f32 updateRate);
+static s32 player_state51(Object* self, ObjFSA_Data* fsa, f32 updateRate);
+static s32 player_stateDead(Object* self, ObjFSA_Data* fsa, f32 updateRate);
+static s32 player_stateTargettingIdle(Object* self, ObjFSA_Data* fsa, f32 updateRate);
+static s32 player_stateTargettingMoving(Object* self, ObjFSA_Data* fsa, f32 updateRate);
+static s32 player_stateAttacking(Object* self, ObjFSA_Data* fsa, f32 updateRate);
+static s32 player_state56(Object* self, ObjFSA_Data* fsa, f32 updateRate);
+static s32 player_state57(Object* self, ObjFSA_Data* fsa, f32 updateRate);
+static s32 player_stateAimingSpell(Object* self, ObjFSA_Data* fsa, f32 updateRate);
+static s32 player_state59(Object* self, ObjFSA_Data* fsa, f32 updateRate);
+static s32 player_state60(Object* self, ObjFSA_Data* fsa, f32 updateRate);
+static s32 player_state61(Object* self, ObjFSA_Data* fsa, f32 updateRate);
+static s32 player_stateTargettingDodgeNeutral(Object* self, ObjFSA_Data* fsa, f32 updateRate);
+static s32 player_stateTargettingDodgeLeft(Object* self, ObjFSA_Data* fsa, f32 updateRate);
+static s32 player_stateTargettingDodgeRight(Object* self, ObjFSA_Data* fsa, f32 updateRate);
+static s32 player_state65(Object* self, ObjFSA_Data* fsa, f32 updateRate);
+static s32 player_stateTargettingDodgeBackflip(Object* self, ObjFSA_Data* fsa, f32 updateRate);
+static s32 player_state67(Object* self, ObjFSA_Data* fsa, f32 updateRate);
+static s32 player_state68(Object* self, ObjFSA_Data* fsa, f32 updateRate);
+static s32 player_state69(Object* self, ObjFSA_Data* fsa, f32 updateRate);
+static s32 player_state70(Object* self, ObjFSA_Data* fsa, f32 updateRate);
+static s32 player_state71(Object* self, ObjFSA_Data* fsa, f32 updateRate);
+static s32 player_state72(Object* self, ObjFSA_Data* fsa, f32 updateRate);
+static s32 player_stateFloating(Object* self, ObjFSA_Data* fsa, f32 updateRate);
+static s32 player_state74(Object* self, ObjFSA_Data* fsa, f32 updateRate);
+static s32 player_state75(Object* self, ObjFSA_Data* fsa, f32 updateRate);
+static s32 player_state76(Object* self, ObjFSA_Data* fsa, f32 updateRate);
+static s32 player_stateHurtKnockedDown(Object* self, ObjFSA_Data* fsa, f32 updateRate);
+static s32 player_state78(Object* self, ObjFSA_Data* fsa, f32 updateRate);
+static s32 player_stateHurtStagger(Object* self, ObjFSA_Data* fsa, f32 updateRate);
+static s32 player_stateHurtStagger2(Object* self, ObjFSA_Data* fsa, f32 updateRate);
+static s32 player_aiStateStub(Object* self, ObjFSA_Data* fsa, f32 updateRate);
 
 // These funcs are partially matched but other funcs requires these are static
 /* static */ void player_func_363C(Object* player, Player_Data* arg1, Gfx** arg2, Mtx** arg3, Vtx** arg4);
@@ -329,8 +329,8 @@ struct Dummy275 { int x; };
 struct Dummy276 { int x; };
 struct Dummy277 { int x; };
 
-/*0x58*/ static ObjFSA_StateCallback _bss_58[81];
-/*0x19C*/ static ObjFSA_StateCallback _bss_19C[1];
+/*0x58*/ static ObjFSA_StateCallback sStateFuncs[81];
+/*0x19C*/ static ObjFSA_StateCallback sAIStateFuncs[1];
 /*0x1A0*/ static s16 _bss_1A0;
 /*0x1A4*/ static s32 _bss_1A4;
 /*0x1A8*/ static s16 _bss_1A8;
@@ -350,88 +350,88 @@ struct Dummy277 { int x; };
 
 // offset: 0x0 | func: 0
 static void player_fsaSetup(void) {
-    _bss_58[0] = player_func_A3E4;
-    _bss_58[1] = player_func_A3FC;
-    _bss_58[2] = player_func_A8CC;
-    _bss_58[3] = player_func_AA80;
-    _bss_58[4] = player_func_AE34;
-    _bss_58[5] = player_func_B4E0;
-    _bss_58[6] = player_func_B73C;
-    _bss_58[7] = player_func_B864;
-    _bss_58[8] = player_func_BA38;
-    _bss_58[9] = player_func_C1F4;
-    _bss_58[PLAYER_ASTATE_Hop] = player_func_C264;
-    _bss_58[11] = player_func_C3D0;
-    _bss_58[12] = player_func_CAA8;
-    _bss_58[13] = player_func_CC24;
-    _bss_58[14] = player_func_D3E4;
-    _bss_58[15] = player_func_D480;
-    _bss_58[16] = player_func_D5F0;
-    _bss_58[17] = player_func_D788;
-    _bss_58[18] = player_func_DC10;
-    _bss_58[19] = player_func_E14C;
-    _bss_58[20] = player_func_EB1C;
-    _bss_58[21] = player_func_EF9C;
-    _bss_58[22] = player_func_EFB4;
-    _bss_58[23] = player_func_F00C;
-    _bss_58[24] = player_func_F690;
-    _bss_58[25] = player_func_1034C;
-    _bss_58[26] = player_func_10898;
-    _bss_58[27] = player_func_10A0C;
-    _bss_58[28] = player_func_10E94;
-    _bss_58[PLAYER_ASTATE_Wall_Clambering_Climb_Over] = player_func_11C60;
-    _bss_58[PLAYER_ASTATE_Wall_Clambering_Drop_Down] = player_func_1209C;
-    _bss_58[31] = player_func_125BC;
-    _bss_58[32] = player_func_12BF0;
-    _bss_58[33] = player_func_13524;
-    _bss_58[PLAYER_ASTATE_Vehicle_Getting_On] = player_func_13D08;
-    _bss_58[35] = player_func_1426C;
-    _bss_58[36] = player_func_142C4;
-    _bss_58[PLAYER_ASTATE_Log_Riding] = player_func_146D8;
-    _bss_58[38] = player_func_14BE8;
-    _bss_58[39] = player_func_151A0;
-    _bss_58[40] = player_func_15744;
-    _bss_58[41] = player_func_158E0;
-    _bss_58[42] = player_func_16220;
-    _bss_58[43] = player_func_164DC;
-    _bss_58[PLAYER_ASTATE_Rope_Climb_Start] = player_func_16648;
-    _bss_58[PLAYER_ASTATE_Rope_Climb] = player_func_16EB4;
-    _bss_58[PLAYER_ASTATE_Rope_Climb_End] = player_func_178A0;
-    _bss_58[47] = player_func_178EC;
-    _bss_58[48] = player_func_17A88;
-    _bss_58[49] = player_func_17B5C;
-    _bss_58[50] = player_func_17C14;
-    _bss_58[51] = player_func_17DA8;
-    _bss_58[52] = player_func_17EF0;
-    _bss_58[53] = player_func_17F90;
-    _bss_58[54] = player_func_180D4;
-    _bss_58[55] = player_func_18630;
-    _bss_58[56] = player_func_18E10;
-    _bss_58[57] = player_func_18E80;
-    _bss_58[58] = player_func_18EAC;
-    _bss_58[59] = player_func_1AC3C;
-    _bss_58[60] = player_func_1ADA4;
-    _bss_58[61] = player_func_1AFF8;
-    _bss_58[62] = player_func_1B0A8;
-    _bss_58[63] = player_func_1B1E8;
-    _bss_58[64] = player_func_1B414;
-    _bss_58[65] = player_func_1B640;
-    _bss_58[66] = player_func_1B878;
-    _bss_58[67] = player_func_1BAE8;
-    _bss_58[68] = player_func_1BC14;
-    _bss_58[69] = player_func_1BC2C;
-    _bss_58[70] = player_func_1BEBC;
-    _bss_58[71] = player_func_1BFAC;
-    _bss_58[72] = player_func_1C02C;
-    _bss_58[73] = player_func_1C07C;
-    _bss_58[74] = player_func_1C230;
-    _bss_58[75] = player_func_1C460;
-    _bss_58[76] = player_func_1C564;
-    _bss_58[77] = player_func_1C620;
-    _bss_58[78] = player_func_1C9D8;
-    _bss_58[79] = player_func_1CA44;
-    _bss_58[80] = player_func_1CB3C;
-    _bss_19C[0] = player_func_1CC34;
+    sStateFuncs[0] = player_state0;
+    sStateFuncs[PLAYER_STATE_Standing] = player_stateStanding;
+    sStateFuncs[PLAYER_STATE_Idle_Fidget] = player_stateIdleFidget;
+    sStateFuncs[PLAYER_STATE_Turning_On_Spot] = player_stateTurningOnSpot;
+    sStateFuncs[PLAYER_STATE_Walking] = player_stateWalking;
+    sStateFuncs[PLAYER_STATE_Picking_Up] = player_statePickingUp;
+    sStateFuncs[PLAYER_STATE_Placing_Down] = player_statePlacingDown;
+    sStateFuncs[PLAYER_STATE_Throw] = player_stateThrow;
+    sStateFuncs[PLAYER_STATE_8] = player_state8;
+    sStateFuncs[PLAYER_STATE_9] = player_state9;
+    sStateFuncs[PLAYER_STATE_Hop] = player_stateHop;
+    sStateFuncs[PLAYER_STATE_Jump] = player_stateJump;
+    sStateFuncs[PLAYER_STATE_Fall_Reset] = player_stateFallReset;
+    sStateFuncs[PLAYER_STATE_Falling] = player_stateFalling;
+    sStateFuncs[PLAYER_STATE_14] = player_state14;
+    sStateFuncs[PLAYER_STATE_15] = player_state15;
+    sStateFuncs[PLAYER_STATE_Ledge_Grab_From_Jump] = player_stateLedgeGrabFromJump;
+    sStateFuncs[PLAYER_STATE_Ledge_Grab_Start] = player_stateLedgeGrabStart;
+    sStateFuncs[PLAYER_STATE_Ledge_Climb_Over] = player_stateLedgeClimbOver;
+    sStateFuncs[PLAYER_STATE_Ledge_Grab_Holding] = player_stateLedgeGrabHolding;
+    sStateFuncs[PLAYER_STATE_Ledge_Grab_Let_Go] = player_stateLedgeGrabLetGo;
+    sStateFuncs[PLAYER_STATE_21] = player_state21;
+    sStateFuncs[PLAYER_STATE_22] = player_state22;
+    sStateFuncs[PLAYER_STATE_Ladder_Get_On] = player_stateLadderGetOn;
+    sStateFuncs[PLAYER_STATE_Ladder_Climbing] = player_stateLadderClimbing;
+    sStateFuncs[PLAYER_STATE_Ladder_Slide_Down] = player_stateLadderSlideDown;
+    sStateFuncs[PLAYER_STATE_26] = player_state26;
+    sStateFuncs[PLAYER_STATE_Wall_Clambering_Start] = player_stateWallClamberingStart;
+    sStateFuncs[PLAYER_STATE_Wall_Clambering] = player_stateWallClambering;
+    sStateFuncs[PLAYER_STATE_Wall_Clambering_Climb_Over] = player_stateWallClamberingClimbOver;
+    sStateFuncs[PLAYER_STATE_Wall_Clambering_Drop_Down] = player_stateWallClamberingDropDown;
+    sStateFuncs[PLAYER_STATE_31] = player_state31;
+    sStateFuncs[PLAYER_STATE_Swim_Treading_In_Place] = player_stateSwimTreadingInPlace;
+    sStateFuncs[PLAYER_STATE_Swim_Forward] = player_stateSwimForward;
+    sStateFuncs[PLAYER_STATE_Vehicle_Getting_On] = player_stateVehicleGettingOn;
+    sStateFuncs[PLAYER_STATE_35] = player_state35;
+    sStateFuncs[PLAYER_STATE_Vehicle_Riding] = player_stateVehicleRiding;
+    sStateFuncs[PLAYER_STATE_Log_Riding] = player_stateLogRiding;
+    sStateFuncs[PLAYER_STATE_Vehicle_Getting_Off] = player_stateVehicleGettingOff;
+    sStateFuncs[PLAYER_STATE_Crawl] = player_stateCrawl;
+    sStateFuncs[PLAYER_STATE_Push_Block_Away] = player_statePushBlockAway;
+    sStateFuncs[PLAYER_STATE_Block_Pushing] = player_stateBlockPushing;
+    sStateFuncs[PLAYER_STATE_42] = player_state42;
+    sStateFuncs[PLAYER_STATE_Collecting] = player_stateCollecting;
+    sStateFuncs[PLAYER_STATE_Rope_Climb_Start] = player_stateRopeClimbStart;
+    sStateFuncs[PLAYER_STATE_Rope_Climb] = player_stateRopeClimb;
+    sStateFuncs[PLAYER_STATE_Rope_Climb_End] = player_stateRopeEnd;
+    sStateFuncs[PLAYER_STATE_47] = player_state47;
+    sStateFuncs[PLAYER_STATE_Hurt_Tumbling] = player_stateHurtTumbling;
+    sStateFuncs[PLAYER_STATE_Hurt_Stunned] = player_stateHurtStunned;
+    sStateFuncs[PLAYER_STATE_Hurt_Flattened] = player_stateHurtFlattened;
+    sStateFuncs[PLAYER_STATE_51] = player_state51;
+    sStateFuncs[PLAYER_STATE_Dead] = player_stateDead;
+    sStateFuncs[PLAYER_STATE_Targetting_Idle] = player_stateTargettingIdle;
+    sStateFuncs[PLAYER_STATE_Targetting_Moving] = player_stateTargettingMoving;
+    sStateFuncs[PLAYER_STATE_Attacking] = player_stateAttacking;
+    sStateFuncs[PLAYER_STATE_56] = player_state56;
+    sStateFuncs[PLAYER_STATE_57] = player_state57;
+    sStateFuncs[PLAYER_STATE_Aiming_Spell] = player_stateAimingSpell;
+    sStateFuncs[PLAYER_STATE_59] = player_state59;
+    sStateFuncs[PLAYER_STATE_60] = player_state60;
+    sStateFuncs[PLAYER_STATE_61] = player_state61;
+    sStateFuncs[PLAYER_STATE_Targetting_Dodge_Neutral] = player_stateTargettingDodgeNeutral;
+    sStateFuncs[PLAYER_STATE_Targetting_Dodge_Left] = player_stateTargettingDodgeLeft;
+    sStateFuncs[PLAYER_STATE_Targetting_Dodge_Right] = player_stateTargettingDodgeRight;
+    sStateFuncs[PLAYER_STATE_65] = player_state65;
+    sStateFuncs[PLAYER_STATE_Targetting_Dodge_Backflip] = player_stateTargettingDodgeBackflip;
+    sStateFuncs[PLAYER_STATE_67] = player_state67;
+    sStateFuncs[PLAYER_STATE_68] = player_state68;
+    sStateFuncs[PLAYER_STATE_69] = player_state69;
+    sStateFuncs[PLAYER_STATE_70] = player_state70;
+    sStateFuncs[PLAYER_STATE_71] = player_state71;
+    sStateFuncs[PLAYER_STATE_72] = player_state72;
+    sStateFuncs[PLAYER_STATE_Floating] = player_stateFloating;
+    sStateFuncs[PLAYER_STATE_74] = player_state74;
+    sStateFuncs[PLAYER_STATE_75] = player_state75;
+    sStateFuncs[PLAYER_STATE_76] = player_state76;
+    sStateFuncs[PLAYER_STATE_Hurt_Knocked_Down] = player_stateHurtKnockedDown;
+    sStateFuncs[PLAYER_STATE_78] = player_state78;
+    sStateFuncs[PLAYER_STATE_Hurt_Stagger] = player_stateHurtStagger;
+    sStateFuncs[PLAYER_STATE_Hurt_Stagger_2] = player_stateHurtStagger2;
+    sAIStateFuncs[0] = player_aiStateStub;
 }
 
 // offset: 0x3F8 | ctor
@@ -579,16 +579,16 @@ void player_obj_Control(Object* player) {
     }
 
     data->unk8BC = gDLL_2_Camera->vtbl->get_dll_ID();
-    if (data->unk8BC == DLL_ID_CAM1STPERSON && data->unk0.animState != PLAYER_ASTATE_Standing) {
-        gDLL_18_objfsa->vtbl->set_anim_state(player, &data->unk0, PLAYER_ASTATE_Standing);
+    if (data->unk8BC == DLL_ID_CAM1STPERSON && data->unk0.animState != PLAYER_STATE_Standing) {
+        gDLL_18_objfsa->vtbl->set_anim_state(player, &data->unk0, PLAYER_STATE_Standing);
     }
 
     data->unk7FC = 100000.0f;
     data->unk8BD = 1;
     data->unk0.unk304 = 0;
     for (i = 0; i < data->unk8AD; i++) { data->unk0.unk304 |= (1 << (data->unk8AE[i] & 0xFF)) & 0xFF; }
-    if (data->unk0.unk304 & 1 && data->unk0.animState != PLAYER_ASTATE_Fall_Reset) {
-        gDLL_18_objfsa->vtbl->set_anim_state(player, &data->unk0, PLAYER_ASTATE_Fall_Reset);
+    if (data->unk0.unk304 & 1 && data->unk0.animState != PLAYER_STATE_Fall_Reset) {
+        gDLL_18_objfsa->vtbl->set_anim_state(player, &data->unk0, PLAYER_STATE_Fall_Reset);
     }
     if (data->vehicle == NULL) {
         sp70 = sp6C / _bss_1AC;
@@ -815,7 +815,7 @@ void player_func_11A0(Object* player, Player_Data* arg1, f32 arg2) {
             if (sp4C > 25.0f) {
                 player_AddHealth(player, -1);
                 if (arg1->stats->health <= 0) {
-                    gDLL_18_objfsa->vtbl->set_anim_state(player, &arg1->unk0, PLAYER_ASTATE_Dead);
+                    gDLL_18_objfsa->vtbl->set_anim_state(player, &arg1->unk0, PLAYER_STATE_Dead);
                 } else {
                     gDLL_29_Gplay->vtbl->savepoint(NULL, 0, GPLAY_SAVEPOINT_SkipMapSave, mapGetLayer());
                     gDLL_29_Gplay->vtbl->start_loaded_game();
@@ -952,7 +952,7 @@ void player_func_1DDC(Object* player, Player_Data* arg1, ObjFSA_Data* fsa) {
                     camDLLID = gDLL_2_Camera->vtbl->get_dll_ID();
                     if ((camDLLID != DLL_ID_CAMSPELLAIM) && (camDLLID != DLL_ID_CAMSEQ)) {
                         gDLL_2_Camera->vtbl->change_camera_module(DLL_ID_CAMSPELLAIM, TRUE, 0, 0, NULL, 60, Cam_Ease_All);
-                        gDLL_18_objfsa->vtbl->set_anim_state(player, fsa, PLAYER_ASTATE_Aiming_Spell);
+                        gDLL_18_objfsa->vtbl->set_anim_state(player, fsa, PLAYER_STATE_Aiming_Spell);
                         arg1->flags |= 0x400000;
                     }
                 } else {
@@ -980,7 +980,7 @@ void player_func_1DDC(Object* player, Player_Data* arg1, ObjFSA_Data* fsa) {
             player->velocity.y = 2.5f;
             player->velocity.x = var_fs0 * 2.5f;
             player->velocity.z = var_fs1 * 2.5f;
-            gDLL_18_objfsa->vtbl->set_anim_state(player, fsa, PLAYER_ASTATE_Hurt_Knocked_Down);
+            gDLL_18_objfsa->vtbl->set_anim_state(player, fsa, PLAYER_STATE_Hurt_Knocked_Down);
             player_AddHealth(player, -messageArgument);
             if (arg1->unk868 != NULL) {
                 arg1->unk868->unkE0 = 0;
@@ -998,7 +998,7 @@ void player_func_1DDC(Object* player, Player_Data* arg1, ObjFSA_Data* fsa) {
             player->velocity.y = 2.5f;
             player->velocity.x = -var_fs0 * 2.5f;
             player->velocity.z = -var_fs1 * 2.5f;
-            gDLL_18_objfsa->vtbl->set_anim_state(player, fsa, PLAYER_ASTATE_Hurt_Knocked_Down);
+            gDLL_18_objfsa->vtbl->set_anim_state(player, fsa, PLAYER_STATE_Hurt_Knocked_Down);
             player_AddHealth(player, -messageArgument);
             if (arg1->unk868 != NULL) {
                 arg1->unk868->unkE0 = 0;
@@ -1017,7 +1017,7 @@ void player_func_1DDC(Object* player, Player_Data* arg1, ObjFSA_Data* fsa) {
             player->velocity.x = -var_fs0 * 2.5f;
             player->velocity.z = -var_fs1 * 2.5f;
             dll_amSfx->Play(player, SOUND_DA_Krystal_Hurt_Ough, MAX_VOLUME, NULL, NULL, 0, NULL);
-            gDLL_18_objfsa->vtbl->set_anim_state(player, fsa, PLAYER_ASTATE_Hurt_Knocked_Down);
+            gDLL_18_objfsa->vtbl->set_anim_state(player, fsa, PLAYER_STATE_Hurt_Knocked_Down);
             objAnimSet(player, 0x450, 0.0f, 0);
             player_AddHealth(player, -messageArgument);
             if (arg1->unk868 != NULL) {
@@ -1030,17 +1030,17 @@ void player_func_1DDC(Object* player, Player_Data* arg1, ObjFSA_Data* fsa) {
                 if (mainGetBits(messageArgument) != 0) {
                     // Not the first time this item was collected, skip sequence
                     objSendMesg(sp8C, MSG_Item_Collected, player, OBJMESG_NONE);
-                    if (fsa->animState != PLAYER_ASTATE_Collecting) {
-                        gDLL_18_objfsa->vtbl->set_anim_state(player, fsa, PLAYER_ASTATE_Collecting);
+                    if (fsa->animState != PLAYER_STATE_Collecting) {
+                        gDLL_18_objfsa->vtbl->set_anim_state(player, fsa, PLAYER_STATE_Collecting);
                     }
                 } else {
                     mainSetBits(messageArgument, 1);
-                    if (fsa->animState != PLAYER_ASTATE_42) {
-                        gDLL_18_objfsa->vtbl->set_anim_state(player, fsa, PLAYER_ASTATE_42);
+                    if (fsa->animState != PLAYER_STATE_42) {
+                        gDLL_18_objfsa->vtbl->set_anim_state(player, fsa, PLAYER_STATE_42);
                     }
                 }
-            } else if (fsa->animState != PLAYER_ASTATE_42) {
-                gDLL_18_objfsa->vtbl->set_anim_state(player, fsa, PLAYER_ASTATE_42);
+            } else if (fsa->animState != PLAYER_STATE_42) {
+                gDLL_18_objfsa->vtbl->set_anim_state(player, fsa, PLAYER_STATE_42);
             }
             arg1->unk708 = sp8C;
             arg1->unk70C = messageArgument & 0xFFFF;
@@ -1054,7 +1054,7 @@ void player_func_1DDC(Object* player, Player_Data* arg1, ObjFSA_Data* fsa) {
             if (arg1->unk868 == NULL) {
                 arg1->unk868 = sp8C;
                 arg1->unk86C = (messageArgument >> 0x10) / 10.0f;
-                gDLL_18_objfsa->vtbl->set_anim_state(player, fsa, PLAYER_ASTATE_Picking_Up);
+                gDLL_18_objfsa->vtbl->set_anim_state(player, fsa, PLAYER_STATE_Picking_Up);
                 arg1->unk8A9 = 1;
             }
             break;
@@ -1063,7 +1063,7 @@ void player_func_1DDC(Object* player, Player_Data* arg1, ObjFSA_Data* fsa) {
             if (arg1->unk868 == NULL) {
                 arg1->unk868 = sp8C;
                 arg1->unk86C = messageArgument >> 0x10;
-                gDLL_18_objfsa->vtbl->set_anim_state(player, fsa, PLAYER_ASTATE_Picking_Up);
+                gDLL_18_objfsa->vtbl->set_anim_state(player, fsa, PLAYER_STATE_Picking_Up);
                 arg1->unk8A9 = 1;
             }
             break;
@@ -1073,9 +1073,9 @@ void player_func_1DDC(Object* player, Player_Data* arg1, ObjFSA_Data* fsa) {
 
 // offset: 0x24FC | func: 7
 static int player_func_24FC(Object *player, ObjFSA_Data *fsa) {
-  return fsa->animState == PLAYER_ASTATE_Standing || 
-         fsa->animState == PLAYER_ASTATE_Turning_On_Spot || 
-         fsa->animState == PLAYER_ASTATE_Walking;
+  return fsa->animState == PLAYER_STATE_Standing || 
+         fsa->animState == PLAYER_STATE_Turning_On_Spot || 
+         fsa->animState == PLAYER_STATE_Walking;
 }
 
 // offset: 0x2534 | func: 8
@@ -1134,17 +1134,17 @@ void player_func_2534(Object* self, Player_Data* objData, ObjFSA_Data* fsa) {
     case Damage_Type_8:
     case Damage_Type_9:
     case Damage_Type_Sword_Staff_Strike2:
-        aState = PLAYER_ASTATE_Hurt_Stagger;
+        aState = PLAYER_STATE_Hurt_Stagger;
         break;
     case Damage_Type_Sword_Staff_Strike1:
     case Damage_Type_Sword_Strike_Clockwise:
-        aState = PLAYER_ASTATE_Hurt_Stagger_80;
+        aState = PLAYER_STATE_Hurt_Stagger_2;
         break;
     case Damage_Type_4:
-        aState = PLAYER_ASTATE_Hurt_Flattened;
+        aState = PLAYER_STATE_Hurt_Flattened;
         break;
     case Damage_Type_Explosion:
-        aState = PLAYER_ASTATE_Hurt_Tumbling;
+        aState = PLAYER_STATE_Hurt_Tumbling;
         break;
     case Damage_Type_1:
         hitDamage = objData->stats->health;
@@ -1153,10 +1153,10 @@ void player_func_2534(Object* self, Player_Data* objData, ObjFSA_Data* fsa) {
         dll_amSfx->Play(self, SOUND_D9_Krystal_Hurt_Agh, MAX_VOLUME, NULL, NULL, 0, NULL);
         break;
     case Damage_Type_Toxic:
-        aState = PLAYER_ASTATE_Hurt_Stunned;
+        aState = PLAYER_STATE_Hurt_Stunned;
         break;
     case Damage_Type_17:
-        aState = PLAYER_ASTATE_51;
+        aState = PLAYER_STATE_51;
         break;
     case Damage_Type_18:
         dll_amSfx->Play(self, SOUND_D9_Krystal_Hurt_Agh, MAX_VOLUME, NULL, NULL, 0, NULL);
@@ -1165,7 +1165,7 @@ void player_func_2534(Object* self, Player_Data* objData, ObjFSA_Data* fsa) {
         break;
     case Damage_Type_1B:
         aState = fsa->unk270;
-        if (aState == PLAYER_ASTATE_Falling) {
+        if (aState == PLAYER_STATE_Falling) {
             player_func_A024(self, fsa);
             self->srt.transl.x += mathSinfInterp(self->srt.yaw) * 10.0f;
             self->srt.transl.z += mathCosfInterp(self->srt.yaw) * 10.0f;
@@ -1200,7 +1200,7 @@ void player_func_2534(Object* self, Player_Data* objData, ObjFSA_Data* fsa) {
     case Damage_Type_Bullet:
     case Damage_Type_Ice_Blast:
     default:
-        aState = PLAYER_ASTATE_Hurt_Stagger;
+        aState = PLAYER_STATE_Hurt_Stagger;
         break;
     }
     
@@ -1247,7 +1247,7 @@ void player_func_2534(Object* self, Player_Data* objData, ObjFSA_Data* fsa) {
     player_AddHealth(self, -hitDamage);
     
     if (objData->stats->health <= 0) {
-        gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, PLAYER_ASTATE_Dead);
+        gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, PLAYER_STATE_Dead);
     }
 }
 
@@ -1266,7 +1266,7 @@ void player_obj_Update(Object* player) {
 
     objdata = player->data;
     updateRate = gUpdateRateF;
-    gDLL_18_objfsa->vtbl->func2(player, &objdata->unk0, _bss_58);
+    gDLL_18_objfsa->vtbl->func2(player, &objdata->unk0, sStateFuncs);
     if ((objdata->unk0.unk341 == 1) && (player->linkedObject->objhitInfo->unk48 != NULL || player->linkedObject->objhitInfo->unk9D != 0)) {
         player->objhitInfo->unk61 = 1;
     }
@@ -1354,14 +1354,14 @@ void player_obj_Print(Object* player, Gfx** arg1, Mtx** arg2, Vtx** arg3, DLTri*
     data = player->data;
     sp80 = player->modelInsts[player->modelInstIdx];
     if (arg5 == -1 || !(data->flags & 0x4001)) {
-        if ((data->vehicle != NULL) && ((player->stateFlags & OBJSTATE_IN_SEQ) || data->unk0.animState == PLAYER_ASTATE_Vehicle_Riding || data->unk0.animState == PLAYER_ASTATE_Log_Riding)) {
+        if ((data->vehicle != NULL) && ((player->stateFlags & OBJSTATE_IN_SEQ) || data->unk0.animState == PLAYER_STATE_Vehicle_Riding || data->unk0.animState == PLAYER_STATE_Log_Riding)) {
             player_func_8EA4(player, data, data->vehicle, arg1, arg2, arg3, arg4, 1);
         }
         if (data->unk8BE == 1) {
             player_func_3B40(player, arg1, arg2, arg3, arg4);
         }
         gDLL_16->vtbl->func1(player);
-        if (data->vehicle != NULL && ((player->stateFlags & OBJSTATE_IN_SEQ) || data->unk0.animState == PLAYER_ASTATE_Vehicle_Riding || data->unk0.animState == PLAYER_ASTATE_Log_Riding)) {
+        if (data->vehicle != NULL && ((player->stateFlags & OBJSTATE_IN_SEQ) || data->unk0.animState == PLAYER_STATE_Vehicle_Riding || data->unk0.animState == PLAYER_STATE_Log_Riding)) {
             dll_vehicle(data->vehicle)->HandleRiderScale(data->vehicle, player->def->scale);
         }
         if (data->unk818 > 0.0f) {
@@ -1370,7 +1370,7 @@ void player_obj_Print(Object* player, Gfx** arg1, Mtx** arg2, Vtx** arg3, DLTri*
         player->srt.transl.y += data->unk83C;
         objprintDrawModel(player, arg1, arg2, arg3, arg4, 1.0f);
         player->srt.transl.y -= data->unk83C;
-        if (data->vehicle != NULL && ((player->stateFlags & OBJSTATE_IN_SEQ) || data->unk0.animState == PLAYER_ASTATE_Vehicle_Riding || data->unk0.animState == PLAYER_ASTATE_Log_Riding)) {
+        if (data->vehicle != NULL && ((player->stateFlags & OBJSTATE_IN_SEQ) || data->unk0.animState == PLAYER_STATE_Vehicle_Riding || data->unk0.animState == PLAYER_STATE_Log_Riding)) {
             objprintSetModelMatrixOverride(NULL);
         }
         if (arg5 != 0) {
@@ -1391,7 +1391,7 @@ void player_obj_Print(Object* player, Gfx** arg1, Mtx** arg2, Vtx** arg3, DLTri*
                 sp8C->srt.scale = sp64;
             }
         }
-        if (data->unk0.animState == PLAYER_ASTATE_Block_Pushing) {
+        if (data->unk0.animState == PLAYER_STATE_Block_Pushing) {
             objGetAttachPointWorldSpace(player, 7, &data->unk680.unk1C, &data->unk680.unk20, &data->unk680.unk24, 0);
         }
         if (data->unk868 != NULL && data->unk868->unkE0 == 1) {
@@ -1749,7 +1749,7 @@ void player_Func_43EC(Object* player, f32 x, f32 y, f32 z) {
 
     objdata = player->data;
     player_func_7260(player, objdata);
-    gDLL_18_objfsa->vtbl->set_anim_state(player, &objdata->unk0, PLAYER_ASTATE_Standing);
+    gDLL_18_objfsa->vtbl->set_anim_state(player, &objdata->unk0, PLAYER_STATE_Standing);
 }
 
 // offset: 0x44A4 | func: 24 | export: 66
@@ -1772,10 +1772,10 @@ void *player_Func_44A4(Object* player, s32 arg1) {
         return (void*)1;
     case 2:
         switch (fsa->animState) {
-            case PLAYER_ASTATE_Standing:
+            case PLAYER_STATE_Standing:
                 temp = 0;
                 break;
-            case PLAYER_ASTATE_Walking:
+            case PLAYER_STATE_Walking:
                 i = 0;
                 while (player->curModAnimId != objdata2->modAnims[i] && i < 15) {
                     i += 3;
@@ -1832,15 +1832,15 @@ void player_Func_4634(Object* player, s32 arg1, f32 effectIdx) { //@bug: effect 
     default:
         return;
     case 6:
-        gDLL_18_objfsa->vtbl->set_anim_state(player, fsa, PLAYER_ASTATE_71);
+        gDLL_18_objfsa->vtbl->set_anim_state(player, fsa, PLAYER_STATE_71);
         return;
     case 3:
-        if (fsa->animState != PLAYER_ASTATE_70) {
-            gDLL_18_objfsa->vtbl->set_anim_state(player, fsa, PLAYER_ASTATE_70);
+        if (fsa->animState != PLAYER_STATE_70) {
+            gDLL_18_objfsa->vtbl->set_anim_state(player, fsa, PLAYER_STATE_70);
         }
         break;
     case 5:
-        gDLL_18_objfsa->vtbl->set_anim_state(player, fsa, PLAYER_ASTATE_Standing);
+        gDLL_18_objfsa->vtbl->set_anim_state(player, fsa, PLAYER_STATE_Standing);
         return;
     case 9:
         if (_bss_1A0 == 0) {
@@ -1928,7 +1928,7 @@ static int player_animCallback(Object* arg0, Object* arg1, AnimObj_Data* arg2, s
     }
     if (objdata->flags & 0x8000) {
         if (objdata->stats->health > 0) {
-            gDLL_18_objfsa->vtbl->set_anim_state(arg0, &objdata->unk0, PLAYER_ASTATE_Standing);
+            gDLL_18_objfsa->vtbl->set_anim_state(arg0, &objdata->unk0, PLAYER_STATE_Standing);
             objdata->flags &= ~0x8000;
             return 0;
         }
@@ -2009,10 +2009,10 @@ static int player_animCallback(Object* arg0, Object* arg1, AnimObj_Data* arg2, s
                         arg2->unk62 = 6;
                     }
                     if (objdata->vehicle != NULL) {
-                        gDLL_18_objfsa->vtbl->set_anim_state(arg0, &objdata->unk0, PLAYER_ASTATE_Vehicle_Riding);
+                        gDLL_18_objfsa->vtbl->set_anim_state(arg0, &objdata->unk0, PLAYER_STATE_Vehicle_Riding);
                         return 1;
                     }
-                    gDLL_18_objfsa->vtbl->set_anim_state(arg0, &objdata->unk0, PLAYER_ASTATE_Standing);
+                    gDLL_18_objfsa->vtbl->set_anim_state(arg0, &objdata->unk0, PLAYER_STATE_Standing);
                     return 1;
                 }
                 temp_fv0_2 = arg2->unk58;
@@ -2084,7 +2084,7 @@ static int player_animCallback(Object* arg0, Object* arg1, AnimObj_Data* arg2, s
                     objdata->unk0.unk324 = 0;
                     objdata->unk0.unk4.mode = 1;
                     objdata->unk8B8 = 0;
-                    gDLL_18_objfsa->vtbl->tick(arg0, &objdata->unk0, gUpdateRateF, gUpdateRateF, _bss_58, _bss_19C);
+                    gDLL_18_objfsa->vtbl->tick(arg0, &objdata->unk0, gUpdateRateF, gUpdateRateF, sStateFuncs, sAIStateFuncs);
                 }
             } else {
                 spAC /= temp_fv0_4;
@@ -2100,12 +2100,12 @@ static int player_animCallback(Object* arg0, Object* arg1, AnimObj_Data* arg2, s
                 objdata->unk0.unk324 = 0;
                 objdata->unk0.unk4.mode = 1;
                 objdata->unk8B8 = 0;
-                gDLL_18_objfsa->vtbl->tick(arg0, &objdata->unk0, gUpdateRateF, gUpdateRateF, _bss_58, _bss_19C);
+                gDLL_18_objfsa->vtbl->tick(arg0, &objdata->unk0, gUpdateRateF, gUpdateRateF, sStateFuncs, sAIStateFuncs);
             }
             _data_528 = sp9C;
         }
         if (arg2->unk62 == 0) {
-            gDLL_18_objfsa->vtbl->set_anim_state(arg0, &objdata->unk0, PLAYER_ASTATE_Standing);
+            gDLL_18_objfsa->vtbl->set_anim_state(arg0, &objdata->unk0, PLAYER_STATE_Standing);
         }
     } else {
         arg2->unk7A |= arg2->unk7C & ~0x400;
@@ -2162,7 +2162,7 @@ static int player_animCallback(Object* arg0, Object* arg1, AnimObj_Data* arg2, s
                             objAnimSet(arg0, 0xF5, 0.0f, 1);
                             break;
                     }
-                    gDLL_18_objfsa->vtbl->set_anim_state(arg0, &objdata->unk0, PLAYER_ASTATE_Vehicle_Riding);
+                    gDLL_18_objfsa->vtbl->set_anim_state(arg0, &objdata->unk0, PLAYER_STATE_Vehicle_Riding);
                 }
                 break;
             case 2:
@@ -2177,7 +2177,7 @@ static int player_animCallback(Object* arg0, Object* arg1, AnimObj_Data* arg2, s
                     arg2->unk7A |= 4;
                     objdata->vehicle = NULL;
                     arg0->curModAnimIdLayered = -1;
-                    gDLL_18_objfsa->vtbl->set_anim_state(arg0, &objdata->unk0, PLAYER_ASTATE_Standing);
+                    gDLL_18_objfsa->vtbl->set_anim_state(arg0, &objdata->unk0, PLAYER_STATE_Standing);
                 }
                 break;
             case 4:
@@ -2185,9 +2185,9 @@ static int player_animCallback(Object* arg0, Object* arg1, AnimObj_Data* arg2, s
                 gDLL_3_Animation->vtbl->set_camera_module(DLL_ID_CAMSLIDE, 0, 0, 0);
                 objdata->unk76C = NULL;
                 if ((vehicle != NULL) && (vehicle->id == OBJ_BWLog)) {
-                    gDLL_18_objfsa->vtbl->set_anim_state(arg0, &objdata->unk0, PLAYER_ASTATE_Vehicle_Getting_On);
+                    gDLL_18_objfsa->vtbl->set_anim_state(arg0, &objdata->unk0, PLAYER_STATE_Vehicle_Getting_On);
                 } else {
-                    gDLL_18_objfsa->vtbl->set_anim_state(arg0, &objdata->unk0, PLAYER_ASTATE_Vehicle_Riding);
+                    gDLL_18_objfsa->vtbl->set_anim_state(arg0, &objdata->unk0, PLAYER_STATE_Vehicle_Riding);
                 }
                 break;
             case 11:
@@ -2204,7 +2204,7 @@ static int player_animCallback(Object* arg0, Object* arg1, AnimObj_Data* arg2, s
                 break;
             case 6:
                 gDLL_3_Animation->vtbl->set_camera_module(DLL_ID_CAM1STPERSON, 0, 0, 0);
-                gDLL_18_objfsa->vtbl->set_anim_state(arg0, &objdata->unk0, PLAYER_ASTATE_35);
+                gDLL_18_objfsa->vtbl->set_anim_state(arg0, &objdata->unk0, PLAYER_STATE_35);
                 break;
             case 7:
                 arg2->unk7A &= ~0x3;
@@ -2359,9 +2359,9 @@ static void player_func_618C(Object* player, Player_Data* arg1, s32 arg2, f32 ar
     arg1->flags &= ~0x2000;
     arg1->unk0.flags |= 0x01000000;
     if ((s8)player_func_7E6C(player, arg1, &arg1->unk0, &sp34, arg3, 0xC0) == 0xA) {
-        gDLL_18_objfsa->vtbl->set_anim_state(player, &arg1->unk0, PLAYER_ASTATE_Ledge_Grab_Start);
+        gDLL_18_objfsa->vtbl->set_anim_state(player, &arg1->unk0, PLAYER_STATE_Ledge_Grab_Start);
     }
-    gDLL_18_objfsa->vtbl->tick(player, &arg1->unk0, arg3, _bss_1AC, _bss_58, _bss_19C);
+    gDLL_18_objfsa->vtbl->tick(player, &arg1->unk0, arg3, _bss_1AC, sStateFuncs, sAIStateFuncs);
     arg1->unk0.flags &= ~0x01000000;
     arg1->unk3BC(player, arg1, gUpdateRateF);
 }
@@ -2654,7 +2654,7 @@ static void player_func_6DD8(Object* player, Player_Data* objdata, s32 arg2) {
                 player_func_1DE50(player, _data_38, 1);
                 objSetModel(player, 2);
                 _data_0 = 0;
-                gDLL_18_objfsa->vtbl->set_anim_state(player, &objdata->unk0, PLAYER_ASTATE_Standing);
+                gDLL_18_objfsa->vtbl->set_anim_state(player, &objdata->unk0, PLAYER_STATE_Standing);
             }
             dll_amSfx->Play(player, SOUND_5B4, MAX_VOLUME, NULL, NULL, 0, NULL);
             break;
@@ -3872,12 +3872,12 @@ static void player_func_A058(Object* player) {
 }
 
 // offset: 0xA3E4 | func: 56
-s32 player_func_A3E4(Object* player, ObjFSA_Data* fsa, f32 arg2) {
+s32 player_state0(Object* player, ObjFSA_Data* fsa, f32 arg2) {
     return 2;
 }
 
 // offset: 0xA3FC | func: 57
-s32 player_func_A3FC(Object* player, ObjFSA_Data* fsa, f32 arg2) {
+s32 player_stateStanding(Object* player, ObjFSA_Data* fsa, f32 arg2) {
     Player_Data* sp4C;
     s32 pad[3];
     f32 var_fv0;
@@ -3895,11 +3895,11 @@ s32 player_func_A3FC(Object* player, ObjFSA_Data* fsa, f32 arg2) {
     player->velocity.f[0] = 0.0f;
     player->velocity.f[2] = 0.0f;
     if (sp4C->unk868 == 0) {
-        temp_v0 = player_func_BA38(player, fsa, arg2);
+        temp_v0 = player_state8(player, fsa, arg2);
         if (temp_v0 != 0) {
             return temp_v0;
         }
-        temp_v0 = player_func_C1F4(player, fsa, arg2);
+        temp_v0 = player_state9(player, fsa, arg2);
         if (temp_v0 != 0) {
             return temp_v0;
         }
@@ -3917,7 +3917,7 @@ s32 player_func_A3FC(Object* player, ObjFSA_Data* fsa, f32 arg2) {
         sp4C->unk89C = sp4C->unk890;
         fsa->unk2B0 = 8.0f;
         fsa->animTickDelta = 0.005f;
-        if (fsa->prevAnimState == PLAYER_ASTATE_Walking) {
+        if (fsa->prevAnimState == PLAYER_STATE_Walking) {
             if (player->curModAnimId != sp4C->modAnims[0x12]) {
                 if (player->curModAnimId != sp4C->modAnims[0x13]) {
                     if (player->animProgress <= 0.5f) {
@@ -3977,7 +3977,7 @@ s32 player_func_A3FC(Object* player, ObjFSA_Data* fsa, f32 arg2) {
 }
 
 // offset: 0xA8CC | func: 58
-s32 player_func_A8CC(Object* player, ObjFSA_Data* fsa, f32 arg2) {
+s32 player_stateIdleFidget(Object* player, ObjFSA_Data* fsa, f32 arg2) {
     s32 sp24;
     s32 temp_v0;
     Player_Data* objdata;
@@ -3985,13 +3985,13 @@ s32 player_func_A8CC(Object* player, ObjFSA_Data* fsa, f32 arg2) {
     objdata = player->data;
     objdata->unk8BD &= ~1;
     {
-        s32 temp_v0 = player_func_BA38(player, fsa, arg2);
+        s32 temp_v0 = player_state8(player, fsa, arg2);
         if (temp_v0 != 0) {
             return temp_v0;
         }
     }
 
-    temp_v0 = player_func_C1F4(player, fsa, arg2);
+    temp_v0 = player_state9(player, fsa, arg2);
     if (temp_v0 != 0) {
         return temp_v0;
     }
@@ -4014,7 +4014,7 @@ s32 player_func_A8CC(Object* player, ObjFSA_Data* fsa, f32 arg2) {
 }
 
 // offset: 0xAA80 | func: 59
-s32 player_func_AA80(Object* player, ObjFSA_Data* fsa, f32 arg2) {
+s32 player_stateTurningOnSpot(Object* player, ObjFSA_Data* fsa, f32 arg2) {
     f32 var_fv0;
     Player_Data* sp20;
     s16 var_v1;
@@ -4022,11 +4022,11 @@ s32 player_func_AA80(Object* player, ObjFSA_Data* fsa, f32 arg2) {
 
     sp20 = player->data;
     if (sp20->unk868 == 0) {
-        temp_v0 = player_func_BA38(player, fsa, arg2);
+        temp_v0 = player_state8(player, fsa, arg2);
         if (temp_v0 != 0) {
             return temp_v0;
         }
-        temp_v0 = player_func_C1F4(player, fsa, arg2);
+        temp_v0 = player_state9(player, fsa, arg2);
         if (temp_v0 != 0) {
             return temp_v0;
         }
@@ -4084,7 +4084,7 @@ s32 player_func_AA80(Object* player, ObjFSA_Data* fsa, f32 arg2) {
 }
 
 // offset: 0xAE34 | func: 60
-s32 player_func_AE34(Object* player, ObjFSA_Data* fsa, f32 arg2) {
+s32 player_stateWalking(Object* player, ObjFSA_Data* fsa, f32 arg2) {
     f32 temp_fv0;
     f32 temp_fv1;
     f32 var_fv0;
@@ -4122,11 +4122,11 @@ s32 player_func_AE34(Object* player, ObjFSA_Data* fsa, f32 arg2) {
     objdata->unk8BD &= ~1;
     fsa->flags |= 0x800000;
     if (!objdata->unk868){
-        temp_v0 = player_func_BA38(player, fsa, arg2);
+        temp_v0 = player_state8(player, fsa, arg2);
         if (temp_v0){
             return temp_v0;
         }
-        temp_v0 = player_func_C1F4(player, fsa, arg2);
+        temp_v0 = player_state9(player, fsa, arg2);
         if (temp_v0){
             return temp_v0;
         }
@@ -4142,7 +4142,7 @@ s32 player_func_AE34(Object* player, ObjFSA_Data* fsa, f32 arg2) {
     }
     
     if (fsa->enteredAnimState){
-        if ((fsa->prevAnimState != PLAYER_ASTATE_Jump) && (fsa->prevAnimState != PLAYER_ASTATE_Falling)){
+        if ((fsa->prevAnimState != PLAYER_STATE_Jump) && (fsa->prevAnimState != PLAYER_STATE_Falling)){
             player->srt.yaw += fsa->unk32A * 0xB6;
             fsa->unk328 = 0;
             fsa->unk32A = 0;
@@ -4272,7 +4272,7 @@ static void player_func_B4C8(Object* player, ObjFSA_Data *fsa) {
 }
 
 // offset: 0xB4E0 | func: 62
-s32 player_func_B4E0(Object* player, ObjFSA_Data* fsa, f32 arg2) {
+s32 player_statePickingUp(Object* player, ObjFSA_Data* fsa, f32 arg2) {
     Player_Data* objdata;
     Object* temp_a1;
 
@@ -4310,7 +4310,7 @@ s32 player_func_B4E0(Object* player, ObjFSA_Data* fsa, f32 arg2) {
 }
 
 // offset: 0xB73C | func: 63
-s32 player_func_B73C(Object* player, ObjFSA_Data* fsa, f32 arg2) {
+s32 player_statePlacingDown(Object* player, ObjFSA_Data* fsa, f32 arg2) {
     Player_Data* objdata;
 
     objdata = player->data;
@@ -4333,7 +4333,7 @@ s32 player_func_B73C(Object* player, ObjFSA_Data* fsa, f32 arg2) {
 }
 
 // offset: 0xB864 | func: 64
-s32 player_func_B864(Object* player, ObjFSA_Data* fsa, f32 arg2) {
+s32 player_stateThrow(Object* player, ObjFSA_Data* fsa, f32 arg2) {
     Player_Data* objdata;
 
     objdata = player->data;
@@ -4365,7 +4365,7 @@ s32 player_func_B864(Object* player, ObjFSA_Data* fsa, f32 arg2) {
 
 
 // offset: 0xBA38 | func: 65
-static s32 player_func_BA38(Object* player, ObjFSA_Data* fsa, f32 arg2) {
+static s32 player_state8(Object* player, ObjFSA_Data* fsa, f32 arg2) {
     Player_Data *v1objdata = player->data;
     Player_Data* spC4;
     u32 sp90[12]; // Should be Player_Data3B4 but I can't get it to match with that.
@@ -4531,7 +4531,7 @@ static s32 player_func_BA38(Object* player, ObjFSA_Data* fsa, f32 arg2) {
         if (fsa->unk310 & 0x4000) {
             spC4->unk8A9 = 0;
         }
-        camDLLID = player_func_18E80(player, fsa, arg2);
+        camDLLID = player_state57(player, fsa, arg2);
         if (camDLLID != 0) {
             return camDLLID;
         }
@@ -4548,7 +4548,7 @@ static s32 player_func_BA38(Object* player, ObjFSA_Data* fsa, f32 arg2) {
 /*0x7BC*/ static s8 _data_7BC = 0;
 
 // offset: 0xC1F4 | func: 66
-static s32 player_func_C1F4(Object* player, ObjFSA_Data* fsa, f32 arg2) {
+static s32 player_state9(Object* player, ObjFSA_Data* fsa, f32 arg2) {
     s8 var_v0;
 
     if (fsa->unk4.floorDist > 20.0f) {
@@ -4567,9 +4567,9 @@ static s32 player_func_C1F4(Object* player, ObjFSA_Data* fsa, f32 arg2) {
 
 // offset: 0xC264 | func: 67
 /**
-  * PLAYER_ASTATE_Hop
+  * PLAYER_STATE_Hop
   */
-s32 player_func_C264(Object* player, ObjFSA_Data* fsa, f32 updateRate) {
+s32 player_stateHop(Object* player, ObjFSA_Data* fsa, f32 updateRate) {
     fsa->flags |= OBJFSA_FLAG_200000;
     fsa->unk27C = 0.0f;
 
@@ -4580,12 +4580,12 @@ s32 player_func_C264(Object* player, ObjFSA_Data* fsa, f32 updateRate) {
         if (player->animProgress > 0.95f) {
             if ((fsa->prevAnalogInputPower >= HOP_INTO_WALK_THRESHOLD) && (fsa->analogInputPower >= HOP_INTO_WALK_THRESHOLD) && (_data_6FC[0] <= fsa->speed)) {
                 if (fsa->unk328 < 90) {
-                    return FSA_NEXTSTATE_SYNC(PLAYER_ASTATE_Walking);
+                    return FSA_NEXTSTATE_SYNC(PLAYER_STATE_Walking);
                 } else {
-                    return FSA_NEXTSTATE_SYNC(PLAYER_ASTATE_Standing);
+                    return FSA_NEXTSTATE_SYNC(PLAYER_STATE_Standing);
                 }
             } else {
-                return FSA_NEXTSTATE_SYNC(PLAYER_ASTATE_Standing);
+                return FSA_NEXTSTATE_SYNC(PLAYER_STATE_Standing);
             }
         }
     } else {
@@ -4608,7 +4608,7 @@ struct Dummy167 { int x; };
 struct Dummy168 { int x; };
 
 // offset: 0xC3D0 | func: 68
-s32 player_func_C3D0(Object* player, ObjFSA_Data* fsa, f32 updateRate) {
+s32 player_stateJump(Object* player, ObjFSA_Data* fsa, f32 updateRate) {
     static f32 _bss_4;
     static f32 _bss_8;
     static s32 _bss_C; // unused
@@ -4631,12 +4631,12 @@ s32 player_func_C3D0(Object* player, ObjFSA_Data* fsa, f32 updateRate) {
 
     objData = player->data;
     if (fsa->enteredAnimState != 0) {
-        fsa->unk270 = PLAYER_ASTATE_Falling;
+        fsa->unk270 = PLAYER_STATE_Falling;
     }
 
     nextState = player_func_7E6C(player, objData, fsa, &sp44, updateRate, 0x14);
     if (nextState == 0x11) {
-        return FSA_NEXTSTATE_SYNC(PLAYER_ASTATE_Ledge_Grab_From_Jump);
+        return FSA_NEXTSTATE_SYNC(PLAYER_STATE_Ledge_Grab_From_Jump);
     }
 
     if (nextState == 0xC) {
@@ -4644,7 +4644,7 @@ s32 player_func_C3D0(Object* player, ObjFSA_Data* fsa, f32 updateRate) {
         var_fa0 = objData->unk430.unk4 - 5.0f;
         temp_fv1 = player->srt.transl.f[1] + 26.0f;
         if (var_fv0 <= temp_fv1 && temp_fv1 <= var_fa0) {
-            return FSA_NEXTSTATE_SYNC(PLAYER_ASTATE_26);
+            return FSA_NEXTSTATE_SYNC(PLAYER_STATE_26);
         }
     }
 
@@ -4740,7 +4740,7 @@ s32 player_func_C3D0(Object* player, ObjFSA_Data* fsa, f32 updateRate) {
 }
 
 // offset: 0xCAA8 | func: 69
-s32 player_func_CAA8(Object* player, ObjFSA_Data* fsa, f32 arg2) {
+s32 player_stateFallReset(Object* player, ObjFSA_Data* fsa, f32 arg2) {
     Player_Data *objdata = player->data;
 
     // @fake
@@ -4765,13 +4765,13 @@ s32 player_func_CAA8(Object* player, ObjFSA_Data* fsa, f32 arg2) {
 }
 
 // offset: 0xCC24 | func: 70
-s32 player_func_CC24(Object* player, ObjFSA_Data* fsa, f32 arg2) {
+s32 player_stateFalling(Object* player, ObjFSA_Data* fsa, f32 arg2) {
     s32 pad;
     Player_Data* sp38;
 
     sp38 = player->data;
     if (fsa->enteredAnimState != 0) {
-        fsa->unk270 = PLAYER_ASTATE_Falling;
+        fsa->unk270 = PLAYER_STATE_Falling;
     }
     fsa->unk27C = 0.0f;
     fsa->flags |= 0x200000;
@@ -4891,7 +4891,7 @@ s32 player_func_CC24(Object* player, ObjFSA_Data* fsa, f32 arg2) {
 }
 
 // offset: 0xD3E4 | func: 71
-s32 player_func_D3E4(Object* player, ObjFSA_Data* fsa, f32 arg2) {
+s32 player_state14(Object* player, ObjFSA_Data* fsa, f32 arg2) {
     Player_Data *objdata = player->data;
 
     if (!(fsa->unk4.unk25C & 0x10) && (fsa->unk4.underwaterDist > 5.0f)) {
@@ -4908,7 +4908,7 @@ s32 player_func_D3E4(Object* player, ObjFSA_Data* fsa, f32 arg2) {
 }
 
 // offset: 0xD480 | func: 72
-s32 player_func_D480(Object* player, ObjFSA_Data* fsa, f32 arg2) {
+s32 player_state15(Object* player, ObjFSA_Data* fsa, f32 arg2) {
     if (!(fsa->unk4.unk25C & 0x10) && (fsa->unk4.underwaterDist > 5.0f)) {
         return 0x20;
     }
@@ -4943,15 +4943,15 @@ static void player_func_D510(ObjFSA_Data* fsa, f32 updateRate) {
 }
 
 // offset: 0xD5F0 | func: 74
-s32 player_func_D5F0(Object* player, ObjFSA_Data* fsa, f32 arg2) {
+s32 player_stateLedgeGrabFromJump(Object* player, ObjFSA_Data* fsa, f32 arg2) {
     Player_Data* sp2C;
 
     sp2C = player->data;
     if (fsa->enteredAnimState != 0) {
-        fsa->unk270 = PLAYER_ASTATE_Ledge_Grab_From_Jump;
+        fsa->unk270 = PLAYER_STATE_Ledge_Grab_From_Jump;
     }
     {
-        s32 temp_v0 = player_func_EFB4(player, fsa, arg2);
+        s32 temp_v0 = player_state22(player, fsa, arg2);
         if (temp_v0) { return temp_v0; }
     }
     player->velocity.f[1] = 0;
@@ -4985,7 +4985,7 @@ f32 unkC;
 f32 unk10;
 } UnkStruct_D788;
 
-s32 player_func_D788(Object* player, ObjFSA_Data* fsa, f32 arg2) {
+s32 player_stateLedgeGrabStart(Object* player, ObjFSA_Data* fsa, f32 arg2) {
     s32 temp_v0;
     s32 var_v0;
     UnkStruct_D788 sp44;
@@ -4994,11 +4994,11 @@ s32 player_func_D788(Object* player, ObjFSA_Data* fsa, f32 arg2) {
     temp_s0 = player->data;
     if (fsa->enteredAnimState != 0) {
         dll_amSfx->Play(player, temp_s0->unk3B8[0x17], MAX_VOLUME, NULL, NULL, 0, NULL);
-        fsa->unk270 = PLAYER_ASTATE_Ledge_Grab_Start;
+        fsa->unk270 = PLAYER_STATE_Ledge_Grab_Start;
     }
     temp_s0->unk7FC = 0;
     goto dummy_label_21840; dummy_label_21840: ;
-    temp_v0 = player_func_EFB4(player, fsa, arg2);
+    temp_v0 = player_state22(player, fsa, arg2);
     if (temp_v0 != 0) {
         return temp_v0;
     }
@@ -5070,7 +5070,7 @@ s32 player_func_D788(Object* player, ObjFSA_Data* fsa, f32 arg2) {
 }
 
 // offset: 0xDC10 | func: 76
-s32 player_func_DC10(Object* player, ObjFSA_Data* fsa, f32 arg2) {
+s32 player_stateLedgeClimbOver(Object* player, ObjFSA_Data* fsa, f32 arg2) {
     Player_Data* temp_s1;
     f32 var_fa0;
     f32 var_fv0;
@@ -5081,11 +5081,11 @@ s32 player_func_DC10(Object* player, ObjFSA_Data* fsa, f32 arg2) {
     s32 pad;
 
     if (fsa->enteredAnimState != 0) {
-        fsa->unk270 = PLAYER_ASTATE_Ledge_Climb_Over;
+        fsa->unk270 = PLAYER_STATE_Ledge_Climb_Over;
     }
     temp_s1 = player->data;
     {
-        s32 temp_v0 = player_func_EFB4(player, fsa, arg2);
+        s32 temp_v0 = player_state22(player, fsa, arg2);
         if (temp_v0) { return temp_v0; }
     }
     player->velocity.f[1] = 0.0f;
@@ -5163,7 +5163,7 @@ s32 player_func_DC10(Object* player, ObjFSA_Data* fsa, f32 arg2) {
 }
 
 // offset: 0xE14C | func: 77
-s32 player_func_E14C(Object* player, ObjFSA_Data* fsa, f32 arg2) {
+s32 player_stateLedgeGrabHolding(Object* player, ObjFSA_Data* fsa, f32 arg2) {
     f32 temp_fa0;
     f32 temp_ft1;
     f32 temp_fv0;
@@ -5182,14 +5182,14 @@ s32 player_func_E14C(Object* player, ObjFSA_Data* fsa, f32 arg2) {
     u8 sp47;
 
     if (fsa->enteredAnimState != 0) {
-        fsa->unk270 = PLAYER_ASTATE_Ledge_Grab_Holding;
+        fsa->unk270 = PLAYER_STATE_Ledge_Grab_Holding;
         player->velocity.f[1] = 0.0f;
     }
     objdata = player->data;
     objdata->unk7FC = 0.0f;
     sp58 = player->modelInsts[player->modelInstIdx];
     {
-        s32 temp_v0 = player_func_EFB4(player, fsa, arg2);
+        s32 temp_v0 = player_state22(player, fsa, arg2);
         if (temp_v0) { return temp_v0; }
     }
     // @fake
@@ -5331,7 +5331,7 @@ s32 player_func_E14C(Object* player, ObjFSA_Data* fsa, f32 arg2) {
 }
 
 // offset: 0xEB1C | func: 78
-s32 player_func_EB1C(Object* player, ObjFSA_Data* fsa, f32 arg2) {
+s32 player_stateLedgeGrabLetGo(Object* player, ObjFSA_Data* fsa, f32 arg2) {
     Player_Data* objdata;
     ModelInstance* modelInstance;
     f32 sp7C;
@@ -5348,16 +5348,16 @@ s32 player_func_EB1C(Object* player, ObjFSA_Data* fsa, f32 arg2) {
     f32 var_fv1;
 
     if (fsa->enteredAnimState != 0) {
-        fsa->unk270 = PLAYER_ASTATE_Ledge_Grab_Let_Go;
+        fsa->unk270 = PLAYER_STATE_Ledge_Grab_Let_Go;
         fsa->animExitAction = player_func_EF8C;
         _bss_200 = -1;
     }
     objdata = player->data;
     modelInstance = player->modelInsts[player->modelInstIdx];
     {
-        s32 temp_v0 = player_func_EFB4(player, fsa, arg2);
+        s32 temp_v0 = player_state22(player, fsa, arg2);
         if (temp_v0) { return temp_v0; }
-        temp_v0 = player_func_C1F4(player, fsa, arg2);
+        temp_v0 = player_state9(player, fsa, arg2);
         if (temp_v0 != 0) {
             return temp_v0;
         }
@@ -5450,12 +5450,12 @@ static void player_func_EF8C(Object *player, ObjFSA_Data *fsa) {
 }
 
 // offset: 0xEF9C | func: 80
-s32 player_func_EF9C(Object* player, ObjFSA_Data *fsa, f32 arg2) {
+s32 player_state21(Object* player, ObjFSA_Data *fsa, f32 arg2) {
     return 0;
 }
 
 // offset: 0xEFB4 | func: 81
-static s32 player_func_EFB4(Object* player, ObjFSA_Data* fsa, f32 arg2) {
+static s32 player_state22(Object* player, ObjFSA_Data* fsa, f32 arg2) {
     Player_Data* temp_v1;
 
     temp_v1 = player->data;
@@ -5471,7 +5471,7 @@ static s32 player_func_EFB4(Object* player, ObjFSA_Data* fsa, f32 arg2) {
 }
 
 // offset: 0xF00C | func: 82
-s32 player_func_F00C(Object* player, ObjFSA_Data* fsa, f32 arg2) {
+s32 player_stateLadderGetOn(Object* player, ObjFSA_Data* fsa, f32 arg2) {
     f32 pad;
     f32 var_fv1;
     s32 spA4;
@@ -5491,7 +5491,7 @@ s32 player_func_F00C(Object* player, ObjFSA_Data* fsa, f32 arg2) {
 
     objdata = player->data;
     {
-        s32 temp_v0 = player_func_EFB4(player, fsa, arg2);
+        s32 temp_v0 = player_state22(player, fsa, arg2);
         if (temp_v0) { return temp_v0; }
     }
     player->velocity.y = 0.0f;
@@ -5511,7 +5511,7 @@ s32 player_func_F00C(Object* player, ObjFSA_Data* fsa, f32 arg2) {
         objdata->unk8A9 = 1;
         fsa->unk278 = 0.0f;
         fsa->unk27C = 0.0f;
-        fsa->unk270 = PLAYER_ASTATE_Ladder_Get_On;
+        fsa->unk270 = PLAYER_STATE_Ladder_Get_On;
         fsa->animExitAction = player_func_12514;
         sp5C.y = 0.0f;
         if (spA4 != 0) {
@@ -5582,7 +5582,7 @@ s32 player_func_F00C(Object* player, ObjFSA_Data* fsa, f32 arg2) {
 }
 
 // offset: 0xF690 | func: 83
-s32 player_func_F690(Object* player, ObjFSA_Data* fsa, f32 arg2) {
+s32 player_stateLadderClimbing(Object* player, ObjFSA_Data* fsa, f32 arg2) {
     f32 sp9C;
     f32 sp98;
     f32 sp94;
@@ -5612,11 +5612,11 @@ s32 player_func_F690(Object* player, ObjFSA_Data* fsa, f32 arg2) {
         } else {
             _bss_200 = 9;
         }
-        fsa->unk270 = PLAYER_ASTATE_Falling;
+        fsa->unk270 = PLAYER_STATE_Falling;
         fsa->animExitAction = player_func_12514;
     }
     {
-        s32 temp_v0 = player_func_EFB4(player, fsa, arg2);
+        s32 temp_v0 = player_state22(player, fsa, arg2);
         if (temp_v0) { return temp_v0; }
     }
     if ((fsa->unk4.underwaterDist > 25.0f) && (fsa->unk4.floorDist < 100.0f)) {
@@ -5844,7 +5844,7 @@ s32 player_func_F690(Object* player, ObjFSA_Data* fsa, f32 arg2) {
 }
 
 // offset: 0x1034C | func: 84
-s32 player_func_1034C(Object* player, ObjFSA_Data* fsa, f32 arg2) {
+s32 player_stateLadderSlideDown(Object* player, ObjFSA_Data* fsa, f32 arg2) {
     static f32 _bss_38;
     f32 sp6C;
     Player_Data* temp_s2;
@@ -5864,7 +5864,7 @@ s32 player_func_1034C(Object* player, ObjFSA_Data* fsa, f32 arg2) {
         temp_s2->unk3CC.unk1C = player->srt.transl.y;
         player->srt.transl.y = temp_s2->unk7EC.y;
         player_func_7260(player, temp_s2);
-        fsa->unk270 = PLAYER_ASTATE_Falling;
+        fsa->unk270 = PLAYER_STATE_Falling;
     }
     if (!(fsa->unk4.unk25C & 0x10) && (fsa->unk4.underwaterDist > 5.0f)) {
         return 0x20;
@@ -5949,19 +5949,19 @@ s32 player_func_1034C(Object* player, ObjFSA_Data* fsa, f32 arg2) {
 }
 
 // offset: 0x10898 | func: 85
-s32 player_func_10898(Object* player, ObjFSA_Data* fsa, f32 arg2) {
+s32 player_state26(Object* player, ObjFSA_Data* fsa, f32 arg2) {
     Player_Data* temp_s1;
     f32 sp3C[2];
 
     temp_s1 = player->data;
     {
-        s32 temp_v0 = player_func_EFB4(player, fsa, arg2);
+        s32 temp_v0 = player_state22(player, fsa, arg2);
         if (temp_v0) { return temp_v0; }
     }
     player->velocity.y = 0.0f;
     if (fsa->enteredAnimState != 0) {
         fsa->animExitAction = player_func_12514;
-        fsa->unk270 = PLAYER_ASTATE_Falling;
+        fsa->unk270 = PLAYER_STATE_Falling;
     }
     if (player->curModAnimId == 0x41A) {
         if (fsa->unk33A != 0) {
@@ -5982,7 +5982,7 @@ s32 player_func_10898(Object* player, ObjFSA_Data* fsa, f32 arg2) {
 }
 
 // offset: 0x10A0C | func: 86
-s32 player_func_10A0C(Object* player, ObjFSA_Data* fsa, f32 arg2) {
+s32 player_stateWallClamberingStart(Object* player, ObjFSA_Data* fsa, f32 arg2) {
     s32 sp8C;
     Player_Data* temp_s0;
     f32 temp_fa0;
@@ -6001,12 +6001,12 @@ s32 player_func_10A0C(Object* player, ObjFSA_Data* fsa, f32 arg2) {
 
     temp_s0 = player->data;
     {
-        s32 temp_v0 = player_func_EFB4(player, fsa, arg2);
+        s32 temp_v0 = player_state22(player, fsa, arg2);
         if (temp_v0) { return temp_v0; }
     }
     player->velocity.y = 0.0f;
     if (fsa->enteredAnimState != 0) {
-        fsa->unk270 = PLAYER_ASTATE_Wall_Clambering_Start;
+        fsa->unk270 = PLAYER_STATE_Wall_Clambering_Start;
         fsa->animExitAction = player_func_12514;
         temp_s0->unk8A9 = 1;
     }
@@ -6063,7 +6063,7 @@ s32 player_func_10A0C(Object* player, ObjFSA_Data* fsa, f32 arg2) {
 }
 
 // offset: 0x10E94 | func: 87
-s32 player_func_10E94(Object* player, ObjFSA_Data* fsa, f32 arg2) {
+s32 player_stateWallClambering(Object* player, ObjFSA_Data* fsa, f32 arg2) {
     f32 sp124;
     Vec3f sp118;
     f32 sp114;
@@ -6097,14 +6097,14 @@ s32 player_func_10E94(Object* player, ObjFSA_Data* fsa, f32 arg2) {
 
     if (fsa->enteredAnimState) {
         _bss_200 = 0x10;
-        fsa->unk270 = PLAYER_ASTATE_Falling;
+        fsa->unk270 = PLAYER_STATE_Falling;
         fsa->animExitAction = player_func_12514;
     }
     if ((fsa->unk4.underwaterDist > 25.0f) && (fsa->unk4.floorDist < 100.0f)) {
         return 0x21;
     }
     {
-        s32 temp_v0 = player_func_EFB4(player, fsa, arg2);
+        s32 temp_v0 = player_state22(player, fsa, arg2);
         if (temp_v0) { return temp_v0; }
     }
     // @fake
@@ -6390,7 +6390,7 @@ s32 player_func_10E94(Object* player, ObjFSA_Data* fsa, f32 arg2) {
 }
 
 // offset: 0x11C60 | func: 88
-s32 player_func_11C60(Object* player, ObjFSA_Data* fsa, f32 updateRate) {
+s32 player_stateWallClamberingClimbOver(Object* player, ObjFSA_Data* fsa, f32 updateRate) {
     Player_Data* objData;
     Vec3f jointCoords;
     f32 x;
@@ -6419,12 +6419,12 @@ s32 player_func_11C60(Object* player, ObjFSA_Data* fsa, f32 updateRate) {
         objData->unk430.unk18.y = jointCoords.f[2] * objData->unk430.unk24.x;
         objData->unk430.unk18.z = jointCoords.f[2] * objData->unk430.unk24.z;
         player->srt.transl.y = objData->unk430.unk4;
-        fsa->unk270 = PLAYER_ASTATE_Wall_Clambering_Climb_Over;
+        fsa->unk270 = PLAYER_STATE_Wall_Clambering_Climb_Over;
         fsa->animExitAction = player_func_12514;
     }
 
     {
-        s32 nextState = player_func_EFB4(player, fsa, updateRate);
+        s32 nextState = player_state22(player, fsa, updateRate);
         if (nextState) { return nextState; }
     }
 
@@ -6437,7 +6437,7 @@ s32 player_func_11C60(Object* player, ObjFSA_Data* fsa, f32 updateRate) {
         camInverseTransformPointByObject(player->globalPosition.x, 0.0f, player->globalPosition.z, &player->srt.transl.x, &tempY, &player->srt.transl.z, player->parent);
         player_func_7260(player, objData);
         objAnimSet(player, objData->modAnims[0], 0.0f, 1);
-        return FSA_NEXTSTATE_ASYNC(PLAYER_ASTATE_Standing);
+        return FSA_NEXTSTATE_ASYNC(PLAYER_STATE_Standing);
     }
 
     x = player->srt.transl.x + (objData->unk430.unk18.y * player->animProgress);
@@ -6451,7 +6451,7 @@ s32 player_func_11C60(Object* player, ObjFSA_Data* fsa, f32 updateRate) {
 }
 
 // offset: 0x1209C | func: 89
-s32 player_func_1209C(Object* player, ObjFSA_Data* fsa, f32 updateRate) {
+s32 player_stateWallClamberingDropDown(Object* player, ObjFSA_Data* fsa, f32 updateRate) {
     Player_Data* objData;
     Vec3f jointCoords;
     f32 x;
@@ -6466,7 +6466,7 @@ s32 player_func_1209C(Object* player, ObjFSA_Data* fsa, f32 updateRate) {
     objData = player->data;
 
     if (!(fsa->unk4.unk25C & 0x10) && (fsa->unk4.underwaterDist > 5.0f)) {
-        return FSA_NEXTSTATE_SYNC(PLAYER_ASTATE_31);
+        return FSA_NEXTSTATE_SYNC(PLAYER_STATE_31);
     }
 
     if (fsa->unk308 & 1) {
@@ -6487,12 +6487,12 @@ s32 player_func_1209C(Object* player, ObjFSA_Data* fsa, f32 updateRate) {
         objData->unk430.unk18.y = jointCoords.f[2] * objData->unk430.unk24.x;
         objData->unk430.unk18.z = jointCoords.f[2] * objData->unk430.unk24.z;
         player->srt.transl.y = objData->unk430.unk8;
-        fsa->unk270 = PLAYER_ASTATE_Wall_Clambering_Drop_Down;
+        fsa->unk270 = PLAYER_STATE_Wall_Clambering_Drop_Down;
         fsa->animExitAction = player_func_12514;
     }
 
     {
-        s32 nextState = player_func_EFB4(player, fsa, updateRate);
+        s32 nextState = player_state22(player, fsa, updateRate);
         if (nextState != 0) { return nextState; }
     }
 
@@ -6505,7 +6505,7 @@ s32 player_func_1209C(Object* player, ObjFSA_Data* fsa, f32 updateRate) {
         camInverseTransformPointByObject(player->globalPosition.x, 0.0f, player->globalPosition.z, &player->srt.transl.x, &tempY, &player->srt.transl.z, player->parent);
         player_func_7260(player, objData);
         objAnimSet(player, objData->modAnims[0], 0.0f, 1);
-        return FSA_NEXTSTATE_ASYNC(PLAYER_ASTATE_Standing);
+        return FSA_NEXTSTATE_ASYNC(PLAYER_STATE_Standing);
     }
 
     x = player->srt.transl.x + (objData->unk430.unk18.y * player->animProgress);
@@ -6528,7 +6528,7 @@ static void player_func_12514(Object* player, ObjFSA_Data *fsa) {
 }
 
 // offset: 0x125BC | func: 91
-s32 player_func_125BC(Object* player, ObjFSA_Data* fsa, f32 arg2) {
+s32 player_state31(Object* player, ObjFSA_Data* fsa, f32 arg2) {
     f32 temp_fs0;
     f32 temp_fs1;
     f32 f2;
@@ -6537,7 +6537,7 @@ s32 player_func_125BC(Object* player, ObjFSA_Data* fsa, f32 arg2) {
     DLL27_Data *temp_s3;
 
     if (fsa->enteredAnimState != 0) {
-        fsa->unk270 = PLAYER_ASTATE_31;
+        fsa->unk270 = PLAYER_STATE_31;
     }
     fsa->flags |= 0x200000;
     temp_s3 = &fsa->unk4;
@@ -6637,7 +6637,7 @@ static void player_func_128F4(f32* velocityX, f32* velocityZ, f32 deltaT, Object
 }
 
 // offset: 0x12BF0 | func: 93
-s32 player_func_12BF0(Object* player, ObjFSA_Data* fsa, f32 arg2) {
+s32 player_stateSwimTreadingInPlace(Object* player, ObjFSA_Data* fsa, f32 arg2) {
     s32 pad;
     DLL27_Data* temp_s0;
     f32 spC4;
@@ -6653,7 +6653,7 @@ s32 player_func_12BF0(Object* player, ObjFSA_Data* fsa, f32 arg2) {
 
     temp_s1 = player->data;
     if (fsa->enteredAnimState != 0) {
-        fsa->unk270 = PLAYER_ASTATE_Swim_Treading_In_Place;
+        fsa->unk270 = PLAYER_STATE_Swim_Treading_In_Place;
     }
     fsa->flags |= 0x200000;
     fsa->unk340 |= 2;
@@ -6662,14 +6662,14 @@ s32 player_func_12BF0(Object* player, ObjFSA_Data* fsa, f32 arg2) {
         temp_s1->unk88A = 0;
         objAnimSet(player, 0x412, 0.0f, 0U);
         fsa->animTickDelta = 0.015f;
-        if (fsa->prevAnimState == PLAYER_ASTATE_31) {
+        if (fsa->prevAnimState == PLAYER_STATE_31) {
             temp_s1->unk67C = 1;
         } else {
             temp_s1->unk67C = 0;
         }
         temp_s1->unk674 = 0.0f;
         temp_s1->unk678 = 0.0f;
-        if (fsa->prevAnimState != PLAYER_ASTATE_Swim_Forward) {
+        if (fsa->prevAnimState != PLAYER_STATE_Swim_Forward) {
             temp_s1->unk838 = 0.0f;
         }
     }
@@ -6769,7 +6769,7 @@ s32 player_func_12BF0(Object* player, ObjFSA_Data* fsa, f32 arg2) {
 }
 
 // offset: 0x13524 | func: 94
-s32 player_func_13524(Object* player, ObjFSA_Data* fsa, f32 arg2) {
+s32 player_stateSwimForward(Object* player, ObjFSA_Data* fsa, f32 arg2) {
     f32 temp_fs0;
     f32 temp_fv0;
     f32 temp_fv1;
@@ -6788,7 +6788,7 @@ s32 player_func_13524(Object* player, ObjFSA_Data* fsa, f32 arg2) {
 
     objdata = player->data;
     if (fsa->enteredAnimState != 0) {
-        fsa->unk270 = PLAYER_ASTATE_Swim_Forward;
+        fsa->unk270 = PLAYER_STATE_Swim_Forward;
     }
     if ((fsa->unk4.underwaterDist < 24.0f) && (fsa->unk4.unk25C & 0x10)) {
         return -1;
@@ -6802,7 +6802,7 @@ s32 player_func_13524(Object* player, ObjFSA_Data* fsa, f32 arg2) {
         player->srt.yaw += fsa->unk32A * 0xB6;
         fsa->unk328 = 0;
         fsa->unk32A = 0;
-        if (fsa->prevAnimState != PLAYER_ASTATE_Swim_Treading_In_Place) {
+        if (fsa->prevAnimState != PLAYER_STATE_Swim_Treading_In_Place) {
             objdata->unk838 = 0.0f;
         }
     }
@@ -6891,9 +6891,9 @@ s32 player_func_13524(Object* player, ObjFSA_Data* fsa, f32 arg2) {
 
 // offset: 0x13D08 | func: 95
 /**
-  * PLAYER_ASTATE_Vehicle_Getting_On
+  * PLAYER_STATE_Vehicle_Getting_On
   */
-s32 player_func_13D08(Object* player, ObjFSA_Data* fsa, f32 updateRate) {
+s32 player_stateVehicleGettingOn(Object* player, ObjFSA_Data* fsa, f32 updateRate) {
     s32 pad;
     s32 mountSide;
     ObjectShadow* shadow;
@@ -6913,7 +6913,7 @@ s32 player_func_13D08(Object* player, ObjFSA_Data* fsa, f32 updateRate) {
     vehicle = objdata->vehicle;
 
     {
-        s32 nextState = player_func_EFB4(player, fsa, updateRate);
+        s32 nextState = player_state22(player, fsa, updateRate);
         if (nextState != 0) { return nextState; }
     }
 
@@ -6921,7 +6921,7 @@ s32 player_func_13D08(Object* player, ObjFSA_Data* fsa, f32 updateRate) {
     if (((!fsa) && (!fsa)) && (!fsa)) {}
 
     if (fsa->enteredAnimState != 0) {
-        fsa->unk270 = PLAYER_ASTATE_Vehicle_Getting_On;
+        fsa->unk270 = PLAYER_STATE_Vehicle_Getting_On;
     }
 
     func_800267A4(player);
@@ -7005,9 +7005,9 @@ s32 player_func_13D08(Object* player, ObjFSA_Data* fsa, f32 updateRate) {
         objAnimSet(player, objdata->unk76C[0], 0.0f, 1);
         dll_vehicle(vehicle)->SetMountState(vehicle, VEHICLE_Mounted);
         if (vehicle->id == OBJ_BWLog) {
-            return FSA_NEXTSTATE_SYNC(PLAYER_ASTATE_Log_Riding);
+            return FSA_NEXTSTATE_SYNC(PLAYER_STATE_Log_Riding);
         } else {
-            return FSA_NEXTSTATE_SYNC(PLAYER_ASTATE_Vehicle_Riding);
+            return FSA_NEXTSTATE_SYNC(PLAYER_STATE_Vehicle_Riding);
         }
     }
 
@@ -7015,7 +7015,7 @@ s32 player_func_13D08(Object* player, ObjFSA_Data* fsa, f32 updateRate) {
 }
 
 // offset: 0x1426C | func: 96
-s32 player_func_1426C(Object* player, ObjFSA_Data* fsa, f32 arg2) {
+s32 player_state35(Object* player, ObjFSA_Data* fsa, f32 arg2) {
     if (mainGetBits(BIT_2D0) != 0) {
         return -1;
     }
@@ -7024,7 +7024,7 @@ s32 player_func_1426C(Object* player, ObjFSA_Data* fsa, f32 arg2) {
 }
 
 // offset: 0x142C4 | func: 97
-s32 player_func_142C4(Object* player, ObjFSA_Data* fsa, f32 arg2) {
+s32 player_stateVehicleRiding(Object* player, ObjFSA_Data* fsa, f32 arg2) {
     Player_Data* objData;
     Object* vehicle;
     f32 maxSpeed;
@@ -7099,10 +7099,7 @@ s32 player_func_142C4(Object* player, ObjFSA_Data* fsa, f32 arg2) {
 }
 
 // offset: 0x146D8 | func: 98
-/**
-  * PLAYER_ASTATE_Log_Riding
-  */
-s32 player_func_146D8(Object* player, ObjFSA_Data* fsa, f32 updateRate) {
+s32 player_stateLogRiding(Object* player, ObjFSA_Data* fsa, f32 updateRate) {
     Player_Data* objdata;
     Object* log;
     s32 roll;
@@ -7220,7 +7217,7 @@ static void player_func_14B70(Object* player, ObjFSA_Data *fsa) {
 }
 
 // offset: 0x14BE8 | func: 100
-s32 player_func_14BE8(Object* player, ObjFSA_Data* fsa, f32 arg2) {
+s32 player_stateVehicleGettingOff(Object* player, ObjFSA_Data* fsa, f32 arg2) {
     Object* vehicle;
     s32 dismountSide;
     f32 temp;
@@ -7237,12 +7234,12 @@ s32 player_func_14BE8(Object* player, ObjFSA_Data* fsa, f32 arg2) {
     SeqJoint* seqJointEarL;
 
     if (fsa->enteredAnimState != 0) {
-        fsa->unk270 = PLAYER_ASTATE_Vehicle_Getting_Off;
+        fsa->unk270 = PLAYER_STATE_Vehicle_Getting_Off;
     }
     objdata = player->data;
     vehicle = objdata->vehicle;
     {
-        s32 temp_v0 = player_func_EFB4(player, fsa, arg2);
+        s32 temp_v0 = player_state22(player, fsa, arg2);
         if (temp_v0 != 0) { return temp_v0; }
     }
     func_800267A4(player);
@@ -7329,7 +7326,7 @@ s32 player_func_14BE8(Object* player, ObjFSA_Data* fsa, f32 arg2) {
 }
 
 // offset: 0x151A0 | func: 101
-s32 player_func_151A0(Object* player, ObjFSA_Data* fsa, f32 arg2) {
+s32 player_stateCrawl(Object* player, ObjFSA_Data* fsa, f32 arg2) {
     CurveSetup* sp64;
     f32 var_fv0;
     s32 sp5C;
@@ -7339,10 +7336,10 @@ s32 player_func_151A0(Object* player, ObjFSA_Data* fsa, f32 arg2) {
 
     temp_s0 = player->data;
     if (fsa->enteredAnimState != 0) {
-        fsa->unk270 = PLAYER_ASTATE_Crawl;
+        fsa->unk270 = PLAYER_STATE_Crawl;
     }
     {
-        s32 temp_v0 = player_func_EFB4(player, fsa, arg2);
+        s32 temp_v0 = player_state22(player, fsa, arg2);
         if (temp_v0 != 0) { return temp_v0; }
     }
     player->velocity.y = 0.0f;
@@ -7430,7 +7427,7 @@ s32 player_func_151A0(Object* player, ObjFSA_Data* fsa, f32 arg2) {
 
 
 // offset: 0x15744 | func: 102
-s32 player_func_15744(Object* player, ObjFSA_Data* fsa, f32 arg2) {
+s32 player_statePushBlockAway(Object* player, ObjFSA_Data* fsa, f32 arg2) {
     Player_Data* sp34;
     f32 var_fv0;
     f32 var_fv1;
@@ -7440,7 +7437,7 @@ s32 player_func_15744(Object* player, ObjFSA_Data* fsa, f32 arg2) {
 
     sp34 = player->data;
     if (fsa->enteredAnimState != 0) {
-        fsa->unk270 = PLAYER_ASTATE_Push_Block_Away;
+        fsa->unk270 = PLAYER_STATE_Push_Block_Away;
     }
     player_func_A024(player, fsa);
     if (fsa->enteredAnimState != 0) {
@@ -7478,7 +7475,7 @@ s32 player_func_15744(Object* player, ObjFSA_Data* fsa, f32 arg2) {
 }
 
 // offset: 0x158E0 | func: 103
-s32 player_func_158E0(Object* player, ObjFSA_Data* arg1, f32 arg2) {
+s32 player_stateBlockPushing(Object* player, ObjFSA_Data* arg1, f32 arg2) {
     u8 temp_v1;
     s32 var_a3;
     f32 sp64;
@@ -7492,7 +7489,7 @@ s32 player_func_158E0(Object* player, ObjFSA_Data* arg1, f32 arg2) {
     AttentionCam_Params sp44;
 
     if (arg1->enteredAnimState != 0) {
-        arg1->unk270 = PLAYER_ASTATE_Block_Pushing;
+        arg1->unk270 = PLAYER_STATE_Block_Pushing;
     }
     objdata = player->data;
     objdata->unk8BD |= 4;
@@ -7682,7 +7679,7 @@ static void player_func_16204(Object* player, ObjFSA_Data *fsa) {
 }
 
 // offset: 0x16220 | func: 105
-s32 player_func_16220(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
+s32 player_state42(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     Object* temp_v0;
     Object* temp_v0_2;
     f32 var_fv0;
@@ -7731,7 +7728,7 @@ s32 player_func_16220(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
 }
 
 // offset: 0x164DC | func: 106
-s32 player_func_164DC(Object* player, ObjFSA_Data* fsa, f32 arg2) {
+s32 player_stateCollecting(Object* player, ObjFSA_Data* fsa, f32 arg2) {
     Player_Data* sp24;
 
     sp24 = player->data;
@@ -7761,7 +7758,7 @@ static void player_func_1660C(Object* player, ObjFSA_Data* fsa) {
 }
 
 // offset: 0x16648 | func: 108
-s32 player_func_16648(Object* player, ObjFSA_Data* fsa, f32 updateRate) {
+s32 player_stateRopeClimbStart(Object* player, ObjFSA_Data* fsa, f32 updateRate) {
     Player_Data* objdata = player->data;
     s32 pad;
     Vec3f sp7C;
@@ -7777,7 +7774,7 @@ s32 player_func_16648(Object* player, ObjFSA_Data* fsa, f32 updateRate) {
     u8 animArg;
 
     {
-        s32 nextState = player_func_EFB4(player, fsa, updateRate);
+        s32 nextState = player_state22(player, fsa, updateRate);
         if (nextState) { return nextState; }
     }
 
@@ -7853,7 +7850,7 @@ s32 player_func_16648(Object* player, ObjFSA_Data* fsa, f32 updateRate) {
             camInverseTransformPointByObject(player->globalPosition.x, player->globalPosition.y, player->globalPosition.z, &player->srt.transl.x, &player->srt.transl.y, &player->srt.transl.z, player->parent);
             player_func_7260(player, objdata);
             objAnimSet(player, _data_6C0[0], 0.0f, 1);
-            return FSA_NEXTSTATE_SYNC(PLAYER_ASTATE_Rope_Climb);
+            return FSA_NEXTSTATE_SYNC(PLAYER_STATE_Rope_Climb);
         }
         break;
     case 2:
@@ -7865,10 +7862,10 @@ s32 player_func_16648(Object* player, ObjFSA_Data* fsa, f32 updateRate) {
                 camInverseTransformPointByObject(player->globalPosition.x, player->globalPosition.y, player->globalPosition.z, &player->srt.transl.x, &player->srt.transl.y, &player->srt.transl.z, player->parent);
                 player_func_7260(player, objdata);
                 objAnimSet(player, _data_6C0[0], 0.0f, 1);
-                return FSA_NEXTSTATE_SYNC(PLAYER_ASTATE_Rope_Climb);
+                return FSA_NEXTSTATE_SYNC(PLAYER_STATE_Rope_Climb);
             }
             if (fsa->yAnalogInput < -5.0f) {
-                return FSA_NEXTSTATE_SYNC(PLAYER_ASTATE_Rope_Climb_End);
+                return FSA_NEXTSTATE_SYNC(PLAYER_STATE_Rope_Climb_End);
             }
             _bss_200 = 3;
             animTickDelta = 0.008f;
@@ -7882,10 +7879,10 @@ s32 player_func_16648(Object* player, ObjFSA_Data* fsa, f32 updateRate) {
             camInverseTransformPointByObject(player->globalPosition.x, player->globalPosition.y, player->globalPosition.z, &player->srt.transl.x, &player->srt.transl.y, &player->srt.transl.z, player->parent);
             player_func_7260(player, objdata);
             objAnimSet(player, _data_6C0[0], 0.0f, 1);
-            return FSA_NEXTSTATE_SYNC(PLAYER_ASTATE_Rope_Climb);
+            return FSA_NEXTSTATE_SYNC(PLAYER_STATE_Rope_Climb);
         }
         if (fsa->yAnalogInput < -5.0f) {
-            return FSA_NEXTSTATE_SYNC(PLAYER_ASTATE_Rope_Climb_End);
+            return FSA_NEXTSTATE_SYNC(PLAYER_STATE_Rope_Climb_End);
         }
         break;
     default:
@@ -7916,7 +7913,7 @@ s32 player_func_16648(Object* player, ObjFSA_Data* fsa, f32 updateRate) {
 }
 
 // offset: 0x16EB4 | func: 109
-s32 player_func_16EB4(Object* player, ObjFSA_Data* fsa, f32 updateRate) {
+s32 player_stateRopeClimb(Object* player, ObjFSA_Data* fsa, f32 updateRate) {
     f32 stickY;
     f32 animProgress;
     f32 animTickDelta;
@@ -7948,7 +7945,7 @@ s32 player_func_16EB4(Object* player, ObjFSA_Data* fsa, f32 updateRate) {
     }
 
     {
-        s32 nextState = player_func_EFB4(player, fsa, updateRate);
+        s32 nextState = player_state22(player, fsa, updateRate);
         if (nextState) { return nextState; }
     }
 
@@ -7994,7 +7991,7 @@ s32 player_func_16EB4(Object* player, ObjFSA_Data* fsa, f32 updateRate) {
     case 7:
     case 10:
     case 11:
-        return FSA_NEXTSTATE_SYNC(PLAYER_ASTATE_Rope_Climb_End);
+        return FSA_NEXTSTATE_SYNC(PLAYER_STATE_Rope_Climb_End);
     case 4:
     case 5:
         rope = objData->unk6B0.unk38;
@@ -8008,7 +8005,7 @@ s32 player_func_16EB4(Object* player, ObjFSA_Data* fsa, f32 updateRate) {
             fsa->animTickDelta = 0.2f;
             fsa->unk278 = 0.0f;
             player->velocity.y = 0.0f;
-            return FSA_NEXTSTATE_SYNC(PLAYER_ASTATE_Rope_Climb_End);
+            return FSA_NEXTSTATE_SYNC(PLAYER_STATE_Rope_Climb_End);
         } else {
             break;
         }
@@ -8020,7 +8017,7 @@ s32 player_func_16EB4(Object* player, ObjFSA_Data* fsa, f32 updateRate) {
                     fsa->animTickDelta = 0.2f;
                     fsa->unk278 = 0.0f;
                     player->velocity.y = 0.0f;
-                    return FSA_NEXTSTATE_SYNC(PLAYER_ASTATE_Rope_Climb_End);
+                    return FSA_NEXTSTATE_SYNC(PLAYER_STATE_Rope_Climb_End);
                 }
 
                 animTickDelta = (stickY * 0.033999998f) + 0.015f;
@@ -8125,13 +8122,13 @@ s32 player_func_16EB4(Object* player, ObjFSA_Data* fsa, f32 updateRate) {
 }
 
 // offset: 0x178A0 | func: 110
-s32 player_func_178A0(Object* player, ObjFSA_Data* fsa, f32 updateRate) {
+s32 player_stateRopeEnd(Object* player, ObjFSA_Data* fsa, f32 updateRate) {
     player_func_7260(player, player->data);
-    return FSA_NEXTSTATE_SYNC(PLAYER_ASTATE_Falling);
+    return FSA_NEXTSTATE_SYNC(PLAYER_STATE_Falling);
 }
 
 // offset: 0x178EC | func: 111
-s32 player_func_178EC(Object* player, ObjFSA_Data* fsa, f32 arg2) {
+s32 player_state47(Object* player, ObjFSA_Data* fsa, f32 arg2) {
     Player_Data* temp_s2;
 
     temp_s2 = player->data;
@@ -8164,7 +8161,7 @@ s32 player_func_178EC(Object* player, ObjFSA_Data* fsa, f32 arg2) {
 }
 
 // offset: 0x17A88 | func: 112
-s32 player_func_17A88(Object* player, ObjFSA_Data* fsa, f32 arg2) {
+s32 player_stateHurtTumbling(Object* player, ObjFSA_Data* fsa, f32 arg2) {
     fsa->unk341 = 3;
     if (fsa->enteredAnimState != 0) {
         objAnimSet(player, 0x88, 0.25f, 0U);
@@ -8180,7 +8177,7 @@ s32 player_func_17A88(Object* player, ObjFSA_Data* fsa, f32 arg2) {
 }
 
 // offset: 0x17B5C | func: 113
-s32 player_func_17B5C(Object* player, ObjFSA_Data* fsa, f32 arg2) {
+s32 player_stateHurtStunned(Object* player, ObjFSA_Data* fsa, f32 arg2) {
     s32 var_v0;
 
     player_func_A024(player, fsa);
@@ -8196,7 +8193,7 @@ s32 player_func_17B5C(Object* player, ObjFSA_Data* fsa, f32 arg2) {
 }
 
 // offset: 0x17C14 | func: 114
-s32 player_func_17C14(Object* player, ObjFSA_Data* fsa, f32 arg2) {
+s32 player_stateHurtFlattened(Object* player, ObjFSA_Data* fsa, f32 arg2) {
     Object* sp34;
     Player_Data* sp30;
 
@@ -8230,7 +8227,7 @@ s32 player_func_17C14(Object* player, ObjFSA_Data* fsa, f32 arg2) {
 }
 
 // offset: 0x17DA8 | func: 115
-s32 player_func_17DA8(Object* player, ObjFSA_Data* fsa, f32 arg2) {
+s32 player_state51(Object* player, ObjFSA_Data* fsa, f32 arg2) {
     Player_Data* sp24;
 
     sp24 = player->data;
@@ -8261,7 +8258,7 @@ s32 player_func_17DA8(Object* player, ObjFSA_Data* fsa, f32 arg2) {
 }
 
 // offset: 0x17EF0 | func: 116
-s32 player_func_17EF0(Object* player, ObjFSA_Data* fsa, f32 arg2) {
+s32 player_stateDead(Object* player, ObjFSA_Data* fsa, f32 arg2) {
     if (fsa->enteredAnimState != 0) {
         player_func_9F1C(player, 0);
         gDLL_3_Animation->vtbl->start_obj_sequence(8, player, -1);
@@ -8273,7 +8270,7 @@ s32 player_func_17EF0(Object* player, ObjFSA_Data* fsa, f32 arg2) {
 }
 
 // offset: 0x17F90 | func: 117
-s32 player_func_17F90(Object* player, ObjFSA_Data* fsa, f32 arg2) {
+s32 player_stateTargettingIdle(Object* player, ObjFSA_Data* fsa, f32 arg2) {
     s32 temp_v0;
 
     if (fsa->enteredAnimState != 0) {
@@ -8287,7 +8284,7 @@ s32 player_func_17F90(Object* player, ObjFSA_Data* fsa, f32 arg2) {
     if (fsa->speed > 0.0f) {
         return 0x37;
     }
-    temp_v0 = player_func_18E10(player, fsa, arg2);
+    temp_v0 = player_state56(player, fsa, arg2);
     if (temp_v0 != 0) {
         return temp_v0;
     }
@@ -8295,7 +8292,7 @@ s32 player_func_17F90(Object* player, ObjFSA_Data* fsa, f32 arg2) {
 }
 
 // offset: 0x180D4 | func: 118
-s32 player_func_180D4(Object* player, ObjFSA_Data* fsa, f32 arg2) {
+s32 player_stateTargettingMoving(Object* player, ObjFSA_Data* fsa, f32 arg2) {
     u8 temp_t4;
     u8 sp56;
     f32 sp50;
@@ -8380,7 +8377,7 @@ s32 player_func_180D4(Object* player, ObjFSA_Data* fsa, f32 arg2) {
     } else {
         objAnimSetBlend(player, _data_128[sp56 + 2], temp_v0);
     }
-    temp_v0 = player_func_18E10(player, fsa, arg2);
+    temp_v0 = player_state56(player, fsa, arg2);
     if (temp_v0 != 0) {
         return temp_v0;
     }
@@ -8396,7 +8393,7 @@ struct Dummy368 { int x; };
 struct Dummy369 { int x; };
 
 // offset: 0x18630 | func: 119
-s32 player_func_18630(Object* player, ObjFSA_Data* fsa, f32 arg2) {
+s32 player_stateAttacking(Object* player, ObjFSA_Data* fsa, f32 arg2) {
     /*0x1C*/ static f32 _bss_1C;
     u8 sp47;
     Object* sp40;
@@ -8514,7 +8511,7 @@ static void player_func_18DB0(Object* player, ObjFSA_Data* fsa) {
 }
 
 // offset: 0x18E10 | func: 121
-static s32 player_func_18E10(Object* player, ObjFSA_Data* fsa, f32 arg2) {
+static s32 player_state56(Object* player, ObjFSA_Data* fsa, f32 arg2) {
     Player_Data *objdata = player->data;
 
     if (fsa->unk33D != 1) {
@@ -8537,7 +8534,7 @@ static s32 player_func_18E10(Object* player, ObjFSA_Data* fsa, f32 arg2) {
 }
 
 // offset: 0x18E80 | func: 122
-static s32 player_func_18E80(Object* player, ObjFSA_Data* fsa, f32 arg2) {
+static s32 player_state57(Object* player, ObjFSA_Data* fsa, f32 arg2) {
     if (fsa->unk310 & 0x8000) {
         return 0x3D;
     }
@@ -8545,7 +8542,7 @@ static s32 player_func_18E80(Object* player, ObjFSA_Data* fsa, f32 arg2) {
 }
 
 // offset: 0x18EAC | func: 123
-s32 player_func_18EAC(Object* player, ObjFSA_Data* fsa, f32 arg2) {
+s32 player_stateAimingSpell(Object* player, ObjFSA_Data* fsa, f32 arg2) {
     static f32 _bss_20;
     static f32 _bss_24;
     static f32 _bss_28;
@@ -8955,7 +8952,7 @@ s32 player_func_18EAC(Object* player, ObjFSA_Data* fsa, f32 arg2) {
     return 0;
 }
 
-// not part of player_func_18EAC, keep outside of func after it's matched
+// not part of player_stateAimingSpell, keep outside of func after it's matched
 static const char str1[] = "error\n";
 static const char str2[] = " Light Created ";
 static const char str3[] = " WARNING: Screen Overlay already used \n";
@@ -9016,7 +9013,7 @@ static void player_func_1AAD8(Object* player, ObjFSA_Data *fsa) {
 }
 
 // offset: 0x1AC3C | func: 126
-s32 player_func_1AC3C(Object* player, ObjFSA_Data* fsa, f32 arg2) {
+s32 player_state59(Object* player, ObjFSA_Data* fsa, f32 arg2) {
     Player_Data* temp_s0;
 
     temp_s0 = player->data;
@@ -9049,7 +9046,7 @@ s32 player_func_1AC3C(Object* player, ObjFSA_Data* fsa, f32 arg2) {
 
 // offset: 0x1ADA4 | func: 127
 // selects which melee attack to do
-s32 player_func_1ADA4(Object* player, ObjFSA_Data* fsa, f32 arg2) {
+s32 player_state60(Object* player, ObjFSA_Data* fsa, f32 arg2) {
     s32 pad[2];
     f32 sp4C;
     f32 temp_fv0;
@@ -9118,7 +9115,7 @@ s32 player_func_1ADA4(Object* player, ObjFSA_Data* fsa, f32 arg2) {
 }
 
 // offset: 0x1AFF8 | func: 128
-s32 player_func_1AFF8(Object* player, ObjFSA_Data* fsa, f32 arg2) {
+s32 player_state61(Object* player, ObjFSA_Data* fsa, f32 arg2) {
     Player_Data* objdata;
     u8 temp_v0;
 
@@ -9141,7 +9138,7 @@ s32 player_func_1AFF8(Object* player, ObjFSA_Data* fsa, f32 arg2) {
 }
 
 // offset: 0x1B0A8 | func: 129
-s32 player_func_1B0A8(Object* player, ObjFSA_Data* fsa, f32 arg2) {
+s32 player_stateTargettingDodgeNeutral(Object* player, ObjFSA_Data* fsa, f32 arg2) {
     if (fsa->enteredAnimState != 0) {
         objAnimSet(player, 0xF8, 0.0f, 0U);
         fsa->animTickDelta = 0.017f;
@@ -9167,7 +9164,7 @@ s32 player_func_1B0A8(Object* player, ObjFSA_Data* fsa, f32 arg2) {
 }
 
 // offset: 0x1B1E8 | func: 130
-s32 player_func_1B1E8(Object* player, ObjFSA_Data* fsa, f32 arg2) {
+s32 player_stateTargettingDodgeLeft(Object* player, ObjFSA_Data* fsa, f32 arg2) {
     Player_Data* objdata;
 
     objdata = player->data;
@@ -9203,7 +9200,7 @@ s32 player_func_1B1E8(Object* player, ObjFSA_Data* fsa, f32 arg2) {
 }
 
 // offset: 0x1B414 | func: 131
-s32 player_func_1B414(Object* player, ObjFSA_Data* fsa, f32 arg2) {
+s32 player_stateTargettingDodgeRight(Object* player, ObjFSA_Data* fsa, f32 arg2) {
     Player_Data* objdata;
 
     objdata = player->data;
@@ -9239,7 +9236,7 @@ s32 player_func_1B414(Object* player, ObjFSA_Data* fsa, f32 arg2) {
 }
 
 // offset: 0x1B640 | func: 132
-s32 player_func_1B640(Object* player, ObjFSA_Data* fsa, f32 arg2) {
+s32 player_state65(Object* player, ObjFSA_Data* fsa, f32 arg2) {
     Player_Data* objdata;
 
     objdata = player->data;
@@ -9273,7 +9270,7 @@ s32 player_func_1B640(Object* player, ObjFSA_Data* fsa, f32 arg2) {
 }
 
 // offset: 0x1B878 | func: 133
-s32 player_func_1B878(Object* player, ObjFSA_Data* fsa, f32 arg2) {
+s32 player_stateTargettingDodgeBackflip(Object* player, ObjFSA_Data* fsa, f32 arg2) {
     Player_Data* objdata;
 
     objdata = player->data;
@@ -9317,7 +9314,7 @@ static void player_func_1BAC8(Object* player, ObjFSA_Data *fsa) {
 }
 
 // offset: 0x1BAE8 | func: 135
-s32 player_func_1BAE8(Object* player, ObjFSA_Data* fsa, f32 arg2) {
+s32 player_state67(Object* player, ObjFSA_Data* fsa, f32 arg2) {
     if (fsa->target == NULL) {
         return -1;
     }
@@ -9336,12 +9333,12 @@ s32 player_func_1BAE8(Object* player, ObjFSA_Data* fsa, f32 arg2) {
 }
 
 // offset: 0x1BC14 | func: 136
-s32 player_func_1BC14(Object* player, ObjFSA_Data *fsa, f32 arg2) {
+s32 player_state68(Object* player, ObjFSA_Data *fsa, f32 arg2) {
     return 0;
 }
 
 // offset: 0x1BC2C | func: 137
-s32 player_func_1BC2C(Object* player, ObjFSA_Data* fsa, f32 arg2) {
+s32 player_state69(Object* player, ObjFSA_Data* fsa, f32 arg2) {
     u8 temp_t4;
     u8 i;
 
@@ -9385,7 +9382,7 @@ s32 player_func_1BC2C(Object* player, ObjFSA_Data* fsa, f32 arg2) {
 }
 
 // offset: 0x1BEBC | func: 138
-s32 player_func_1BEBC(Object* player, ObjFSA_Data *arg1, f32 arg2) {
+s32 player_state70(Object* player, ObjFSA_Data *arg1, f32 arg2) {
     Player_Data* objdata;
 
     if (arg1->enteredAnimState != 0) {
@@ -9409,7 +9406,7 @@ static void player_func_1BF8C(Object* player, ObjFSA_Data *fsa) {
 }
 
 // offset: 0x1BFAC | func: 140
-s32 player_func_1BFAC(Object* player, ObjFSA_Data* arg1, f32 arg2) {
+s32 player_state71(Object* player, ObjFSA_Data* arg1, f32 arg2) {
     if (arg1->enteredAnimState != 0) {
         objAnimSet(player, 0xE, 0.0f, 0U);
         arg1->unk33A = 0;
@@ -9423,7 +9420,7 @@ s32 player_func_1BFAC(Object* player, ObjFSA_Data* arg1, f32 arg2) {
 }
 
 // offset: 0x1C02C | func: 141
-s32 player_func_1C02C(Object* player, ObjFSA_Data* arg1, f32 arg2) {
+s32 player_state72(Object* player, ObjFSA_Data* arg1, f32 arg2) {
     if (arg1->enteredAnimState != 0) {
         arg1->unk34B = 0;
     }
@@ -9435,7 +9432,7 @@ s32 player_func_1C02C(Object* player, ObjFSA_Data* arg1, f32 arg2) {
 }
 
 // offset: 0x1C07C | func: 142
-s32 player_func_1C07C(Object* player, ObjFSA_Data* arg1, f32 arg2) {
+s32 player_stateFloating(Object* player, ObjFSA_Data* arg1, f32 arg2) {
     f32 var_fv0;
     Player_Data* objdata;
 
@@ -9460,7 +9457,7 @@ s32 player_func_1C07C(Object* player, ObjFSA_Data* arg1, f32 arg2) {
 }
 
 // offset: 0x1C230 | func: 143
-s32 player_func_1C230(Object* player, ObjFSA_Data* arg1, f32 arg2) {
+s32 player_state74(Object* player, ObjFSA_Data* arg1, f32 arg2) {
     Player_Data* objdata;
     f32 var_fv0;
     Vec3f sp34;
@@ -9493,7 +9490,7 @@ s32 player_func_1C230(Object* player, ObjFSA_Data* arg1, f32 arg2) {
 }
 
 // offset: 0x1C460 | func: 144
-s32 player_func_1C460(Object* player, ObjFSA_Data* fsa, f32 arg2) {
+s32 player_state75(Object* player, ObjFSA_Data* fsa, f32 arg2) {
     if (fsa->enteredAnimState != 0) {
         objAnimSet(player, 0x89, 0.0f, 0U);
         fsa->unk33A = 0;
@@ -9501,7 +9498,7 @@ s32 player_func_1C460(Object* player, ObjFSA_Data* fsa, f32 arg2) {
     gDLL_18_objfsa->vtbl->turn_to_target(player, fsa, arg2, 4);
     fsa->animTickDelta = 0.0f;
     {
-        s32 temp_v0 = player_func_18E10(player, fsa, arg2);
+        s32 temp_v0 = player_state56(player, fsa, arg2);
         if (temp_v0 != 0) {
             return temp_v0;
         }
@@ -9516,7 +9513,7 @@ s32 player_func_1C460(Object* player, ObjFSA_Data* fsa, f32 arg2) {
 }
 
 // offset: 0x1C564 | func: 145
-s32 player_func_1C564(Object* player, ObjFSA_Data* arg1, f32 arg2) {
+s32 player_state76(Object* player, ObjFSA_Data* arg1, f32 arg2) {
     if (arg1->enteredAnimState != 0) {
         objAnimSet(player, 0x89, 0.0f, 0U);
         arg1->unk33A = 0;
@@ -9528,9 +9525,9 @@ s32 player_func_1C564(Object* player, ObjFSA_Data* arg1, f32 arg2) {
 
 // offset: 0x1C620 | func: 146
 /**
-  * PLAYER_ASTATE_Hurt_Knocked_Down
+  * PLAYER_STATE_Hurt_Knocked_Down
   */
-s32 player_func_1C620(Object* player, ObjFSA_Data* fsa, f32 updateRate) {
+s32 player_stateHurtKnockedDown(Object* player, ObjFSA_Data* fsa, f32 updateRate) {
     f32 lateralSpeed;
     s32 yawDiff;
     Player_Data* objdata;
@@ -9573,7 +9570,7 @@ s32 player_func_1C620(Object* player, ObjFSA_Data* fsa, f32 updateRate) {
                 objAnimSet(player, Player_MODANIM_C5, 0.0f, 0);
             } else {
                 player_func_9F1C(player, FALSE);
-                return FSA_NEXTSTATE_ASYNC(PLAYER_ASTATE_78);
+                return FSA_NEXTSTATE_ASYNC(PLAYER_STATE_78);
             }
         }
         player->velocity.x = 0.0f;
@@ -9582,7 +9579,7 @@ s32 player_func_1C620(Object* player, ObjFSA_Data* fsa, f32 updateRate) {
     case Player_MODANIM_C5:
         fsa->animTickDelta = 0.01f;
         if (fsa->unk33A) {
-            return FSA_NEXTSTATE_ASYNC(PLAYER_ASTATE_Standing);
+            return FSA_NEXTSTATE_ASYNC(PLAYER_STATE_Standing);
         }
         break;
     default:
@@ -9599,21 +9596,21 @@ s32 player_func_1C620(Object* player, ObjFSA_Data* fsa, f32 updateRate) {
 }
 
 // offset: 0x1C9D8 | func: 147
-s32 player_func_1C9D8(Object* player, ObjFSA_Data* fsa, f32 updateRate) {
+s32 player_state78(Object* player, ObjFSA_Data* fsa, f32 updateRate) {
     Player_Data* objdata = player->data;
 
     fsa->unk341 = 3;
     
     if (objdata->stats->health > 0) {
         objAnimSet(player, Player_MODANIM_C5, 0.0f, 0);
-        return FSA_NEXTSTATE_ASYNC(PLAYER_ASTATE_Hurt_Knocked_Down);
+        return FSA_NEXTSTATE_ASYNC(PLAYER_STATE_Hurt_Knocked_Down);
     }
 
     return 0;
 }
 
 // offset: 0x1CA44 | func: 148
-s32 player_func_1CA44(Object* player, ObjFSA_Data* arg1, f32 arg2) {
+s32 player_stateHurtStagger(Object* player, ObjFSA_Data* arg1, f32 arg2) {
     Player_Data* objdata;
     s32 var_v0;
 
@@ -9638,7 +9635,7 @@ s32 player_func_1CA44(Object* player, ObjFSA_Data* arg1, f32 arg2) {
 
 
 // offset: 0x1CB3C | func: 149
-s32 player_func_1CB3C(Object* player, ObjFSA_Data* arg1, f32 arg2) {
+s32 player_stateHurtStagger2(Object* player, ObjFSA_Data* arg1, f32 arg2) {
     Player_Data* objdata;
 
     objdata = player->data;
@@ -9662,7 +9659,7 @@ s32 player_func_1CB3C(Object* player, ObjFSA_Data* arg1, f32 arg2) {
 }
 
 // offset: 0x1CC34 | func: 150
-s32 player_func_1CC34(Object* player, ObjFSA_Data *fsa, f32 arg2) {
+s32 player_aiStateStub(Object* player, ObjFSA_Data* fsa, f32 updateRate) {
     return 0;
 }
 
@@ -10036,14 +10033,14 @@ s32 player_Func_1D2A8(Object* player, Object* arg1) {
     sp24 = player->data;
     if (arg1 != NULL) {
         sp24->unk868 = arg1;
-        gDLL_18_objfsa->vtbl->set_anim_state(player, &sp24->unk0, PLAYER_ASTATE_Picking_Up);
+        gDLL_18_objfsa->vtbl->set_anim_state(player, &sp24->unk0, PLAYER_STATE_Picking_Up);
     } else {
         var_v1 = sp24->unk868;
         if (var_v1 != NULL) {
             var_v1->unkE0 = 0;
             sp24->unk868 = NULL;
             sp24->unk870 = 0;
-            gDLL_18_objfsa->vtbl->set_anim_state(player, &sp24->unk0, PLAYER_ASTATE_Standing);
+            gDLL_18_objfsa->vtbl->set_anim_state(player, &sp24->unk0, PLAYER_STATE_Standing);
         }
     }
 
@@ -10127,10 +10124,10 @@ void player_Func_1D4E0(Object* player, s32 arg1) {
 
     objdata = player->data;
     if (arg1 != 0) {
-        gDLL_18_objfsa->vtbl->set_anim_state(player, &objdata->unk0, PLAYER_ASTATE_68);
+        gDLL_18_objfsa->vtbl->set_anim_state(player, &objdata->unk0, PLAYER_STATE_68);
         objdata->flags |= 1;
     } else {
-        gDLL_18_objfsa->vtbl->set_anim_state(player, &objdata->unk0, PLAYER_ASTATE_Standing);
+        gDLL_18_objfsa->vtbl->set_anim_state(player, &objdata->unk0, PLAYER_STATE_Standing);
         objdata->flags &= ~1;
     }
 }
@@ -10156,8 +10153,8 @@ u8 player_Func_1D5B0(Object* player) {
 /** is_swimming? */
 int player_Func_1D5C0(Object* player) {
     Player_Data* objdata = player->data;
-    return objdata->unk0.animState == PLAYER_ASTATE_Swim_Treading_In_Place || 
-           objdata->unk0.animState == PLAYER_ASTATE_Swim_Forward;
+    return objdata->unk0.animState == PLAYER_STATE_Swim_Treading_In_Place || 
+           objdata->unk0.animState == PLAYER_STATE_Swim_Forward;
 }
 
 // offset: 0x1D5E8 | func: 197 | export: 47
@@ -10166,7 +10163,7 @@ u8 player_Func_1D5E8(Object* player, Object* pushblock, u8* arg2) {
     ObjFSA_Data* fsa = player->data;
 
     *arg2 = objdata->unk680.unk2E;
-    return (fsa->animState == PLAYER_ASTATE_Push_Block_Away && objdata->unk680.unk28 == pushblock);
+    return (fsa->animState == PLAYER_STATE_Push_Block_Away && objdata->unk680.unk28 == pushblock);
 }
 
 // offset: 0x1D620 | func: 198 | export: 60
