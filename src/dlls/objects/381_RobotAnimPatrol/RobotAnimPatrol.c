@@ -101,22 +101,22 @@ enum RobotAnimPatrolFlags {
 /*0x4*/ static Texture* sBlueLaserBeamTexture; // unused
 /*0x8*/ static Texture* bss_8; // blue fireball? unused
 
-int RobotAnimPatrol_animCallback(Object* self, Object* animObj, AnimObj_Data* animObjData, s8);
+static int RobotAnimPatrol_animCallback(Object* self, Object* animObj, AnimObj_Data* animObjData, s8);
 static int RobotAnimPatrol_checkForPlayer(Object* self);
-void RobotAnimPatrol_animateGun(Object* self, RobotAnimPatrol_Data* objdata);
+static void RobotAnimPatrol_animateGun(Object* self, RobotAnimPatrol_Data* objdata);
 static void RobotAnimPatrol_aimGun(Object* self, RobotAnimPatrol_Data* objdata);
-void RobotAnimPatrol_updateBeam(Object* beam, RobotAnimPatrol_Data* objdata);
+static void RobotAnimPatrol_updateBeam(Object* beam, RobotAnimPatrol_Data* objdata);
 static void RobotAnimPatrol_gunPrint(Object* self, ModelInstance* modelInst, Gfx** gdl, Mtx** mtxs, Vtx** vtxs, DLTri** tris);
 static s32 RobotAnimPatrol_aimRaycast(Vec3f*, Vec3f*, Vec3f*, Object*);
-void RobotAnimPatrol_processObjMessages(Object* self, AnimObj_Data* animObjData);
+static void RobotAnimPatrol_processObjMessages(Object* self, AnimObj_Data* animObjData);
 static void RobotAnimPatrol_crashControl(Object*, RobotAnimPatrol_Data*, s32);
-void RobotAnimPatrol_initStunState(RobotAnimPatrol_StunState*);
+static void RobotAnimPatrol_initStunState(RobotAnimPatrol_StunState*);
 static void RobotAnimPatrol_stun(Object*, RobotAnimPatrol_StunState*, f32, f32, f32, f32);
 static s32 RobotAnimPatrol_updateStunState(Object*, RobotAnimPatrol_StunState*);
 static void RobotAnimPatrol_func_334C(f32 arg0, f32 arg1, f32 arg2, s16* arg3, s16* arg4);
 static void RobotAnimPatrol_func_33E8(s16 arg0, s16 arg1, Vec3f* arg2, f32 arg3);
-Object* RobotAnimPatrol_fireLfxEmitter(Object* self, s32 actionIndex, s32 lifetime, f32 velX, f32 velY, f32 velZ);
-void RobotAnimPatrol_updateLfxEmitter(Vec3f* pos, Object* emitter, Vec3f* velocity);
+static Object* RobotAnimPatrol_fireLfxEmitter(Object* self, s32 actionIndex, s32 lifetime, f32 velX, f32 velY, f32 velZ);
+static void RobotAnimPatrol_updateLfxEmitter(Vec3f* pos, Object* emitter, Vec3f* velocity);
 
 // offset: 0x0 | ctor
 void RobotAnimPatrol_ctor(void* dll) { }
@@ -138,10 +138,6 @@ void RobotAnimPatrol_dtor(void* dll) {
 }
 
 // offset: 0xB0 | func: 0 | export: 0
-#ifndef NON_MATCHING
-void RobotAnimPatrol_obj_Setup(Object* self, ObjSetup* setup, s32 reset);
-#pragma GLOBAL_ASM("asm/nonmatchings/dlls/objects/381_RobotAnimPatrol/RobotAnimPatrol_obj_Setup.s")
-#else
 void RobotAnimPatrol_obj_Setup(Object* self, RobotAnimPatrol_Setup* setup, s32 reset) {
     RobotAnimPatrol_Data* objdata = self->data;
     ObjSetup* beamSetup;
@@ -229,7 +225,6 @@ void RobotAnimPatrol_obj_Setup(Object* self, RobotAnimPatrol_Setup* setup, s32 r
     RobotAnimPatrol_initStunState(&objdata->stunState);
     func_8002674C(self);
 }
-#endif
 
 // offset: 0x484 | func: 1 | export: 1
 void RobotAnimPatrol_obj_Control(Object* self) {
@@ -395,10 +390,7 @@ u32 RobotAnimPatrol_obj_GetDataSize(Object* self, u32 offsetAddr) {
 }
 
 // offset: 0xBC4 | func: 7
-#ifndef NON_MATCHING
-#pragma GLOBAL_ASM("asm/nonmatchings/dlls/objects/381_RobotAnimPatrol/RobotAnimPatrol_animCallback.s")
-#else
-int RobotAnimPatrol_animCallback(Object* self, Object* animObj, AnimObj_Data* animObjData, s8 arg3) {
+static int RobotAnimPatrol_animCallback(Object* self, Object* animObj, AnimObj_Data* animObjData, s8 arg3) {
     f32 xTmp;
     f32 zTmp;
     s32 temp_s0;
@@ -600,7 +592,6 @@ int RobotAnimPatrol_animCallback(Object* self, Object* animObj, AnimObj_Data* an
 
 static const char str_2[] = " Override Man %x ";
 static const char str_3[] = " Override Trans 2 ";
-#endif
 
 // offset: 0x16FC | func: 8
 static int RobotAnimPatrol_checkForPlayer(Object* self) {
@@ -679,7 +670,7 @@ static void RobotAnimPatrol_fireGun(Object* self, RobotAnimPatrol_Data* objdata)
 }
 
 // offset: 0x1B08 | func: 10
-void RobotAnimPatrol_animateGun(Object* self, RobotAnimPatrol_Data* objdata) {
+static void RobotAnimPatrol_animateGun(Object* self, RobotAnimPatrol_Data* objdata) {
     if (objdata->gunDeployState == 1) {
         RobotAnimPatrol_aimGun(self, objdata);
     }
@@ -720,7 +711,7 @@ static void RobotAnimPatrol_aimGun(Object* self, RobotAnimPatrol_Data* objdata) 
 }
 
 // offset: 0x1D04 | func: 12
-void RobotAnimPatrol_updateBeam(Object* beam, RobotAnimPatrol_Data* objdata) {
+static void RobotAnimPatrol_updateBeam(Object* beam, RobotAnimPatrol_Data* objdata) {
     ObjectShadow* beamShadow;
     Vec3s16 voxPos;
     Vec3s16 beamEndVoxPos;
@@ -962,7 +953,7 @@ static s32 RobotAnimPatrol_aimRaycast(Vec3f* barrelPos, Vec3f* aimPoint, Vec3f* 
 }
 
 // offset: 0x2784 | func: 15
-void RobotAnimPatrol_processObjMessages(Object* self, AnimObj_Data* animObjData) {
+static void RobotAnimPatrol_processObjMessages(Object* self, AnimObj_Data* animObjData) {
     u32 mesgID;
     void* mesgArg;
     RobotAnimPatrol_Data* objdata;
@@ -1043,7 +1034,7 @@ static void RobotAnimPatrol_crashControl(Object* self, RobotAnimPatrol_Data* obj
 }
 
 // offset: 0x2E9C | func: 17
-void RobotAnimPatrol_initStunState(RobotAnimPatrol_StunState* stun) {
+static void RobotAnimPatrol_initStunState(RobotAnimPatrol_StunState* stun) {
     stun->timer = 0;
     stun->unk38 = 0;
 }
@@ -1135,7 +1126,7 @@ static void RobotAnimPatrol_func_33E8(s16 arg0, s16 arg1, Vec3f* arg2, f32 arg3)
 }
 
 // offset: 0x34D4 | func: 22
-Object* RobotAnimPatrol_fireLfxEmitter(Object* self, s32 actionIndex, s32 lifetime, f32 velX, f32 velY, f32 velZ) {
+static Object* RobotAnimPatrol_fireLfxEmitter(Object* self, s32 actionIndex, s32 lifetime, f32 velX, f32 velY, f32 velZ) {
     LFXEmitter_Setup* emitterSetup;
     Object* emitter;
 
@@ -1159,7 +1150,7 @@ Object* RobotAnimPatrol_fireLfxEmitter(Object* self, s32 actionIndex, s32 lifeti
 }
 
 // offset: 0x35B0 | func: 23
-void RobotAnimPatrol_updateLfxEmitter(Vec3f* pos, Object* emitter, Vec3f* velocity) {
+static void RobotAnimPatrol_updateLfxEmitter(Vec3f* pos, Object* emitter, Vec3f* velocity) {
     emitter->srt.transl.x = pos->x;
     emitter->srt.transl.y = pos->y;
     emitter->srt.transl.z = pos->z;
