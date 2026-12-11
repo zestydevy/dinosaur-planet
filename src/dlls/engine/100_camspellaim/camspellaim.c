@@ -40,7 +40,7 @@ void camspellaim_Control(Cam* cam) {
     cam->highlightFlags |= 2;
     sOrbitDistance = distanceVertical;
 
-    ((DLL_210_Player*)player->dll)->vtbl->func62(player, &yawSpeed, &pitchSpeed);
+    ((DLL_210_Player*)player->dll)->vtbl->Func62(player, &yawSpeed, &pitchSpeed);
     yawSpeed = ((yawSpeed >> 1) - player->srt.yaw) + M_180_DEGREES;
     pitchSpeed >>= 1;
     orbitOrigin[2] = player->srt.transl.x;

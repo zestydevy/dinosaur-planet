@@ -27,13 +27,13 @@ void objExpr_func_800328F0(Object* obj, HeadAnimation* headAnim, f32 arg2) {
 
     //Handle player head aim
     if (obj->controlNo == OBJCONTROL_Player) {
-        headAnim = ((DLL_210_Player*)obj->dll)->vtbl->func54(obj);
-        arg2 = ((DLL_210_Player*)obj->dll)->vtbl->func56(obj);
-        if (((DLL_210_Player*)obj->dll)->vtbl->func66(obj, 2) != NULL) {
+        headAnim = ((DLL_210_Player*)obj->dll)->vtbl->Func54(obj);
+        arg2 = ((DLL_210_Player*)obj->dll)->vtbl->Func56(obj);
+        if (((DLL_210_Player*)obj->dll)->vtbl->Func66(obj, 2) != NULL) {
             arg2 = 1.0f;
         }
 
-        target = ((DLL_210_Player*)obj->dll)->vtbl->func52(obj);
+        target = ((DLL_210_Player*)obj->dll)->vtbl->Func52(obj);
         if (target != NULL) {
             headAnim->headAimX = target->srt.transl.x;
             headAnim->headAimY = target->srt.transl.y;

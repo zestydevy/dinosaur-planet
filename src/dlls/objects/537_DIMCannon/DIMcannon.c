@@ -139,7 +139,7 @@ void DIMCannon_obj_Control(Object* self) {
         objData->targetObj = sidekick;
     } else {
         player = objGetPlayer();
-        if (((DLL_210_Player*)player->dll)->vtbl->get_vehicle(player)) {
+        if (((DLL_210_Player*)player->dll)->vtbl->GetVehicle(player)) {
             objData->targetObj = NULL;
         } else {
             objData->targetObj = player;

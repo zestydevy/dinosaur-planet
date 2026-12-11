@@ -2801,12 +2801,12 @@ static s32 anim_do_code_event_6(Object *animObj, Object *actor, AnimObj_Data *st
         break;
     case ANIM_CODE_EVT_6_24:
         if (actor->controlNo == OBJCONTROL_Player) {
-            ((DLL_210_Player*)actor->dll)->vtbl->func28(actor, sp54);
+            ((DLL_210_Player*)actor->dll)->vtbl->Func28(actor, sp54);
         }
         break;
     case ANIM_CODE_EVT_6_25:
         if (actor->controlNo == OBJCONTROL_Player) {
-            ((DLL_210_Player*)actor->dll)->vtbl->func29(actor, sp54);
+            ((DLL_210_Player*)actor->dll)->vtbl->Func29(actor, sp54);
         }
         break;
     case ANIM_CODE_EVT_6_NORMAL_CAMERA:
@@ -2827,7 +2827,7 @@ static s32 anim_do_code_event_6(Object *animObj, Object *actor, AnimObj_Data *st
         gDLL_29_Gplay->vtbl->savepoint(NULL, 0, GPLAY_SAVEPOINT_SkipMapSave, mapGetLayer());
         break;
     case ANIM_CODE_EVT_6_TOGGLE_PLAYER_CONTROL:
-        ((DLL_210_Player*)objGetPlayer()->dll)->vtbl->func69(objGetPlayer(), sp54);
+        ((DLL_210_Player*)objGetPlayer()->dll)->vtbl->Func69(objGetPlayer(), sp54);
         break;
     default:
         break;

@@ -89,7 +89,7 @@ void PlacedFood_control(Object* self) {
             case OBJ_foodbagRedBean:                             
             case OBJ_foodbagBrownBea:                             
             case OBJ_foodbagBlueBean:                             
-                foodbag = ((DLL_210_Player*)player->dll)->vtbl->func66(player, 0xF);
+                foodbag = ((DLL_210_Player*)player->dll)->vtbl->Func66(player, 0xF);
                 ((DLL_IFoodbag*)foodbag->dll)->vtbl->destroy_placed_food(foodbag, self);
                 break;
             case OBJ_foodbagBlueMush:                         
@@ -98,7 +98,7 @@ void PlacedFood_control(Object* self) {
             case OBJ_foodbagBlueGrub:                         
             case OBJ_foodbagRedGrub:                         
             case OBJ_foodbagOldGrub:                         
-                foodbag = ((DLL_210_Player*)player->dll)->vtbl->func66(player, 0x10);
+                foodbag = ((DLL_210_Player*)player->dll)->vtbl->Func66(player, 0x10);
                 ((DLL_IFoodbag*)foodbag->dll)->vtbl->destroy_placed_food(foodbag, self);
                 break;
             }
@@ -121,7 +121,7 @@ void PlacedFood_control(Object* self) {
             case OBJ_foodbagRedBean:                         
             case OBJ_foodbagBrownBea:                         
             case OBJ_foodbagBlueBean:                         
-                foodbag = ((DLL_210_Player*)player->dll)->vtbl->func66(player, 0xF);
+                foodbag = ((DLL_210_Player*)player->dll)->vtbl->Func66(player, 0xF);
                 switch (self->id) {
                 case OBJ_foodbagGreenApp:                     
                     ((DLL_IFoodbag*)foodbag->dll)->vtbl->collect_food(foodbag, FOOD_Green_Apple);
@@ -164,7 +164,7 @@ void PlacedFood_control(Object* self) {
             case OBJ_foodbagBlueGrub:                     
             case OBJ_foodbagRedGrub:                     
             case OBJ_foodbagOldGrub:                     
-                foodbag = ((DLL_210_Player*)player->dll)->vtbl->func66(player, 0x10);
+                foodbag = ((DLL_210_Player*)player->dll)->vtbl->Func66(player, 0x10);
                 switch (self->id) {
                 case OBJ_foodbagBlueMush:                 
                     ((DLL_IFoodbag*)foodbag->dll)->vtbl->collect_food(foodbag, SIDEFOOD_Blue_Mushrooms);

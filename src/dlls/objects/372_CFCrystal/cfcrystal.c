@@ -152,7 +152,7 @@ static void CFCrystal_func_288(Object* self) {
             && (vec3Distance(&self->globalPosition, &player->globalPosition) < 310.0f)) {
         objdata->unk164 += gUpdateRate;
         if (objdata->unk164 > 180) {
-            if (((DLL_210_Player*)player->dll)->vtbl->func50(player) != BIT_Spell_Forcefield) {
+            if (((DLL_210_Player*)player->dll)->vtbl->GetCurrentSpell(player) != BIT_Spell_Forcefield) {
                 func_8002635C(player, self, Damage_Type_Sword_Staff_Strike1, 1, 0);
                 objdata->unk164 -= 180;
             } else {

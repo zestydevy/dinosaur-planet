@@ -888,9 +888,9 @@ void objAnim_func_80025780(Object* arg0, f32 updateRate, UnkFunc_80024108Struct*
     sp94 = NULL;
     switch (arg0->controlNo) {
     case OBJCONTROL_Player:
-        ((DLL_210_Player*)arg0->dll)->vtbl->func55(arg0, updateRate, &sp80, &sp7E, &sp94);
-        sp78 = ((DLL_210_Player*)arg0->dll)->vtbl->func57(arg0);
-        sp84 = ((DLL_210_Player*)arg0->dll)->vtbl->func56(arg0);
+        ((DLL_210_Player*)arg0->dll)->vtbl->Func55(arg0, updateRate, &sp80, &sp7E, &sp94);
+        sp78 = ((DLL_210_Player*)arg0->dll)->vtbl->Func57(arg0);
+        sp84 = ((DLL_210_Player*)arg0->dll)->vtbl->Func56(arg0);
         break;
     case OBJCONTROL_Sidekick:
         ((DLL_ISidekick*)arg0->dll)->vtbl->Func10(arg0, &sp80, &sp7E, &sp94);

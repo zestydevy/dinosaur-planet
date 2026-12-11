@@ -125,8 +125,8 @@ void SHkillermushroom_control(Object* self) {
         //Harm the player if they're in range
         if (!(objData->flags & SHkillermushroom_FLAG_Disable_Spore_Damage) &&
             (vec3Distance(&self->globalPosition, &player->globalPosition) <= objData->sporeInhaleRange) &&
-            (((DLL_210_Player*)player->dll)->vtbl->func42(player) == 0) &&
-            (((DLL_210_Player*)player->dll)->vtbl->func43(player) == 0)
+            (((DLL_210_Player*)player->dll)->vtbl->GetAirState(player) == PLAYER_AIR_STATE_Grounded) &&
+            (((DLL_210_Player*)player->dll)->vtbl->IsSwimming(player) == FALSE)
         ) {
             func_8002635C(player, self, Damage_Type_Toxic, 1, 0);
             objData->flags |= SHkillermushroom_FLAG_Disable_Spore_Damage;
@@ -194,8 +194,8 @@ void SHkillermushroom_control(Object* self) {
         //Harm the player if they're in range
         if (!(objData->flags & SHkillermushroom_FLAG_Disable_Spore_Damage) &&
             (vec3Distance(&self->globalPosition, &player->globalPosition) <= objData->sporeInhaleRange) &&
-            (((DLL_210_Player*)player->dll)->vtbl->func42(player) == 0) &&
-            (((DLL_210_Player*)player->dll)->vtbl->func43(player) == 0)
+            (((DLL_210_Player*)player->dll)->vtbl->GetAirState(player) == PLAYER_AIR_STATE_Grounded) &&
+            (((DLL_210_Player*)player->dll)->vtbl->IsSwimming(player) == FALSE)
         ) {
             func_8002635C(player, self, Damage_Type_Toxic, 1, 0);
             objData->flags |= SHkillermushroom_FLAG_Disable_Spore_Damage;
@@ -344,7 +344,7 @@ void SHkillermushroom_control(Object* self) {
 
         //Attack the player when they're nearby
         if (playerDistance < objSetup->aggroRadius &&
-            (((DLL_210_Player*)player->dll)->vtbl->func56(player) >= 0.54f) //Player can avoid detection by sneaking
+            (((DLL_210_Player*)player->dll)->vtbl->Func56(player) >= 0.54f) //Player can avoid detection by sneaking
         ) {
             objData->flags &= ~SHkillermushroom_FLAG_Disable_Spore_Damage;
             objData->state = SHkillermushroom_STATE_3_Spore_Attack_Intro;

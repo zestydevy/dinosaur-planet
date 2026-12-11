@@ -462,7 +462,7 @@ s32 SabreBaddie_animState1(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     if (fsa->speed < thresholds[0]) {
         animChanged = TRUE;
         if (idx == 1) {
-            return FSA_NEXTSTATE_SYNC(SabreBaddie_ASTATE_0);
+            return FSA_NEXT(SabreBaddie_ASTATE_0);
         }
         idx--;
     } else if (thresholds[1] <= fsa->speed) {
@@ -772,7 +772,7 @@ s32 SabreBaddie_animState13(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
 
 // offset: 0x1F20 | func: 26
 s32 SabreBaddie_logicState0(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
-    return FSA_NEXTSTATE_SYNC(SabreBaddie_LSTATE_6);
+    return FSA_NEXT(SabreBaddie_LSTATE_6);
 }
 
 // offset: 0x1F38 | func: 27
@@ -780,21 +780,21 @@ s32 SabreBaddie_logicState1(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     Baddie* baddie = self->data;
     
     if (fsa->hitpoints <= 0) {
-        return FSA_NEXTSTATE_SYNC(SabreBaddie_LSTATE_4);
+        return FSA_NEXT(SabreBaddie_LSTATE_4);
     }
     
     if (fsa->hitpoints < 5) {
         mainSetBits(BIT_391, 1);
         fsa->hitpoints = 1;
-        return FSA_NEXTSTATE_SYNC(SabreBaddie_LSTATE_2);
+        return FSA_NEXT(SabreBaddie_LSTATE_2);
     }
     
     if (fsa->unk33A != 0) {
         if (fsa->hitpoints < mathRnd(2, 4)) {
-            return FSA_NEXTSTATE_SYNC(SabreBaddie_LSTATE_3);
+            return FSA_NEXT(SabreBaddie_LSTATE_3);
         } else {
             baddie->unk3B6 = 300;
-            return FSA_NEXTSTATE_SYNC(SabreBaddie_LSTATE_7);
+            return FSA_NEXT(SabreBaddie_LSTATE_7);
         }
     }
     
@@ -811,7 +811,7 @@ s32 SabreBaddie_logicState3(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     if (fsa->enteredLogicState) {
         gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, SabreBaddie_ASTATE_4);
     } else if (fsa->unk33A) {
-        return FSA_NEXTSTATE_SYNC(SabreBaddie_LSTATE_7);
+        return FSA_NEXT(SabreBaddie_LSTATE_7);
     }
     
     return 0;
@@ -828,7 +828,7 @@ s32 SabreBaddie_logicState4(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
         self->unkAF |= 8;
     } else if ((gUpdateRate * 4) >= self->opacity) {
         objSendMesg(objGetPlayer(), MSG_Clear_Target, self, NULL);
-        return FSA_NEXTSTATE_SYNC(SabreBaddie_LSTATE_5);
+        return FSA_NEXT(SabreBaddie_LSTATE_5);
     }
 
     return 0;
@@ -862,7 +862,7 @@ s32 SabreBaddie_logicState6(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
         vox_func_80009024(temp_s0, &baddie->unk374);
 
         if ((fsa->targetDist < baddie->unk3E2) && (baddie->unk3B4 == 2)) {
-            return FSA_NEXTSTATE_SYNC(SabreBaddie_LSTATE_7);
+            return FSA_NEXT(SabreBaddie_LSTATE_7);
         }
         
         if (temp_s0->unk25 == 0) {
@@ -910,7 +910,7 @@ s32 SabreBaddie_logicState7(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
         gDLL_33_BaddieControl->vtbl->func4(self, objGetPlayer(), 0x10, &sp3E, &sp3C, &sp3A);
 
         if (sp3A >= (s32)(f32)baddie->unk3E2) { //?
-            return FSA_NEXTSTATE_SYNC(SabreBaddie_LSTATE_6);
+            return FSA_NEXT(SabreBaddie_LSTATE_6);
         }
 
         if (baddie->unk3B6 > 20) {

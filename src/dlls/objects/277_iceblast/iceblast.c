@@ -72,7 +72,7 @@ void iceblast_control(Object* self) {
         self->srt.transl.x += self->velocity.x * gUpdateRateF;
         self->srt.transl.y += self->velocity.y * gUpdateRateF;
         self->srt.transl.z += self->velocity.z * gUpdateRateF;
-        ((DLL_210_Player*)player->dll)->vtbl->add_magic(player, -1);
+        ((DLL_210_Player*)player->dll)->vtbl->AddMagic(player, -1);
     }
 
     self->prevLocalPosition.x = self->srt.transl.x;

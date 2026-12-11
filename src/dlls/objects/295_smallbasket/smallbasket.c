@@ -225,7 +225,7 @@ void smallbasket_control(Object* self) {
                 
                 //Attempt to place down the basket when pressing A (refused if there isn't enough room to place it down)
                 if (joyGetPressed(0) & A_BUTTON) {
-                    if (((DLL_210_Player*)player->dll)->vtbl->func49(player)) {
+                    if (((DLL_210_Player*)player->dll)->vtbl->Func49(player)) {
                         objData->beingCarried = FALSE;
                     } else {
                         dll_amSfx->Play(player, SOUND_912_Object_Refused, MAX_VOLUME, NULL, NULL, 0, NULL);
@@ -528,8 +528,8 @@ s32 smallbasket_create_items(Object* self, Object* player, SmallBasket_Data* obj
     
     //Get the type/quantity of items to create
     if (objData->storedItemType == SmallBasket_ITEM_Prioritise_Health) {
-        health = ((DLL_210_Player*)player->dll)->vtbl->get_health(player);
-        healthMax = ((DLL_210_Player*)player->dll)->vtbl->get_health_max(player);
+        health = ((DLL_210_Player*)player->dll)->vtbl->GetHealth(player);
+        healthMax = ((DLL_210_Player*)player->dll)->vtbl->GetHealthMax(player);
         magnitude = (health / healthMax) * 100.0f; //health as percent
 
         //If player is under 50% health, create a random amount of apples (potentially enough to fully restore health)

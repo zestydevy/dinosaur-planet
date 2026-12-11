@@ -140,9 +140,9 @@ void CCguardgiving_control(Object *self) {
         if (gDLL_1_cmdmenu->vtbl->was_this_item_used(BIT_Scarab_Count_Krystal)) {
             //Give map when scarabs selected in inventory
             player = objGetPlayer();
-            count = ((DLL_210_Player*)player->dll)->vtbl->get_scarabs(player);
+            count = ((DLL_210_Player*)player->dll)->vtbl->GetScarabs(player);
             if (count >= 10) {
-                ((DLL_210_Player*)player->dll)->vtbl->set_scarabs(player, count - 10);
+                ((DLL_210_Player*)player->dll)->vtbl->SetScarabs(player, count - 10);
                 gDLL_3_Animation->vtbl->start_obj_sequence(SeqIndex_Selling_Map, self, -1);
                 objdata->state = STATE_Finished;
                 obj_func_80023BF8(self, 0, 0, 0, 0, 2);

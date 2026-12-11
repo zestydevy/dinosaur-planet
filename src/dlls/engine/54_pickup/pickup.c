@@ -98,7 +98,7 @@ s32 pickup_control(Object* obj, UNUSED Pickup* _pickup) {
         obj->unkAF |= ARROW_FLAG_8_No_Targetting;
         if (joyGetPressed(0) & A_BUTTON) {
             joyDisableButtons(0, A_BUTTON);
-            if ((pickup->flags & PICKUPFLAG_DropDisabled) || (((DLL_210_Player*)player->dll)->vtbl->func49(player) == 0)) {
+            if ((pickup->flags & PICKUPFLAG_DropDisabled) || (((DLL_210_Player*)player->dll)->vtbl->Func49(player) == 0)) {
                 dll_amSfx->Play(player, SOUND_912_Object_Refused, MAX_VOLUME, NULL, NULL, 0, NULL);
             } else {
                 pickup->unk6 = 0;
@@ -209,11 +209,10 @@ void pickup_drop(Object* obj, Pickup* pickup) {
     player = objGetPlayer();
     pickup->state = PICKUP_NotHeld;
 
-    // Get held object
-    ((DLL_210_Player*)player->dll)->vtbl->func10(player, &heldObj);
+    ((DLL_210_Player*)player->dll)->vtbl->GetHeldObj(player, &heldObj);
     // If we are the held object, drop
     if (heldObj == obj) {
-        ((DLL_210_Player*)player->dll)->vtbl->func11(player, NULL);
+        ((DLL_210_Player*)player->dll)->vtbl->SetHeldObj(player, NULL);
     }
 }
 

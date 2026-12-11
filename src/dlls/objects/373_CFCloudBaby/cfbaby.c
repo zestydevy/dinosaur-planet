@@ -305,7 +305,7 @@ void CFCloudBaby_obj_Control(Object* self) {
             objdata->state = CFCLOUDBABY_STATE_8_WaitingForBean;
             /* fallthrough */
         case CFCLOUDBABY_STATE_8_WaitingForBean:
-            foodbag = ((DLL_210_Player*)player->dll)->vtbl->func66(player, 0xF);
+            foodbag = ((DLL_210_Player*)player->dll)->vtbl->Func66(player, 0xF);
             // @bug: bean will be uninitialized if the foodbag is null
             if (foodbag != NULL) {
                 bean = ((DLL_IFoodbag*)foodbag->dll)->vtbl->get_nearest_placed_food_of_type(foodbag, self, 
@@ -429,7 +429,7 @@ static int CFCloudBaby_animCallback(Object* self, Object* animObj, AnimObj_Data*
     case CFCLOUDBABY_STATE_10_EatBean:
     case CFCLOUDBABY_STATE_11_EatingBean:
         if ((animObjData->lastMessage == 1) && (objdata->bean != NULL)) {
-            foodbag = ((DLL_210_Player*)player->dll)->vtbl->func66(player, 0xF);
+            foodbag = ((DLL_210_Player*)player->dll)->vtbl->Func66(player, 0xF);
             ((DLL_IFoodbag*)foodbag->dll)->vtbl->destroy_placed_food(foodbag, objdata->bean);
             objFreeObject(objdata->bean);
             objdata->bean = NULL;
@@ -442,7 +442,7 @@ static int CFCloudBaby_animCallback(Object* self, Object* animObj, AnimObj_Data*
         if ((vec3Distance(&self->globalPosition, &player->globalPosition) < setup->rescueMaxDist) 
                 && (self->unkAF & ARROW_FLAG_1_Interacted)) {
             if (objdata->bean != NULL) {
-                foodbag = ((DLL_210_Player*)player->dll)->vtbl->func66(player, 0xF);
+                foodbag = ((DLL_210_Player*)player->dll)->vtbl->Func66(player, 0xF);
                 ((DLL_IFoodbag*)foodbag->dll)->vtbl->destroy_placed_food(foodbag, objdata->bean);
                 objFreeObject(objdata->bean);
                 objdata->bean = NULL;

@@ -659,12 +659,12 @@ s32 WaterBaddie_logicState0Hit(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     }
     
     if (fsa->hitpoints <= 0) {
-        return FSA_NEXTSTATE_SYNC(WaterBaddie_LSTATE_1_Dying);
+        return FSA_NEXT(WaterBaddie_LSTATE_1_Dying);
     }
     
     //Drift straight ahead for about 3 seconds
     if (sStunnedTimer > 200.0f) {
-        return FSA_NEXTSTATE_SYNC(WaterBaddie_LSTATE_4_Top);
+        return FSA_NEXT(WaterBaddie_LSTATE_4_Top);
     } else {
         sStunnedTimer += gUpdateRateF;
     }
@@ -685,7 +685,7 @@ s32 WaterBaddie_logicState1Dying(Object* self, ObjFSA_Data* fsa, f32 updateRate)
         dll_amSfx->Play(self, SOUND_B1F_Slow_Magic_Chimes, MAX_VOLUME, NULL, NULL, 0, NULL);
     }
     
-    return FSA_NEXTSTATE_SYNC(WaterBaddie_LSTATE_2_Dead);
+    return FSA_NEXT(WaterBaddie_LSTATE_2_Dead);
 }
 
 // offset: 0x1F70 | func: 21
@@ -803,5 +803,5 @@ s32 WaterBaddie_logicState3Swimming(Object* self, ObjFSA_Data* fsa, f32 updateRa
 
 // offset: 0x247C | func: 23
 s32 WaterBaddie_logicState4Top(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
-    return FSA_NEXTSTATE_SYNC(WaterBaddie_LSTATE_3_Swimming);
+    return FSA_NEXT(WaterBaddie_LSTATE_3_Swimming);
 }

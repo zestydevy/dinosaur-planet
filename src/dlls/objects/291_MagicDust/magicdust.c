@@ -402,7 +402,7 @@ void MagicDust_collect(Object* self, Object* player, MagicDust_Data* objData) {
 
     collectDef = self->def->collectableDef;
     magicRestored = collectDef->amountRestored;
-    ((DLL_210_Player*)player->dll)->vtbl->add_magic(player, magicRestored);
+    ((DLL_210_Player*)player->dll)->vtbl->AddMagic(player, magicRestored);
     
     objData->timer = DURATION_VANISH;
     objData->flags &= ~(MagicDust_FLAG_Fell | MagicDust_FLAG_Delay_Fall);

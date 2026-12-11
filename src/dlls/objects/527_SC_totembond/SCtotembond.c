@@ -82,7 +82,7 @@ void SCTotemBond_control(Object* self) {
             ((DLL_ISidekick*)sidekick->dll)->vtbl->SetRedFoodCount(sidekick, objData->flameEnergyCount);
         }
         
-        ((DLL_210_Player*)player->dll)->vtbl->func71(player, &self->srt.transl, &self->srt, 0);
+        ((DLL_210_Player*)player->dll)->vtbl->Func71(player, &self->srt.transl, &self->srt, 0);
         
         //Rotate pole when gamebit set
         if (mainGetBits(BIT_LFV_Flame_Game_Rotate_Pole)) {
@@ -270,7 +270,7 @@ void SCTotemBond_finish_minigame(Object* self, SCTotemBond_Data* objData) {
     gDLL_29_Gplay->vtbl->restart_clear();
     gDLL_2_Camera->vtbl->change_camera_module(DLL_ID_CAMNORMAL, FALSE, 3, 0, NULL, 0, Cam_Ease_None);
     self->opacity = OBJECT_OPACITY_MAX;
-    ((DLL_210_Player*)player->dll)->vtbl->func71(player, 0, 0, 0);
+    ((DLL_210_Player*)player->dll)->vtbl->Func71(player, 0, 0, 0);
     
     func_8002674C(self);
     

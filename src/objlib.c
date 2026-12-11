@@ -302,7 +302,7 @@ int objCheckPlayerInteract(Object* obj) {
         (gDLL_1_cmdmenu->vtbl->was_any_item_used() == FALSE)
     ) {
         player = objGetPlayer();
-        if (((DLL_210_Player*)player->dll)->vtbl->func50(player) == -1) { // ensure no spell is equipped
+        if (((DLL_210_Player*)player->dll)->vtbl->GetCurrentSpell(player) == -1) { // ensure no spell is equipped
             joyDisableButtons(0, A_BUTTON);
             return TRUE;
         }

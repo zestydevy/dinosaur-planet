@@ -617,13 +617,13 @@ void collectable_collect(Object* self) {
         case OBJ_foodbagSmall:
         case OBJ_foodbagMedium:
         case OBJ_foodbagLarge:
-            foodbag = (Object*)((DLL_210_Player*)player->dll)->vtbl->func66(player, 15);
+            foodbag = (Object*)((DLL_210_Player*)player->dll)->vtbl->Func66(player, 15);
             (0, ((DLL_IFoodbag*)foodbag->dll)->vtbl->set_capacity)(foodbag);
             break;
         }
         break;
     case Collectable_Type_Food:
-        foodbag = (Object*)((DLL_210_Player*)player->dll)->vtbl->func66(player, 15);
+        foodbag = (Object*)((DLL_210_Player*)player->dll)->vtbl->Func66(player, 15);
         id = self->id;
         switch (id) {  
         case OBJ_meatPickup:      
@@ -647,7 +647,7 @@ void collectable_collect(Object* self) {
         objSendMesg(sidekick, MSG_70005, self, (ObjMesg)(collectableDef->amountRestored + objdata->sidekickArgBase));
         break;
     case Collectable_Type_Magic:
-        ((DLL_210_Player*)player->dll)->vtbl->add_magic(player, collectableDef->amountRestored);
+        ((DLL_210_Player*)player->dll)->vtbl->AddMagic(player, collectableDef->amountRestored);
         gDLL_13_Expgfx->vtbl->func5(self);
         dll_amSfx->Play(self, SOUND_8E_Magic_Chime, MAX_VOLUME, 0, 0, 0, 0);
         break;

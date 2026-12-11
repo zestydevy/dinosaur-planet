@@ -321,7 +321,7 @@ void dll_565_obj_Free(Object* self, s32 onlySelf) {
     baddie = self->data;
     
     if (player != NULL) {
-        ((DLL_210_Player*)player->dll)->vtbl->func61(player, 0);
+        ((DLL_210_Player*)player->dll)->vtbl->Func61(player, 0);
         gDLL_2_Camera->vtbl->set_target_flag_2(0);
     }
     
@@ -402,7 +402,7 @@ int dll_565_func_9E4(Object* self, Object* animObj, AnimObj_Data* animData, s8 p
         case 2:
             baddie->unk3B6 = 1;
             self->unkAF &= ~8;
-            ((DLL_210_Player*)player->dll)->vtbl->func61(player, 1);
+            ((DLL_210_Player*)player->dll)->vtbl->Func61(player, 1);
             gDLL_2_Camera->vtbl->set_target_flag_2(1);
             self->unkAF |= 0x80;
             gDLL_29_Gplay->vtbl->set_obj_group_status(0x1C, 0, 0);
@@ -459,7 +459,7 @@ int dll_565_func_9E4(Object* self, Object* animObj, AnimObj_Data* animData, s8 p
             baddie->fsa.unk33D = 0;
             func_800267A4(self);
             self->unkAF |= 8;
-            ((DLL_210_Player*)player->dll)->vtbl->func61(player, 0);
+            ((DLL_210_Player*)player->dll)->vtbl->Func61(player, 0);
             gDLL_2_Camera->vtbl->set_target_flag_2(0);
             self->unkAF &= ~0x80;
             
@@ -657,7 +657,7 @@ void dll_565_func_14F8(Object* self, ObjFSA_Data* fsa) {
     
     if (fsa->target == NULL) {
         target = objGetPlayer();
-        if (((DLL_210_Player*)target->dll)->vtbl->func66(target, 1) != 0) {
+        if (((DLL_210_Player*)target->dll)->vtbl->Func66(target, 1) != 0) {
             gDLL_33_BaddieControl->vtbl->func9(self, fsa, &baddie->unk34C, baddie->unk39E, NULL, 2, 0xA, -1, -1);
             fsa->target = target;
             fsa->unk33D = 0;
@@ -686,7 +686,7 @@ void dll_565_func_14F8(Object* self, ObjFSA_Data* fsa) {
         gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, 0);
         self->objhitInfo->unk58 &= ~1;
         self->unkAF |= 8;
-        ((DLL_210_Player*)player->dll)->vtbl->func61(player, 0);
+        ((DLL_210_Player*)player->dll)->vtbl->Func61(player, 0);
         gDLL_2_Camera->vtbl->set_target_flag_2(0);
         self->unkAF &= ~0x80;
         mainSetBits(0x20E, 1);
@@ -1332,7 +1332,7 @@ s32 dll_565_func_3D3C(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
         
         func_800267A4(self);
         self->unkAF |= ARROW_FLAG_8_No_Targetting;
-        ((DLL_210_Player*)player->dll)->vtbl->func61(player, 0);
+        ((DLL_210_Player*)player->dll)->vtbl->Func61(player, 0);
         gDLL_2_Camera->vtbl->set_target_flag_2(0);
         self->unkAF &= ~ARROW_FLAG_80_Ignore_TranslateY;
         

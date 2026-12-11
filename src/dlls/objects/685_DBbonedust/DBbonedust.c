@@ -86,7 +86,7 @@ void DBBoneDust_control(Object* self) {
         distance = vec3DistanceXZ(&self->globalPosition, &player->globalPosition);
         if (distance < 6.0f) {
             //Collected
-            ((DLL_210_Player*)player->dll)->vtbl->add_magic(player, 3);
+            ((DLL_210_Player*)player->dll)->vtbl->AddMagic(player, 3);
             dll_amSfx->Play(self, SOUND_8E_Magic_Chime, MAX_VOLUME, 0, 0, 0, 0);
             objData->state = DBBoneDust_STATE_Hidden;
         } else {

@@ -789,7 +789,7 @@ s32 SnowWormSmall_logicState0Top(Object* self, ObjFSA_Data* fsa, f32 updateRate)
         }
         
         if (fsa->unk33A) {
-            return FSA_NEXTSTATE_SYNC(SnowWormSmall_LSTATE_5_Engage);
+            return FSA_NEXT(SnowWormSmall_LSTATE_5_Engage);
         }
     }
     
@@ -799,11 +799,11 @@ s32 SnowWormSmall_logicState0Top(Object* self, ObjFSA_Data* fsa, f32 updateRate)
 // offset: 0x2134 | func: 25
 s32 SnowWormSmall_logicState1Hit(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     if (fsa->hitpoints <= 0) {
-        return FSA_NEXTSTATE_SYNC(SnowWormSmall_LSTATE_2_Dying);
+        return FSA_NEXT(SnowWormSmall_LSTATE_2_Dying);
     }
 
     if (fsa->unk33A != 0) {
-        return FSA_NEXTSTATE_SYNC(SnowWormSmall_LSTATE_5_Engage);
+        return FSA_NEXT(SnowWormSmall_LSTATE_5_Engage);
     }
 
     return 0;
@@ -833,7 +833,7 @@ s32 SnowWormSmall_logicState2Dying(Object* self, ObjFSA_Data* fsa, f32 updateRat
             objFreeObject(self);
         }
 
-        return FSA_NEXTSTATE_SYNC(SnowWormSmall_LSTATE_3_Dead);
+        return FSA_NEXT(SnowWormSmall_LSTATE_3_Dead);
     }
     
     return 0;
@@ -892,7 +892,7 @@ s32 SnowWormSmall_logicState5Engage(Object* self, ObjFSA_Data* fsa, f32 updateRa
 
         if (gDLL_33_BaddieControl->vtbl->func16(self, fsa, baddie->unk3E2, 1)) {
             objData->battleFlags &= ~SnowWormSmall_BATTLE_FLAG_2_Projectile_Struck;
-            return FSA_NEXTSTATE_SYNC(SnowWormSmall_LSTATE_4_Dormant);
+            return FSA_NEXT(SnowWormSmall_LSTATE_4_Dormant);
         }
 
         SnowWormSmall_getAllyInfo(self, &alliesLowestAnimState, &numAllies, &numAlliesSpitting);

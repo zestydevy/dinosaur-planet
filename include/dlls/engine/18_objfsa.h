@@ -30,8 +30,8 @@ struct ObjFSA_Data;
 typedef s32 (*ObjFSA_StateCallback)(Object* obj, struct ObjFSA_Data* fsa, f32 updateRate);
 typedef void (*ObjFSA_ExitCallback)(Object* obj, struct ObjFSA_Data* fsa);
 
-#define FSA_NEXTSTATE_SYNC(state) (state + 1)
-#define FSA_NEXTSTATE_ASYNC(state) (-state)
+#define FSA_NEXT(state) (state + 1)
+#define FSA_NEXT_ASYNC(state) (-state)
 
 /**
  * objfsa ("object finite-state automata") implements finite-state machines for object related stuff.

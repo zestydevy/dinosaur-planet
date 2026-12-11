@@ -114,7 +114,7 @@ void DBlevelControl_control(Object *self) {
     }
 
     player = objGetPlayer();
-    if (((DLL_210_Player*)(player->dll))->vtbl->get_spirit_bits(player, PLAYER_SPIRIT_2)) {
+    if (((DLL_210_Player*)(player->dll))->vtbl->GetSpiritBits(player, PLAYER_SPIRIT_2)) {
         mainSetBits(BIT_21F_Spirit_Collected, 1);
     }
 }

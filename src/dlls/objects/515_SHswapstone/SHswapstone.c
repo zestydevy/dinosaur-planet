@@ -137,9 +137,9 @@ void SHswapstone_print(Object* self, Gfx** gdl, Mtx** mtxs, Vtx** vtxs, DLTri** 
     if (!player){
         return;
     }
-    if (((DLL_210_Player*)player->dll)->vtbl->func34(player)) {
+    if (((DLL_210_Player*)player->dll)->vtbl->Func34(player)) {
         objGetAttachPointWorldSpace(self, objdata->attachIdx, &x, &y, &z, 0);
-        ((DLL_210_Player*)player->dll)->vtbl->func65(player, x, y, z);
+        ((DLL_210_Player*)player->dll)->vtbl->Func65(player, x, y, z);
         ((DLL_210_Player*)player->dll)->vtbl->base.Print(player, gdl, mtxs, vtxs, pols, -1);
     }
 }
@@ -342,7 +342,7 @@ static s32 SHswapstone_get_held_spirit(void) {
     playerno = gDLL_29_Gplay->vtbl->get_playerno();
     player = objGetPlayer();
     
-    spiritBits = ((DLL_210_Player*)player->dll)->vtbl->get_spirit_bits(player, PLAYER_SPIRIT_ANY);
+    spiritBits = ((DLL_210_Player*)player->dll)->vtbl->GetSpiritBits(player, PLAYER_SPIRIT_ANY);
     if (playerno == PLAYER_SABRE) {
         if (spiritBits & PLAYER_SPIRIT_2) {
             return PLAYER_SPIRIT_2;

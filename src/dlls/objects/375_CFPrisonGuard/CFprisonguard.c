@@ -99,7 +99,7 @@ void CFPrisonGuard_obj_Control(Object* self) {
     //Catch the player if they're nearby and not using the Illusion Spell
     if ((keyCollected == FALSE) && 
         (distance < objSetup->sightRange) && 
-        (((DLL_210_Player*)player->dll)->vtbl->func50(player) != BIT_Spell_Illusion)
+        (((DLL_210_Player*)player->dll)->vtbl->GetCurrentSpell(player) != BIT_Spell_Illusion)
     ) {
         gDLL_3_Animation->vtbl->start_obj_sequence(CFPrisonGuard_OBJSEQ_1_Player_Detected, self, -1);
     } 
@@ -232,7 +232,7 @@ label2:
     case CFPrisonGuard_STATE_0:
         distance = vec3Distance(&self->globalPosition, &player->globalPosition);
         if ((bitValBoneHeadFreed == FALSE) && (distance < objSetup->sightRange)) {
-            if (((DLL_210_Player*)player->dll)->vtbl->func50(player) != BIT_Spell_Illusion) {
+            if (((DLL_210_Player*)player->dll)->vtbl->GetCurrentSpell(player) != BIT_Spell_Illusion) {
                 guardDetectedPlayer = TRUE;
                 objData->state = CFPrisonGuard_STATE_4;
                 break;
@@ -255,7 +255,7 @@ label2:
     case CFPrisonGuard_STATE_1:
         distance = vec3Distance(&self->globalPosition, &player->globalPosition);
         if ((bitValBoneHeadFreed == FALSE) && (distance < objSetup->sightRange)) {
-            if (((DLL_210_Player*)player->dll)->vtbl->func50(player) != BIT_Spell_Illusion) {
+            if (((DLL_210_Player*)player->dll)->vtbl->GetCurrentSpell(player) != BIT_Spell_Illusion) {
                 guardDetectedPlayer = TRUE;
                 objData->state = CFPrisonGuard_STATE_4;
             } else {

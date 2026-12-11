@@ -55,7 +55,7 @@ void WCTempleLift_obj_Control(Object* self) {
                 obj = self->polyhits->unk100[i];
                 if (obj->id == OBJ_Sabre) {
                     player = objGetPlayer();
-                    if ((objdata->cooldownTimer <= 0.0f) && (((DLL_210_Player*)player->dll)->vtbl->func70(player) == LIFT_TERRAIN_TYPE)) {
+                    if ((objdata->cooldownTimer <= 0.0f) && (((DLL_210_Player*)player->dll)->vtbl->Func70(player) == LIFT_TERRAIN_TYPE)) {
                         gDLL_3_Animation->vtbl->start_obj_sequence(WCTempleLift_OBJSEQ0_Up, self, -1);
                         objdata->state = Lift_STATE_Up;
                         objdata->cooldownTimer = LIFT_MOVE_COOLDOWN;
@@ -69,7 +69,7 @@ void WCTempleLift_obj_Control(Object* self) {
                 obj = self->polyhits->unk100[i];
                 if (obj->id == OBJ_Sabre) {
                     player = objGetPlayer();
-                    if ((objdata->cooldownTimer <= 0.0f) && (((DLL_210_Player*)player->dll)->vtbl->func70(player) == LIFT_TERRAIN_TYPE)) {
+                    if ((objdata->cooldownTimer <= 0.0f) && (((DLL_210_Player*)player->dll)->vtbl->Func70(player) == LIFT_TERRAIN_TYPE)) {
                         gDLL_3_Animation->vtbl->start_obj_sequence(WCTempleLift_OBJSEQ1_Down, self, -1);
                         objdata->state = Lift_STATE_Down;
                         objdata->cooldownTimer = LIFT_MOVE_COOLDOWN;

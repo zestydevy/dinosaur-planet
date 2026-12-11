@@ -70,6 +70,11 @@
     WRAP(__angle, -0x8000, 0x8000) \
     x = __angle; \
 }
+#elif __clang__
+#define CIRCLE_WRAP(x) \
+PRAGMA_IGNORE_PUSH("-Wtautological-constant-out-of-range-compare") \
+WRAP(x, -0x8000, 0x8000) \
+PRAGMA_IGNORE_POP()
 #else
 #define CIRCLE_WRAP(x) \
 PRAGMA_IGNORE_PUSH("-Wtype-limits") \

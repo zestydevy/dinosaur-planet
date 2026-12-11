@@ -303,7 +303,7 @@ void SPShop_BuyItem(Object* self, s32 cost) {
     objData = self->data;
 
     //Subtract cost from player's scarabs
-    ((DLL_210_Player*)player->dll)->vtbl->add_scarab(player, -cost);
+    ((DLL_210_Player*)player->dll)->vtbl->AddScarabs(player, -cost);
 
     //Handle special cases (player energy/magic refills)
     switch (objData->itemIndex) {  
@@ -320,16 +320,16 @@ void SPShop_BuyItem(Object* self, s32 cost) {
         case SPItem_Ice_Mountain_Replay_Disk:
             break;
         case SPItem_Fruit:
-            ((DLL_210_Player*)player->dll)->vtbl->add_health(player, 1);
+            ((DLL_210_Player*)player->dll)->vtbl->AddHealth(player, 1);
             break;
         case SPItem_Energy_Egg:
-            ((DLL_210_Player*)player->dll)->vtbl->add_health(player, 2);
+            ((DLL_210_Player*)player->dll)->vtbl->AddHealth(player, 2);
             break;
         case SPItem_Green_Magic:
-            ((DLL_210_Player*)player->dll)->vtbl->add_magic(player, 5);
+            ((DLL_210_Player*)player->dll)->vtbl->AddMagic(player, 5);
             break;
         case SPItem_Blue_Magic:
-            ((DLL_210_Player*)player->dll)->vtbl->add_magic(player, 10);
+            ((DLL_210_Player*)player->dll)->vtbl->AddMagic(player, 10);
             break;
     }
     

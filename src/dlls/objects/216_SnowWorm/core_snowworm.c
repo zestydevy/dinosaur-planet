@@ -1198,13 +1198,13 @@ s32 SnowWorm_logicState0Top(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
         if (fsa->unk33A) {
             gDLL_18_objfsa->vtbl->turn_to_target(self, fsa, gUpdateRateF, 4);
             if (!(gDLL_33_BaddieControl->vtbl->func5(self, fsa, 75.0f) & 1)) {
-                return FSA_NEXTSTATE_SYNC(SnowWorm_LSTATE_4_Dormant);
+                return FSA_NEXT(SnowWorm_LSTATE_4_Dormant);
             }
 
             if ((fsa->targetDist < (baddie->unk3E2 * 0.5f)) || (baddie->unk3B0 & 2)) {
-                return FSA_NEXTSTATE_SYNC(SnowWorm_LSTATE_7_Engage);
+                return FSA_NEXT(SnowWorm_LSTATE_7_Engage);
             } else {
-                return FSA_NEXTSTATE_SYNC(SnowWorm_LSTATE_6_Burrowing);
+                return FSA_NEXT(SnowWorm_LSTATE_6_Burrowing);
             }
         }
     }
@@ -1217,7 +1217,7 @@ s32 SnowWorm_logicState1Hit(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     Baddie* baddie = self->data;
     
     if (fsa->hitpoints <= 0) {
-        return FSA_NEXTSTATE_SYNC(SnowWorm_LSTATE_2_Dying);
+        return FSA_NEXT(SnowWorm_LSTATE_2_Dying);
     }
     
     if (fsa->unk33A) {
@@ -1228,7 +1228,7 @@ s32 SnowWorm_logicState1Hit(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
                 gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, SnowWorm_ASTATE_1_Pop_Out_of_Ground);
             }
         } else {
-            return FSA_NEXTSTATE_SYNC(SnowWorm_LSTATE_7_Engage);
+            return FSA_NEXT(SnowWorm_LSTATE_7_Engage);
         }
     }
     
@@ -1250,7 +1250,7 @@ s32 SnowWorm_logicState2Dying(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
             objFreeObject(self);
         }
         
-        return FSA_NEXTSTATE_SYNC(SnowWorm_LSTATE_3_Dead);
+        return FSA_NEXT(SnowWorm_LSTATE_3_Dead);
     }
 
     return 0;
@@ -1289,7 +1289,7 @@ s32 SnowWorm_logicState5(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
         if (fsa->animState == SnowWorm_ASTATE_3_Staggered_Retreat) {
             gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, SnowWorm_ASTATE_0);
         } else {
-            return FSA_NEXTSTATE_SYNC(SnowWorm_LSTATE_7_Engage);
+            return FSA_NEXT(SnowWorm_LSTATE_7_Engage);
         }
     }
     
@@ -1307,7 +1307,7 @@ s32 SnowWorm_logicState6Burrowing(Object* self, ObjFSA_Data* fsa, f32 updateRate
     baddie = self->data;
     
     if ((fsa->unk33A != 0) && !(gDLL_33_BaddieControl->vtbl->func5(self, fsa, 75.0f) & 1)) {
-        return FSA_NEXTSTATE_SYNC(SnowWorm_LSTATE_4_Dormant);
+        return FSA_NEXT(SnowWorm_LSTATE_4_Dormant);
     }
     
     if (fsa->enteredLogicState) {
@@ -1323,7 +1323,7 @@ s32 SnowWorm_logicState6Burrowing(Object* self, ObjFSA_Data* fsa, f32 updateRate
             }
         }
     } else if (baddie->unk3B6 == 1) {
-        return FSA_NEXTSTATE_SYNC(SnowWorm_LSTATE_7_Engage);
+        return FSA_NEXT(SnowWorm_LSTATE_7_Engage);
     }
     
     fsa->xAnalogInput = 0.0f;
@@ -1343,7 +1343,7 @@ s32 SnowWorm_logicState6Burrowing(Object* self, ObjFSA_Data* fsa, f32 updateRate
     
     if (fsa->logicStateTime > 120) {
         if (gDLL_33_BaddieControl->vtbl->func16(self, fsa, baddie->unk3E2, 1)) {
-            return FSA_NEXTSTATE_SYNC(SnowWorm_LSTATE_4_Dormant);
+            return FSA_NEXT(SnowWorm_LSTATE_4_Dormant);
         }
     }
 
@@ -1380,11 +1380,11 @@ s32 SnowWorm_logicState7Engage(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
         
     } else if (fsa->unk33A) {
         if ((gDLL_33_BaddieControl->vtbl->func5(self, fsa, 75.0f) & 1) == FALSE) {
-            return FSA_NEXTSTATE_SYNC(SnowWorm_LSTATE_4_Dormant);
+            return FSA_NEXT(SnowWorm_LSTATE_4_Dormant);
         }
         
         if (gDLL_33_BaddieControl->vtbl->func16(self, fsa, baddie->unk3E2, 1)) {
-            return FSA_NEXTSTATE_SYNC(SnowWorm_LSTATE_4_Dormant);
+            return FSA_NEXT(SnowWorm_LSTATE_4_Dormant);
         }
         
         if ((s32) fsa->targetDist > 55) {

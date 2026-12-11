@@ -344,7 +344,7 @@ static s32 VampireBat_logicState0Top(Object* self, ObjFSA_Data* fsa, f32 updateR
     fsa->unk278 = 0.0f;
     fsa->animState = VampireBat_ASTATE_0_Flying;
 
-    return FSA_NEXTSTATE_SYNC(VampireBat_LSTATE_1_Fly_Around_Randomly);
+    return FSA_NEXT(VampireBat_LSTATE_1_Fly_Around_Randomly);
 }
 
 // offset: 0xAB8 | func: 11
@@ -431,7 +431,7 @@ static s32 VampireBat_logicState2FlyRandom(Object* self, ObjFSA_Data* fsa, f32 u
 
     //Advance state when a target is acquired
     if (baddie->unk3B6 == 1) {
-        return FSA_NEXTSTATE_SYNC(VampireBat_LSTATE_2_Fly_To_Target);
+        return FSA_NEXT(VampireBat_LSTATE_2_Fly_To_Target);
     }
 
     return 0;
@@ -447,7 +447,7 @@ static s32 VampireBat_logicState2FlyTarget(Object* self, ObjFSA_Data* fsa, f32 u
 
     //If the bat has no target, return to picking a random goal point
     if (fsa->target == NULL) {
-        return FSA_NEXTSTATE_SYNC(VampireBat_LSTATE_1_Fly_Around_Randomly);
+        return FSA_NEXT(VampireBat_LSTATE_1_Fly_Around_Randomly);
     }
 
     //Otherwise, gravitate towards the target
@@ -486,7 +486,7 @@ static s32 VampireBat_logicState3Dying(Object* self, ObjFSA_Data* fsa, f32 updat
     if (objData->heightAboveFloor <= 0.0f) {
         objSendMesgMany(0, OBJMSG_SEND_ALL | OBJMSG_SEND_IGNORE_SENDER, self, MSG_Clear_Target, self);
         objFreeObject(self);
-        return FSA_NEXTSTATE_SYNC(VampireBat_LSTATE_4_Dead);
+        return FSA_NEXT(VampireBat_LSTATE_4_Dead);
     }
 
     return 0;

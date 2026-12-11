@@ -26,7 +26,7 @@ void DIMGate_control(Object* self) {
     player = objGetPlayer();
 
     //Open automatically if the player is riding a vehicle nearby (i.e. on a SnowHorn)
-    if (((DLL_210_Player*)player->dll)->vtbl->get_vehicle(player)) {
+    if (((DLL_210_Player*)player->dll)->vtbl->GetVehicle(player)) {
         //Switch to door-opening animation
         if (self->curModAnimId != 2) {
             objAnimSet(self, 2, 0.0f, 0);

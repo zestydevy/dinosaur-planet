@@ -235,7 +235,7 @@ void IMIceMountain_do_race(Object *self, IMIceMountain_Data *objdata) {
         mainSetBits(BIT_IM_Race_Ended, 0);
         mainSetBits(BIT_IM_Race_Started, 0);
         player = objGetPlayer();
-        snowbike = ((DLL_210_Player*)player->dll)->vtbl->get_vehicle(player);
+        snowbike = ((DLL_210_Player*)player->dll)->vtbl->GetVehicle(player);
         if (snowbike) {
             racePosition = dll_vehicle(snowbike)->GetRacePosition(snowbike);
         } else {

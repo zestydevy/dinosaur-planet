@@ -387,9 +387,9 @@ s32 BaddieControl_func_F60(Object* obj, ObjFSA_Data* fsa, f32 maxTargetDist, s32
         if ((player == fsa->target) && (fsa->hitpoints != 0)) {
             if ((fsa->targetDist > maxTargetDist) && (checkTargetDist)) {
                 outValue = TRUE;
-            } else if (((DLL_210_Player*)player->dll)->vtbl->func66(player, 1) == 0) {
+            } else if (((DLL_210_Player*)player->dll)->vtbl->Func66(player, 1) == 0) {
                 outValue = TRUE;
-            } else if (((DLL_210_Player*)player->dll)->vtbl->get_health(player) <= 0) {
+            } else if (((DLL_210_Player*)player->dll)->vtbl->GetHealth(player) <= 0) {
                 outValue = TRUE;
             } else {
                 playerCoords.x = player->srt.transl.x;
@@ -434,7 +434,7 @@ Object* BaddieControl_func_10F4(Object* baddieObj, ObjFSA_Data* fsa, f32 distanc
     while (stop == FALSE && (curObj = targetObjs[i]) != NULL) {
         VECTOR_SUBTRACT(curObj->globalPosition, baddieObj->globalPosition, delta);
         if ((VECTOR_MAGNITUDE(delta) < distanceThreshold) && (fsa->hitpoints != 0)) {
-            if (((DLL_210_Player*)curObj->dll)->vtbl->func56(curObj) > 0.5f) {
+            if (((DLL_210_Player*)curObj->dll)->vtbl->Func56(curObj) > 0.5f) {
                 stop = TRUE;
             }
 
@@ -451,11 +451,11 @@ Object* BaddieControl_func_10F4(Object* baddieObj, ObjFSA_Data* fsa, f32 distanc
                 stop = TRUE;
             }
 
-            if (((DLL_210_Player*)curObj->dll)->vtbl->func66(curObj, 1) == 0) {
+            if (((DLL_210_Player*)curObj->dll)->vtbl->Func66(curObj, 1) == 0) {
                 stop = FALSE;
             }
             
-            if (((DLL_210_Player*)curObj->dll)->vtbl->get_health(curObj) <= 0) {
+            if (((DLL_210_Player*)curObj->dll)->vtbl->GetHealth(curObj) <= 0) {
                 stop = FALSE;
             } else {
                 //Checking line-of-sight between baddie and player?
@@ -711,7 +711,7 @@ s32 BaddieControl_check_hit(Object* obj, ObjFSA_Data* fsa, Unk80009024* arg2, s3
             fsa->logicState = hitLogicState;
             fsa->hitpoints = 0;
         } else if (damage != 0) {
-            if ((fsa->target == NULL) && dll_player(player)->func66(player, 1)) {
+            if ((fsa->target == NULL) && dll_player(player)->Func66(player, 1)) {
                 fsa->target = player;
                 fsa->unk33D = 0;
             }

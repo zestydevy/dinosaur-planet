@@ -2801,6 +2801,6 @@ void trackIntersect_func_8005B5B8(Object* obj, Object* mobileMapObj, s32 transfo
     }
 
     if (obj->controlNo == OBJCONTROL_Player) {
-        ((DLL_27*)gDLL_27)->vtbl->reset(obj, ((DLL_210_Player*)obj->dll)->vtbl->func57(obj));
+        ((DLL_27*)gDLL_27)->vtbl->reset(obj, ((DLL_210_Player*)obj->dll)->vtbl->Func57(obj));
     }
 }

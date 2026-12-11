@@ -182,7 +182,7 @@ int WMWizard_animVisit1FirstMeeting(Object* self, Object* animObj, AnimObj_Data*
 
         if (objData->activeSeqIndex == 1) {
             if (animData->messages[i] == 4) {
-                ((DLL_210_Player*)player->dll)->vtbl->add_magic(player, 5);
+                ((DLL_210_Player*)player->dll)->vtbl->AddMagic(player, 5);
             }
             continue;
         }
@@ -202,8 +202,8 @@ int WMWizard_animVisit1FirstMeeting(Object* self, Object* animObj, AnimObj_Data*
             if (i == 1) {}
             if (i == 2) {}
             if (i == 3) {}
-            ((DLL_210_Player*)player->dll)->vtbl->func41(player, 0, new_var);
-            ((DLL_210_Player*)player->dll)->vtbl->add_magic(player, 5);
+            ((DLL_210_Player*)player->dll)->vtbl->Func41(player, 0, new_var);
+            ((DLL_210_Player*)player->dll)->vtbl->AddMagic(player, 5);
         }
     }
     
@@ -291,7 +291,7 @@ void WMWizard_handleVisit1FirstMeeting(Object* self) {
         player = objGetPlayer();
 
         //Check if Krystal has magic
-        if (((DLL_210_Player*)player->dll)->vtbl->get_magic(player) > 0) {
+        if (((DLL_210_Player*)player->dll)->vtbl->GetMagic(player) > 0) {
             //Remind about visiting Discovery Falls
             objData->activeSeqIndex = WMWizard_OBJSEQ_2_Discovery_Falls_Reminder;
             gDLL_3_Animation->vtbl->start_obj_sequence(WMWizard_OBJSEQ_2_Discovery_Falls_Reminder, self, -1);
@@ -345,7 +345,7 @@ void WMWizard_handleVisit2SpiritDF(Object* self) {
                 objData->timesFed++;
                 mainSetBits(BIT_310, 1);
 
-                foodbag = ((DLL_210_Player*)player->dll)->vtbl->func66(player, 0xF);
+                foodbag = ((DLL_210_Player*)player->dll)->vtbl->Func66(player, 0xF);
                 ((DLL_IFoodbag*)foodbag->dll)->vtbl->delete_food_by_gamebit(foodbag, foodGamebit);
                 joyDisableButtons(0, A_BUTTON);
             }
@@ -535,7 +535,7 @@ void WMWizard_handleVisit3SpiritCC(Object* self) {
         if (foodGamebit >= 0) {
             mainSetBits(BIT_310, 1);
             objdata->timesFed++;
-            foodbag = ((DLL_210_Player*)player->dll)->vtbl->func66(player, 15);
+            foodbag = ((DLL_210_Player*)player->dll)->vtbl->Func66(player, 15);
             ((DLL_IFoodbag*)foodbag->dll)->vtbl->delete_food_by_gamebit(foodbag, foodGamebit);
             joyDisableButtons(0, A_BUTTON);
         }

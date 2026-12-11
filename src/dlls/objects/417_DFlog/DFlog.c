@@ -243,7 +243,7 @@ s32 DFlog_vehicle_CanDismount(Object* self, Object* player) {
         }
     }
 
-    dll_player(player)->func28(player, 1);
+    dll_player(player)->Func28(player, 1);
 
     return FALSE;
 }
@@ -287,10 +287,10 @@ void DFlog_vehicle_SetMountState(Object* self, s32 mountState) {
     objdata->mountState = mountState;
 
     if (mountState != VEHICLE_NoRider) {
-        dll_player(player)->func28(player, 1);
+        dll_player(player)->Func28(player, 1);
         gDLL_2_Camera->vtbl->change_mode(0, 0x2B);
     } else {
-        dll_player(player)->func29(player, 1);
+        dll_player(player)->Func29(player, 1);
         gDLL_2_Camera->vtbl->change_mode(0, 1);
     }
 }

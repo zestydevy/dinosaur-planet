@@ -216,7 +216,7 @@ static void capy_findFoodTarget(Object* self, Baddie* baddie, ObjFSA_Data* fsa) 
 
     player = objGetPlayer();
     if ((player == fsa->target) || ((fsa->target != NULL) && (fsa->target->id == OBJ_foodbagNewMeat))) {
-        foodbag = dll_player(player)->func66(player, 15);
+        foodbag = dll_player(player)->Func66(player, 15);
         if (foodbag != NULL) {
             dinoEgg = ((DLL_IFoodbag*)foodbag->dll)->vtbl->get_nearest_placed_food_of_type(foodbag, self, FOOD_Dino_Egg);
         }
@@ -291,7 +291,7 @@ s32 capy_animState0Standing(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
             fsa->enteredAnimState = TRUE;
             fsa->unk33A = FALSE;
             fsa->logicState = CAPY_LSTATE_5_Underground;
-            return FSA_NEXTSTATE_SYNC(CAPY_ASTATE_3_Burrow);
+            return FSA_NEXT(CAPY_ASTATE_3_Burrow);
         }
 
         magicPlants = objGetAllOfType(OBJTYPE_MagicPlant, &count);
@@ -379,7 +379,7 @@ s32 capy_animState3Burrow(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
         }
         objData->timer = 80;
 
-        return FSA_NEXTSTATE_SYNC(CAPY_ASTATE_1_Burrowed);
+        return FSA_NEXT(CAPY_ASTATE_1_Burrowed);
     }
 
     return 0;
@@ -409,7 +409,7 @@ s32 capy_animState4Sniff(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     }
 
     if (fsa->unk33A) {
-        return FSA_NEXTSTATE_SYNC(CAPY_ASTATE_5_Eat);
+        return FSA_NEXT(CAPY_ASTATE_5_Eat);
     } else {
         return 0;
     }
@@ -460,7 +460,7 @@ s32 capy_animState5Eat(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
             } else {
                 objData->fed = TRUE;
                 player = objGetPlayer();
-                foodbag = dll_player(player)->func66(player, 15);
+                foodbag = dll_player(player)->Func66(player, 15);
                 if (foodbag != NULL) {
                     ((DLL_IFoodbag*)foodbag->dll)->vtbl->destroy_placed_food(foodbag, target);
                 }
@@ -468,7 +468,7 @@ s32 capy_animState5Eat(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
 
             fsa->target = NULL;
         }
-        return FSA_NEXTSTATE_SYNC(CAPY_ASTATE_6_DoneEating);
+        return FSA_NEXT(CAPY_ASTATE_6_DoneEating);
     }
     return 0;
 }
@@ -492,10 +492,10 @@ s32 capy_animState6DoneEating(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
         if ((gDLL_26_Curves->vtbl->func_4288(baddie->unk3F8, self, 150.0f, dCurveTypes, -1) == 0) 
                 && (mainGetBits(sTunnelGamebits[baddie->unk3F8->unk9C->unk18]) == FALSE)) {
             fsa->logicState = CAPY_LSTATE_2_GoToDigSpot;
-            return FSA_NEXTSTATE_SYNC(CAPY_ASTATE_8_Walking);
+            return FSA_NEXT(CAPY_ASTATE_8_Walking);
         } else {
             fsa->logicState = CAPY_LSTATE_4_Idle;
-            return FSA_NEXTSTATE_SYNC(CAPY_ASTATE_0_Standing);
+            return FSA_NEXT(CAPY_ASTATE_0_Standing);
         }
     }
 
@@ -531,7 +531,7 @@ s32 capy_animState7DigWall(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
 
     if (fsa->unk33A) {
         fsa->logicState = CAPY_LSTATE_4_Idle;
-        return FSA_NEXTSTATE_SYNC(CAPY_ASTATE_0_Standing);
+        return FSA_NEXT(CAPY_ASTATE_0_Standing);
     }
 
     return 0;
@@ -574,7 +574,7 @@ s32 capy_animState8Walking(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
         fsa->enteredAnimState = TRUE;
         fsa->unk33A = FALSE;
         fsa->logicState = CAPY_LSTATE_5_Underground;
-        return FSA_NEXTSTATE_SYNC(CAPY_ASTATE_3_Burrow);
+        return FSA_NEXT(CAPY_ASTATE_3_Burrow);
     }
 
     fsa->animTickDelta = 0.08f;
@@ -586,7 +586,7 @@ s32 capy_animState8Walking(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
 
 // offset: 0x1408 | func: 21
 s32 capy_logicState0Init(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
-    return FSA_NEXTSTATE_SYNC(CAPY_LSTATE_5_Underground);
+    return FSA_NEXT(CAPY_LSTATE_5_Underground);
 }
 
 // offset: 0x1420 | func: 22
@@ -662,7 +662,7 @@ s32 capy_logicState3Eating(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
         fsa->animState = CAPY_ASTATE_3_Burrow;
         fsa->enteredAnimState = TRUE;
         fsa->unk33A = FALSE;
-        return FSA_NEXTSTATE_SYNC(CAPY_LSTATE_5_Underground);
+        return FSA_NEXT(CAPY_LSTATE_5_Underground);
     }
 
     return 0;
@@ -696,7 +696,7 @@ s32 capy_logicState4Idle(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
             if ((fsa->targetDist < 20.0f) || ((objData->timer >= 11) && (fsa->targetDist < 30.0f))) {
                 fsa->animState = CAPY_ASTATE_4_Sniff;
                 fsa->target->unkAF |= ARROW_FLAG_8_No_Targetting;
-                return FSA_NEXTSTATE_SYNC(CAPY_LSTATE_3_Eating);
+                return FSA_NEXT(CAPY_LSTATE_3_Eating);
             }
         }
 
@@ -711,7 +711,7 @@ s32 capy_logicState4Idle(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
         fsa->animState = CAPY_ASTATE_3_Burrow;
         fsa->enteredAnimState = TRUE;
         fsa->unk33A = FALSE;
-        return FSA_NEXTSTATE_SYNC(CAPY_LSTATE_5_Underground);
+        return FSA_NEXT(CAPY_LSTATE_5_Underground);
     }
     
     return 0;

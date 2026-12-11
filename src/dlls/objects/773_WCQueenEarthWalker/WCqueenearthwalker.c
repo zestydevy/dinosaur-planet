@@ -126,7 +126,7 @@ static s32 WCqueenearthwalker_animState1(Object* self, ObjFSA_Data* fsa, f32 upd
 
 // offset: 0x4B8 | func: 11
 static s32 WCqueenearthwalker_logicState0(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
-    return FSA_NEXTSTATE_SYNC(1);
+    return FSA_NEXT(1);
 }
 
 // offset: 0x4D0 | func: 12
@@ -138,7 +138,7 @@ static s32 WCqueenearthwalker_logicState1(Object* self, ObjFSA_Data* fsa, f32 up
         gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, 1);
     }
     if (objdata->playerDist < 100.0f) {
-        return FSA_NEXTSTATE_SYNC(2);
+        return FSA_NEXT(2);
     }
     return 0;
 }

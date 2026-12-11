@@ -195,7 +195,7 @@ void trigger_control(Object* self) {
    
     player = objGetPlayer();
     if (player != NULL) {
-        vehicle = ((DLL_210_Player*)player->dll)->vtbl->get_vehicle(player);
+        vehicle = ((DLL_210_Player*)player->dll)->vtbl->GetVehicle(player);
         if (vehicle != NULL) {
             player = vehicle;
         }
@@ -495,7 +495,7 @@ static void trigger_process_commands(Object *self, Object *activator, s8 dir, s3
                     s8 pad;
                     obj = objGetPlayer();
                     if (obj != NULL) {
-                        ((DLL_210_Player*)obj->dll)->vtbl->func67(obj, 9, 0.0f);
+                        ((DLL_210_Player*)obj->dll)->vtbl->Func67(obj, 9, 0.0f);
                     }
                 }
                 break;
@@ -504,7 +504,7 @@ static void trigger_process_commands(Object *self, Object *activator, s8 dir, s3
                     s8 pad;
                     obj = objGetPlayer();
                     if (obj != NULL) {
-                        ((DLL_210_Player*)obj->dll)->vtbl->func67(obj, 10, 0.0f);
+                        ((DLL_210_Player*)obj->dll)->vtbl->Func67(obj, 10, 0.0f);
                     }
                 }
                 break;
@@ -513,7 +513,7 @@ static void trigger_process_commands(Object *self, Object *activator, s8 dir, s3
                     s8 pad;
                     obj = objGetPlayer();
                     if (obj != NULL) {
-                        ((DLL_210_Player*)obj->dll)->vtbl->func67(obj, 11, 0.0f);
+                        ((DLL_210_Player*)obj->dll)->vtbl->Func67(obj, 11, 0.0f);
                     }
                 }
                 break;

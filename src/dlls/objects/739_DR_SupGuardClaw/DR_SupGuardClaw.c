@@ -323,11 +323,11 @@ int DR_NPC_anim_callback(Object* self, Object*arg1, AnimObj_Data* animData) {
     }
 
     //Feeding the SharpClaw
-    foodGamebit = ((DLL_210_Player*)player->dll)->vtbl->func74(player);
+    foodGamebit = ((DLL_210_Player*)player->dll)->vtbl->Func74(player);
     if (foodGamebit != NO_GAMEBIT) {
         if ((foodGamebit == BIT_Dino_Egg_Count) || (foodGamebit == BIT_Moldy_Meat_Count)) {
             STUBBED_PRINTF(" Edanble FoodType %i ", foodGamebit);
-            ((DLL_210_Player*)player->dll)->vtbl->func75(player, 1);
+            ((DLL_210_Player*)player->dll)->vtbl->Func75(player, 1);
             
             mainSetBits(objSetup->gamebitFinished, 1);
             STUBBED_PRINTF(" \n Have Set Bit %i \n", objSetup->gamebitFinished);
@@ -336,7 +336,7 @@ int DR_NPC_anim_callback(Object* self, Object*arg1, AnimObj_Data* animData) {
             return 0;
         } else {
             STUBBED_PRINTF(" FoodType %i ", foodGamebit);
-            ((DLL_210_Player*)player->dll)->vtbl->func75(player, 2);
+            ((DLL_210_Player*)player->dll)->vtbl->Func75(player, 2);
         }
     }
 
@@ -360,15 +360,15 @@ s32 DR_NPC_sharpclaw_behaviour(Object* self) {
     }
 
     //Giving food to the SharpClaw
-    foodGamebit = ((DLL_210_Player*)player->dll)->vtbl->func74(player);
+    foodGamebit = ((DLL_210_Player*)player->dll)->vtbl->Func74(player);
     if (foodGamebit != NO_GAMEBIT) {
         if ((foodGamebit == BIT_Dino_Egg_Count) || (foodGamebit == BIT_Moldy_Meat_Count)) {
             STUBBED_PRINTF(" Edanble FoodType %i ", foodGamebit);
-            ((DLL_210_Player*)player->dll)->vtbl->func75(player, 1);
+            ((DLL_210_Player*)player->dll)->vtbl->Func75(player, 1);
             return TRUE;
         } else {
             STUBBED_PRINTF(" FoodType %i ", foodGamebit);
-            ((DLL_210_Player*)player->dll)->vtbl->func75(player, 2);
+            ((DLL_210_Player*)player->dll)->vtbl->Func75(player, 2);
         }
     }
 
@@ -386,7 +386,7 @@ s32 DR_NPC_guardclaw_behaviour(Object* self) {
     objData = self->data;
 
     //Return TRUE when Illusion Spell is used
-    if (((DLL_210_Player*)player->dll)->vtbl->func50(player) == BIT_Spell_Illusion) {
+    if (((DLL_210_Player*)player->dll)->vtbl->GetCurrentSpell(player) == BIT_Spell_Illusion) {
         return TRUE;
     }
 

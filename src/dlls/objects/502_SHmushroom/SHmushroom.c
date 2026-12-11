@@ -177,7 +177,7 @@ void SHmushroom_control(Object* self) {
 		while (objRecvMesg(self, &outMesgID, NULL, NULL)) {
 			if (outMesgID == MSG_Item_Collected) {
 				if (self->modelInstIdx == SHmushroom_MODEL_0_Blue_Mushroom) {
-					dinoFoodBag = ((DLL_210_Player*)player->dll)->vtbl->func66(player, 16);
+					dinoFoodBag = ((DLL_210_Player*)player->dll)->vtbl->Func66(player, 16);
 
 					//If the player has a sidekick foodbag, store Blue Mushrooms there
 					if (((DLL_315_SideFoodbag*)dinoFoodBag->dll)->vtbl->is_obtained(dinoFoodBag)) {

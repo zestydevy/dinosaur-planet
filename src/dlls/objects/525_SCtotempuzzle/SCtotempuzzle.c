@@ -64,7 +64,7 @@ void dll_525_control(Object* self) {
             return;
         }
         sp40 = objGetPlayer();
-        if (((DLL_210_Player*)sp40->dll)->vtbl->get_vehicle(sp40) != 0) {
+        if (((DLL_210_Player*)sp40->dll)->vtbl->GetVehicle(sp40) != 0) {
             mainSetBits(BIT_63B, 1U);
             return;
         }
