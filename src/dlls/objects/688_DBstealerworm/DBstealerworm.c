@@ -1208,11 +1208,11 @@ s32 DBStealerWorm_logicState0Top(Object* self, ObjFSA_Data* fsa, f32 updateRate)
         if (fsa->enteredLogicState) {
             fsa->unk27C = 0.0f;
             fsa->unk278 = 0.0f;
-            return FSA_NEXTSTATE_SYNC(DBStealerWorm_LSTATE_5_Engage);
+            return FSA_NEXT(DBStealerWorm_LSTATE_5_Engage);
         }
 
         if (fsa->unk33A != 0) {
-            return FSA_NEXTSTATE_SYNC(DBStealerWorm_LSTATE_5_Engage);
+            return FSA_NEXT(DBStealerWorm_LSTATE_5_Engage);
         }
     }
 
@@ -1231,13 +1231,13 @@ s32 DBStealerWorm_logicState1Hit(Object* self, ObjFSA_Data* fsa, f32 updateRate)
     }
 
     if (fsa->hitpoints <= 0) {
-        return FSA_NEXTSTATE_SYNC(DBStealerWorm_LSTATE_2_Dying);
+        return FSA_NEXT(DBStealerWorm_LSTATE_2_Dying);
     }
     
     if (fsa->unk33A) {
         objData = baddie->objdata;
         objData->aggroCounter += 170.0f;
-        return FSA_NEXTSTATE_SYNC(DBStealerWorm_LSTATE_5_Engage);
+        return FSA_NEXT(DBStealerWorm_LSTATE_5_Engage);
     }
     
     return 0;
@@ -1268,7 +1268,7 @@ s32 DBStealerWorm_logicState2Dying(Object* self, ObjFSA_Data* fsa, f32 updateRat
             objFreeObject(self);
         }
         
-        return FSA_NEXTSTATE_SYNC(DBStealerWorm_LSTATE_3_Dead);
+        return FSA_NEXT(DBStealerWorm_LSTATE_3_Dead);
     }
 
     return 0;

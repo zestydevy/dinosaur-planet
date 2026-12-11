@@ -926,29 +926,29 @@ s32 DIMSnowHorn_animState0Init(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
         if (mainGetBits(BIT_DIM_Shackled_SnowHorn_Freed)) {
             objData->flags |= DIMSnowHorn_FLAG_20_Already_Freed;
         }
-        return FSA_NEXTSTATE_SYNC(DIMSnowHorn_ASTATE_1_Shackled_Idle);
+        return FSA_NEXT(DIMSnowHorn_ASTATE_1_Shackled_Idle);
     case DIMSnowHorn_IDX_1_Famished:
         if (mainGetBits(BIT_DIM_Famished_SnowHorn_Fed_Two_Alpine_Roots)) {
-            return FSA_NEXTSTATE_SYNC(DIMSnowHorn_ASTATE_8_Vehicle_Idle);
+            return FSA_NEXT(DIMSnowHorn_ASTATE_8_Vehicle_Idle);
         } else if (mainGetBits(BIT_DIM_Famished_SnowHorn_Fed_One_Alpine_Root)) {
-            return FSA_NEXTSTATE_SYNC(DIMSnowHorn_ASTATE_7_Famished_Fed_Once);
+            return FSA_NEXT(DIMSnowHorn_ASTATE_7_Famished_Fed_Once);
         } else if (mainGetBits(BIT_DIM_Famished_SnowHorn_Met)) {
-            return FSA_NEXTSTATE_SYNC(DIMSnowHorn_ASTATE_6_Famished_Met);
+            return FSA_NEXT(DIMSnowHorn_ASTATE_6_Famished_Met);
         } else {
-            return FSA_NEXTSTATE_SYNC(DIMSnowHorn_ASTATE_5_Famished_Fallen);
+            return FSA_NEXT(DIMSnowHorn_ASTATE_5_Famished_Fallen);
         }
     case DIMSnowHorn_IDX_2_Leap:
         if (mainGetBits(BIT_Horn_of_Truth)) {
             objData->chatSequenceIdx = 8;
-            return FSA_NEXTSTATE_SYNC(DIMSnowHorn_ASTATE_3_Leap_Idle);
+            return FSA_NEXT(DIMSnowHorn_ASTATE_3_Leap_Idle);
         } else {
             objData->chatSequenceIdx = 6;
-            return FSA_NEXTSTATE_SYNC(DIMSnowHorn_ASTATE_3_Leap_Idle);
+            return FSA_NEXT(DIMSnowHorn_ASTATE_3_Leap_Idle);
         }
     case DIMSnowHorn_IDX_3_Blizzard:
-        return FSA_NEXTSTATE_SYNC(DIMSnowHorn_ASTATE_8_Vehicle_Idle);
+        return FSA_NEXT(DIMSnowHorn_ASTATE_8_Vehicle_Idle);
     default:
-        return FSA_NEXTSTATE_SYNC(DIMSnowHorn_ASTATE_8_Vehicle_Idle);
+        return FSA_NEXT(DIMSnowHorn_ASTATE_8_Vehicle_Idle);
     }
 }
 
@@ -974,7 +974,7 @@ s32 DIMSnowHorn_animState1ShackledIdle(Object* self, ObjFSA_Data* fsa, f32 updat
     //Play an idle fidget animation at random intervals (scratching her back/shaking off snow)
     objData->fidgetTimer -= (s32)updateRate;
     if (objData->fidgetTimer <= 0) {
-        return FSA_NEXTSTATE_ASYNC(DIMSnowHorn_ASTATE_2_Shackled_Fidget);
+        return FSA_NEXT_ASYNC(DIMSnowHorn_ASTATE_2_Shackled_Fidget);
     }
     
     //Play a sequence when talked to ("Can you help me get free?")
@@ -1004,7 +1004,7 @@ s32 DIMSnowHorn_animState2ShackledFidget(Object* self, ObjFSA_Data* fsa, f32 upd
     }
     
     if (fsa->unk33A) {
-        return FSA_NEXTSTATE_ASYNC(DIMSnowHorn_ASTATE_1_Shackled_Idle);
+        return FSA_NEXT_ASYNC(DIMSnowHorn_ASTATE_1_Shackled_Idle);
     }
     
     if (!(objData->flags & DIMSnowHorn_FLAG_20_Already_Freed) && (self->unkAF & ARROW_FLAG_1_Interacted)) {
@@ -1034,7 +1034,7 @@ s32 DIMSnowHorn_animState3LeapIdle(Object* self, ObjFSA_Data* fsa, f32 updateRat
     
     objData->fidgetTimer -= (s32) updateRate;
     if (objData->fidgetTimer <= 0) {
-        return FSA_NEXTSTATE_ASYNC(DIMSnowHorn_ASTATE_4_Leap_Fidget);
+        return FSA_NEXT_ASYNC(DIMSnowHorn_ASTATE_4_Leap_Fidget);
     }
     
     if (self->unkAF & ARROW_FLAG_1_Interacted) {
@@ -1072,7 +1072,7 @@ s32 DIMSnowHorn_animState4LeapFidget(Object* self, ObjFSA_Data* fsa, f32 updateR
     }
     
     if (fsa->unk33A) {
-        return FSA_NEXTSTATE_ASYNC(DIMSnowHorn_ASTATE_3_Leap_Idle);
+        return FSA_NEXT_ASYNC(DIMSnowHorn_ASTATE_3_Leap_Idle);
     }
     
     if (self->unkAF & ARROW_FLAG_1_Interacted) {
@@ -1233,14 +1233,14 @@ s32 DIMSnowHorn_animState8VehicleIdle(Object* self, ObjFSA_Data* fsa, f32 update
     }
     
     if ((fsa->prevAnalogInputPower > 0) && (fsa->analogInputPower > 0) && (fsa->unk328 >= objData->minTurn)) {
-        return FSA_NEXTSTATE_SYNC(DIMSnowHorn_ASTATE_10_Vehicle_Turn_on_Spot);
+        return FSA_NEXT(DIMSnowHorn_ASTATE_10_Vehicle_Turn_on_Spot);
     }
     if ((fsa->prevAnalogInputPower > 0.1f) && (fsa->analogInputPower > 0.1f) && (fsa->unk328 < objData->minTurn)) {
-        return FSA_NEXTSTATE_SYNC(DIMSnowHorn_ASTATE_11_Vehicle_Walking);
+        return FSA_NEXT(DIMSnowHorn_ASTATE_11_Vehicle_Walking);
     }
     
     if (fsa->unk310 & A_BUTTON) {
-        return FSA_NEXTSTATE_SYNC(DIMSnowHorn_ASTATE_12_Vehicle_Tusk_Attack);
+        return FSA_NEXT(DIMSnowHorn_ASTATE_12_Vehicle_Tusk_Attack);
     } else {
         return 0;
     }
@@ -1265,7 +1265,7 @@ s32 DIMSnowHorn_animState9VehicleSit(Object* self, ObjFSA_Data* fsa, f32 updateR
                 objAnimSet(self, SnowHorn_MODANIM2_5_Sit_Idle_LOOP, 0.0f, 0);
                 fsa->animTickDelta = 0.005f;
             } else {
-                return FSA_NEXTSTATE_SYNC(DIMSnowHorn_ASTATE_8_Vehicle_Idle);
+                return FSA_NEXT(DIMSnowHorn_ASTATE_8_Vehicle_Idle);
             }
         }
         
@@ -1285,7 +1285,7 @@ s32 DIMSnowHorn_animState9VehicleSit(Object* self, ObjFSA_Data* fsa, f32 updateR
         break;
     case SnowHorn_MODANIM2_7_Sit_Outro:
         if (fsa->unk33A) {
-            return FSA_NEXTSTATE_SYNC(DIMSnowHorn_ASTATE_8_Vehicle_Idle);
+            return FSA_NEXT(DIMSnowHorn_ASTATE_8_Vehicle_Idle);
         }
         break;
     default:
@@ -1304,7 +1304,7 @@ s32 DIMSnowHorn_animState10VehicleTurn(Object* self, ObjFSA_Data* fsa, f32 updat
     fsa->flags |= OBJFSA_FLAG_200000;
 
     if ((fsa->unk328 < objData->minTurn) || (fsa->analogInputPower == 0.0f)) {
-        return FSA_NEXTSTATE_SYNC(DIMSnowHorn_ASTATE_8_Vehicle_Idle);
+        return FSA_NEXT(DIMSnowHorn_ASTATE_8_Vehicle_Idle);
     }
 
     if (fsa->unk32A < -175) {
@@ -1321,7 +1321,7 @@ s32 DIMSnowHorn_animState10VehicleTurn(Object* self, ObjFSA_Data* fsa, f32 updat
     gDLL_18_objfsa->vtbl->func7(self, fsa, updateRate, 8);
     
     if (fsa->unk310 & A_BUTTON) {
-        return FSA_NEXTSTATE_SYNC(DIMSnowHorn_ASTATE_12_Vehicle_Tusk_Attack);
+        return FSA_NEXT(DIMSnowHorn_ASTATE_12_Vehicle_Tusk_Attack);
     } else {
         return 0;
     }
@@ -1361,7 +1361,7 @@ s32 DIMSnowHorn_animState11VehicleWalk(Object* self, ObjFSA_Data* fsa, f32 updat
     if (fsa->unk328 < 90){
         self->srt.yaw += ((fsa->unk32A * updateRate) / 36.0f) * 182.0f;
     } else {
-        return FSA_NEXTSTATE_SYNC(DIMSnowHorn_ASTATE_8_Vehicle_Idle);
+        return FSA_NEXT(DIMSnowHorn_ASTATE_8_Vehicle_Idle);
     }
 
     //Handle walk speed
@@ -1425,7 +1425,7 @@ s32 DIMSnowHorn_animState11VehicleWalk(Object* self, ObjFSA_Data* fsa, f32 updat
         if (fsa->speed < thresholds[0]){
             animChanged = TRUE;
             if (walkAnimIdx == 1){
-                return FSA_NEXTSTATE_SYNC(DIMSnowHorn_ASTATE_8_Vehicle_Idle);
+                return FSA_NEXT(DIMSnowHorn_ASTATE_8_Vehicle_Idle);
             }
             walkAnimIdx -= one;
         } else if (thresholds[1] <= fsa->speed){
@@ -1455,7 +1455,7 @@ s32 DIMSnowHorn_animState11VehicleWalk(Object* self, ObjFSA_Data* fsa, f32 updat
     }
 
     if (fsa->unk310 & A_BUTTON){
-        return FSA_NEXTSTATE_SYNC(DIMSnowHorn_ASTATE_12_Vehicle_Tusk_Attack);
+        return FSA_NEXT(DIMSnowHorn_ASTATE_12_Vehicle_Tusk_Attack);
     } else {
         return 0;
     }
@@ -1495,7 +1495,7 @@ s32 DIMSnowHorn_animState12VehicleAttack(Object* self, ObjFSA_Data* fsa, f32 upd
     }
     
     if (self->animProgress > 0.9f) {
-        return FSA_NEXTSTATE_SYNC(DIMSnowHorn_ASTATE_8_Vehicle_Idle);
+        return FSA_NEXT(DIMSnowHorn_ASTATE_8_Vehicle_Idle);
     } else {
         return 0;
     }

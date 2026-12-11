@@ -644,7 +644,7 @@ s32 Caictua_animState0Idle(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
 
             if (vox_func_80008048(&vPlayer16, &vCactus16, NULL, &hasLineOfSight, 0) || (hasLineOfSight == TRUE)) {
                 objData->thornCooldown = mathRnd(120, 240);
-                return FSA_NEXTSTATE_SYNC(Caictua_ASTATE_1_Attacking);
+                return FSA_NEXT(Caictua_ASTATE_1_Attacking);
             }
         }
     }
@@ -672,7 +672,7 @@ s32 Caictua_animState1Attacking(Object* self, ObjFSA_Data* fsa, f32 updateRate) 
     }
     
     if (fsa->unk33A) {
-        return FSA_NEXTSTATE_SYNC(Caictua_ASTATE_0_Idle);
+        return FSA_NEXT(Caictua_ASTATE_0_Idle);
     } else {
         return 0;
     }
@@ -747,7 +747,7 @@ s32 Caictua_logicState0Top(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     if (fsa->target != NULL) {
         fsa->unk27C = 0.0f;
         fsa->unk278 = 0.0f;
-        return FSA_NEXTSTATE_SYNC(Caictua_LSTATE_5_Engage);
+        return FSA_NEXT(Caictua_LSTATE_5_Engage);
     }
     
     return 0;
@@ -756,11 +756,11 @@ s32 Caictua_logicState0Top(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
 // offset: 0x1AB4 | func: 22
 s32 Caictua_logicState1Hit(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     if (fsa->hitpoints <= 0) {
-        return FSA_NEXTSTATE_SYNC(Caictua_LSTATE_2_Dying);
+        return FSA_NEXT(Caictua_LSTATE_2_Dying);
     }
     
     if (fsa->unk33A) {
-        return FSA_NEXTSTATE_SYNC(Caictua_LSTATE_5_Engage);
+        return FSA_NEXT(Caictua_LSTATE_5_Engage);
     }
     
     return 0;
@@ -787,7 +787,7 @@ s32 Caictua_logicState3Dying(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
             objFreeObject(self);
         }
 
-        return FSA_NEXTSTATE_SYNC(Caictua_LSTATE_3_Dead);
+        return FSA_NEXT(Caictua_LSTATE_3_Dead);
     }
     
     return 0;
@@ -829,7 +829,7 @@ s32 Caictua_logicState5Engage(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
 
     if (fsa->unk33A || fsa->enteredLogicState) {
         if (gDLL_33_BaddieControl->vtbl->func16(self, fsa, baddie->unk3E2, TRUE)) {
-            return FSA_NEXTSTATE_SYNC(Caictua_LSTATE_4_Disengage);
+            return FSA_NEXT(Caictua_LSTATE_4_Disengage);
         }
         
         fsa->animState = Caictua_ASTATE_0_Idle;

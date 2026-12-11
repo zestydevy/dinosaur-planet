@@ -54,7 +54,7 @@
 typedef void (*UnkPlayerCallback)(Object* obj, ObjFSA_Data* fsa, f32 arg2);
 
 static void player_func_1BC0(Object* player, Player_Data* arg1);
-static int player_func_24FC(Object *player, ObjFSA_Data *fsa);
+static int player_func_24FC(Object* player, ObjFSA_Data* fsa);
 static void player_func_41F4(Object* player, Player_Data* arg1);
 static int player_animCallback(Object* player, Object* arg1, AnimObj_Data* arg2, s8 arg3);
 static void player_func_60A8(Object* player, Object* animObj, AnimObj_Data* animData);
@@ -78,25 +78,25 @@ static void player_func_9E00(Object* player);
 static void player_func_9F1C(Object* player, s32 arg1);
 static void player_func_A024(Object* player, ObjFSA_Data* fsa);
 static void player_func_A058(Object* player);
-static void player_func_B4C8(Object* player, ObjFSA_Data *fsa);
+static void player_func_B4C8(Object* player, ObjFSA_Data* fsa);
 static void player_func_D510(ObjFSA_Data* fsa, f32 updateRate);
-static void player_func_EF8C(Object *player, ObjFSA_Data *fsa);
-static void player_func_12514(Object* player, ObjFSA_Data *fsa);
-static void player_func_14B70(Object* player, ObjFSA_Data *fsa);
-static void player_func_16204(Object* player, ObjFSA_Data *fsa);
+static void player_func_EF8C(Object* player, ObjFSA_Data* fsa);
+static void player_func_12514(Object* player, ObjFSA_Data* fsa);
+static void player_func_14B70(Object* player, ObjFSA_Data* fsa);
+static void player_func_16204(Object* player, ObjFSA_Data* fsa);
 static void player_func_1660C(Object* player, ObjFSA_Data* fsa);
 static void player_func_18DB0(Object* player, ObjFSA_Data* fsa);
 static s32 player_func_1A9D4(Object* player, s32* arg1, s32* arg2, s32* arg3, f32 arg4, f32 arg5);
-static void player_func_1AAD8(Object* player, ObjFSA_Data *fsa);
-static void player_func_1BAC8(Object* player, ObjFSA_Data *fsa);
-static void player_func_1BF8C(Object* player, ObjFSA_Data *fsa);
+static void player_func_1AAD8(Object* player, ObjFSA_Data* fsa);
+static void player_func_1BAC8(Object* player, ObjFSA_Data* fsa);
+static void player_func_1BF8C(Object* player, ObjFSA_Data* fsa);
 static void player_func_1D8EC(Object* player, Player_Data* arg1, s32 arg2);
-static void player_func_1DAB0(Object *player);
+static void player_func_1DAB0(Object* player);
 static void player_func_1DB6C(Object* player, f32 arg1);
 static void player_func_1DC48(Object* player);
-static Object *player_func_1DD94(Object* player, s32 arg1);
-static void player_func_1DE50(Object *player, UNK_TYPE_32 *arg1, s32 arg2);
-static void player_func_1DE64(UNK_TYPE_32 *player);
+static Object* player_func_1DD94(Object* player, s32 arg1);
+static void player_func_1DE50(Object* player, UNK_TYPE_32* arg1, s32 arg2);
+static void player_func_1DE64(UNK_TYPE_32* player);
 
 // FSA callbacks
 static s32 player_state0(Object* self, ObjFSA_Data* fsa, f32 updateRate);
@@ -197,7 +197,7 @@ void player_Func_1D8B8(Object* player);
 void player_Func_1D4E0(Object* player, s32 arg1);
 s32 player_Func_1D2A8(Object* player, Object* arg1);
 void player_AddHealth(Object* player, s32 amount);
-void player_AddScarab(Object *player, s32 amount);
+void player_AddScarab(Object* player, s32 amount);
 void player_AddMagic(Object* player, s32 amount);
 
 /*0x0*/ static const DLTri _rodata_0[] = {
@@ -295,12 +295,12 @@ void player_AddMagic(Object* player, s32 amount);
     { 0x9a, 0x9a, 0xc, 0x01, 0xff, NULL, 0.025f, -1.0f, -1.0f, -1.0f, 0.2f, 0.45f, 0.25f, 0.3f, 0x0662, FALSE, NULL, { NULL, NULL } }, // attack left -> right
     { 0x96, 0x96, 0xa, 0x02, 0xff, NULL, 0.016f, -1.0f, -1.0f, -1.0f, 0.4f, 0.6f, 0.35f, 0.46f, 0x0661, FALSE, NULL, { NULL, NULL } } // flip overhead attack
 };
-/*0x460*/ static s16 _data_460[] = {
+/*0x460*/ static u16 _data_460[] = {
     0x00b6, 0x00b7, 0x00b8, 0x0675, 0x0676, 0x0370, 0x00df, 0x00e0,
     0x0b10, 0x0b0f, 0x0a79, 0x0a7a, 0x0a7b, 0x0a7c, 0x0a7d, 0x07aa,
     0x07ab, 0x07ac, 0x07ad, 0x00d9, 0x00da, 0x00db, 0x0b12, 0x0b14
 };
-/*0x490*/ static s16 _data_490[] = {
+/*0x490*/ static u16 _data_490[] = {
     0x067a, 0x067b, 0x067c, 0x0675, 0x0676, 0x0664, 0x0665, 0x0666,
     0x0667, 0x07a9, 0x06a6, 0x06a7, 0x06a8, 0x06a9, 0x06aa, 0x07aa,
     0x07ab, 0x07ac, 0x07ad, 0x066b, 0x066c, 0x066d, 0x0b11, 0x0b13
@@ -1753,7 +1753,7 @@ void player_Func_43EC(Object* player, f32 x, f32 y, f32 z) {
 }
 
 // offset: 0x44A4 | func: 24 | export: 66
-void *player_Func_44A4(Object* player, s32 arg1) {
+void* player_Func_44A4(Object* player, s32 arg1) {
     s32 i;
     Player_Data* objdata2;
     ObjFSA_Data* fsa;
@@ -2721,9 +2721,9 @@ void player_func_7180(Object* player, Player_Data* objData, f32 updateRate) {
 }
 
 // offset: 0x7260 | func: 35
-static void player_func_7260(Object* player, Player_Data* arg1) {
-    arg1->unk874 = (s16) player->srt.yaw;
-    gDLL_27->vtbl->reset(player, &arg1->unk0.unk4);
+static void player_func_7260(Object* player, Player_Data* objdata) {
+    objdata->unk874 = player->srt.yaw;
+    gDLL_27->vtbl->reset(player, &objdata->unk0.unk4);
     player->objhitInfo->unk10.x = player->srt.transl.x;
     player->objhitInfo->unk10.y = player->srt.transl.y;
     player->objhitInfo->unk10.z = player->srt.transl.z;
@@ -3812,7 +3812,7 @@ static void player_func_9F1C(Object* player, s32 revivingNotAllowed) {
 
 // offset: 0xA018 | func: 53
 static s32 player_func_A018(void) {
-    return 1;
+    return PLAYER_STATE_Standing;
 }
 
 // offset: 0xA024 | func: 54
@@ -3872,78 +3872,78 @@ static void player_func_A058(Object* player) {
 }
 
 // offset: 0xA3E4 | func: 56
-s32 player_state0(Object* player, ObjFSA_Data* fsa, f32 arg2) {
-    return 2;
+s32 player_state0(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
+    return FSA_NEXT(PLAYER_STATE_Standing);
 }
 
 // offset: 0xA3FC | func: 57
-s32 player_stateStanding(Object* player, ObjFSA_Data* fsa, f32 arg2) {
-    Player_Data* sp4C;
+s32 player_stateStanding(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
+    Player_Data* objdata;
     s32 pad[3];
     f32 var_fv0;
-    s32 temp_v0;
+    s32 nextState;
     s32 temp;
 
-    sp4C = player->data;
-    sp4C->unk8BD &= ~1;
+    objdata = self->data;
+    objdata->unk8BD &= ~1;
     fsa->unk278 = 0.0f;
     fsa->unk27C = 0.0f;
     fsa->unk278 = _data_C[0];
     fsa->unk27C = _data_C[1];
     _data_C[0] = 0.0f;
     _data_C[1] = 0.0f;
-    player->velocity.f[0] = 0.0f;
-    player->velocity.f[2] = 0.0f;
-    if (sp4C->unk868 == 0) {
-        temp_v0 = player_state8(player, fsa, arg2);
-        if (temp_v0 != 0) {
-            return temp_v0;
+    self->velocity.f[0] = 0.0f;
+    self->velocity.f[2] = 0.0f;
+    if (objdata->unk868 == 0) {
+        nextState = player_state8(self, fsa, updateRate);
+        if (nextState != 0) {
+            return nextState;
         }
-        temp_v0 = player_state9(player, fsa, arg2);
-        if (temp_v0 != 0) {
-            return temp_v0;
+        nextState = player_state9(self, fsa, updateRate);
+        if (nextState != 0) {
+            return nextState;
         }
         if ((fsa->unk4.underwaterDist > 25.0f) && (fsa->unk4.floorDist < 100.0f)) {
-            return 0x21;
+            return FSA_NEXT(PLAYER_STATE_Swim_Treading_In_Place);
         }
-    } else if (sp4C->unk870 == 0) {
-        return 7;
+    } else if (objdata->unk870 == 0) {
+        return FSA_NEXT(PLAYER_STATE_Placing_Down);
     }
 
     if (fsa->enteredAnimState != 0) {
         fsa->speed = 0.0f;
-        sp4C->unk880 = mathRnd(0x1F4, 0x2BC);
-        sp4C->unk8A5 = 0;
-        sp4C->unk89C = sp4C->unk890;
+        objdata->unk880 = mathRnd(0x1F4, 0x2BC);
+        objdata->unk8A5 = 0;
+        objdata->unk89C = objdata->unk890;
         fsa->unk2B0 = 8.0f;
         fsa->animTickDelta = 0.005f;
         if (fsa->prevAnimState == PLAYER_STATE_Walking) {
-            if (player->curModAnimId != sp4C->modAnims[0x12]) {
-                if (player->curModAnimId != sp4C->modAnims[0x13]) {
-                    if (player->animProgress <= 0.5f) {
-                        objAnimSet(player, sp4C->modAnims[0x12], 0.0f, 0U);
+            if (self->curModAnimId != objdata->modAnims[0x12]) {
+                if (self->curModAnimId != objdata->modAnims[0x13]) {
+                    if (self->animProgress <= 0.5f) {
+                        objAnimSet(self, objdata->modAnims[0x12], 0.0f, 0);
                     } else {
-                        objAnimSet(player, sp4C->modAnims[0x13], 0.0f, 0U);
+                        objAnimSet(self, objdata->modAnims[0x13], 0.0f, 0);
                     }
                 }
             }
             fsa->animTickDelta = 0.025f;
         } else {
-            if (player->curModAnimId != sp4C->modAnims[0]) {
-                objAnimSet(player, sp4C->modAnims[0], 0.0f, 0U);
+            if (self->curModAnimId != objdata->modAnims[0]) {
+                objAnimSet(self, objdata->modAnims[0], 0.0f, 0);
             }
         }
 #ifndef NON_MATCHING
         // Security dongle check
         temp = ACCESS_1 << 0x10;
         temp |= ACCESS_2;
-        if ((temp != DONGLE_LSFS) && (temp != 0x4D504653)) {
-            bzero(player, 0x100000);
+        if ((temp != DONGLE_LSFS) && (temp != DONGLE_MPFS)) {
+            bzero(self, 0x100000);
         }
 #endif
     }
-    if (((player->curModAnimId == sp4C->modAnims[0x12]) || (player->curModAnimId == sp4C->modAnims[0x13])) && (fsa->unk33A != 0)) {
-        objAnimSet(player, sp4C->modAnims[0], 0.0f, 0U);
+    if (((self->curModAnimId == objdata->modAnims[0x12]) || (self->curModAnimId == objdata->modAnims[0x13])) && (fsa->unk33A != 0)) {
+        objAnimSet(self, objdata->modAnims[0], 0.0f, 0);
         fsa->animTickDelta = 0.005f;
     }
     if (fsa->analogInputPower < 0.05f) {
@@ -3953,14 +3953,14 @@ s32 player_stateStanding(Object* player, ObjFSA_Data* fsa, f32 arg2) {
     }
     if ((fsa->prevAnalogInputPower > 0.0f) && (fsa->prevAnalogInputPower < 0.38f)) {
         if ((fsa->analogInputPower > 0.0f) && (fsa->analogInputPower < 0.38f) && (fsa->unk328 > 0)) {
-            return 4;
+            return FSA_NEXT(PLAYER_STATE_Turning_On_Spot);
         }
     }
-    if ((sp4C->unk868 == 0) && (fsa->target != NULL)) {
+    if ((objdata->unk868 == 0) && (fsa->target != NULL)) {
         if (fsa->unk33D == 1) {
-            return -0x35;
+            return FSA_NEXT_ASYNC(PLAYER_STATE_Targetting_Idle);
         }
-        return -0x43;
+        return FSA_NEXT_ASYNC(PLAYER_STATE_67);
     }
     var_fv0 = (fsa->analogInputPower - 0.4f) / 0.6f;
     if (var_fv0 < 0.0f) {
@@ -3969,76 +3969,76 @@ s32 player_stateStanding(Object* player, ObjFSA_Data* fsa, f32 arg2) {
     if (var_fv0 > 1.0f) {
         var_fv0 = 1.0f;
     }
-    fsa->speed += (((var_fv0 * 1.6f) - fsa->speed) / fsa->unk2B0) * arg2;
+    fsa->speed += (((var_fv0 * 1.6f) - fsa->speed) / fsa->unk2B0) * updateRate;
     if ((fsa->prevAnalogInputPower >= 0.42000002f) && (fsa->analogInputPower >= 0.42000002f) && (*_data_6FC <= fsa->speed)) {
-        return 5;
+        return FSA_NEXT(PLAYER_STATE_Walking);
     }
     return 0;
 }
 
 // offset: 0xA8CC | func: 58
-s32 player_stateIdleFidget(Object* player, ObjFSA_Data* fsa, f32 arg2) {
+s32 player_stateIdleFidget(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     s32 sp24;
-    s32 temp_v0;
+    s32 nextState;
     Player_Data* objdata;
 
-    objdata = player->data;
+    objdata = self->data;
     objdata->unk8BD &= ~1;
     {
-        s32 temp_v0 = player_state8(player, fsa, arg2);
-        if (temp_v0 != 0) {
-            return temp_v0;
+        s32 nextState = player_state8(self, fsa, updateRate);
+        if (nextState != 0) {
+            return nextState;
         }
     }
 
-    temp_v0 = player_state9(player, fsa, arg2);
-    if (temp_v0 != 0) {
-        return temp_v0;
+    nextState = player_state9(self, fsa, updateRate);
+    if (nextState != 0) {
+        return nextState;
     }
     if ((fsa->unk4.underwaterDist > 25.0f) && (fsa->unk4.floorDist < 100.0f)) {
-        return 0x21;
+        return FSA_NEXT(PLAYER_STATE_Swim_Treading_In_Place);
     }
     if (fsa->enteredAnimState) {
         sp24 = mathRnd(0, 0);
-        objAnimSet(player, _data_90[sp24], 0.0f, 0U);
+        objAnimSet(self, _data_90[sp24], 0.0f, 0);
         fsa->animTickDelta = _data_94[sp24];
     } else {
-        if (player->animProgress > 0.99f) {
-            return 2;
+        if (self->animProgress > 0.99f) {
+            return FSA_NEXT(PLAYER_STATE_Standing);
         }
         if ((fsa->xAnalogInput != 0.0f) || (fsa->yAnalogInput != 0.0f)) {
-            return 2;
+            return FSA_NEXT(PLAYER_STATE_Standing);
         }
     }
     return 0;
 }
 
 // offset: 0xAA80 | func: 59
-s32 player_stateTurningOnSpot(Object* player, ObjFSA_Data* fsa, f32 arg2) {
+s32 player_stateTurningOnSpot(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     f32 var_fv0;
-    Player_Data* sp20;
+    Player_Data* objdata;
     s16 var_v1;
-    s32 temp_v0;
+    s32 nextState;
 
-    sp20 = player->data;
-    if (sp20->unk868 == 0) {
-        temp_v0 = player_state8(player, fsa, arg2);
-        if (temp_v0 != 0) {
-            return temp_v0;
+    objdata = self->data;
+    if (objdata->unk868 == 0) {
+        nextState = player_state8(self, fsa, updateRate);
+        if (nextState != 0) {
+            return nextState;
         }
-        temp_v0 = player_state9(player, fsa, arg2);
-        if (temp_v0 != 0) {
-            return temp_v0;
+        nextState = player_state9(self, fsa, updateRate);
+        if (nextState != 0) {
+            return nextState;
         }
         if ((fsa->unk4.underwaterDist > 25.0f) && (fsa->unk4.floorDist < 100.0f)) {
-            return 0x21;
+            return FSA_NEXT(PLAYER_STATE_Swim_Treading_In_Place);
         }
-    } else if (sp20->unk870 == 0) {
-        return 8;
+    } else if (objdata->unk870 == 0) {
+        return FSA_NEXT(PLAYER_STATE_Throw);
     }
     if (fsa->enteredAnimState != 0) {
-        sp20->unk8A5 = 0;
-        objAnimSet(player, (s32) sp20->modAnims[0x14], 0.0f, 0U);
+        objdata->unk8A5 = 0;
+        objAnimSet(self, (s32) objdata->modAnims[0x14], 0.0f, 0);
     }
     // @bug, _data_6F8 only has one element, probably should use _data_6FC
     if (fsa->analogInputPower < (&_data_6F8)[2]) {
@@ -4046,7 +4046,7 @@ s32 player_stateTurningOnSpot(Object* player, ObjFSA_Data* fsa, f32 arg2) {
         fsa->analogInputPower = 0.0f;
     }
     if ((fsa->unk328 == 0) || fsa->analogInputPower == 0.0f) {
-        return 2;
+        return FSA_NEXT(PLAYER_STATE_Standing);
     }
     var_fv0 = (fsa->analogInputPower - 0.4f) / 0.6f;
     if (var_fv0 < 0.0f) {
@@ -4055,50 +4055,50 @@ s32 player_stateTurningOnSpot(Object* player, ObjFSA_Data* fsa, f32 arg2) {
     if (var_fv0 > 1.0f) {
         var_fv0 = 1.0f;
     }
-    fsa->speed += ((((var_fv0 * 1.6f) - fsa->speed) / fsa->unk2B0) * arg2);
+    fsa->speed += ((((var_fv0 * 1.6f) - fsa->speed) / fsa->unk2B0) * updateRate);
     if (fsa->speed > 1.65f) {
         fsa->speed = 1.65f;
     }
     // @bug, _data_6F8 only has one element, probably should use _data_6FC
     if ((fsa->prevAnalogInputPower >= 0.42000002f) && (fsa->analogInputPower >= 0.42000002f) && ((&_data_6F8)[1] <= fsa->speed)) {
-        return 5;
+        return FSA_NEXT(PLAYER_STATE_Walking);
     }
     var_v1 = fsa->unk328;
     if (fsa->unk328 >= 0x5B) {
         var_v1 = 0x5A;
     }
     if (fsa->unk32A > 0) {
-        objAnimSetBlend(player, sp20->modAnims[0x15], (s16) ((var_v1 / 90.0f) * 1023.0f));
+        objAnimSetBlend(self, objdata->modAnims[0x15], (s16) ((var_v1 / 90.0f) * 1023.0f));
     } else {
-        objAnimSetBlend(player, sp20->modAnims[0x16], (s16) ((var_v1 / 90.0f) * 1023.0f));
+        objAnimSetBlend(self, objdata->modAnims[0x16], (s16) ((var_v1 / 90.0f) * 1023.0f));
     }
     fsa->animTickDelta = 0.04f;
-    gDLL_18_objfsa->vtbl->func7(player, fsa, arg2, 8);
-    if ((sp20->unk868 == 0) && (fsa->target != NULL)) {
+    gDLL_18_objfsa->vtbl->func7(self, fsa, updateRate, 8);
+    if ((objdata->unk868 == 0) && (fsa->target != NULL)) {
         if (fsa->unk33D == 1) {
-            return -0x35;
+            return FSA_NEXT_ASYNC(PLAYER_STATE_Targetting_Idle);
         }
-        return -0x43;
+        return FSA_NEXT_ASYNC(PLAYER_STATE_67);
     }
     return 0;
 }
 
 // offset: 0xAE34 | func: 60
-s32 player_stateWalking(Object* player, ObjFSA_Data* fsa, f32 arg2) {
+s32 player_stateWalking(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     f32 temp_fv0;
     f32 temp_fv1;
     f32 var_fv0;
     f32 animProgress;
     f32 var_fa0;
     s32 temp_t1;
-    s32 temp_v0;
+    s32 nextState;
     s16 *modAnimIds;
     Player_Data *objdata;
     s32 var_a1;
     s32 temp_t3;
     
-    objdata = player->data;
-    if (fsa->enteredAnimState != 0){
+    objdata = self->data;
+    if (fsa->enteredAnimState) {
         objdata->unk8C0 = 0;
         objdata->unk3C8 = 1.65f;
         objdata->unk888 = 0;
@@ -4109,7 +4109,7 @@ s32 player_stateWalking(Object* player, ObjFSA_Data* fsa, f32 arg2) {
         objdata->unk3C4 = &_data_6F8;
         objdata->modAnims = _data_F8;
         if (objdata->unk870 == 0){
-            return 8;
+            return FSA_NEXT(PLAYER_STATE_Throw);
         }
     } else if (objdata->unk8A8 != 0){
         objdata->unk3C4 = &_data_6F8;
@@ -4122,28 +4122,28 @@ s32 player_stateWalking(Object* player, ObjFSA_Data* fsa, f32 arg2) {
     objdata->unk8BD &= ~1;
     fsa->flags |= 0x800000;
     if (!objdata->unk868){
-        temp_v0 = player_state8(player, fsa, arg2);
-        if (temp_v0){
-            return temp_v0;
+        nextState = player_state8(self, fsa, updateRate);
+        if (nextState){
+            return nextState;
         }
-        temp_v0 = player_state9(player, fsa, arg2);
-        if (temp_v0){
-            return temp_v0;
+        nextState = player_state9(self, fsa, updateRate);
+        if (nextState){
+            return nextState;
         }
         if ((fsa->unk4.underwaterDist > 25.0f) && (fsa->unk4.floorDist < 100.0f)){
-            return 0x21;
+            return FSA_NEXT(PLAYER_STATE_Swim_Treading_In_Place);
         }
         if (fsa->target){
             if (fsa->unk33D == 1){
-                return -0x35;
+                return FSA_NEXT_ASYNC(PLAYER_STATE_Targetting_Idle);
             }
-            return -0x43;
+            return FSA_NEXT_ASYNC(PLAYER_STATE_67);
         }
     }
     
     if (fsa->enteredAnimState){
         if ((fsa->prevAnimState != PLAYER_STATE_Jump) && (fsa->prevAnimState != PLAYER_STATE_Falling)){
-            player->srt.yaw += fsa->unk32A * 0xB6;
+            self->srt.yaw += fsa->unk32A * 0xB6;
             fsa->unk328 = 0;
             fsa->unk32A = 0;
         }
@@ -4162,12 +4162,12 @@ s32 player_stateWalking(Object* player, ObjFSA_Data* fsa, f32 arg2) {
     }
     var_fa0 = (objdata->unk3C8 - 0.05f) * var_fv0;
     if (fsa->unk328 < 0x5A){
-        player->srt.yaw += ((fsa->unk32A * arg2) / 9.0f) * 182.0f;
+        self->srt.yaw += ((fsa->unk32A * updateRate) / 9.0f) * 182.0f;
     } else {
         var_fa0 = -var_fa0;
     }
     
-    fsa->speed += ((var_fa0 - fsa->speed) / fsa->unk2B0) * arg2;
+    fsa->speed += ((var_fa0 - fsa->speed) / fsa->unk2B0) * updateRate;
     if (fsa->unk4.relativeFloorPitchSmooth > 0){
         var_fa0 -= mathSinfInterp(fsa->unk4.relativeFloorPitchSmooth) * 0.65f;
     }
@@ -4190,7 +4190,7 @@ s32 player_stateWalking(Object* player, ObjFSA_Data* fsa, f32 arg2) {
     if (var_fa0 < objdata->unk3C4[2]){
         var_fa0 = objdata->unk3C4[2];
     }
-    fsa->unk278 += (var_fa0 - fsa->unk278) /fsa->unk2B0 * arg2;
+    fsa->unk278 += (var_fa0 - fsa->unk278) /fsa->unk2B0 * updateRate;
     if (objdata->unk3C8 < fsa->unk278){
         fsa->unk278 = objdata->unk3C8;
     }
@@ -4199,7 +4199,7 @@ s32 player_stateWalking(Object* player, ObjFSA_Data* fsa, f32 arg2) {
     fsa->unk27C += _data_C[1];
     _data_C[0] = 0.0f;
     _data_C[1] = 0.0f;
-    animProgress = player->animProgress;
+    animProgress = self->animProgress;
     
     temp_t1 = (objdata->unk8C0 / 3) * 2;    
     objdata->unk8A5 = (temp_t1 >> 1) + 1;
@@ -4213,7 +4213,7 @@ s32 player_stateWalking(Object* player, ObjFSA_Data* fsa, f32 arg2) {
     if (fsa->speed < objdata->unk3C4[temp_t1]){
         var_a1 = 1;
         if (objdata->unk8C0 == 3){
-            return 2;
+            return FSA_NEXT(PLAYER_STATE_Standing);
         }
         objdata->unk8C0 -= 3;
     } else if (objdata->unk3C4[temp_t1 + 1] <= fsa->speed){
@@ -4228,7 +4228,7 @@ s32 player_stateWalking(Object* player, ObjFSA_Data* fsa, f32 arg2) {
     
     modAnimIds = objdata->modAnims;
     if (var_a1 || objdata->modAnims != modAnimIds){
-        objAnimSet(player, objdata->modAnims[objdata->unk8C0], animProgress, 0);
+        objAnimSet(self, objdata->modAnims[objdata->unk8C0], animProgress, 0);
     }
 
     temp_fv0 = (f32)fsa->unk4.relativeFloorPitchSmooth / 0x2000;
@@ -4251,7 +4251,7 @@ s32 player_stateWalking(Object* player, ObjFSA_Data* fsa, f32 arg2) {
     objAnimSetBlend(player, objdata->modAnims[objdata->unk8C0 + temp_t3 + 1], temp_fv0 * 1023.0f);
     */
 
-    if (!objGetAnimChange(player, fsa->unk278, &fsa->animTickDelta)){
+    if (!objGetAnimChange(self, fsa->unk278, &fsa->animTickDelta)) {
         diPrintf("krystal.c: objGetAnimChange Error\n");
     }
     return 0;
@@ -4272,60 +4272,59 @@ static void player_func_B4C8(Object* player, ObjFSA_Data *fsa) {
 }
 
 // offset: 0xB4E0 | func: 62
-s32 player_statePickingUp(Object* player, ObjFSA_Data* fsa, f32 arg2) {
+s32 player_statePickingUp(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     Player_Data* objdata;
-    Object* temp_a1;
+    Object* heldObj;
 
-    objdata = player->data;
+    objdata = self->data;
     fsa->unk27C = 0.0f;
     objdata->unk8BD |= 2;
     objdata->unk8A9 = 1;
-    if (player->curModAnimId == 5) {
+    if (self->curModAnimId == 5) {
         fsa->animTickDelta = 0.02f;
         fsa->unk278 = 0.0f;
-        temp_a1 = objdata->unk868;
-        if (temp_a1 != NULL) {
-            if (player->animProgress > 0.5f) {
-                temp_a1->unkE0 = 1;
+        heldObj = objdata->unk868;
+        if (heldObj != NULL) {
+            if (self->animProgress > 0.5f) {
+                heldObj->unkE0 = 1;
             } else {
-                player->srt.yaw += (objAngleToObjectXZ(player, temp_a1, 0) * (s32) arg2) >> 4;
+                self->srt.yaw += (objAngleToObjectXZ(self, heldObj, 0) * (s32) updateRate) >> 4;
             }
         }
-        if (player->animProgress > 0.8f) {
+        if (self->animProgress > 0.8f) {
             objdata->modAnims = _data_F8;
-            objAnimSet(player, *_data_F8, 0.0f, 0U);
-            return 2;
+            objAnimSet(self, *_data_F8, 0.0f, 0);
+            return FSA_NEXT(PLAYER_STATE_Standing);
         }
     } else {
-        objAnimSet(player, 5, 0.0f, 0U);
-        if (player->id == PLAYER_SABRE) {
-            dll_amSfx->Play(player, SOUND_701_Sabre_Ugh_EMPTY, 0x25U, NULL, NULL, 0, NULL);
+        objAnimSet(self, 5, 0.0f, 0);
+        if (self->id == PLAYER_SABRE) {
+            dll_amSfx->Play(self, SOUND_701_Sabre_Ugh_EMPTY, 0x25, NULL, NULL, 0, NULL);
         } else {
-            dll_amSfx->Play(player, SOUND_700_Krystal_Ugh, 0x25U, NULL, NULL, 0, NULL);
+            dll_amSfx->Play(self, SOUND_700_Krystal_Ugh, 0x25, NULL, NULL, 0, NULL);
         }
-        dll_amSfx->Play(player, SOUND_633, 0x61U, NULL, NULL, 0, NULL);
-        dll_amSfx->Play(player, SOUND_6B4_Basket_Carry, 0x61U, NULL, NULL, 0, NULL);
+        dll_amSfx->Play(self, SOUND_633, 0x61, NULL, NULL, 0, NULL);
+        dll_amSfx->Play(self, SOUND_6B4_Basket_Carry, 0x61, NULL, NULL, 0, NULL);
     }
     return 0;
 }
 
 // offset: 0xB73C | func: 63
-s32 player_statePlacingDown(Object* player, ObjFSA_Data* fsa, f32 arg2) {
-    Player_Data* objdata;
-
-    objdata = player->data;
+s32 player_statePlacingDown(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
+    Player_Data* objdata = self->data;
+    
     if (fsa->enteredAnimState != 0) {
-        objAnimSet(player, 0x447, 0.0f, 0U);
-        dll_amSfx->Play(player, SOUND_6B4_Basket_Carry, 0x61U, NULL, NULL, 0, NULL);
+        objAnimSet(self, 0x447, 0.0f, 0);
+        dll_amSfx->Play(self, SOUND_6B4_Basket_Carry, 0x61, NULL, NULL, 0, NULL);
     }
     fsa->unk278 = 0.0f;
     fsa->animTickDelta = 0.02f;
     if ((objdata->unk868 == NULL) && (fsa->unk33A != 0)) {
         objdata->unk3C4 = &_data_6F8;
         objdata->modAnims = _data_98;
-        return 2;
+        return FSA_NEXT(PLAYER_STATE_Standing);
     }
-    if ((objdata->unk868 != NULL) && (player->animProgress > 0.6f)) {
+    if ((objdata->unk868 != NULL) && (self->animProgress > 0.6f)) {
         objdata->unk868->unkE0 = 0;
         objdata->unk868 = NULL;
     }
@@ -4333,28 +4332,27 @@ s32 player_statePlacingDown(Object* player, ObjFSA_Data* fsa, f32 arg2) {
 }
 
 // offset: 0xB864 | func: 64
-s32 player_stateThrow(Object* player, ObjFSA_Data* fsa, f32 arg2) {
-    Player_Data* objdata;
-
-    objdata = player->data;
-    if (fsa->enteredAnimState != 0) {
+s32 player_stateThrow(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
+    Player_Data* objdata = self->data;
+    
+    if (fsa->enteredAnimState) {
         func_8002681C(objdata->unk868);
-        objAnimSet(player, 0x443, 0.3f, 0U);
-        dll_amSfx->Play(player, SOUND_6B4_Basket_Carry, 0x61U, NULL, NULL, 0, NULL);
+        objAnimSet(self, 0x443, 0.3f, 0);
+        dll_amSfx->Play(self, SOUND_6B4_Basket_Carry, 0x61, NULL, NULL, 0, NULL);
     }
     fsa->unk278 = 0.0f;
     fsa->animTickDelta = 0.015f;
     if ((objdata->unk868 == NULL) && (fsa->unk33A != 0)) {
         objdata->unk3C4 = &_data_6F8;
         objdata->modAnims = _data_98;
-        return 2;
+        return FSA_NEXT(PLAYER_STATE_Standing);
     }
-    if ((objdata->unk868 != NULL) && (player->animProgress > 0.4f)) {
+    if ((objdata->unk868 != NULL) && (self->animProgress > 0.4f)) {
         if (objdata->unk868->unkE0 == 1) {
-            if (player->id == PLAYER_SABRE) {
-                dll_amSfx->Play(player, SOUND_701_Sabre_Ugh_EMPTY, 0x25U, NULL, NULL, 0, NULL);
+            if (self->id == PLAYER_SABRE) {
+                dll_amSfx->Play(self, SOUND_701_Sabre_Ugh_EMPTY, 0x25, NULL, NULL, 0, NULL);
             } else {
-                dll_amSfx->Play(player, SOUND_700_Krystal_Ugh, 0x25U, NULL, NULL, 0, NULL);
+                dll_amSfx->Play(self, SOUND_700_Krystal_Ugh, 0x25, NULL, NULL, 0, NULL);
             }
         }
         objdata->unk868->unkE0 = 0;
@@ -4363,11 +4361,10 @@ s32 player_stateThrow(Object* player, ObjFSA_Data* fsa, f32 arg2) {
     return 0;
 }
 
-
 // offset: 0xBA38 | func: 65
-static s32 player_state8(Object* player, ObjFSA_Data* fsa, f32 arg2) {
-    Player_Data *v1objdata = player->data;
-    Player_Data* spC4;
+static s32 player_state8(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
+    Player_Data *objdata = self->data;
+    Player_Data* objdata2;
     u32 sp90[12]; // Should be Player_Data3B4 but I can't get it to match with that.
     s8 temp_v0_4;
     s8 sp8E;
@@ -4382,83 +4379,82 @@ static s32 player_state8(Object* player, ObjFSA_Data* fsa, f32 arg2) {
         0x01fd
     };
 
-    spC4 = v1objdata;
-    if (v1objdata->unk834 > 20.0f) {
-        if (v1objdata->unk8BB != 0) {
+    objdata2 = objdata;
+    if (objdata->unk834 > 20.0f) {
+        if (objdata->unk8BB != 0) {
             camDLLID = gDLL_2_Camera->vtbl->get_dll_ID();
             if ((camDLLID != DLL_ID_CAMSPELLAIM) && (camDLLID != DLL_ID_CAMSEQ)) {
-                goto dummy_label_865524; dummy_label_865524: ;
                 gDLL_2_Camera->vtbl->change_camera_module(DLL_ID_CAMSPELLAIM, TRUE, 0, 0, NULL, 60, Cam_Ease_All);
-                v1objdata->flags &= ~0x400000;
-                return 0x3B;
+                objdata->flags &= ~0x400000;
+                return FSA_NEXT(PLAYER_STATE_Aiming_Spell);
             }
         }
-        v1objdata->unk834 = 20.0f;
+        objdata->unk834 = 20.0f;
     }
-    if (v1objdata->unk708 != NULL && v1objdata->unk708->id == 0x112) {
+    if (objdata->unk708 != NULL && objdata->unk708->id == OBJ_SidekickBall) {
         // @fake
         dummy_label_995066: ;
         if (fsa->unk310 & 0x8000) {
-            return 0x30;
+            return FSA_NEXT(PLAYER_STATE_47);
         }
         return 0;
     }
 
-    temp_v0_4 = player_func_7E6C(player, v1objdata, fsa, (Player_Data3B4 *) sp90, arg2, -0x81);
+    temp_v0_4 = player_func_7E6C(self, objdata, fsa, (Player_Data3B4 *) sp90, updateRate, -0x81);
     if (temp_v0_4 == -1) {
-        v1objdata->unk8B5 = -1;
-        v1objdata->unk8B6 = 0U;
-    } else if (temp_v0_4 == v1objdata->unk8B5) {
-        v1objdata->unk8B6++;
-        if (v1objdata->unk8B6 > 0xC8) {
-            v1objdata->unk8B6 = 0xC8;
+        objdata->unk8B5 = -1;
+        objdata->unk8B6 = 0;
+    } else if (temp_v0_4 == objdata->unk8B5) {
+        objdata->unk8B6++;
+        if (objdata->unk8B6 > 0xC8) {
+            objdata->unk8B6 = 0xC8;
         }
     } else {
-        v1objdata->unk8B5 = temp_v0_4;
-        v1objdata->unk8B6 = 0U;
+        objdata->unk8B5 = temp_v0_4;
+        objdata->unk8B6 = 0;
     }
-    switch (v1objdata->unk8B5) {
+    switch (objdata->unk8B5) {
     case 0:
         if (fsa->unk4.unk25C & 0x10) {
-            return 0x18;
+            return FSA_NEXT(PLAYER_STATE_Ladder_Get_On);
         }
     default:
         break;
     case 12:
         if (fsa->unk4.unk25C & 0x10) {
-            return 0x1C;
+            return FSA_NEXT(PLAYER_STATE_Wall_Clambering_Start);
         }
         break;
     case 4:
         _bss_200 = -1;
-        return 0x14;
+        return FSA_NEXT(PLAYER_STATE_Ledge_Grab_Holding);
     case 5:
         _bss_200 = -1;
-        return 0x13;
+        return FSA_NEXT(PLAYER_STATE_Ledge_Climb_Over);
     case 8:
-        return -0x29;
+        return FSA_NEXT_ASYNC(PLAYER_STATE_Block_Pushing);
     case 18:
-        return 0x29;
+        return FSA_NEXT(PLAYER_STATE_Push_Block_Away);
     case 9:
-        return -0xB;
+        return FSA_NEXT_ASYNC(PLAYER_STATE_Jump);
     case 10:
-        return 0x12;
+        return FSA_NEXT(PLAYER_STATE_Ledge_Grab_Start);
     case 14:
-        if (v1objdata->unk8B6 >= 0xD) {
-            return 0x28;
+        if (objdata->unk8B6 >= 0xD) {
+            return FSA_NEXT(PLAYER_STATE_Crawl);
         }
         break;
     case 15:
-        if (v1objdata->unk8B6 >= 0xD) {
-            return 0xB;
+        if (objdata->unk8B6 >= 0xD) {
+            return FSA_NEXT(PLAYER_STATE_Hop);
         }
         break;
     case 13:
-        return 0x23;
+        return FSA_NEXT(PLAYER_STATE_Vehicle_Getting_On);
     case 7:
         _bss_200 = -1;
-        if (player_func_7BC4(player, v1objdata, (Player_Data3B4 *) sp90, &v1objdata->unk6B0) == 1) {
-            return -0x2C;
+        if (player_func_7BC4(self, objdata, (Player_Data3B4 *) sp90, &objdata->unk6B0) == 1) {
+            return FSA_NEXT_ASYNC(PLAYER_STATE_Rope_Climb_Start);
         }
         break;
     }
@@ -4470,16 +4466,16 @@ static s32 player_state8(Object* player, ObjFSA_Data* fsa, f32 arg2) {
                 mainSetBits(BIT_Play_Summoning_SnowHorn_with_Horn_of_Truth, 1);
                 mainSetBits(BIT_3D8, 1);
             } else {
-                dinoCaller = objGetNearestTypeTo(OBJTYPE_DinoCallSpot, player, &callerMaxRange);
+                dinoCaller = objGetNearestTypeTo(OBJTYPE_DinoCallSpot, self, &callerMaxRange);
                 if (dinoCaller != NULL) {
                     ((DLL_IDinoCaller*)dinoCaller->dll)->vtbl->call(dinoCaller);
                 }
-                gDLL_3_Animation->vtbl->start_obj_sequence(7, player, -1);
+                gDLL_3_Animation->vtbl->start_obj_sequence(7, self, -1);
             }
             return 0;
         }
         sp8E = 0;
-        if (player->id != 0) {
+        if (self->id != OBJ_Sabre) {
             if (gDLL_1_cmdmenu->vtbl->was_this_item_used(BIT_Krystal_Fireflies)) {
                 sp8E = 0xA;
             }
@@ -4497,8 +4493,8 @@ static s32 player_state8(Object* player, ObjFSA_Data* fsa, f32 arg2) {
             }
         }
         if (sp8E) {
-            player_func_1DAB0(player);
-            gDLL_3_Animation->vtbl->start_obj_sequence(sp8E, player, -1);
+            player_func_1DAB0(self);
+            gDLL_3_Animation->vtbl->start_obj_sequence(sp8E, self, -1);
             gDLL_1_cmdmenu->vtbl->pages_clear_last_selected_index();
             return 0;
         }
@@ -4506,96 +4502,90 @@ static s32 player_state8(Object* player, ObjFSA_Data* fsa, f32 arg2) {
     
     if (gDLL_1_cmdmenu->vtbl->get_subpage_gamebit() == BIT_Foodbag_Give) {
         sp8C = gDLL_1_cmdmenu->vtbl->was_used_item_in_gamebit_array(sp38, 0x10);
-        if (sp8C != -1 && (player->unkC4 == NULL)) {
+        if (sp8C != -1 && (self->unkC4 == NULL)) {
             joyDisableButtons(0, A_BUTTON);
-            player->unkE0 = sp8C;
-            sp8C = ((DLL_Unknown*)v1objdata->foodbag->dll)->vtbl->func[16].withOneArgS32(sp8C);
+            self->unkE0 = sp8C;
+            sp8C = ((DLL_Unknown*)objdata->foodbag->dll)->vtbl->func[16].withOneArgS32(sp8C);
             sp88 = gDLL_2_Camera->vtbl->get_highlighted_object();
             if ((sp88 != NULL) && ((sp88->def->lockdata->flags & 0xF) == 3)) {
                 gDLL_3_Animation->vtbl->set_variable_obj(sp8C, sp88, 1);
-                gDLL_3_Animation->vtbl->start_obj_sequence(2, player, -1);
-                player->unkC4 = sp88;
+                gDLL_3_Animation->vtbl->start_obj_sequence(2, self, -1);
+                self->unkC4 = sp88;
                 _data_18 = -1;
                 _data_14 = 0;
-                player->unkDC = 3;
+                self->unkDC = 3;
             }
         }
     }
-    if (spC4->unk808 != 0.0f) {
-        return 0x4A;
+    if (objdata2->unk808 != 0.0f) {
+        return FSA_NEXT(PLAYER_STATE_Floating);
     }
-    if (spC4->unk8A4 != 0) {
-        return 0x4B;
+    if (objdata2->unk8A4 != 0) {
+        return FSA_NEXT(PLAYER_STATE_74);
     }
-    if (spC4->unk8A8 != 0) {
+    if (objdata2->unk8A8 != 0) {
         if (fsa->unk310 & 0x4000) {
-            spC4->unk8A9 = 0;
+            objdata2->unk8A9 = 0;
         }
-        camDLLID = player_state57(player, fsa, arg2);
+        camDLLID = player_state57(self, fsa, updateRate);
         if (camDLLID != 0) {
             return camDLLID;
         }
     } else {
         goto dummy_label_938436; dummy_label_938436: ;
-        if ((fsa->unk310 & 0x8000) && (spC4->unk708 == NULL)) {
-            spC4->unk8A9 = 4;
-            return 0x3D;
+        if ((fsa->unk310 & 0x8000) && (objdata2->unk708 == NULL)) {
+            objdata2->unk8A9 = 4;
+            return FSA_NEXT(PLAYER_STATE_60);
         }
     }
     return 0;
 }
 
-/*0x7BC*/ static s8 _data_7BC = 0;
-
 // offset: 0xC1F4 | func: 66
-static s32 player_state9(Object* player, ObjFSA_Data* fsa, f32 arg2) {
-    s8 var_v0;
+static s32 player_state9(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
+    static s8 _data_7BC = 0;
 
     if (fsa->unk4.floorDist > 20.0f) {
-        var_v0 = _data_7BC + 1;
+        _data_7BC++;
     } else {
-        var_v0 = 0;
+        _data_7BC = 0;
     }
 
-    _data_7BC = var_v0;
-    if (var_v0 >= 3) {
-        return -0xD;
+    if (_data_7BC >= 3) {
+        return FSA_NEXT_ASYNC(PLAYER_STATE_Falling);
     }
 
     return 0;
 }
 
 // offset: 0xC264 | func: 67
-/**
-  * PLAYER_STATE_Hop
-  */
-s32 player_stateHop(Object* player, ObjFSA_Data* fsa, f32 updateRate) {
+s32 player_stateHop(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     fsa->flags |= OBJFSA_FLAG_200000;
     fsa->unk27C = 0.0f;
 
     player_func_D510(fsa, updateRate);
 
-    if (player->curModAnimId == Player_MODANIM_426_Hop) {
+    if (self->curModAnimId == Player_MODANIM_426_Hop) {
         #define HOP_INTO_WALK_THRESHOLD 0.42000002f
-        if (player->animProgress > 0.95f) {
+        if (self->animProgress > 0.95f) {
             if ((fsa->prevAnalogInputPower >= HOP_INTO_WALK_THRESHOLD) && (fsa->analogInputPower >= HOP_INTO_WALK_THRESHOLD) && (_data_6FC[0] <= fsa->speed)) {
                 if (fsa->unk328 < 90) {
-                    return FSA_NEXTSTATE_SYNC(PLAYER_STATE_Walking);
+                    return FSA_NEXT(PLAYER_STATE_Walking);
                 } else {
-                    return FSA_NEXTSTATE_SYNC(PLAYER_STATE_Standing);
+                    return FSA_NEXT(PLAYER_STATE_Standing);
                 }
             } else {
-                return FSA_NEXTSTATE_SYNC(PLAYER_STATE_Standing);
+                return FSA_NEXT(PLAYER_STATE_Standing);
             }
         }
     } else {
-        player->velocity.y = 2.6f;
+        self->velocity.y = 2.6f;
         fsa->unk278 = 0.72f;
         fsa->animTickDelta = 0.026f;
-        objAnimSet(player, Player_MODANIM_426_Hop, 0.0f, 0);
+        objAnimSet(self, Player_MODANIM_426_Hop, 0.0f, 0);
     }
 
-    player->velocity.y -= 0.15f;
+    self->velocity.y -= 0.15f;
 
     return 0;
 }
@@ -4608,14 +4598,14 @@ struct Dummy167 { int x; };
 struct Dummy168 { int x; };
 
 // offset: 0xC3D0 | func: 68
-s32 player_stateJump(Object* player, ObjFSA_Data* fsa, f32 updateRate) {
+s32 player_stateJump(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     static f32 _bss_4;
     static f32 _bss_8;
     static s32 _bss_C; // unused
     static s32 _bss_10; // unused
     static u8 _bss_14;
     static s32 _bss_18; // unused
-    Player_Data* objData;
+    Player_Data* objdata = self->data;
     f32 temp_ft2;
     f32 spA4;
     f32 spA0;
@@ -4625,73 +4615,72 @@ s32 player_stateJump(Object* player, ObjFSA_Data* fsa, f32 updateRate) {
     f32 var_fa0;
     f32 var_fv0;
     s32 temp_v1;
-    s32 nextState;
+    s32 var;
     s32 pad;
     Player_Data3B4 sp44;
-
-    objData = player->data;
+    
     if (fsa->enteredAnimState != 0) {
         fsa->unk270 = PLAYER_STATE_Falling;
     }
 
-    nextState = player_func_7E6C(player, objData, fsa, &sp44, updateRate, 0x14);
-    if (nextState == 0x11) {
-        return FSA_NEXTSTATE_SYNC(PLAYER_STATE_Ledge_Grab_From_Jump);
+    var = player_func_7E6C(self, objdata, fsa, &sp44, updateRate, 0x14);
+    if (var == 0x11) {
+        return FSA_NEXT(PLAYER_STATE_Ledge_Grab_From_Jump);
     }
 
-    if (nextState == 0xC) {
-        var_fv0 = objData->unk430.unk8 + 30.0f;
-        var_fa0 = objData->unk430.unk4 - 5.0f;
-        temp_fv1 = player->srt.transl.f[1] + 26.0f;
+    if (var == 0xC) {
+        var_fv0 = objdata->unk430.unk8 + 30.0f;
+        var_fa0 = objdata->unk430.unk4 - 5.0f;
+        temp_fv1 = self->srt.transl.y + 26.0f;
         if (var_fv0 <= temp_fv1 && temp_fv1 <= var_fa0) {
-            return FSA_NEXTSTATE_SYNC(PLAYER_STATE_26);
+            return FSA_NEXT(PLAYER_STATE_26);
         }
     }
 
-    objData->unk8B8 = 1;
+    objdata->unk8B8 = 1;
     fsa->flags |= 0x200000;
     player_func_D510(fsa, updateRate);
-    switch (player->curModAnimId) {
+    switch (self->curModAnimId) {
         case 0x417:
             fsa->animTickDelta = 0.1f;
-            gDLL_18_objfsa->vtbl->func7(player, fsa, 1.0f, 1);
-            if (player->animProgress > 0.99f) {
-                objAnimSet(player, 0x12, 0.0f, 0U);
+            gDLL_18_objfsa->vtbl->func7(self, fsa, 1.0f, 1);
+            if (self->animProgress > 0.99f) {
+                objAnimSet(self, 0x12, 0.0f, 0);
                 fsa->unk278 = 2.0f;
                 fsa->animTickDelta = 0.0f;
                 _bss_8 = 0.5f;
                 _bss_8 = 38.4f * _bss_8;
                 _bss_4 = 0.0f;
-                player->velocity.f[1] = 0.1f * _bss_8;
+                self->velocity.y = 0.1f * _bss_8;
                 _bss_8 = _bss_8 + _bss_8;
-                dll_amSfx->Play(player, objData->unk3B8[0x8], MAX_VOLUME, NULL, NULL, 0, NULL);
+                dll_amSfx->Play(self, objdata->unk3B8[0x8], MAX_VOLUME, NULL, NULL, 0, NULL);
                 if (_bss_14 != 0) {
-                    player->velocity.f[1] *= *_data_8;
+                    self->velocity.y *= *_data_8;
                     fsa->unk278 *= *_data_8;
                 }
             }
             break;
         case 0x12:
-            player->velocity.f[1] += -0.1f * updateRate;
+            self->velocity.y += -0.1f * updateRate;
             _bss_4 += updateRate;
-            objAnimSetProgress(player, _bss_4 / _bss_8);
+            objAnimSetProgress(self, _bss_4 / _bss_8);
             if ((_bss_4 > 10.0f) && (fsa->unk4.unk25C & 0x10)) {
-                objAnimSet(player, 0x11, 0.0f, 0U);
+                objAnimSet(self, 0x11, 0.0f, 0);
                 fsa->unk278 = 0.0f;
                 fsa->unk27C = 0.0f;
                 fsa->animTickDelta = 0.045f;
-                dll_amSfx->Play(player, objData->unk898[objAnim_func_80025CD4(fsa->unk4.unk68.unk50[0])], MAX_VOLUME, NULL, NULL, 0, NULL);
-                dll_amSfx->Play(player, objData->unk3B8[0x16], MAX_VOLUME, NULL, NULL, 0, NULL);
+                dll_amSfx->Play(self, objdata->unk898[objAnim_func_80025CD4(fsa->unk4.unk68.unk50[0])], MAX_VOLUME, NULL, NULL, 0, NULL);
+                dll_amSfx->Play(self, objdata->unk3B8[0x16], MAX_VOLUME, NULL, NULL, 0, NULL);
             } else {
                 if ((_bss_8 + 2.0f) < _bss_4) {
-                    return 0xE;
+                    return FSA_NEXT(PLAYER_STATE_Falling);
                 }
-                if ((player->velocity.f[1] < 0.0f) && (fsa->unk4.underwaterDist > 5.0f)) {
-                    return 0x20;
+                if ((self->velocity.y < 0.0f) && (fsa->unk4.underwaterDist > 5.0f)) {
+                    return FSA_NEXT(PLAYER_STATE_31);
                 }
             }
-            spA4 = mathSinfInterp(player->srt.yaw);
-            spA0 = mathCosfInterp(player->srt.yaw);
+            spA4 = mathSinfInterp(self->srt.yaw);
+            spA0 = mathCosfInterp(self->srt.yaw);
             temp_v1 = mathAtan2f(fsa->xAnalogInput, -fsa->yAnalogInput) - fsa->unk324;
             sp9C = mathSinfInterp(temp_v1);
             var_fv0 = mathCosfInterp(temp_v1);
@@ -4720,11 +4709,11 @@ s32 player_stateJump(Object* player, ObjFSA_Data* fsa, f32 updateRate) {
             fsa->unk27C *= 0.99f;
             break;
         case 0x11:
-            gDLL_18_objfsa->vtbl->func7(player, fsa, 1.0f, 1);
-            player->velocity.f[1] += -0.1f * updateRate;
-            if (player->animProgress > 0.99f) {
-                player->velocity.f[1] = 0.0f;
-                return 2;
+            gDLL_18_objfsa->vtbl->func7(self, fsa, 1.0f, 1);
+            self->velocity.y += -0.1f * updateRate;
+            if (self->animProgress > 0.99f) {
+                self->velocity.y = 0.0f;
+                return FSA_NEXT(PLAYER_STATE_Standing);
             }
             break;
         default:
@@ -4733,150 +4722,150 @@ s32 player_stateJump(Object* player, ObjFSA_Data* fsa, f32 updateRate) {
             } else {
                 _bss_14 = 0;
             }
-            objAnimSet(player, 0x417, 0.0f, 0U);
+            objAnimSet(self, 0x417, 0.0f, 0);
             break;
     }
     return 0;
 }
 
 // offset: 0xCAA8 | func: 69
-s32 player_stateFallReset(Object* player, ObjFSA_Data* fsa, f32 arg2) {
-    Player_Data *objdata = player->data;
+s32 player_stateFallReset(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
+    Player_Data *objdata = self->data;
 
     // @fake
     if (fsa) {}
+    
     fsa->flags |= 0x200000;
     fsa->unk27C = 0.0f;
-    if (fsa->enteredAnimState != 0) {
-        player->velocity.f[1] = -2.0f;
-        dll_amSfx->Play(player, objdata->unk3B8[9], MAX_VOLUME, NULL, NULL, 0, NULL);
+    if (fsa->enteredAnimState) {
+        self->velocity.y = -2.0f;
+        dll_amSfx->Play(self, objdata->unk3B8[9], MAX_VOLUME, NULL, NULL, 0, NULL);
         gDLL_2_Camera->vtbl->change_camera_module(DLL_ID_CAMDROP, TRUE, 0, 0, NULL, 0, Cam_Ease_None);
-        objAnimSet(player, 0xA, 0.0f, 0U);
+        objAnimSet(self, 0xA, 0.0f, 0);
     }
-    player->velocity.f[1] -= 0.12f * arg2;
+    self->velocity.y -= 0.12f * updateRate;
     fsa->unk278 *= 0.98f;
-    if (player->curModAnimId == 0xA) {
+    if (self->curModAnimId == 0xA) {
         fsa->animTickDelta = 0.01f;
     }
     if (fsa->animStateTime > 30) {
-        player_Func_4634(player, 9, 0);
+        player_Func_4634(self, 9, 0);
     }
     return 0;
 }
 
 // offset: 0xCC24 | func: 70
-s32 player_stateFalling(Object* player, ObjFSA_Data* fsa, f32 arg2) {
+s32 player_stateFalling(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     s32 pad;
-    Player_Data* sp38;
-
-    sp38 = player->data;
+    Player_Data* objdata = self->data;
+    
     if (fsa->enteredAnimState != 0) {
         fsa->unk270 = PLAYER_STATE_Falling;
     }
     fsa->unk27C = 0.0f;
     fsa->flags |= 0x200000;
-    sp38->unk8B8 = 2;
-    switch (player->curModAnimId) {
+    objdata->unk8B8 = 2;
+    switch (self->curModAnimId) {
     case 0x54:
         fsa->animTickDelta = 0.01f;
         if (fsa->unk4.unk25C & 0x10) {
             if (fsa->unk4.unk68.unk50[0] == 8) {
-                player_Func_4634(player, 9, 0);
-                return 0x10;
+                player_Func_4634(self, 9, 0);
+                return FSA_NEXT(PLAYER_STATE_15);
             }
             if ((fsa->prevAnalogInputPower >= 0.42000002f) && (fsa->analogInputPower >= 0.42000002f) && (*_data_6FC <= fsa->speed)) {
-                objAnimSet(player, 0x418, 0.0f, 0U);
+                objAnimSet(self, 0x418, 0.0f, 0);
                 fsa->animTickDelta = 0.08f;
             } else {
-                objAnimSet(player, 0x13, 0.0f, 0U);
+                objAnimSet(self, 0x13, 0.0f, 0);
                 fsa->unk278 = 0.0f;
                 fsa->unk27C = 0.0f;
                 fsa->animTickDelta = 0.035f;
             }
-            dll_amSfx->Play(player, sp38->unk898[objAnim_func_80025CD4(fsa->unk4.unk68.unk50[0])], MAX_VOLUME, NULL, NULL, 0, NULL);
-            dll_amSfx->Play(player, sp38->unk3B8[0x16], MAX_VOLUME, NULL, NULL, 0, NULL);
+            dll_amSfx->Play(self, objdata->unk898[objAnim_func_80025CD4(fsa->unk4.unk68.unk50[0])], MAX_VOLUME, NULL, NULL, 0, NULL);
+            dll_amSfx->Play(self, objdata->unk3B8[0x16], MAX_VOLUME, NULL, NULL, 0, NULL);
         }
         if (fsa->animStateTime >= 0x51) {
-            dll_amSfx->Play(player, sp38->unk3B8[9], MAX_VOLUME, NULL, NULL, 0, NULL);
-            objAnimSet(player, 9, 0.0f, 0U);
+            dll_amSfx->Play(self, objdata->unk3B8[9], MAX_VOLUME, NULL, NULL, 0, NULL);
+            objAnimSet(self, 9, 0.0f, 0);
         }
-        player->velocity.f[1] -= 0.1f * arg2;
+        self->velocity.y -= 0.1f * updateRate;
         fsa->unk278 *= 0.98f;
         break;
     case 0x13:
-        gDLL_18_objfsa->vtbl->func7(player, fsa, 1.0f, 1);
-        player->velocity.f[1] = 0.0f;
-        if (player->animProgress > 0.99f) {
-            return 2;
+        gDLL_18_objfsa->vtbl->func7(self, fsa, 1.0f, 1);
+        self->velocity.y = 0.0f;
+        if (self->animProgress > 0.99f) {
+            return FSA_NEXT(PLAYER_STATE_Standing);
         }
-        sp38->unk8B8 = 3;
+        objdata->unk8B8 = 3;
         break;
     case 0x418:
-        gDLL_18_objfsa->vtbl->func7(player, fsa, 1.0f, 1);
-        player->velocity.f[1] = 0.0f;
-        if (player->animProgress > 0.99f) {
+        gDLL_18_objfsa->vtbl->func7(self, fsa, 1.0f, 1);
+        self->velocity.y = 0.0f;
+        if (self->animProgress > 0.99f) {
             if ((fsa->prevAnalogInputPower >= 0.42000002f) && (fsa->analogInputPower >= 0.42000002f) && (*_data_6FC <= fsa->speed)) {
-                return 5;
+                return FSA_NEXT(PLAYER_STATE_Walking);
             }
-            return 2;
+            return FSA_NEXT(PLAYER_STATE_Standing);
         }
-        sp38->unk8B8 = 3;
+        objdata->unk8B8 = 3;
         break;
     case 9:
         fsa->animTickDelta = 0.02f;
         if (fsa->unk33A != 0) {
-            objAnimSet(player, 0xA, 0.0f, 0U);
+            objAnimSet(self, 0xA, 0.0f, 0);
         }
         if (fsa->unk4.floorDist == 0.0f) {
             if (fsa->unk4.unk68.unk50[0] == 8) {
-                player_Func_4634(player, 9, 0);
-                return 0x10;
+                player_Func_4634(self, 9, 0);
+                return FSA_NEXT(PLAYER_STATE_15);
             }
-            dll_amSfx->Play(player, SOUND_226_Fall_Impact, MAX_VOLUME, NULL, NULL, 0, NULL);
-            objAnimSet(player, 0xB, 0.0f, 0U);
-            player_AddHealth(player, -4);
+            dll_amSfx->Play(self, SOUND_226_Fall_Impact, MAX_VOLUME, NULL, NULL, 0, NULL);
+            objAnimSet(self, 0xB, 0.0f, 0);
+            player_AddHealth(self, -4);
         }
-        player->velocity.f[1] -= 0.1f * arg2;
+        self->velocity.y -= 0.1f * updateRate;
         fsa->unk278 *= 0.98f;
         break;
     case 10:
         fsa->animTickDelta = 0.01f;
         if (fsa->unk4.floorDist == 0.0f) {
             if (fsa->unk4.unk68.unk50[0] == 8) {
-                player_Func_4634(player, 9, 0);
-                return 0x10;
+                player_Func_4634(self, 9, 0);
+                return FSA_NEXT(PLAYER_STATE_15);
             }
-            dll_amSfx->Play(player, SOUND_226_Fall_Impact, MAX_VOLUME, NULL, NULL, 0, NULL);
-            objAnimSet(player, 0xB, 0.0f, 0U);
-            player_AddHealth(player, -8);
+            dll_amSfx->Play(self, SOUND_226_Fall_Impact, MAX_VOLUME, NULL, NULL, 0, NULL);
+            objAnimSet(self, 0xB, 0.0f, 0);
+            player_AddHealth(self, -8);
         }
         if (fsa->animStateTime > 60) {
-            player_Func_4634(player, 9, 0);
+            player_Func_4634(self, 9, 0);
         }
-        player->velocity.f[1] -= 0.1f * arg2;
+        self->velocity.y -= 0.1f * updateRate;
         fsa->unk278 *= 0.98f;
         break;
     case 0xB:
         fsa->animTickDelta = 0.015f;
         fsa->unk278 = 0.0f;
         if (fsa->unk33A != 0) {
-            if (sp38->stats->health > 0) {
-                objAnimSet(player, 0xC, 0.0f, 0U);
+            if (objdata->stats->health > 0) {
+                objAnimSet(self, 0xC, 0.0f, 0);
                 break;
             }
-            player_func_9F1C(player, 1);
-            return -0xE;
+            player_func_9F1C(self, 1);
+            return FSA_NEXT_ASYNC(PLAYER_STATE_14);
         }
         break;
     case 0xC:
         fsa->animTickDelta = 0.004f;
         fsa->unk278 = 0.0f;
         if (fsa->unk33A != 0) {
-            return -1;
+            return FSA_NEXT_ASYNC(PLAYER_STATE_Standing);
         }
         break;
     default:
-        objAnimSet(player, 0x54, 0.0f, 0U);
+        objAnimSet(self, 0x54, 0.0f, 0);
         break;
     }
 
@@ -4884,36 +4873,36 @@ s32 player_stateFalling(Object* player, ObjFSA_Data* fsa, f32 arg2) {
         gDLL_2_Camera->vtbl->change_camera_module(DLL_ID_CAMNORMAL, FALSE, 2, 0, NULL, 0, Cam_Ease_All);
     }
 
-    if ((player->velocity.f[1] < 0.0f) && (fsa->unk4.underwaterDist > 5.0f)) {
-        return 0x20;
+    if ((self->velocity.y < 0.0f) && (fsa->unk4.underwaterDist > 5.0f)) {
+        return FSA_NEXT(PLAYER_STATE_31);
     }
     return 0;
 }
 
 // offset: 0xD3E4 | func: 71
-s32 player_state14(Object* player, ObjFSA_Data* fsa, f32 arg2) {
-    Player_Data *objdata = player->data;
+s32 player_state14(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
+    Player_Data *objdata = self->data;
 
     if (!(fsa->unk4.unk25C & 0x10) && (fsa->unk4.underwaterDist > 5.0f)) {
-        return 0x20;
+        return FSA_NEXT(PLAYER_STATE_31);
     }
 
     fsa->unk341 = 3;
 
     if (objdata->stats->health > 0) {
-        objAnimSet(player, 0xC, 0.0f, 0U);
-        return -0xD;
+        objAnimSet(self, 0xC, 0.0f, 0);
+        return FSA_NEXT_ASYNC(PLAYER_STATE_Falling);
     }
     return 0;
 }
 
 // offset: 0xD480 | func: 72
-s32 player_state15(Object* player, ObjFSA_Data* fsa, f32 arg2) {
+s32 player_state15(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     if (!(fsa->unk4.unk25C & 0x10) && (fsa->unk4.underwaterDist > 5.0f)) {
-        return 0x20;
+        return FSA_NEXT(PLAYER_STATE_31);
     }
 
-    player_func_A024(player, fsa);
+    player_func_A024(self, fsa);
     fsa->flags |= 0x200000;
     return 0;
 }
@@ -4943,74 +4932,72 @@ static void player_func_D510(ObjFSA_Data* fsa, f32 updateRate) {
 }
 
 // offset: 0xD5F0 | func: 74
-s32 player_stateLedgeGrabFromJump(Object* player, ObjFSA_Data* fsa, f32 arg2) {
-    Player_Data* sp2C;
+s32 player_stateLedgeGrabFromJump(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
+    Player_Data* objdata = self->data;
 
-    sp2C = player->data;
     if (fsa->enteredAnimState != 0) {
         fsa->unk270 = PLAYER_STATE_Ledge_Grab_From_Jump;
     }
     {
-        s32 temp_v0 = player_state22(player, fsa, arg2);
-        if (temp_v0) { return temp_v0; }
+        s32 nextState = player_state22(self, fsa, updateRate);
+        if (nextState) { return nextState; }
     }
-    player->velocity.f[1] = 0;
-    if (player->curModAnimId == 0x419) {
+    self->velocity.y = 0;
+    if (self->curModAnimId == 0x419) {
         if (fsa->unk33A != 0) {
             _bss_200 = 3;
-            gDLL_2_Camera->vtbl->reposition_player(player->srt.transl.f[0], sp2C->unk490.unk10, player->srt.transl.f[2]);
-            return -0x13;
+            gDLL_2_Camera->vtbl->reposition_player(self->srt.transl.x, objdata->unk490.unk10, self->srt.transl.z);
+            return FSA_NEXT_ASYNC(PLAYER_STATE_Ledge_Grab_Holding);
         }
     } else {
-        objAnimSet(player, 0x419, 0, 1U);
-        player->srt.yaw = mathAtan2f(sp2C->unk490.unk1C.x, sp2C->unk490.unk1C.z); 
-        player->srt.transl.f[0] = sp2C->unk490.unk2C.x;
-        player->srt.transl.f[1] = sp2C->unk490.unk4;
-        player->srt.transl.f[2] = sp2C->unk490.unk2C.z;
-        sp2C->unk490.unkC = sp2C->unk490.unk2C.x;
-        sp2C->unk490.unk10 = (sp2C->unk490.unk4 - 26.0f);
-        sp2C->unk490.unk14 = sp2C->unk490.unk2C.z;
+        objAnimSet(self, 0x419, 0, 1);
+        self->srt.yaw = mathAtan2f(objdata->unk490.unk1C.x, objdata->unk490.unk1C.z); 
+        self->srt.transl.x = objdata->unk490.unk2C.x;
+        self->srt.transl.y = objdata->unk490.unk4;
+        self->srt.transl.z = objdata->unk490.unk2C.z;
+        objdata->unk490.unkC = objdata->unk490.unk2C.x;
+        objdata->unk490.unk10 = (objdata->unk490.unk4 - 26.0f);
+        objdata->unk490.unk14 = objdata->unk490.unk2C.z;
         fsa->animTickDelta = 0.04f;
     }
-    gDLL_2_Camera->vtbl->reposition_player(player->srt.transl.f[0], sp2C->unk490.unk10, player->srt.transl.f[2]);
+    gDLL_2_Camera->vtbl->reposition_player(self->srt.transl.x, objdata->unk490.unk10, self->srt.transl.z);
     return 0;
 }
 
-// offset: 0xD788 | func: 75
 typedef struct {
-AttentionCam_Params unk0;
-s32 pad;
-f32 unk8;
-f32 unkC;
-f32 unk10;
+    AttentionCam_Params unk0;
+    s32 pad;
+    f32 unk8;
+    f32 unkC;
+    f32 unk10;
 } UnkStruct_D788;
 
-s32 player_stateLedgeGrabStart(Object* player, ObjFSA_Data* fsa, f32 arg2) {
-    s32 temp_v0;
+// offset: 0xD788 | func: 75
+s32 player_stateLedgeGrabStart(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
+    s32 nextState;
     s32 var_v0;
     UnkStruct_D788 sp44;
-    Player_Data* temp_s0;
+    Player_Data* objdata = self->data;
 
-    temp_s0 = player->data;
     if (fsa->enteredAnimState != 0) {
-        dll_amSfx->Play(player, temp_s0->unk3B8[0x17], MAX_VOLUME, NULL, NULL, 0, NULL);
+        dll_amSfx->Play(self, objdata->unk3B8[0x17], MAX_VOLUME, NULL, NULL, 0, NULL);
         fsa->unk270 = PLAYER_STATE_Ledge_Grab_Start;
     }
-    temp_s0->unk7FC = 0;
+    objdata->unk7FC = 0;
     goto dummy_label_21840; dummy_label_21840: ;
-    temp_v0 = player_state22(player, fsa, arg2);
-    if (temp_v0 != 0) {
-        return temp_v0;
+    nextState = player_state22(self, fsa, updateRate);
+    if (nextState != 0) {
+        return nextState;
     }
-    player->velocity.f[1] = 0.0f;
-    sp44.unk10 = temp_s0->unk490.unk2C.x;
-    sp44.unk8 = temp_s0->unk490.unk2C.z;
-    switch (player->curModAnimId) {
+    self->velocity.y = 0.0f;
+    sp44.unk10 = objdata->unk490.unk2C.x;
+    sp44.unk8 = objdata->unk490.unk2C.z;
+    switch (self->curModAnimId) {
     case 0xD:
-        sp44.unkC = temp_s0->unk490.unk4 + ((temp_s0->unk490.unk10 - temp_s0->unk490.unk4) * player->animProgress);
-        gDLL_18_objfsa->vtbl->func9(player, fsa, arg2, 0.2f);
+        sp44.unkC = objdata->unk490.unk4 + ((objdata->unk490.unk10 - objdata->unk490.unk4) * self->animProgress);
+        gDLL_18_objfsa->vtbl->func9(self, fsa, updateRate, 0.2f);
         if (fsa->unk33A != 0) {
-            objAnimSet(player, _data_564[12], 0.0f, 0U);
+            objAnimSet(self, _data_564[12], 0.0f, 0);
             fsa->animTickDelta = 0.021f;
             sp44.unk0.endThresholdDegrees = 0;
             sp44.unk0.playWhooshSound = FALSE;
@@ -5018,10 +5005,10 @@ s32 player_stateLedgeGrabStart(Object* player, ObjFSA_Data* fsa, f32 arg2) {
         }
         break;
     case 0x22:
-        sp44.unkC = temp_s0->unk490.unk4 + ((temp_s0->unk490.unk10 - temp_s0->unk490.unk4) * player->animProgress);
-        gDLL_18_objfsa->vtbl->func9(player, fsa, arg2, 0.2f);
+        sp44.unkC = objdata->unk490.unk4 + ((objdata->unk490.unk10 - objdata->unk490.unk4) * self->animProgress);
+        gDLL_18_objfsa->vtbl->func9(self, fsa, updateRate, 0.2f);
         if (fsa->unk33A != 0) {
-            objAnimSet(player, _data_564[13], 0.0f, 0U);
+            objAnimSet(self, _data_564[13], 0.0f, 0);
             fsa->animTickDelta = 0.021f;
             sp44.unk0.endThresholdDegrees = 0;
             sp44.unk0.playWhooshSound = FALSE;
@@ -5030,48 +5017,48 @@ s32 player_stateLedgeGrabStart(Object* player, ObjFSA_Data* fsa, f32 arg2) {
         break;
     case 0x4F:
     case 0x50:
-        sp44.unkC = temp_s0->unk490.unk10;
-        gDLL_18_objfsa->vtbl->func9(player, fsa, arg2, 0.2f);
-        gDLL_18_objfsa->vtbl->func7(player, fsa, arg2, 2);
+        sp44.unkC = objdata->unk490.unk10;
+        gDLL_18_objfsa->vtbl->func9(self, fsa, updateRate, 0.2f);
+        gDLL_18_objfsa->vtbl->func7(self, fsa, updateRate, 2);
         if (fsa->unk33A != 0) {
             _bss_200 = 3;
             gDLL_2_Camera->vtbl->reposition_player(sp44.unk10, sp44.unkC, sp44.unk8);
-            return -0x13;
+            return FSA_NEXT_ASYNC(PLAYER_STATE_Ledge_Grab_Holding);
         }
         break;
     default:
-        temp_v0 = mathAtan2f(temp_s0->unk490.unk1C.x, temp_s0->unk490.unk1C.z) - player->srt.yaw;
-        CIRCLE_WRAP(temp_v0)
-        if (temp_s0->unk490.unk47 == 1) {
+        nextState = mathAtan2f(objdata->unk490.unk1C.x, objdata->unk490.unk1C.z) - self->srt.yaw;
+        CIRCLE_WRAP(nextState)
+        if (objdata->unk490.unk47 == 1) {
             var_v0 = 0xA;
         } else {
             var_v0 = 0xB;
         }
-        player->srt.yaw += temp_v0;
-        player->srt.transl.f[1] = temp_s0->unk490.unk4;
-        objAnimSet(player, _data_564[var_v0], 0.0f, 4U);
+        self->srt.yaw += nextState;
+        self->srt.transl.f[1] = objdata->unk490.unk4;
+        objAnimSet(self, _data_564[var_v0], 0.0f, 4);
         fsa->animTickDelta = 0.033f;
-        fsa->unk2EC.x = ((temp_s0->unk490.unk2C.x - player->srt.transl.f[0]) + (temp_s0->unk490.unk1C.x * 0.5f));
+        fsa->unk2EC.x = ((objdata->unk490.unk2C.x - self->srt.transl.f[0]) + (objdata->unk490.unk1C.x * 0.5f));
         fsa->unk2EC.y = 0.0f;
-        fsa->unk2EC.z = ((temp_s0->unk490.unk2C.z - player->srt.transl.f[2]) + (temp_s0->unk490.unk1C.z * 0.5f));
+        fsa->unk2EC.z = ((objdata->unk490.unk2C.z - self->srt.transl.f[2]) + (objdata->unk490.unk1C.z * 0.5f));
         fsa->unk2A4 = 0.0f;
-        temp_s0->unk490.unkC = temp_s0->unk490.unk2C.x;
-        temp_s0->unk490.unk10 = (temp_s0->unk490.unk4 - 26.0f);
-        temp_s0->unk490.unk14 = temp_s0->unk490.unk2C.z;
-        sp44.unkC = temp_s0->unk490.unk4;
+        objdata->unk490.unkC = objdata->unk490.unk2C.x;
+        objdata->unk490.unk10 = (objdata->unk490.unk4 - 26.0f);
+        objdata->unk490.unk14 = objdata->unk490.unk2C.z;
+        sp44.unkC = objdata->unk490.unk4;
         // @bug: sp44.unk0 is uninitialized
         gDLL_2_Camera->vtbl->change_camera_module(DLL_ID_ATTENTIONCAM, TRUE, 0, sizeof(sp44.unk0), &sp44.unk0, 0, Cam_Ease_All);
         break;
     }
 
-    temp_s0->unk8BD |= 4;
+    objdata->unk8BD |= 4;
     gDLL_2_Camera->vtbl->reposition_player(sp44.unk10, sp44.unkC, sp44.unk8);
     return 0;
 }
 
 // offset: 0xDC10 | func: 76
-s32 player_stateLedgeClimbOver(Object* player, ObjFSA_Data* fsa, f32 arg2) {
-    Player_Data* temp_s1;
+s32 player_stateLedgeClimbOver(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
+    Player_Data* objdata;
     f32 var_fa0;
     f32 var_fv0;
     f32 sp60;
@@ -5083,39 +5070,42 @@ s32 player_stateLedgeClimbOver(Object* player, ObjFSA_Data* fsa, f32 arg2) {
     if (fsa->enteredAnimState != 0) {
         fsa->unk270 = PLAYER_STATE_Ledge_Climb_Over;
     }
-    temp_s1 = player->data;
+    objdata = self->data;
     {
-        s32 temp_v0 = player_state22(player, fsa, arg2);
-        if (temp_v0) { return temp_v0; }
+        s32 nextState = player_state22(self, fsa, updateRate);
+        if (nextState) { return nextState; }
     }
-    player->velocity.f[1] = 0.0f;
+    self->velocity.y = 0.0f;
     switch (_bss_200) {
         case 0xE:
         case 0x12:
         case 0x16:
         case 0x1A:
             if (fsa->unk308 & 1) {
-                dll_amSfx->Play(player, temp_s1->unk3B8[mathRnd(10, 11)], MAX_VOLUME, NULL, NULL, 0, NULL);
+                dll_amSfx->Play(self, objdata->unk3B8[mathRnd(10, 11)], MAX_VOLUME, NULL, NULL, 0, NULL);
             }
             if (fsa->unk33A != 0) {
-                player->globalPosition.f[0] = temp_s1->unk7EC.x;
-                player->globalPosition.f[1] = temp_s1->unk490.unk4;
-                player->globalPosition.f[2] = temp_s1->unk7EC.z;
-                camInverseTransformPointByObject(player->globalPosition.f[0], player->globalPosition.f[1], player->globalPosition.f[2], player->srt.transl.f, &player->srt.transl.f[1], &player->srt.transl.f[2], player->parent);
-                player->curModAnimIdLayered = -1;
-                player_func_7260(player, temp_s1);
-                objAnimSet(player, (s32) *temp_s1->modAnims, 0.0f, 1U);
-                return 2;
+                self->globalPosition.x = objdata->unk7EC.x;
+                self->globalPosition.y = objdata->unk490.unk4;
+                self->globalPosition.z = objdata->unk7EC.z;
+                camInverseTransformPointByObject(
+                    self->globalPosition.x, self->globalPosition.y, self->globalPosition.z, 
+                    &self->srt.transl.x, &self->srt.transl.y, &self->srt.transl.z, 
+                    self->parent);
+                self->curModAnimIdLayered = -1;
+                player_func_7260(self, objdata);
+                objAnimSet(self, *objdata->modAnims, 0.0f, 1);
+                return FSA_NEXT(PLAYER_STATE_Standing);
             }
             break;
         default:
-            if (temp_s1->unk490.unk46 == 6) {
-                if (_bss_1B0[4] <= temp_s1->unk490.unk0) {
+            if (objdata->unk490.unk46 == 6) {
+                if (_bss_1B0[4] <= objdata->unk490.unk0) {
                     _bss_200 = 0xE;
                     var_fa0 = _bss_1B0[5];
                     var_fv1 = _bss_1B0[4];
                     fsa->animTickDelta = 0.009f;
-                } else if (_bss_1B0[8] <= temp_s1->unk490.unk0) {
+                } else if (_bss_1B0[8] <= objdata->unk490.unk0) {
                     _bss_200 = 0x16;
                     var_fa0 = _bss_1B0[9];
                     var_fv1 = _bss_1B0[8];
@@ -5132,38 +5122,38 @@ s32 player_stateLedgeClimbOver(Object* player, ObjFSA_Data* fsa, f32 arg2) {
                 var_fa0 = _bss_1B0[11];
                 fsa->animTickDelta = 0.01f;
             }
-            var_fv0 = ((temp_s1->unk490.unk0 - var_fv1) / (var_fa0 - var_fv1));
+            var_fv0 = ((objdata->unk490.unk0 - var_fv1) / (var_fa0 - var_fv1));
             var_fv0 *= 1023.0f;
             if (var_fv0 < 0.0f) {
                 var_fv0 = 0.0f;
             } else if (var_fv0 > 1023.0f) {
                 var_fv0 = 1023.0f;
             }
-            temp_s1->unk490.unk44 = var_fv0;
-            player_func_8AE0(player, _data_564[_bss_200 + 0], _data_564[_bss_200 + 2], &temp_s1->unk490.unk38, &temp_s1->unk490.unk1C, 0.0f, fsa->animTickDelta, 2U, 9U);
-            player_func_8AE0(player, _data_564[_bss_200 + 0], _data_564[_bss_200 + 1], &temp_s1->unk490.unk38, &temp_s1->unk490.unk1C, 0.0f, fsa->animTickDelta, 2U, 0x34U);
-            player_func_8AE0(player, _data_564[_bss_200 + 2], _data_564[_bss_200 + 3], &temp_s1->unk490.unk38, &temp_s1->unk490.unk1C, 0.0f, fsa->animTickDelta, 2U, 0x1AU);
-            player->srt.yaw = mathAtan2f(temp_s1->unk490.unk1C.x, temp_s1->unk490.unk1C.z);
-            player->srt.transl.f[0] = temp_s1->unk490.unk2C.x;
-            player->srt.transl.f[2] = temp_s1->unk490.unk2C.z;
-            player_func_7260(player, temp_s1);
+            objdata->unk490.unk44 = var_fv0;
+            player_func_8AE0(self, _data_564[_bss_200 + 0], _data_564[_bss_200 + 2], &objdata->unk490.unk38, &objdata->unk490.unk1C, 0.0f, fsa->animTickDelta, 2, 9);
+            player_func_8AE0(self, _data_564[_bss_200 + 0], _data_564[_bss_200 + 1], &objdata->unk490.unk38, &objdata->unk490.unk1C, 0.0f, fsa->animTickDelta, 2, 0x34);
+            player_func_8AE0(self, _data_564[_bss_200 + 2], _data_564[_bss_200 + 3], &objdata->unk490.unk38, &objdata->unk490.unk1C, 0.0f, fsa->animTickDelta, 2, 0x1A);
+            self->srt.yaw = mathAtan2f(objdata->unk490.unk1C.x, objdata->unk490.unk1C.z);
+            self->srt.transl.x = objdata->unk490.unk2C.x;
+            self->srt.transl.z = objdata->unk490.unk2C.z;
+            player_func_7260(self, objdata);
             break;
     }
-    objAnim_func_80024DD0(player, 0, 2, 0);
-    objAnim_func_80024DD0(player, 1, 2, 0);
-    objAnim_func_80024DD0(player, 1, 0, temp_s1->unk490.unk44);
-    objAnimAdvanceLayered(player, fsa->animTickDelta, arg2, 0);
-    sp60 = temp_s1->unk7EC.x;
-    sp5C = player->srt.transl.f[1];
-    sp5C += (temp_s1->unk490.unk4 - player->srt.transl.f[1]) * player->animProgress;
-    sp58 = temp_s1->unk7EC.z;
+    objAnim_func_80024DD0(self, 0, 2, 0);
+    objAnim_func_80024DD0(self, 1, 2, 0);
+    objAnim_func_80024DD0(self, 1, 0, objdata->unk490.unk44);
+    objAnimAdvanceLayered(self, fsa->animTickDelta, updateRate, 0);
+    sp60 = objdata->unk7EC.x;
+    sp5C = self->srt.transl.y;
+    sp5C += (objdata->unk490.unk4 - self->srt.transl.y) * self->animProgress;
+    sp58 = objdata->unk7EC.z;
     gDLL_2_Camera->vtbl->reposition_player(sp60, sp5C, sp58);
-    shadowsSetCustomObjPos(player, sp60, sp5C, sp58);
+    shadowsSetCustomObjPos(self, sp60, sp5C, sp58);
     return 0;
 }
 
 // offset: 0xE14C | func: 77
-s32 player_stateLedgeGrabHolding(Object* player, ObjFSA_Data* fsa, f32 arg2) {
+s32 player_stateLedgeGrabHolding(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     f32 temp_fa0;
     f32 temp_ft1;
     f32 temp_fv0;
@@ -5183,14 +5173,14 @@ s32 player_stateLedgeGrabHolding(Object* player, ObjFSA_Data* fsa, f32 arg2) {
 
     if (fsa->enteredAnimState != 0) {
         fsa->unk270 = PLAYER_STATE_Ledge_Grab_Holding;
-        player->velocity.f[1] = 0.0f;
+        self->velocity.y = 0.0f;
     }
-    objdata = player->data;
+    objdata = self->data;
     objdata->unk7FC = 0.0f;
-    sp58 = player->modelInsts[player->modelInstIdx];
+    sp58 = self->modelInsts[self->modelInstIdx];
     {
-        s32 temp_v0 = player_state22(player, fsa, arg2);
-        if (temp_v0) { return temp_v0; }
+        s32 nextState = player_state22(self, fsa, updateRate);
+        if (nextState) { return nextState; }
     }
     // @fake
     if ((_bss_200 && _bss_200) && _bss_200) {}
@@ -5200,21 +5190,24 @@ s32 player_stateLedgeGrabHolding(Object* player, ObjFSA_Data* fsa, f32 arg2) {
     switch (_bss_200) {
     case 0:
         if (fsa->unk33A != 0) {
-            player->globalPosition.f[0] = objdata->unk7EC.x;
-            player->globalPosition.f[1] = objdata->unk7EC.y;
-            player->globalPosition.f[2] = objdata->unk7EC.z;
-            camInverseTransformPointByObject(player->globalPosition.f[0], player->globalPosition.f[1], player->globalPosition.f[2], player->srt.transl.f, &player->srt.transl.f[1], &player->srt.transl.f[2], player->parent);
-            objAnimSet(player, (s32) _data_564[2], 0.0f, 1U);
+            self->globalPosition.x = objdata->unk7EC.x;
+            self->globalPosition.y = objdata->unk7EC.y;
+            self->globalPosition.z = objdata->unk7EC.z;
+            camInverseTransformPointByObject(
+                self->globalPosition.x, self->globalPosition.y, self->globalPosition.z, 
+                &self->srt.transl.x, &self->srt.transl.y, &self->srt.transl.z, 
+                self->parent);
+            objAnimSet(self, _data_564[2], 0.0f, 1);
             fsa->animTickDelta = 0.01f;
             _bss_202 = _bss_200 = 2;
-            mod_func_8001A3FC(sp58, 0U, 0, 0.0f, player->srt.scale, &sp7C, &sp60);
-            player->srt.transl.f[1] -= sp7C.f[1];
+            mod_func_8001A3FC(sp58, 0, 0, 0.0f, self->srt.scale, &sp7C, &sp60);
+            self->srt.transl.y -= sp7C.y;
             temp_fa0 = _bss_1B0[2] + (objdata->unk490.unk4 - objdata->unk7EC.y);
             temp_fa0 = -temp_fa0 * -0.3f;
             if (temp_fa0 >= 0.0f) {
-                player->velocity.f[1] = sqrtf(temp_fa0);
+                self->velocity.y = sqrtf(temp_fa0);
             } else {
-                player->velocity.f[1] = 0.0f;
+                self->velocity.y = 0.0f;
             }
 
             sp48.f[0] = _bss_1F8[0] * objdata->unk490.unk1C.x;
@@ -5224,37 +5217,37 @@ s32 player_stateLedgeGrabHolding(Object* player, ObjFSA_Data* fsa, f32 arg2) {
             sp70.f[1] = sp48.f[1] + objdata->unk490.unk2C.f[1];
             sp70.f[2] = sp48.f[2] + objdata->unk490.unk2C.f[2];
             fsa->unk2EC.y = 0.0f;
-            fsa->unk2EC.x = objdata->unk490.unk2C.x - player->srt.transl.f[0];
-            fsa->unk2EC.z = objdata->unk490.unk2C.z - player->srt.transl.f[2];
-            _bss_204 = player->srt.transl.f[0];
-            _bss_208 = player->srt.transl.f[2];
-            dll_amSfx->Play(player, objdata->unk3B8[8], MAX_VOLUME, NULL, NULL, 0, NULL);
+            fsa->unk2EC.x = objdata->unk490.unk2C.x - self->srt.transl.x;
+            fsa->unk2EC.z = objdata->unk490.unk2C.z - self->srt.transl.z;
+            _bss_204 = self->srt.transl.x;
+            _bss_208 = self->srt.transl.z;
+            dll_amSfx->Play(self, objdata->unk3B8[8], MAX_VOLUME, NULL, NULL, 0, NULL);
         } else {
-            gDLL_18_objfsa->vtbl->func10(player, fsa, arg2, 0.1f);
+            gDLL_18_objfsa->vtbl->func10(self, fsa, updateRate, 0.1f);
         }
         gDLL_2_Camera->vtbl->reposition_player(objdata->unk490.unkC, objdata->unk490.unk10, objdata->unk490.unk14);
         break;
     case 2:
         temp_fa0 = _bss_1B0[2] + objdata->unk490.unk4;
-        player->velocity.f[1] += -0.15f * arg2;
+        self->velocity.y += -0.15f * updateRate;
         sp68 = (objdata->unk7EC.y - objdata->unk490.unk8) / (temp_fa0 - objdata->unk490.unk8);
         if (sp68 < 0.0f) {
             sp68 = 0.0f;
         } else if (sp68 > 1.0f) {
             sp68 = 1.0f;
         }
-        player->srt.transl.f[0] = (fsa->unk2EC.x * sp68) + _bss_204;
-        player->srt.transl.f[2] = (fsa->unk2EC.z * sp68) + _bss_208;
+        self->srt.transl.x = (fsa->unk2EC.x * sp68) + _bss_204;
+        self->srt.transl.z = (fsa->unk2EC.z * sp68) + _bss_208;
         if (temp_fa0 <= objdata->unk7EC.y) {
             _bss_200 = 3;
             sp47 = 1;
             sp6C = 0.035f;
-            player->srt.transl.f[1] = objdata->unk490.unk4;
-            player->velocity.f[1] = 0.0f;
+            self->srt.transl.y = objdata->unk490.unk4;
+            self->velocity.y = 0.0f;
         }
-        objdata->unk490.unk10 += (player->srt.transl.f[1] - objdata->unk490.unk10) * 0.02f * arg2;
+        objdata->unk490.unk10 += (self->srt.transl.y - objdata->unk490.unk10) * 0.02f * updateRate;
         gDLL_2_Camera->vtbl->reposition_player(objdata->unk490.unkC, objdata->unk490.unk10, objdata->unk490.unk14);
-        shadowsSetCustomObjPos(player, objdata->unk490.unkC, objdata->unk490.unk10, objdata->unk490.unk14);
+        shadowsSetCustomObjPos(self, objdata->unk490.unkC, objdata->unk490.unk10, objdata->unk490.unk14);
         break;
     case 3:
         if (fsa->unk33A != 0) {
@@ -5262,51 +5255,54 @@ s32 player_stateLedgeGrabHolding(Object* player, ObjFSA_Data* fsa, f32 arg2) {
             if (temp_fv0 > 5.0f) {
                 _bss_200 = 5;
                 sp6C = 0.014f;
-                dll_amSfx->Play(player, objdata->unk3B8[mathRnd(10, 11)], MAX_VOLUME, NULL, NULL, 0, NULL);
+                dll_amSfx->Play(self, objdata->unk3B8[mathRnd(10, 11)], MAX_VOLUME, NULL, NULL, 0, NULL);
             } else {
                 if ((temp_fv0 < -5.0f) && (objdata->unk490.unk46 != 0x11)) {
-                    return 0x15;
+                    return FSA_NEXT(PLAYER_STATE_Ledge_Grab_Let_Go);
                 }
                 _bss_200 = 6;
                 sp6C = 0.008f;
             }
         }
         gDLL_2_Camera->vtbl->reposition_player(objdata->unk490.unkC, objdata->unk490.unk10, objdata->unk490.unk14);
-        shadowsSetCustomObjPos(player, objdata->unk490.unkC, objdata->unk490.unk10, objdata->unk490.unk14);
+        shadowsSetCustomObjPos(self, objdata->unk490.unkC, objdata->unk490.unk10, objdata->unk490.unk14);
         break;
     case 6:
         if (fsa->yAnalogInput > 5.0f) {
             _bss_200 = 5;
             sp6C = 0.014f;
-            dll_amSfx->Play(player, objdata->unk3B8[mathRnd(10, 11)], MAX_VOLUME, NULL, NULL, 0, NULL);
+            dll_amSfx->Play(self, objdata->unk3B8[mathRnd(10, 11)], MAX_VOLUME, NULL, NULL, 0, NULL);
         } else if ((fsa->yAnalogInput < -5.0f) && (objdata->unk490.unk46 != 17)) {
-            return 0x15;
+            return FSA_NEXT(PLAYER_STATE_Ledge_Grab_Let_Go);
         }
         gDLL_2_Camera->vtbl->reposition_player(objdata->unk490.unkC, objdata->unk490.unk10, objdata->unk490.unk14);
-        shadowsSetCustomObjPos(player, objdata->unk490.unkC, objdata->unk490.unk10, objdata->unk490.unk14);
+        shadowsSetCustomObjPos(self, objdata->unk490.unkC, objdata->unk490.unk10, objdata->unk490.unk14);
         break;
     case 5:
         if (fsa->unk33A != 0) {
-            player->globalPosition.f[0] = objdata->unk7EC.x;
-            player->globalPosition.f[2] = objdata->unk7EC.z;
-            camInverseTransformPointByObject(player->globalPosition.f[0], 0.0f, player->globalPosition.f[2], player->srt.transl.f, &sp68, &player->srt.transl.f[2], player->parent);
-            player_func_7260(player, objdata);
-            objAnimSet(player, (s32) *objdata->modAnims, 0.0f, 1U);
-            return 2;
+            self->globalPosition.x = objdata->unk7EC.x;
+            self->globalPosition.z = objdata->unk7EC.z;
+            camInverseTransformPointByObject(
+                self->globalPosition.x, 0.0f, self->globalPosition.z, 
+                &self->srt.transl.x, &sp68, &self->srt.transl.z, 
+                self->parent);
+            player_func_7260(self, objdata);
+            objAnimSet(self, *objdata->modAnims, 0.0f, 1);
+            return FSA_NEXT(PLAYER_STATE_Standing);
         }
-        sp88.z = objdata->unk490.unkC + ((player->srt.transl.x - objdata->unk490.unkC) * player->animProgress);
-        sp88.y = objdata->unk490.unk10 + ((objdata->unk490.unk4 - objdata->unk490.unk10) * player->animProgress);
-        sp88.x = objdata->unk490.unk14 + ((player->srt.transl.z - objdata->unk490.unk14) * player->animProgress);
+        sp88.z = objdata->unk490.unkC + ((self->srt.transl.x - objdata->unk490.unkC) * self->animProgress);
+        sp88.y = objdata->unk490.unk10 + ((objdata->unk490.unk4 - objdata->unk490.unk10) * self->animProgress);
+        sp88.x = objdata->unk490.unk14 + ((self->srt.transl.z - objdata->unk490.unk14) * self->animProgress);
         gDLL_2_Camera->vtbl->reposition_player(sp88.z, sp88.y, sp88.x);
-        shadowsSetCustomObjPos(player, sp88.z, sp88.y, sp88.x);
+        shadowsSetCustomObjPos(self, sp88.z, sp88.y, sp88.x);
         break;
     default:
-        player->velocity.f[1] = 0.0f;
+        self->velocity.y = 0.0f;
         temp_fv0 = (1.0f - ((objdata->unk490.unk0 - 32.0f) / 32));
         sp5E = temp_fv0 * 1023.0f;
         _bss_200 = 0;
         sp6C = 0.029f;
-        fsa->unk2F8 = mathAtan2f(objdata->unk490.unk1C.x, objdata->unk490.unk1C.z) - player->srt.yaw;
+        fsa->unk2F8 = mathAtan2f(objdata->unk490.unk1C.x, objdata->unk490.unk1C.z) - self->srt.yaw;
         if (fsa->unk2F8 > 32768.0f) {
             fsa->unk2F8 += -65535.0f;
         }
@@ -5314,24 +5310,24 @@ s32 player_stateLedgeGrabHolding(Object* player, ObjFSA_Data* fsa, f32 arg2) {
             fsa->unk2F8 += 65535.0f;
         }
         fsa->unk2A0 = 0.0f;
-        objdata->unk490.unkC = player->srt.transl.f[0];
-        objdata->unk490.unk10 = player->srt.transl.f[1];
-        objdata->unk490.unk14 = player->srt.transl.f[2];
+        objdata->unk490.unkC = self->srt.transl.x;
+        objdata->unk490.unk10 = self->srt.transl.y;
+        objdata->unk490.unk14 = self->srt.transl.z;
         break;
     }
     if (_bss_202 != _bss_200) {
-        objAnimSet(player, _data_564[_bss_200], 0.0f, sp47);
+        objAnimSet(self, _data_564[_bss_200], 0.0f, sp47);
         if (sp5E != 0) {
-            objAnimSetBlend(player, _data_564[_bss_200 + 1], sp5E);
+            objAnimSetBlend(self, _data_564[_bss_200 + 1], sp5E);
         }
         fsa->animTickDelta = sp6C;
     }
-    player_func_7260(player, objdata);
+    player_func_7260(self, objdata);
     return 0;
 }
 
 // offset: 0xEB1C | func: 78
-s32 player_stateLedgeGrabLetGo(Object* player, ObjFSA_Data* fsa, f32 arg2) {
+s32 player_stateLedgeGrabLetGo(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     Player_Data* objdata;
     ModelInstance* modelInstance;
     f32 sp7C;
@@ -5352,24 +5348,26 @@ s32 player_stateLedgeGrabLetGo(Object* player, ObjFSA_Data* fsa, f32 arg2) {
         fsa->animExitAction = player_func_EF8C;
         _bss_200 = -1;
     }
-    objdata = player->data;
-    modelInstance = player->modelInsts[player->modelInstIdx];
+    objdata = self->data;
+    modelInstance = self->modelInsts[self->modelInstIdx];
     {
-        s32 temp_v0 = player_state22(player, fsa, arg2);
-        if (temp_v0) { return temp_v0; }
-        temp_v0 = player_state9(player, fsa, arg2);
-        if (temp_v0 != 0) {
-            return temp_v0;
+        s32 nextState = player_state22(self, fsa, updateRate);
+        if (nextState) {
+            return nextState;
+        }
+        nextState = player_state9(self, fsa, updateRate);
+        if (nextState != 0) {
+            return nextState;
         }
     }
     if (!(fsa->unk4.unk25C & 0x10) && (fsa->unk4.underwaterDist > 5.0f)) {
-        return 0x20;
+        return FSA_NEXT(PLAYER_STATE_31);
     }
     sp52[1] = 0;
     _bss_202 = _bss_200;
-    temp_fv1 = objdata->unk7EC.f[0];
+    temp_fv1 = objdata->unk7EC.x;
     sp64 = temp_fv1;
-    temp_fa0 = objdata->unk7EC.f[2];
+    temp_fa0 = objdata->unk7EC.z;
     sp5C = temp_fa0;
     switch (_bss_200) {
     default:
@@ -5378,69 +5376,69 @@ s32 player_stateLedgeGrabLetGo(Object* player, ObjFSA_Data* fsa, f32 arg2) {
         sp60 = objdata->unk490.unk10;
         break;
     case 7:
-        temp_fv0 = 1.0f - player->animProgress;
-        sp64 += (objdata->unk490.unk2C.f[0] - sp64) * temp_fv0;
+        temp_fv0 = 1.0f - self->animProgress;
+        sp64 += (objdata->unk490.unk2C.x - sp64) * temp_fv0;
         sp60 = objdata->unk490.unk10;
-        sp5C += (objdata->unk490.unk2C.f[2] - sp5C) * temp_fv0;
+        sp5C += (objdata->unk490.unk2C.z - sp5C) * temp_fv0;
         if (fsa->unk33A != 0) {
-            player->globalPosition.x = temp_fv1;
+            self->globalPosition.x = temp_fv1;
             // @fake
             if (1) {}
-            player->globalPosition.y = objdata->unk7EC.y;
-            player->globalPosition.z = objdata->unk7EC.z;
-            camInverseTransformPointByObject(player->globalPosition.x, player->globalPosition.y, player->globalPosition.z, player->srt.transl.f, &player->srt.transl.f[1], &player->srt.transl.f[2], player->parent);
-            objAnimSet(player, _data_564[8], 0.0f, 1U);
+            self->globalPosition.y = objdata->unk7EC.y;
+            self->globalPosition.z = objdata->unk7EC.z;
+            camInverseTransformPointByObject(self->globalPosition.x, self->globalPosition.y, self->globalPosition.z, &self->srt.transl.x, &self->srt.transl.f[1], &self->srt.transl.f[2], self->parent);
+            objAnimSet(self, _data_564[8], 0.0f, 1);
             fsa->animTickDelta = 0.02f;
             _bss_202 = _bss_200 = 8;
-            mod_func_8001A3FC(modelInstance, 0U, 0, 0.0f, player->srt.scale, &sp6C, &sp52[2]);
-            player->srt.transl.f[1] -= sp6C.f[1];
-            player->velocity.f[1] = -2.0f;
+            mod_func_8001A3FC(modelInstance, 0, 0, 0.0f, self->srt.scale, &sp6C, &sp52[2]);
+            self->srt.transl.y -= sp6C.y;
+            self->velocity.y = -2.0f;
             objdata->unk490.unk18 = 1.0f;
         }
         break;
     case 8:
         fsa->unk4.mode = 2;
-        objdata->unk490.unk18 -= 0.05f * arg2;
+        objdata->unk490.unk18 -= 0.05f * updateRate;
         if (objdata->unk490.unk18 < 0.0f) {
             objdata->unk490.unk18 = 0.0f;
         }
-        temp_fv0 = player->srt.transl.f[1];
+        temp_fv0 = self->srt.transl.y;
         sp60 = temp_fv0;
         sp60 += ((objdata->unk490.unk10 - temp_fv0) * objdata->unk490.unk18);
-        player->velocity.f[1] += -0.05f * arg2;
+        self->velocity.y += -0.05f * updateRate;
         temp_fa1 = (_bss_1B0[3] + fsa->unk4.floorY);
         if (temp_fv0 <= temp_fa1) {
             objdata->unk490.unk10 = sp60;
             _bss_200 = 9;
             sp52[1] = 1;
             sp7C = 0.027f;
-            player->srt.transl.f[1] = fsa->unk4.floorY;
-            player->velocity.f[1] = 0.0f;
+            self->srt.transl.y = fsa->unk4.floorY;
+            self->velocity.y = 0.0f;
         }
         break;
     case 9:
-        var_fv1 = player->animProgress;
-        if (player->animProgress > 0.8f) {
+        var_fv1 = self->animProgress;
+        if (self->animProgress > 0.8f) {
             var_fv1 = 0.8f;
         }
         var_fv1 /= 0.8f;
 
         // @fake
-        temp_fa1 = player->srt.transl.f[1];
-        sp60 = player->srt.transl.f[1];
+        temp_fa1 = self->srt.transl.y;
+        sp60 = self->srt.transl.y;
         sp60 += ((objdata->unk490.unk10 - sp60) * (1.0f - var_fv1));
-        if (player->animProgress > 0.95f) {
-            return 2;
+        if (self->animProgress > 0.95f) {
+            return FSA_NEXT(PLAYER_STATE_Standing);
         }
         break;
     }
 
     gDLL_2_Camera->vtbl->reposition_player(sp64, sp60, sp5C);
     if (_bss_202 != _bss_200) {
-        objAnimSet(player, (s32) _data_564[_bss_200], 0.0f, sp52[1]);
+        objAnimSet(self, _data_564[_bss_200], 0.0f, sp52[1]);
         fsa->animTickDelta = sp7C;
     }
-    player_func_7260(player, objdata);
+    player_func_7260(self, objdata);
     return 0;
 }
 
@@ -5450,32 +5448,31 @@ static void player_func_EF8C(Object *player, ObjFSA_Data *fsa) {
 }
 
 // offset: 0xEF9C | func: 80
-s32 player_state21(Object* player, ObjFSA_Data *fsa, f32 arg2) {
+s32 player_state21(Object* self, ObjFSA_Data *fsa, f32 updateRate) {
     return 0;
 }
 
 // offset: 0xEFB4 | func: 81
-static s32 player_state22(Object* player, ObjFSA_Data* fsa, f32 arg2) {
-    Player_Data* temp_v1;
+static s32 player_state22(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
+    Player_Data* objdata = self->data;
 
-    temp_v1 = player->data;
-    temp_v1->flags &= ~2;
+    objdata->flags &= ~2;
     fsa->unk4.mode = 0;
     fsa->unk278 = 0.0f;
     fsa->unk27C = 0.0f;
     fsa->flags |= 0x200000;
-    player->velocity.f[0] = 0.0f;
-    player->velocity.f[2] = 0.0f;
+    self->velocity.x = 0.0f;
+    self->velocity.z = 0.0f;
 
     return 0;
 }
 
 // offset: 0xF00C | func: 82
-s32 player_stateLadderGetOn(Object* player, ObjFSA_Data* fsa, f32 arg2) {
+s32 player_stateLadderGetOn(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     f32 pad;
     f32 var_fv1;
     s32 spA4;
-    Player_Data* objdata;
+    Player_Data* objdata = self->data;
     s32 var_t0;
     s32 var_t0_2;
     s32 var_v1;
@@ -5489,12 +5486,11 @@ s32 player_stateLadderGetOn(Object* player, ObjFSA_Data* fsa, f32 arg2) {
     Vec4f sp5C;
     s16* var_v0;
 
-    objdata = player->data;
     {
-        s32 temp_v0 = player_state22(player, fsa, arg2);
-        if (temp_v0) { return temp_v0; }
+        s32 nextState = player_state22(self, fsa, updateRate);
+        if (nextState) { return nextState; }
     }
-    player->velocity.y = 0.0f;
+    self->velocity.y = 0.0f;
     spA4 = objdata->unk3CC.unk0 != 1;
     if (spA4) {
         fsa->animTickDelta = 0.01f;
@@ -5502,10 +5498,10 @@ s32 player_stateLadderGetOn(Object* player, ObjFSA_Data* fsa, f32 arg2) {
         fsa->animTickDelta = 0.014f;
     }
     if (fsa->unk308 & 0x80) {
-        dll_amSfx->Play(player, (u16) objdata->unk3B8[mathRnd(10, 14)], MAX_VOLUME, NULL, NULL, 0, NULL);
+        dll_amSfx->Play(self, objdata->unk3B8[mathRnd(10, 14)], MAX_VOLUME, NULL, NULL, 0, NULL);
     }
     if (fsa->unk308 & 1) {
-        dll_amSfx->Play(player, SOUND_B1C_Ladder_Climb_A, MAX_VOLUME, NULL, NULL, 0, NULL);
+        dll_amSfx->Play(self, SOUND_B1C_Ladder_Climb_A, MAX_VOLUME, NULL, NULL, 0, NULL);
     }
     if (fsa->enteredAnimState != 0) {
         objdata->unk8A9 = 1;
@@ -5523,13 +5519,13 @@ s32 player_stateLadderGetOn(Object* player, ObjFSA_Data* fsa, f32 arg2) {
             sp5C.z = objdata->unk3CC.unk28.z;
             sp5C.w = objdata->unk3CC.unk28.w;
         }
-        var_v1 = mathAtan2f(sp5C.x, sp5C.z) - player->srt.yaw;
+        var_v1 = mathAtan2f(sp5C.x, sp5C.z) - self->srt.yaw;
         CIRCLE_WRAP(var_v1)
-        player->srt.yaw += var_v1;
-        objdata->unk3CC.unk20 = player->srt.transl.x;
-        objdata->unk3CC.unk24 = player->srt.transl.z;
-        player->srt.transl.x = objdata->unk3CC.unk48.x;
-        player->srt.transl.z = objdata->unk3CC.unk48.z;
+        self->srt.yaw += var_v1;
+        objdata->unk3CC.unk20 = self->srt.transl.x;
+        objdata->unk3CC.unk24 = self->srt.transl.z;
+        self->srt.transl.x = objdata->unk3CC.unk48.x;
+        self->srt.transl.z = objdata->unk3CC.unk48.z;
         if (objdata->unk3CC.unk18 >= 0.0f) {
             var_t0 = 0;
         } else {
@@ -5540,49 +5536,49 @@ s32 player_stateLadderGetOn(Object* player, ObjFSA_Data* fsa, f32 arg2) {
         } else {
             var_v0 = _data_6D0;
         }
-        objdata->unk42C = player_func_8AE0(player, var_v0[var_t0], var_v0[var_t0 + 2], &objdata->unk3CC.unk54, &sp5C, 0.0f, fsa->animTickDelta, 2U, 9U);
+        objdata->unk42C = player_func_8AE0(self, var_v0[var_t0], var_v0[var_t0 + 2], &objdata->unk3CC.unk54, &sp5C, 0.0f, fsa->animTickDelta, 2, 9);
         var_t0_2 = 0x34;
         if (spA4 != 0) {
             var_t0_2 = 0x74;
         }
-        player_func_8AE0(player, var_v0[var_t0], var_v0[var_t0 + 1], &objdata->unk3CC.unk54, &objdata->unk3CC.unk38, 0.0f, fsa->animTickDelta, 0U, var_t0_2);
-        player_func_8AE0(player, var_v0[var_t0 + 2], var_v0[var_t0 + 3], &objdata->unk3CC.unk54, &objdata->unk3CC.unk38, 0.0f, fsa->animTickDelta, 0U, 0x1AU);
+        player_func_8AE0(self, var_v0[var_t0], var_v0[var_t0 + 1], &objdata->unk3CC.unk54, &objdata->unk3CC.unk38, 0.0f, fsa->animTickDelta, 0, var_t0_2);
+        player_func_8AE0(self, var_v0[var_t0 + 2], var_v0[var_t0 + 3], &objdata->unk3CC.unk54, &objdata->unk3CC.unk38, 0.0f, fsa->animTickDelta, 0, 0x1A);
         objdata->unk3CC.unk10 = (objdata->unk3CC.unk8 + (objdata->unk3CC.unkC * objdata->unk3CC.unk0));
-        objdata->unk3CC.unk14 = player->srt.transl.y;
-        mod_func_8001A3FC(player->modelInsts[player->modelInstIdx], 0U, 0, 1.0f, player->srt.scale, &sp84, &sp90);
-        _bss_204 = sp84.f[1] + player->srt.transl.y;
+        objdata->unk3CC.unk14 = self->srt.transl.y;
+        mod_func_8001A3FC(self->modelInsts[self->modelInstIdx], 0, 0, 1.0f, self->srt.scale, &sp84, &sp90);
+        _bss_204 = sp84.f[1] + self->srt.transl.y;
         _bss_208 = _bss_1B0[1] + objdata->unk3CC.unk10;
         sp6C.x = objdata->unk3CC.unk4;
         sp6C.y = objdata->unk3CC.unk8;
         gDLL_2_Camera->vtbl->change_camera_module(DLL_ID_CAMCLIMB, TRUE, 1, 8, &sp6C, 0, Cam_Ease_None);
-    } else if (player->animProgress > 0.9f) {
-        objAnimAdvanceLayered(player, fsa->animTickDelta, arg2, 0);
-        return 0x19;
+    } else if (self->animProgress > 0.9f) {
+        objAnimAdvanceLayered(self, fsa->animTickDelta, updateRate, 0);
+        return FSA_NEXT(PLAYER_STATE_Ladder_Climbing);
     }
-    if (player->animProgress >= 0.7f) {
-        var_fv1 = ((player->animProgress * 1.052f) - 0.7f) * 3.333f;
+    if (self->animProgress >= 0.7f) {
+        var_fv1 = ((self->animProgress * 1.052f) - 0.7f) * 3.333f;
         if (var_fv1 > 1.0f) {
             var_fv1 = 1.0f;
         } else if (var_fv1 < 0.0f) {
             var_fv1 = 0.0f;
         }
-        player->srt.transl.y = objdata->unk3CC.unk14 + ((_bss_208 - _bss_204) * var_fv1);
+        self->srt.transl.y = objdata->unk3CC.unk14 + ((_bss_208 - _bss_204) * var_fv1);
     }
-    objAnim_func_80024DD0(player, 0, 2, 0);
-    objAnim_func_80024DD0(player, 1, 2, 0);
-    objAnim_func_80024DD0(player, 1, 0, objdata->unk42C);
-    objAnimAdvanceLayered(player, fsa->animTickDelta, arg2, 0);
-    sp80 = objdata->unk3CC.unk20 + ((player->srt.transl.x - objdata->unk3CC.unk20) * player->animProgress);
-    sp7C = player->srt.transl.y + ((objdata->unk3CC.unk10 - player->srt.transl.y) * player->animProgress);
-    sp78 = objdata->unk3CC.unk24 + ((player->srt.transl.z - objdata->unk3CC.unk24) * player->animProgress);
-    gDLL_2_Camera->vtbl->reposition_player(player->srt.transl.x, sp7C, player->srt.transl.z);
-    shadowsSetCustomObjPos(player, sp80, sp7C, sp78);
-    player_func_7260(player, player->data);
+    objAnim_func_80024DD0(self, 0, 2, 0);
+    objAnim_func_80024DD0(self, 1, 2, 0);
+    objAnim_func_80024DD0(self, 1, 0, objdata->unk42C);
+    objAnimAdvanceLayered(self, fsa->animTickDelta, updateRate, 0);
+    sp80 = objdata->unk3CC.unk20 + ((self->srt.transl.x - objdata->unk3CC.unk20) * self->animProgress);
+    sp7C = self->srt.transl.y + ((objdata->unk3CC.unk10 - self->srt.transl.y) * self->animProgress);
+    sp78 = objdata->unk3CC.unk24 + ((self->srt.transl.z - objdata->unk3CC.unk24) * self->animProgress);
+    gDLL_2_Camera->vtbl->reposition_player(self->srt.transl.x, sp7C, self->srt.transl.z);
+    shadowsSetCustomObjPos(self, sp80, sp7C, sp78);
+    player_func_7260(self, self->data);
     return 0;
 }
 
 // offset: 0xF690 | func: 83
-s32 player_stateLadderClimbing(Object* player, ObjFSA_Data* fsa, f32 arg2) {
+s32 player_stateLadderClimbing(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     f32 sp9C;
     f32 sp98;
     f32 sp94;
@@ -5592,7 +5588,7 @@ s32 player_stateLadderClimbing(Object* player, ObjFSA_Data* fsa, f32 arg2) {
     f32 sp84;
     Vec3f sp78;
     Vec3f sp6C;
-    Player_Data* temp_s0;
+    Player_Data* objdata = self->data;
     f32 temp_fa0;
     ModelInstance* sp60;
     f32 temp_fv0;
@@ -5603,10 +5599,9 @@ s32 player_stateLadderClimbing(Object* player, ObjFSA_Data* fsa, f32 arg2) {
     s16 var_v1;
     s32 temp_v0_3;
 
-    temp_s0 = player->data;
     if (fsa->enteredAnimState != 0) {
-        temp_s0->unk8A9 = 1;
-        temp_v0_2 = player->curModAnimId;
+        objdata->unk8A9 = 1;
+        temp_v0_2 = self->curModAnimId;
         if ((temp_v0_2 == *_data_5B0) || (temp_v0_2 == *_data_5B8)) {
             _bss_200 = 8;
         } else {
@@ -5616,13 +5611,13 @@ s32 player_stateLadderClimbing(Object* player, ObjFSA_Data* fsa, f32 arg2) {
         fsa->animExitAction = player_func_12514;
     }
     {
-        s32 temp_v0 = player_state22(player, fsa, arg2);
-        if (temp_v0) { return temp_v0; }
+        s32 nextState = player_state22(self, fsa, updateRate);
+        if (nextState) { return nextState; }
     }
     if ((fsa->unk4.underwaterDist > 25.0f) && (fsa->unk4.floorDist < 100.0f)) {
-        return 0x21;
+        return FSA_NEXT(PLAYER_STATE_Swim_Treading_In_Place);
     }
-    player->velocity.y = 0.0f;
+    self->velocity.y = 0.0f;
     sp9C = fsa->yAnalogInput / 60.0f;
     if (sp9C < 0.0f) {
         sp9C = -sp9C;
@@ -5633,22 +5628,22 @@ s32 player_stateLadderClimbing(Object* player, ObjFSA_Data* fsa, f32 arg2) {
     if (sp9C > 1.0f) {
         sp9C = 1.0f;
     }
-    sp60 = player->modelInsts[player->modelInstIdx];
+    sp60 = self->modelInsts[self->modelInstIdx];
     sp98 = 0.0f;
     sp94 = fsa->animTickDelta;
     _bss_202 = _bss_200;
     if (fsa->unk308 & 1) {
-        dll_amSfx->Play(player, SOUND_B1C_Ladder_Climb_A, MAX_VOLUME, NULL, NULL, 0, NULL);
+        dll_amSfx->Play(self, SOUND_B1C_Ladder_Climb_A, MAX_VOLUME, NULL, NULL, 0, NULL);
     }
     switch (_bss_200) {
     case 8:
     case 9:
     case 12:
     case 13:
-        player->srt.transl.y = temp_s0->unk3CC.unk10;
-        player->curModAnimIdLayered = -1;
-        temp_s0->unk3CC.unk2 = 0;
-        temp_s0->unk3CC.unk14 = temp_s0->unk3CC.unk10;
+        self->srt.transl.y = objdata->unk3CC.unk10;
+        self->curModAnimIdLayered = -1;
+        objdata->unk3CC.unk2 = 0;
+        objdata->unk3CC.unk14 = objdata->unk3CC.unk10;
         sp94 = 0.0f;
         if (_bss_200 & 1) {
             _bss_200 = 1;
@@ -5659,83 +5654,83 @@ s32 player_stateLadderClimbing(Object* player, ObjFSA_Data* fsa, f32 arg2) {
     case 6:
     case 7:
         if (fsa->unk308 & 0x80) {
-            dll_amSfx->Play(player, temp_s0->unk3B8[mathRnd(10, 14)], MAX_VOLUME, NULL, NULL, 0, NULL);
+            dll_amSfx->Play(self, objdata->unk3B8[mathRnd(10, 14)], MAX_VOLUME, NULL, NULL, 0, NULL);
         }
         if (fsa->unk33A != 0) {
-            player->srt.transl.y = temp_s0->unk3CC.unk4;
+            self->srt.transl.y = objdata->unk3CC.unk4;
         } else {
-            mod_func_8001A3FC(sp60, 0, 0, 0, player->srt.scale, &sp78, &sp54);
-            mod_func_8001A3FC(sp60, 0, 0, 1, player->srt.scale, &sp6C, &sp54);
+            mod_func_8001A3FC(sp60, 0, 0, 0, self->srt.scale, &sp78, &sp54);
+            mod_func_8001A3FC(sp60, 0, 0, 1, self->srt.scale, &sp6C, &sp54);
             temp_fv1 = sp78.y + _bss_204;
             temp_fa0 = _bss_208 - (sp6C.y - sp78.y);
-            player->srt.transl.y = ((temp_fa0 - temp_fv1) * player->animProgress) + _bss_204;
+            self->srt.transl.y = ((temp_fa0 - temp_fv1) * self->animProgress) + _bss_204;
         }
         /* fallthrough */
     case 10:
     case 11:
         if (fsa->unk33A != 0) {
-            player->globalPosition.x = temp_s0->unk7EC.x;
-            player->globalPosition.z = temp_s0->unk7EC.z;
-            camInverseTransformPointByObject(player->globalPosition.x, 0.0f, player->globalPosition.z, player->srt.transl.f, &sp84, &player->srt.transl.z, player->parent);
-            player_func_7260(player, temp_s0);
-            objAnimSet(player, *temp_s0->modAnims, 0.0f, 1U);
-            return -1;
+            self->globalPosition.x = objdata->unk7EC.x;
+            self->globalPosition.z = objdata->unk7EC.z;
+            camInverseTransformPointByObject(self->globalPosition.x, 0.0f, self->globalPosition.z, &self->srt.transl.x, &sp84, &self->srt.transl.z, self->parent);
+            player_func_7260(self, objdata);
+            objAnimSet(self, *objdata->modAnims, 0.0f, 1);
+            return FSA_NEXT_ASYNC(PLAYER_STATE_Standing);
         }
         break;
     case 4:
     case 5:
         if (fsa->yAnalogInput > 5.0f) {
             goto dummy_label_201559; dummy_label_201559: ;
-            objAnimSetProgress(player, 0.0f);
+            objAnimSetProgress(self, 0.0f);
         } else if (fsa->yAnalogInput < -5.0f) {
             goto dummy_label_201558; dummy_label_201558: ;
-            objAnimSetProgress(player, 0.0f);
-        } else if ((fsa->unk310 & 0x8000) && (temp_s0->unk3CC.unk0 >= 4)) {
-            return -0x19;
+            objAnimSetProgress(self, 0.0f);
+        } else if ((fsa->unk310 & 0x8000) && (objdata->unk3CC.unk0 >= 4)) {
+            return FSA_NEXT_ASYNC(PLAYER_STATE_Ladder_Slide_Down);
         } else {
             break;
         }
         /* fallthrough */
     default:
         if (fsa->unk308 & 0x80) {
-            dll_amSfx->Play(player, SOUND_B1D_Ladder_Climb_B, MAX_VOLUME, NULL, NULL, 0, NULL);
+            dll_amSfx->Play(self, SOUND_B1D_Ladder_Climb_B, MAX_VOLUME, NULL, NULL, 0, NULL);
         }
-        if ((fsa->unk310 & 0x8000) && (temp_s0->unk3CC.unk0 >= 4)) {
-            return -0x19;
+        if ((fsa->unk310 & 0x8000) && (objdata->unk3CC.unk0 >= 4)) {
+            return FSA_NEXT_ASYNC(PLAYER_STATE_Ladder_Slide_Down);
         }
-        if (player->animProgress == 1.0f) {
+        if (self->animProgress == 1.0f) {
             if (fsa->yAnalogInput < -5.0f) {
-                temp_s0->unk3CC.unk2 = 0;
+                objdata->unk3CC.unk2 = 0;
                 sp94 = -((sp9C * 0.01f) + 0.025f);
                 if (_bss_200 < 2) {
                     _bss_200 += 2;
                     sp98 = 0.99f;
                 }
             } else {
-                temp_s0->unk3CC.unk0 += 1;
-                temp_s0->unk3CC.unk2 = 1;
+                objdata->unk3CC.unk0 += 1;
+                objdata->unk3CC.unk2 = 1;
                 sp94 = 0.0f;
                 if (_bss_200 < 2) {
                     _bss_200 ^= 1;
                 }
-                temp_s0->unk3CC.unk14 = player->srt.transl.y + temp_s0->unk3CC.unk1C;
-                temp_s0->unk3CC.unk10 = temp_s0->unk3CC.unk8 + (temp_s0->unk3CC.unk0 * temp_s0->unk3CC.unkC);
-                player->srt.transl.y = temp_s0->unk3CC.unk14;
+                objdata->unk3CC.unk14 = self->srt.transl.y + objdata->unk3CC.unk1C;
+                objdata->unk3CC.unk10 = objdata->unk3CC.unk8 + (objdata->unk3CC.unk0 * objdata->unk3CC.unkC);
+                self->srt.transl.y = objdata->unk3CC.unk14;
             }
         }
-        if (player->animProgress == 0.0f) {
+        if (self->animProgress == 0.0f) {
             if (fsa->yAnalogInput > 5.0f) {
-                temp_s0->unk3CC.unk2 = 1;
+                objdata->unk3CC.unk2 = 1;
                 sp98 = 0.0f;
-                if (temp_s0->unk3CC.unk0 >= (temp_s0->unk3CC.unk1 - 3)) {
+                if (objdata->unk3CC.unk0 >= (objdata->unk3CC.unk1 - 3)) {
                     sp94 = 0.011f;
                     if (_bss_200 & 1) {
                         _bss_200 = 7;
                     } else {
                         _bss_200 = 6;
                     }
-                    _bss_204 = player->srt.transl.y;
-                    _bss_208 = *_bss_1B0 + temp_s0->unk3CC.unk4;
+                    _bss_204 = self->srt.transl.y;
+                    _bss_208 = *_bss_1B0 + objdata->unk3CC.unk4;
                     gDLL_2_Camera->vtbl->change_camera_module(DLL_ID_CAMNORMAL, FALSE, 1, 0, NULL, 30, Cam_Ease_All);
                     break;
                 }
@@ -5748,9 +5743,9 @@ s32 player_stateLadderClimbing(Object* player, ObjFSA_Data* fsa, f32 arg2) {
                     }
                 }
             } else if (fsa->yAnalogInput < -5.0f) {
-                temp_s0->unk3CC.unk2 = 0;
-                temp_s0->unk3CC.unk0 -= 1;
-                if (temp_s0->unk3CC.unk0 <= 0) {
+                objdata->unk3CC.unk2 = 0;
+                objdata->unk3CC.unk0 -= 1;
+                if (objdata->unk3CC.unk0 <= 0) {
                     sp98 = 0.0f;
                     sp94 = 0.016f;
                     if (_bss_200 & 1) {
@@ -5759,7 +5754,7 @@ s32 player_stateLadderClimbing(Object* player, ObjFSA_Data* fsa, f32 arg2) {
                         _bss_200 = 0xA;
                     }
                     gDLL_2_Camera->vtbl->change_camera_module(DLL_ID_CAMNORMAL, FALSE, 1, 0, NULL, 30, Cam_Ease_All);
-                    player->srt.transl.y = temp_s0->unk3CC.unk8;
+                    self->srt.transl.y = objdata->unk3CC.unk8;
                     break;
                 }
                 sp98 = 0.99f;
@@ -5769,12 +5764,12 @@ s32 player_stateLadderClimbing(Object* player, ObjFSA_Data* fsa, f32 arg2) {
                     _bss_200 = 3;
                 }
                 sp94 = -((sp9C * 0.01f) + 0.025f);
-                temp_s0->unk3CC.unk10 = temp_s0->unk3CC.unk8 + ((f32) temp_s0->unk3CC.unk0 * temp_s0->unk3CC.unkC);
-                temp_fv0 = player->srt.transl.y - temp_s0->unk3CC.unk1C;
-                temp_s0->unk3CC.unk14 = temp_fv0;
-                player->srt.transl.y = temp_fv0;
+                objdata->unk3CC.unk10 = objdata->unk3CC.unk8 + ((f32) objdata->unk3CC.unk0 * objdata->unk3CC.unkC);
+                temp_fv0 = self->srt.transl.y - objdata->unk3CC.unk1C;
+                objdata->unk3CC.unk14 = temp_fv0;
+                self->srt.transl.y = temp_fv0;
             } else {
-                if (objAnim_func_80024E2C(player) == 0) {
+                if (objAnim_func_80024E2C(self) == 0) {
                     temp_v0_3 = _bss_200 & 1;
                     sp98 = 0.0f;
                     sp94 = 0.01f;
@@ -5792,62 +5787,62 @@ s32 player_stateLadderClimbing(Object* player, ObjFSA_Data* fsa, f32 arg2) {
         } else if (sp94 > 0.0f) {
             sp94 = (sp9C * 0.012f) + 0.025f;
         }
-        if (temp_s0->unk3CC.unk2 != 0) {
-            player->srt.transl.y = temp_s0->unk3CC.unk14 + ((temp_s0->unk3CC.unk10 - temp_s0->unk3CC.unk14) * player->animProgress);
+        if (objdata->unk3CC.unk2 != 0) {
+            self->srt.transl.y = objdata->unk3CC.unk14 + ((objdata->unk3CC.unk10 - objdata->unk3CC.unk14) * self->animProgress);
         } else {
-            player->srt.transl.y = temp_s0->unk3CC.unk14 + ((temp_s0->unk3CC.unk10 - temp_s0->unk3CC.unk14) * (1.0f - player->animProgress));
+            self->srt.transl.y = objdata->unk3CC.unk14 + ((objdata->unk3CC.unk10 - objdata->unk3CC.unk14) * (1.0f - self->animProgress));
         }
         break;
     }
 
     fsa->animTickDelta = sp94;
     if (_bss_202 != _bss_200) {
-        objAnimSet(player, _data_5A0[_bss_200], sp98, 1U);
-        if ((_bss_200 < 2) && (temp_s0->unk3CC.unk3 == 0)) {
-            mod_func_8001A3FC(sp60, 0, 0, 0, player->srt.scale, &sp78, &sp54);
-            mod_func_8001A3FC(sp60, 0, 0, 1, player->srt.scale, &sp6C, &sp54);
-            temp_s0->unk3CC.unk1C = sp6C.y - sp78.y;
-            temp_s0->unk3CC.unk3 = 1;
+        objAnimSet(self, _data_5A0[_bss_200], sp98, 1);
+        if ((_bss_200 < 2) && (objdata->unk3CC.unk3 == 0)) {
+            mod_func_8001A3FC(sp60, 0, 0, 0, self->srt.scale, &sp78, &sp54);
+            mod_func_8001A3FC(sp60, 0, 0, 1, self->srt.scale, &sp6C, &sp54);
+            objdata->unk3CC.unk1C = sp6C.y - sp78.y;
+            objdata->unk3CC.unk3 = 1;
         }
     }
-    sp90 = player->srt.transl.x;
-    sp8C = player->srt.transl.y;
-    sp88 = player->srt.transl.z;
+    sp90 = self->srt.transl.x;
+    sp8C = self->srt.transl.y;
+    sp88 = self->srt.transl.z;
     switch (_bss_200) {
     case 0:
     case 1:
     case 2:
     case 3:
-        sp8C = (temp_s0->unk3CC.unk8 + ((f32) (temp_s0->unk3CC.unk0 + 1) * temp_s0->unk3CC.unkC));
-        sp8C = player->srt.transl.y + ((sp8C - player->srt.transl.y) * player->animProgress);
+        sp8C = (objdata->unk3CC.unk8 + ((f32) (objdata->unk3CC.unk0 + 1) * objdata->unk3CC.unkC));
+        sp8C = self->srt.transl.y + ((sp8C - self->srt.transl.y) * self->animProgress);
         break;
     case 10:
     case 11:
-        sp90 = player->srt.transl.x + ((temp_s0->unk7EC.x - player->srt.transl.x) * player->animProgress);
-        sp8C = player->srt.transl.y + ((temp_s0->unk3CC.unk10 - player->srt.transl.y) * (1.0f - player->animProgress));
-        sp88 = player->srt.transl.z + ((temp_s0->unk7EC.z - player->srt.transl.z) * player->animProgress);
+        sp90 = self->srt.transl.x + ((objdata->unk7EC.x - self->srt.transl.x) * self->animProgress);
+        sp8C = self->srt.transl.y + ((objdata->unk3CC.unk10 - self->srt.transl.y) * (1.0f - self->animProgress));
+        sp88 = self->srt.transl.z + ((objdata->unk7EC.z - self->srt.transl.z) * self->animProgress);
         break;
     case 6:
     case 7:
-        sp90 = player->srt.transl.x + ((temp_s0->unk7EC.x - player->srt.transl.x) * player->animProgress);
-        sp8C = player->srt.transl.y + ((temp_s0->unk3CC.unk4 - player->srt.transl.y) * player->animProgress);
-        sp88 = player->srt.transl.z + ((temp_s0->unk7EC.z - player->srt.transl.z) * player->animProgress);
+        sp90 = self->srt.transl.x + ((objdata->unk7EC.x - self->srt.transl.x) * self->animProgress);
+        sp8C = self->srt.transl.y + ((objdata->unk3CC.unk4 - self->srt.transl.y) * self->animProgress);
+        sp88 = self->srt.transl.z + ((objdata->unk7EC.z - self->srt.transl.z) * self->animProgress);
         break;
     default:
-        sp8C = player->srt.transl.y;
+        sp8C = self->srt.transl.y;
         break;
     }
     gDLL_2_Camera->vtbl->reposition_player(sp90, sp8C, sp88);
-    shadowsSetCustomObjPos(player, sp90, sp8C, sp88);
-    player_func_7260(player, temp_s0);
+    shadowsSetCustomObjPos(self, sp90, sp8C, sp88);
+    player_func_7260(self, objdata);
     return 0;
 }
 
 // offset: 0x1034C | func: 84
-s32 player_stateLadderSlideDown(Object* player, ObjFSA_Data* fsa, f32 arg2) {
+s32 player_stateLadderSlideDown(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     static f32 _bss_38;
     f32 sp6C;
-    Player_Data* temp_s2;
+    Player_Data* objdata = self->data;
     f32 temp_fv0;
     f32 temp_fv1;
     f32 sp5C;
@@ -5856,135 +5851,133 @@ s32 player_stateLadderSlideDown(Object* player, ObjFSA_Data* fsa, f32 arg2) {
     f32 sp50;
     f32 var_fv1;
 
-    temp_s2 = player->data;
     if (fsa->enteredAnimState != 0) {
         _bss_38 = 0.0f;
-        objAnimSet(player, 0x35, 0.0f, 1U);
+        objAnimSet(self, 0x35, 0.0f, 1);
         fsa->animTickDelta = 0.025f;
-        temp_s2->unk3CC.unk1C = player->srt.transl.y;
-        player->srt.transl.y = temp_s2->unk7EC.y;
-        player_func_7260(player, temp_s2);
+        objdata->unk3CC.unk1C = self->srt.transl.y;
+        self->srt.transl.y = objdata->unk7EC.y;
+        player_func_7260(self, objdata);
         fsa->unk270 = PLAYER_STATE_Falling;
     }
     if (!(fsa->unk4.unk25C & 0x10) && (fsa->unk4.underwaterDist > 5.0f)) {
-        return 0x20;
+        return FSA_NEXT(PLAYER_STATE_31);
     }
     fsa->unk4.mode = 2;
     fsa->flags |= 0x200000;
-    switch (player->curModAnimId) {
+    switch (self->curModAnimId) {
     case 0x35:
         if (fsa->unk33A != 0) {
-            objAnimSet(player, 0x36, 0.0f, 0U);
+            objAnimSet(self, 0x36, 0.0f, 0);
             fsa->animTickDelta = 0.025f;
         }
         /* fallthrough */
     case 0x36:
         sp6C = -_bss_38 * 10.0f;
         if (fsa->unk308 & 1) {
-            dll_amSfx->Play(player, SOUND_769_Whoosh_Ladder_Slide, MAX_VOLUME, NULL, NULL, 0, NULL);
+            dll_amSfx->Play(self, SOUND_769_Whoosh_Ladder_Slide, MAX_VOLUME, NULL, NULL, 0, NULL);
         }
-        var_fv1 = player->srt.transl.y - (temp_s2->unk3CC.unk8 + 32.0f);
+        var_fv1 = self->srt.transl.y - (objdata->unk3CC.unk8 + 32.0f);
         if (var_fv1 < 0.0f) {
             var_fv1 = 0.0f;
         }
         if (var_fv1 < sp6C) {
             temp_fv0 = SQ(_bss_38) / (2.0f * sp6C);
             temp_fv1 = -sqrtf(2.0f * (temp_fv0) * var_fv1);
-            player->velocity.y = temp_fv1;
+            self->velocity.y = temp_fv1;
             if (temp_fv1 >= -0.01f) {
-                objAnimSet(player, 0x37, 0.0f, 1U);
+                objAnimSet(self, 0x37, 0.0f, 1);
                 gDLL_2_Camera->vtbl->change_camera_module(DLL_ID_CAMNORMAL, FALSE, 1, 0, NULL, 0, Cam_Ease_All);
                 fsa->animTickDelta = 0.02f;
-                temp_s2->unk3CC.unk1C = player->srt.transl.y;
-                player->srt.transl.y = temp_s2->unk3CC.unk8;
-                player_func_7260(player, temp_s2);
-                player->velocity.y = 0.0f;
+                objdata->unk3CC.unk1C = self->srt.transl.y;
+                self->srt.transl.y = objdata->unk3CC.unk8;
+                player_func_7260(self, objdata);
+                self->velocity.y = 0.0f;
             }
         } else {
-            if (player->velocity.y > -3.0f) {
-                player->velocity.y = player->velocity.y - (0.05f * arg2);
+            if (self->velocity.y > -3.0f) {
+                self->velocity.y = self->velocity.y - (0.05f * updateRate);
             }
-            if (player->velocity.y < -3.0f) {
-                player->velocity.y = -3.0f;
+            if (self->velocity.y < -3.0f) {
+                self->velocity.y = -3.0f;
             }
-            if (player->velocity.y < _bss_38) {
-                _bss_38 = player->velocity.y;
+            if (self->velocity.y < _bss_38) {
+                _bss_38 = self->velocity.y;
             }
         }
         break;
     case 0x37:
         if (fsa->unk308 & 1) {
-            dll_amSfx->Play(player, (u16) temp_s2->unk898[objAnim_func_80025CD4((s32) fsa->unk4.unk68.unk50[0])], MAX_VOLUME, NULL, NULL, 0, NULL);
+            dll_amSfx->Play(self, objdata->unk898[objAnim_func_80025CD4(fsa->unk4.unk68.unk50[0])], MAX_VOLUME, NULL, NULL, 0, NULL);
         }
         if (fsa->unk33A != 0) {
-            player->globalPosition.x = temp_s2->unk7EC.x;
-            player->globalPosition.z = temp_s2->unk7EC.z;
-            camInverseTransformPointByObject(player->globalPosition.x, 0.0f, player->globalPosition.z, player->srt.transl.f, &sp5C, &player->srt.transl.z, player->parent);
-            player_func_7260(player, temp_s2);
-            objAnimSet(player, (s32) *temp_s2->modAnims, 0.0f, 1U);
-            return 2;
+            self->globalPosition.x = objdata->unk7EC.x;
+            self->globalPosition.z = objdata->unk7EC.z;
+            camInverseTransformPointByObject(self->globalPosition.x, 0.0f, self->globalPosition.z, &self->srt.transl.x, &sp5C, &self->srt.transl.z, self->parent);
+            player_func_7260(self, objdata);
+            objAnimSet(self, (s32) *objdata->modAnims, 0.0f, 1);
+            return FSA_NEXT(PLAYER_STATE_Standing);
         }
         break;
     }
 
-    sp58 = player->srt.transl.x;
-    sp54 = player->srt.transl.y;
-    sp50 = player->srt.transl.z;
-    switch (player->curModAnimId) {
+    sp58 = self->srt.transl.x;
+    sp54 = self->srt.transl.y;
+    sp50 = self->srt.transl.z;
+    switch (self->curModAnimId) {
         default:
-            sp54 = player->srt.transl.y;
+            sp54 = self->srt.transl.y;
             break;
         case 0x35:
-            sp54 = temp_s2->unk3CC.unk1C + ((player->srt.transl.y - temp_s2->unk3CC.unk1C) * player->animProgress);
+            sp54 = objdata->unk3CC.unk1C + ((self->srt.transl.y - objdata->unk3CC.unk1C) * self->animProgress);
             break;
         case 0x37:
-            sp58 = player->srt.transl.x + ((temp_s2->unk7EC.x - player->srt.transl.x) * player->animProgress);
-            sp54 = player->srt.transl.y + ((temp_s2->unk3CC.unk1C - player->srt.transl.y) * (1.0f - player->animProgress));
-            sp50 = player->srt.transl.z + ((temp_s2->unk7EC.z - player->srt.transl.z) * player->animProgress);
+            sp58 = self->srt.transl.x + ((objdata->unk7EC.x - self->srt.transl.x) * self->animProgress);
+            sp54 = self->srt.transl.y + ((objdata->unk3CC.unk1C - self->srt.transl.y) * (1.0f - self->animProgress));
+            sp50 = self->srt.transl.z + ((objdata->unk7EC.z - self->srt.transl.z) * self->animProgress);
             break;
     }
     gDLL_2_Camera->vtbl->reposition_player(sp58, sp54, sp50);
-    shadowsSetCustomObjPos(player, sp58, sp54, sp50);
+    shadowsSetCustomObjPos(self, sp58, sp54, sp50);
     return 0;
 }
 
 // offset: 0x10898 | func: 85
-s32 player_state26(Object* player, ObjFSA_Data* fsa, f32 arg2) {
-    Player_Data* temp_s1;
+s32 player_state26(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
+    Player_Data* objdata = self->data;
     f32 sp3C[2];
 
-    temp_s1 = player->data;
     {
-        s32 temp_v0 = player_state22(player, fsa, arg2);
-        if (temp_v0) { return temp_v0; }
+        s32 nextState = player_state22(self, fsa, updateRate);
+        if (nextState) { return nextState; }
     }
-    player->velocity.y = 0.0f;
+    self->velocity.y = 0.0f;
     if (fsa->enteredAnimState != 0) {
         fsa->animExitAction = player_func_12514;
         fsa->unk270 = PLAYER_STATE_Falling;
     }
-    if (player->curModAnimId == 0x41A) {
+    if (self->curModAnimId == 0x41A) {
         if (fsa->unk33A != 0) {
-            return -0x1C;
+            return FSA_NEXT_ASYNC(PLAYER_STATE_Wall_Clambering);
         }
     } else {
-        sp3C[0] = temp_s1->unk430.unk4;
-        sp3C[1] = temp_s1->unk430.unk8;
+        sp3C[0] = objdata->unk430.unk4;
+        sp3C[1] = objdata->unk430.unk8;
         gDLL_2_Camera->vtbl->change_camera_module(DLL_ID_CAMCLIMB, TRUE, 1, 8, &sp3C, 0, Cam_Ease_All);
-        objAnimSet(player, 0x41A, 0.0f, 1U);
-        player->srt.yaw = mathAtan2f(temp_s1->unk430.unk24.x, temp_s1->unk430.unk24.z);
-        player->srt.transl.f[0] = temp_s1->unk430.unk44.x;
-        player->srt.transl.f[1] = temp_s1->unk7EC.f[1];
-        player->srt.transl.f[2] = temp_s1->unk430.unk44.z;
+        objAnimSet(self, 0x41A, 0.0f, 1);
+        self->srt.yaw = mathAtan2f(objdata->unk430.unk24.x, objdata->unk430.unk24.z);
+        self->srt.transl.x = objdata->unk430.unk44.x;
+        self->srt.transl.y = objdata->unk7EC.y;
+        self->srt.transl.z = objdata->unk430.unk44.z;
         fsa->animTickDelta = 0.035f;
     }
     return 0;
 }
 
 // offset: 0x10A0C | func: 86
-s32 player_stateWallClamberingStart(Object* player, ObjFSA_Data* fsa, f32 arg2) {
+s32 player_stateWallClamberingStart(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     s32 sp8C;
-    Player_Data* temp_s0;
+    Player_Data* objdata = self->data;
     f32 temp_fa0;
     f32 temp_fv0;
     s16 pad_sp7E;
@@ -5999,39 +5992,38 @@ s32 player_stateWallClamberingStart(Object* player, ObjFSA_Data* fsa, f32 arg2) 
     s32 var_v1;
     s16* var_v0;
 
-    temp_s0 = player->data;
     {
-        s32 temp_v0 = player_state22(player, fsa, arg2);
-        if (temp_v0) { return temp_v0; }
+        s32 nextState = player_state22(self, fsa, updateRate);
+        if (nextState) { return nextState; }
     }
-    player->velocity.y = 0.0f;
+    self->velocity.y = 0.0f;
     if (fsa->enteredAnimState != 0) {
         fsa->unk270 = PLAYER_STATE_Wall_Clambering_Start;
         fsa->animExitAction = player_func_12514;
-        temp_s0->unk8A9 = 1;
+        objdata->unk8A9 = 1;
     }
-    sp8C = temp_s0->unk430.unk1;
+    sp8C = objdata->unk430.unk1;
     if (sp8C != 0) {
         fsa->animTickDelta = 0.01f;
     } else {
         fsa->animTickDelta = 0.0145f;
     }
     if ((fsa->unk4.underwaterDist > 25.0f) && (fsa->unk4.floorDist < 100.0f)) {
-        return 0x21;
+        return FSA_NEXT(PLAYER_STATE_Swim_Treading_In_Place);
     }
     if (fsa->unk308 & 1) {
-        dll_amSfx->Play(player, temp_s0->unk3B8[mathRnd(0xA, 0xE)], MAX_VOLUME, NULL, NULL, 0, NULL);
+        dll_amSfx->Play(self, objdata->unk3B8[mathRnd(0xA, 0xE)], MAX_VOLUME, NULL, NULL, 0, NULL);
     }
     if (fsa->unk308 & 0x80) {
-        sp5C = dll_amSfx->Play(player, _data_4D8[temp_s0->unk430.unk2], mathRnd(0x5A, MAX_VOLUME), NULL, NULL, 0, NULL);
-        dll_amSfx->SetPitch(sp5C, ((f32) mathRnd(-0x64, 0x64) * 0.001f) + 1.0f);
+        sp5C = dll_amSfx->Play(self, _data_4D8[objdata->unk430.unk2], mathRnd(0x5A, MAX_VOLUME), NULL, NULL, 0, NULL);
+        dll_amSfx->SetPitch(sp5C, (mathRnd(-100, 100) * 0.001f) + 1.0f);
     }
     if (fsa->enteredAnimState != 0) {
         fsa->unk278 = 0.0f;
         fsa->unk27C = 0.0f;
-        player->srt.yaw = mathAtan2f(temp_s0->unk430.unk24.x, temp_s0->unk430.unk24.z);
-        player->srt.transl.x = temp_s0->unk430.unk44.x;
-        player->srt.transl.z = temp_s0->unk430.unk44.z;
+        self->srt.yaw = mathAtan2f(objdata->unk430.unk24.x, objdata->unk430.unk24.z);
+        self->srt.transl.x = objdata->unk430.unk44.x;
+        self->srt.transl.z = objdata->unk430.unk44.z;
         if (sp8C != 0) {
             var_v0 = _data_6F4;
         } else {
@@ -6041,36 +6033,36 @@ s32 player_stateWallClamberingStart(Object* player, ObjFSA_Data* fsa, f32 arg2) 
         if (sp8C != 0) {
             var_v1 = 0x65;
         }
-        temp_s0->unk430.unk5C = player_func_8AE0(player, var_v0[0], var_v0[1], &temp_s0->unk430.unk50, &temp_s0->unk430.unk24, 0.0f, 0.0f, 2U, var_v1);
-        mod_func_8001A3FC(player->modelInsts[player->modelInstIdx], 0U, 0, 1.0f, player->srt.scale, &sp70, &sp7C);
-        temp_s0->unk430.unk18.y = 0.0f;
-        temp_s0->unk430.unk18.x = sp70.y;
-        temp_s0->unk430.unk18.z = 0.0f;
-        sp54[0] = temp_s0->unk430.unk4;
-        sp54[1] = temp_s0->unk430.unk8;
+        objdata->unk430.unk5C = player_func_8AE0(self, var_v0[0], var_v0[1], &objdata->unk430.unk50, &objdata->unk430.unk24, 0.0f, 0.0f, 2, var_v1);
+        mod_func_8001A3FC(self->modelInsts[self->modelInstIdx], 0, 0, 1.0f, self->srt.scale, &sp70, &sp7C);
+        objdata->unk430.unk18.y = 0.0f;
+        objdata->unk430.unk18.x = sp70.y;
+        objdata->unk430.unk18.z = 0.0f;
+        sp54[0] = objdata->unk430.unk4;
+        sp54[1] = objdata->unk430.unk8;
         gDLL_2_Camera->vtbl->change_camera_module(DLL_ID_CAMCLIMB, TRUE, 1, 8, &sp54, 0, Cam_Ease_None);
     } else if (fsa->unk33A != 0) {
-        return 0x1D;
+        return FSA_NEXT(PLAYER_STATE_Wall_Clambering);
     }
-    objAnim_func_80024DD0(player, 0, 1, temp_s0->unk430.unk5C);
-    sp6C = player->srt.transl.x + (temp_s0->unk430.unk18.y * player->animProgress);
-    sp68 = player->srt.transl.y + (temp_s0->unk430.unk18.x * player->animProgress);
-    sp64 = player->srt.transl.z + (temp_s0->unk430.unk18.z * player->animProgress);
-    gDLL_2_Camera->vtbl->reposition_player(player->srt.transl.x, sp68, player->srt.transl.z);
-    shadowsSetCustomObjPos(player, sp6C, sp68, sp64);
-    player_func_7260(player, player->data);
+    objAnim_func_80024DD0(self, 0, 1, objdata->unk430.unk5C);
+    sp6C = self->srt.transl.x + (objdata->unk430.unk18.y * self->animProgress);
+    sp68 = self->srt.transl.y + (objdata->unk430.unk18.x * self->animProgress);
+    sp64 = self->srt.transl.z + (objdata->unk430.unk18.z * self->animProgress);
+    gDLL_2_Camera->vtbl->reposition_player(self->srt.transl.x, sp68, self->srt.transl.z);
+    shadowsSetCustomObjPos(self, sp6C, sp68, sp64);
+    player_func_7260(self, self->data);
     return 0;
 }
 
 // offset: 0x10E94 | func: 87
-s32 player_stateWallClambering(Object* player, ObjFSA_Data* fsa, f32 arg2) {
+s32 player_stateWallClambering(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     f32 sp124;
     Vec3f sp118;
     f32 sp114;
     f32 sp110;
     f32 sp10C;
     f32 sp108;
-    Player_Data* temp_s0;
+    Player_Data* objdata;
     f32 temp_fa0;
     f32 temp_fa1;
     f32 var_fa0;
@@ -6101,65 +6093,65 @@ s32 player_stateWallClambering(Object* player, ObjFSA_Data* fsa, f32 arg2) {
         fsa->animExitAction = player_func_12514;
     }
     if ((fsa->unk4.underwaterDist > 25.0f) && (fsa->unk4.floorDist < 100.0f)) {
-        return 0x21;
+        return FSA_NEXT(PLAYER_STATE_Swim_Treading_In_Place);
     }
     {
-        s32 temp_v0 = player_state22(player, fsa, arg2);
-        if (temp_v0) { return temp_v0; }
+        s32 nextState = player_state22(self, fsa, updateRate);
+        if (nextState) { return nextState; }
     }
     // @fake
     if ((_bss_200 && _bss_200) && _bss_200) {}
-    player->velocity.y = 0.0f;
-    spE0 = player->modelInsts[player->modelInstIdx];
-    temp_s0 = player->data;
+    self->velocity.y = 0.0f;
+    spE0 = self->modelInsts[self->modelInstIdx];
+    objdata = self->data;
     sp124 = fsa->animTickDelta;
     _bss_202 = _bss_200;
     switch (_bss_200) {
     case 16:
-        if (player->curModAnimId == 0x66) {
-            temp_s0->unk430.unk5E = 0;
+        if (self->curModAnimId == 0x66) {
+            objdata->unk430.unk5E = 0;
             _bss_200 = 0x16;
         } else {
-            temp_s0->unk430.unk5E = 1;
+            objdata->unk430.unk5E = 1;
             _bss_200 = 0x15;
         }
-        player->srt.transl.f[1] = temp_s0->unk7EC.y;
+        self->srt.transl.y = objdata->unk7EC.y;
         sp124 = 0.006f;
         /* fallthrough */
     case 21:
     case 22:
-        temp_s0->unk430.unk18.f[1] = 0.0f;
-        temp_s0->unk430.unk18.f[0] = 0.0f;
-        temp_s0->unk430.unk18.f[2] = 0.0f;
+        objdata->unk430.unk18.y = 0.0f;
+        objdata->unk430.unk18.x = 0.0f;
+        objdata->unk430.unk18.z = 0.0f;
         if (!(fsa->analogInputPower <= 0.1f)) {
-            sp114 = player->animProgress;
-            player->animProgress = 1.0f;
+            sp114 = self->animProgress;
+            self->animProgress = 1.0f;
         } else {
             break;
         }
     default:
-        if (player->animProgress == 1.0f) {
-            spB0.f[0] = temp_s0->unk7EC.f[0] - (temp_s0->unk430.unk24.f[0] * 30.0f);
-            spB0.y = temp_s0->unk7EC.y;
-            spB0.f[2] = temp_s0->unk7EC.f[2] - (temp_s0->unk430.unk24.f[2] * 30.0f);
-            if (trackGetLineIntersect(&temp_s0->unk7EC, &spB0, 0.0f, 3, &sp50, player, fsa->unk4.unk259, 3, 0xFFU, 0) != 0) {
-                player->srt.transl.f[0] = spB0.f[0];
-                player->srt.transl.f[2] = spB0.f[2];
+        if (self->animProgress == 1.0f) {
+            spB0.x = objdata->unk7EC.x - (objdata->unk430.unk24.x * 30.0f);
+            spB0.y = objdata->unk7EC.y;
+            spB0.z = objdata->unk7EC.z - (objdata->unk430.unk24.z * 30.0f);
+            if (trackGetLineIntersect(&objdata->unk7EC, &spB0, 0.0f, 3, &sp50, self, fsa->unk4.unk259, 3, 0xFFU, 0) != 0) {
+                self->srt.transl.f[0] = spB0.f[0];
+                self->srt.transl.f[2] = spB0.f[2];
 
-                temp_s0->unk430.unk4 = sp50.unk38.f[1] + ((sp50.unk38.f[2] - sp50.unk38.f[1]) * sp50.unk48);
-                temp_s0->unk430.unk8 = ((sp50.unk10 - sp50.unkC) * sp50.unk48) + sp50.unkC;
+                objdata->unk430.unk4 = sp50.unk38.f[1] + ((sp50.unk38.f[2] - sp50.unk38.f[1]) * sp50.unk48);
+                objdata->unk430.unk8 = ((sp50.unk10 - sp50.unkC) * sp50.unk48) + sp50.unkC;
 
-                temp_s0->unk430.unk24.x = sp50.unk1C.x;
-                temp_s0->unk430.unk24.y = sp50.unk1C.y;
-                temp_s0->unk430.unk24.z = sp50.unk1C.z;
-                temp_s0->unk430.unk24.w = sp50.unk1C.w;
+                objdata->unk430.unk24.x = sp50.unk1C.x;
+                objdata->unk430.unk24.y = sp50.unk1C.y;
+                objdata->unk430.unk24.z = sp50.unk1C.z;
+                objdata->unk430.unk24.w = sp50.unk1C.w;
 
-                temp_s0->unk430.unk34.x = -sp50.unk1C.z;
-                temp_s0->unk430.unk34.y = 0.0f;
-                temp_s0->unk430.unk34.z = sp50.unk1C.x;
-                temp_s0->unk430.unk34.w = -((temp_s0->unk430.unk34.z * spB0.z) + ((spB0.x * temp_s0->unk430.unk34.x) + (spB0.y * temp_s0->unk430.unk34.y)));
+                objdata->unk430.unk34.x = -sp50.unk1C.z;
+                objdata->unk430.unk34.y = 0.0f;
+                objdata->unk430.unk34.z = sp50.unk1C.x;
+                objdata->unk430.unk34.w = -((objdata->unk430.unk34.z * spB0.z) + ((spB0.x * objdata->unk430.unk34.x) + (spB0.y * objdata->unk430.unk34.y)));
 
-                player->srt.yaw = mathAtan2f(temp_s0->unk430.unk24.x, temp_s0->unk430.unk24.z);
+                self->srt.yaw = mathAtan2f(objdata->unk430.unk24.x, objdata->unk430.unk24.z);
                 if (sp50.unk52 & 4) {
                     spC0 = 0;
                 } else if (sp50.unk52 & 8) {
@@ -6175,13 +6167,13 @@ s32 player_stateWallClambering(Object* player, ObjFSA_Data* fsa, f32 arg2) {
                 spC0 = 2;
             }
             if ((_bss_200 != 0x15) && (_bss_200 != 0x16)) {
-                player->srt.transl.f[1] = temp_s0->unk7EC.y;
+                self->srt.transl.f[1] = objdata->unk7EC.y;
             }
             if (fsa->analogInputPower > 0.1f) {
                 _bss_200 = ((mathAtan2f(fsa->xAnalogInput, -fsa->yAnalogInput) + 0x1000) >> 0xD) & 7;
                 _bss_202 = -1;
                 if ((_bss_200 == 4) || (_bss_200 == 0)) {
-                    temp_s0->unk430.unk5E ^= 1;
+                    objdata->unk430.unk5E ^= 1;
                 }
                 spD0 = 0;
                 spCC = 0;
@@ -6217,12 +6209,12 @@ s32 player_stateWallClambering(Object* player, ObjFSA_Data* fsa, f32 arg2) {
                     spC8 = 1;
                     break;
                 }
-                if (temp_s0->unk430.unk5E != 0) {
+                if (objdata->unk430.unk5E != 0) {
                     _bss_200 += 8;
                 }
                 if (spD0 != 0) {
                     var_fa0 = _bss_1B0[12];
-                    var_fv0 = temp_s0->unk430.unk4 - temp_s0->unk7EC.y;
+                    var_fv0 = objdata->unk430.unk4 - objdata->unk7EC.y;
                     if (var_fa0 < 0.0f) {
                         var_fa0 = -var_fa0;
                     }
@@ -6237,12 +6229,12 @@ s32 player_stateWallClambering(Object* player, ObjFSA_Data* fsa, f32 arg2) {
                         } else if (var_fv0 > 1.0f) {
                             var_fv0 = 1.0f;
                         }
-                        temp_s0->unk430.unk5C = var_fv0 * 1023.0f;
-                        temp_s0->unk430.unk18.f[0] = var_fv0;
-                        return 0x1E;
+                        objdata->unk430.unk5C = var_fv0 * 1023.0f;
+                        objdata->unk430.unk18.f[0] = var_fv0;
+                        return FSA_NEXT(PLAYER_STATE_Wall_Clambering_Climb_Over);
                     }
                 } else if (spCC != 0) {
-                    var_fv0 = temp_s0->unk7EC.y - temp_s0->unk430.unk8;
+                    var_fv0 = objdata->unk7EC.y - objdata->unk430.unk8;
                     var_fa0 = _bss_1B0[14];
                     if (var_fa0 < 0.0f) {
                         var_fa0 = -var_fa0;
@@ -6258,27 +6250,27 @@ s32 player_stateWallClambering(Object* player, ObjFSA_Data* fsa, f32 arg2) {
                         } else if (var_fv0 > 1.0f) {
                             var_fv0 = 1.0f;
                         }
-                        temp_s0->unk430.unk5C = var_fv0 * 1023.0f;
-                        temp_s0->unk430.unk18.f[0] = var_fv0;
-                        return 0x1F;
+                        objdata->unk430.unk5C = var_fv0 * 1023.0f;
+                        objdata->unk430.unk18.f[0] = var_fv0;
+                        return FSA_NEXT(PLAYER_STATE_Wall_Clambering_Drop_Down);
                     }
                 }
-                objAnimSetLayered(player, _data_5BC[_bss_200], 0.0f, 1U);
-                mod_func_8001A3FC(spE0, 1U, 0, 1.0f, player->srt.scale, &sp118, &spE8);
-                player->curModAnimIdLayered = -1;
-                temp_s0->unk430.unk18.y = -sp118.x * temp_s0->unk430.unk34.x;
-                temp_s0->unk430.unk18.x = sp118.y;
-                temp_s0->unk430.unk18.z = -sp118.x * temp_s0->unk430.unk34.z;
+                objAnimSetLayered(self, _data_5BC[_bss_200], 0.0f, 1);
+                mod_func_8001A3FC(spE0, 1, 0, 1.0f, self->srt.scale, &sp118, &spE8);
+                self->curModAnimIdLayered = -1;
+                objdata->unk430.unk18.y = -sp118.x * objdata->unk430.unk34.x;
+                objdata->unk430.unk18.x = sp118.y;
+                objdata->unk430.unk18.z = -sp118.x * objdata->unk430.unk34.z;
                 if ((spD0 == 0) && (spCC == 0)) {
-                    temp_s0->unk430.unk18.f[0] = 0.f;
+                    objdata->unk430.unk18.f[0] = 0.f;
                 }
                 if ((spC8 == 0) && (spC4 == 0)) {
-                    temp_s0->unk430.unk18.f[1] = 0.f;
-                    temp_s0->unk430.unk18.f[2] = 0.f;
+                    objdata->unk430.unk18.f[1] = 0.f;
+                    objdata->unk430.unk18.f[2] = 0.f;
                 }
                 spD4 = 0;
-                temp_fa0 = temp_s0->unk430.unk34.f[2];
-                temp_fa1 = temp_s0->unk430.unk34.f[0];
+                temp_fa0 = objdata->unk430.unk34.f[2];
+                temp_fa1 = objdata->unk430.unk34.f[0];
                 if (sp118.f[0] < 0.f) {
                     spF4 = temp_fa1 * 7.0f;
                     spF0 = temp_fa0 * 7.0f;
@@ -6287,7 +6279,7 @@ s32 player_stateWallClambering(Object* player, ObjFSA_Data* fsa, f32 arg2) {
                     spF0 = -temp_fa0 * 7.0f;
                 }
                 if ((spD0 != 0) || (spCC != 0)) {
-                    spB0.f[1] = sp118.f[1] + temp_s0->unk7EC.y;
+                    spB0.f[1] = sp118.f[1] + objdata->unk7EC.y;
                     if (sp118.f[1] < 0/*.0f*/) {
                         spB0.f[1] -= 11.0f;
                     } else {
@@ -6295,16 +6287,16 @@ s32 player_stateWallClambering(Object* player, ObjFSA_Data* fsa, f32 arg2) {
                     }
                     for (spE6 = 0; spE6 < 2; spE6++) {
                         if (spE6 != 0) {
-                            spB0.f[0] = temp_s0->unk7EC.f[0] + spF4;
-                            spB0.f[2] = temp_s0->unk7EC.f[2] + spF0;
+                            spB0.f[0] = objdata->unk7EC.f[0] + spF4;
+                            spB0.f[2] = objdata->unk7EC.f[2] + spF0;
                         } else {
-                            spB0.f[0] = temp_s0->unk7EC.f[0] - spF4;
-                            spB0.f[2] = temp_s0->unk7EC.f[2] - spF0;
+                            spB0.f[0] = objdata->unk7EC.f[0] - spF4;
+                            spB0.f[2] = objdata->unk7EC.f[2] - spF0;
                         }
-                        spA4.f[0] = spB0.f[0] - (temp_s0->unk430.unk24.f[0] * 30.0f);
+                        spA4.f[0] = spB0.f[0] - (objdata->unk430.unk24.f[0] * 30.0f);
                         spA4.f[1] = spB0.f[1];
-                        spA4.f[2] = spB0.f[2] - (temp_s0->unk430.unk24.f[2] * 30.0f);
-                        if (trackGetLineIntersect(&spB0, &spA4, 0/*.0f*/, 3, NULL, player, fsa->unk4.unk259, 3, 0xFFU, 0) != 0) {
+                        spA4.f[2] = spB0.f[2] - (objdata->unk430.unk24.f[2] * 30.0f);
+                        if (trackGetLineIntersect(&spB0, &spA4, 0/*.0f*/, 3, NULL, self, fsa->unk4.unk259, 3, 0xFF, 0) != 0) {
                             spD4 |= 1 << spE6;
                         }
                     }
@@ -6312,18 +6304,18 @@ s32 player_stateWallClambering(Object* player, ObjFSA_Data* fsa, f32 arg2) {
                     spD4 = 3;
                 }
                 if ((spC8 != 0) || (spC4 != 0)) {
-                    spB0.f[0] = temp_s0->unk7EC.x + temp_s0->unk430.unk18.y + spF4;
-                    spB0.f[2] = temp_s0->unk7EC.z + temp_s0->unk430.unk18.z + spF0;
+                    spB0.f[0] = objdata->unk7EC.x + objdata->unk430.unk18.y + spF4;
+                    spB0.f[2] = objdata->unk7EC.z + objdata->unk430.unk18.z + spF0;
                     for (spE6 = 0; spE6 < 2; spE6++) {
                         if (spE6 != 0) {
-                            spB0.f[1] = temp_s0->unk7EC.y + 11.0f;
+                            spB0.f[1] = objdata->unk7EC.y + 11.0f;
                         } else {
-                            spB0.f[1] = temp_s0->unk7EC.y - 11.0f;
+                            spB0.f[1] = objdata->unk7EC.y - 11.0f;
                         }
-                        spA4.f[0] = spB0.f[0] - (temp_s0->unk430.unk24.f[0] * 30.0f);
+                        spA4.f[0] = spB0.f[0] - (objdata->unk430.unk24.f[0] * 30.0f);
                         spA4.f[1] = spB0.f[1];
-                        spA4.f[2] = spB0.f[2] - (temp_s0->unk430.unk24.f[2] * 30.0f);
-                        if (trackGetLineIntersect(&spB0, &spA4, 0.0f, 3, NULL, player, fsa->unk4.unk259, 3, 0xFFU, 0) != 0) {
+                        spA4.f[2] = spB0.f[2] - (objdata->unk430.unk24.f[2] * 30.0f);
+                        if (trackGetLineIntersect(&spB0, &spA4, 0.0f, 3, NULL, self, fsa->unk4.unk259, 3, 0xFF, 0) != 0) {
                             spD4 |= 1 << (spE6 + 2);
                         }
                     }
@@ -6332,27 +6324,27 @@ s32 player_stateWallClambering(Object* player, ObjFSA_Data* fsa, f32 arg2) {
                 }
                 sp124 = 0.02f;
                 if (spD4 != 0xF) {
-                    temp_s0->unk430.unk18.f[1] = 0;
-                    temp_s0->unk430.unk18.f[0] = 0;
-                    temp_s0->unk430.unk18.f[2] = 0;
+                    objdata->unk430.unk18.f[1] = 0;
+                    objdata->unk430.unk18.f[0] = 0;
+                    objdata->unk430.unk18.f[2] = 0;
                     if ((_bss_200 == 4) || (_bss_200 == 0) || (((_bss_200 == 0xC) | (_bss_200 == 8)) != 0)) {
-                        temp_s0->unk430.unk5E ^= 1;
+                        objdata->unk430.unk5E ^= 1;
                     }
-                    if (temp_s0->unk430.unk5E != 0) {
+                    if (objdata->unk430.unk5E != 0) {
                         _bss_200 = 0x15;
                     } else {
                         _bss_200 = 0x16;
                     }
-                    if (player->curModAnimId == _data_5E4[1] || player->curModAnimId == _data_5E8[0]) {
+                    if (self->curModAnimId == _data_5E4[1] || self->curModAnimId == _data_5E8[0]) {
                         _bss_202 = _bss_200;
-                        player->animProgress = sp114;
+                        self->animProgress = sp114;
                     }
                     sp124 = 0.006f;
                 }
             } else {
-                player->srt.transl.f[1] = temp_s0->unk7EC.y;
+                self->srt.transl.y = objdata->unk7EC.y;
                 sp124 = 0.006f;
-                if (temp_s0->unk430.unk5E != 0) {
+                if (objdata->unk430.unk5E != 0) {
                     _bss_200 = 0x15;
                 } else {
                     _bss_200 = 0x16;
@@ -6370,28 +6362,28 @@ s32 player_stateWallClambering(Object* player, ObjFSA_Data* fsa, f32 arg2) {
             }
         }
         if (fsa->unk308 & 0x80) {
-            spBC = dll_amSfx->Play(player, _data_4D8[temp_s0->unk430.unk2], mathRnd(0x5A, MAX_VOLUME), NULL, NULL, 0, NULL);
-            dll_amSfx->SetPitch(spBC, (mathRnd(-0x64, 0x64) * 0.001f) + 1.0f);
+            spBC = dll_amSfx->Play(self, _data_4D8[objdata->unk430.unk2], mathRnd(0x5A, MAX_VOLUME), NULL, NULL, 0, NULL);
+            dll_amSfx->SetPitch(spBC, (mathRnd(-100, 100) * 0.001f) + 1.0f);
         }
         break;
     }
 
     fsa->animTickDelta = sp124;
     if (_bss_202 != _bss_200) {
-        objAnimSet(player, _data_5BC[_bss_200], 0.0f, 1U);
+        objAnimSet(self, _data_5BC[_bss_200], 0.0f, 1);
     }
-    sp110 = player->srt.transl.x + (temp_s0->unk430.unk18.y * player->animProgress);
-    sp10C = player->srt.transl.y + (temp_s0->unk430.unk18.x * player->animProgress);
-    sp108 = player->srt.transl.z + (temp_s0->unk430.unk18.z * player->animProgress);
+    sp110 = self->srt.transl.x + (objdata->unk430.unk18.y * self->animProgress);
+    sp10C = self->srt.transl.y + (objdata->unk430.unk18.x * self->animProgress);
+    sp108 = self->srt.transl.z + (objdata->unk430.unk18.z * self->animProgress);
     gDLL_2_Camera->vtbl->reposition_player(sp110, sp10C, sp108);
-    shadowsSetCustomObjPos(player, sp110, sp10C, sp108);
-    player_func_7260(player, player->data);
+    shadowsSetCustomObjPos(self, sp110, sp10C, sp108);
+    player_func_7260(self, self->data);
     return 0;
 }
 
 // offset: 0x11C60 | func: 88
-s32 player_stateWallClamberingClimbOver(Object* player, ObjFSA_Data* fsa, f32 updateRate) {
-    Player_Data* objData;
+s32 player_stateWallClamberingClimbOver(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
+    Player_Data* objdata;
     Vec3f jointCoords;
     f32 x;
     f32 y;
@@ -6402,57 +6394,57 @@ s32 player_stateWallClamberingClimbOver(Object* player, ObjFSA_Data* fsa, f32 up
     s16 sp48;
     u32 soundHandle;
 
-    objData = player->data;
+    objdata = self->data;
 
     if (fsa->unk308 & 0x80) {
-        soundHandle = dll_amSfx->Play(player, _data_4D8[objData->unk430.unk2], mathRnd(0x5A, MAX_VOLUME), NULL, NULL, 0, NULL);
+        soundHandle = dll_amSfx->Play(self, _data_4D8[objdata->unk430.unk2], mathRnd(0x5A, MAX_VOLUME), NULL, NULL, 0, NULL);
         dll_amSfx->SetPitch(soundHandle, (mathRnd(-100, 100) * 0.001f) + 1.0f);
     }
 
     if (fsa->enteredAnimState) {
         gDLL_2_Camera->vtbl->change_camera_module(DLL_ID_CAMNORMAL, FALSE, 1, 0, NULL, 60, Cam_Ease_All);
-        dll_amSfx->Play(player, objData->unk3B8[mathRnd(10, 14)], MAX_VOLUME, NULL, NULL, 0, NULL);
-        objAnimSet(player, _data_5DC[1], 0.0f, 1);
-        objAnimSetBlend(player, _data_5E0[0], 0);
+        dll_amSfx->Play(self, objdata->unk3B8[mathRnd(10, 14)], MAX_VOLUME, NULL, NULL, 0, NULL);
+        objAnimSet(self, _data_5DC[1], 0.0f, 1);
+        objAnimSetBlend(self, _data_5E0[0], 0);
         fsa->animTickDelta = 0.012f;
-        mod_func_8001A3FC(player->modelInsts[player->modelInstIdx], 0, 0, 1.0f, player->srt.scale, &jointCoords, &sp48);
-        objData->unk430.unk18.y = jointCoords.f[2] * objData->unk430.unk24.x;
-        objData->unk430.unk18.z = jointCoords.f[2] * objData->unk430.unk24.z;
-        player->srt.transl.y = objData->unk430.unk4;
+        mod_func_8001A3FC(self->modelInsts[self->modelInstIdx], 0, 0, 1.0f, self->srt.scale, &jointCoords, &sp48);
+        objdata->unk430.unk18.y = jointCoords.f[2] * objdata->unk430.unk24.x;
+        objdata->unk430.unk18.z = jointCoords.f[2] * objdata->unk430.unk24.z;
+        self->srt.transl.y = objdata->unk430.unk4;
         fsa->unk270 = PLAYER_STATE_Wall_Clambering_Climb_Over;
         fsa->animExitAction = player_func_12514;
     }
 
     {
-        s32 nextState = player_state22(player, fsa, updateRate);
+        s32 nextState = player_state22(self, fsa, updateRate);
         if (nextState) { return nextState; }
     }
 
-    player->velocity.y = 0.0f;
+    self->velocity.y = 0.0f;
 
-    objAnim_func_80024DD0(player, 0, 1, objData->unk430.unk5C);
-    if (player->animProgress > 0.99f) {
-        player->globalPosition.x = objData->unk7EC.x;
-        player->globalPosition.z = objData->unk7EC.z;
-        camInverseTransformPointByObject(player->globalPosition.x, 0.0f, player->globalPosition.z, &player->srt.transl.x, &tempY, &player->srt.transl.z, player->parent);
-        player_func_7260(player, objData);
-        objAnimSet(player, objData->modAnims[0], 0.0f, 1);
-        return FSA_NEXTSTATE_ASYNC(PLAYER_STATE_Standing);
+    objAnim_func_80024DD0(self, 0, 1, objdata->unk430.unk5C);
+    if (self->animProgress > 0.99f) {
+        self->globalPosition.x = objdata->unk7EC.x;
+        self->globalPosition.z = objdata->unk7EC.z;
+        camInverseTransformPointByObject(self->globalPosition.x, 0.0f, self->globalPosition.z, &self->srt.transl.x, &tempY, &self->srt.transl.z, self->parent);
+        player_func_7260(self, objdata);
+        objAnimSet(self, objdata->modAnims[0], 0.0f, 1);
+        return FSA_NEXT_ASYNC(PLAYER_STATE_Standing);
     }
 
-    x = player->srt.transl.x + (objData->unk430.unk18.y * player->animProgress);
-    y = player->srt.transl.y - (objData->unk430.unk18.x * (1.0f - player->animProgress));
-    z = player->srt.transl.z + (objData->unk430.unk18.z * player->animProgress);
+    x = self->srt.transl.x + (objdata->unk430.unk18.y * self->animProgress);
+    y = self->srt.transl.y - (objdata->unk430.unk18.x * (1.0f - self->animProgress));
+    z = self->srt.transl.z + (objdata->unk430.unk18.z * self->animProgress);
     gDLL_2_Camera->vtbl->reposition_player(x, y, z);
-    shadowsSetCustomObjPos(player, x, y, z);
-    player_func_7260(player, objData);
+    shadowsSetCustomObjPos(self, x, y, z);
+    player_func_7260(self, objdata);
 
     return 0;
 }
 
 // offset: 0x1209C | func: 89
-s32 player_stateWallClamberingDropDown(Object* player, ObjFSA_Data* fsa, f32 updateRate) {
-    Player_Data* objData;
+s32 player_stateWallClamberingDropDown(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
+    Player_Data* objdata = self->data;
     Vec3f jointCoords;
     f32 x;
     f32 y;
@@ -6463,57 +6455,55 @@ s32 player_stateWallClamberingDropDown(Object* player, ObjFSA_Data* fsa, f32 upd
     s16 sp48;
     u32 soundHandle;
 
-    objData = player->data;
-
     if (!(fsa->unk4.unk25C & 0x10) && (fsa->unk4.underwaterDist > 5.0f)) {
-        return FSA_NEXTSTATE_SYNC(PLAYER_STATE_31);
+        return FSA_NEXT(PLAYER_STATE_31);
     }
 
     if (fsa->unk308 & 1) {
-        dll_amSfx->Play(player, objData->unk3B8[mathRnd(10, 14)], MAX_VOLUME, NULL, NULL, 0, NULL);
+        dll_amSfx->Play(self, objdata->unk3B8[mathRnd(10, 14)], MAX_VOLUME, NULL, NULL, 0, NULL);
     }
 
     if (fsa->unk308 & 0x80) {
-        soundHandle = dll_amSfx->Play(player, _data_4D8[objData->unk430.unk2], mathRnd(0x5A, MAX_VOLUME), NULL, NULL, 0, NULL);
+        soundHandle = dll_amSfx->Play(self, _data_4D8[objdata->unk430.unk2], mathRnd(0x5A, MAX_VOLUME), NULL, NULL, 0, NULL);
         dll_amSfx->SetPitch(soundHandle, (mathRnd(-100, 100) * 0.001f) + 1.0f);
     }
 
     if (fsa->enteredAnimState) {
         gDLL_2_Camera->vtbl->change_camera_module(DLL_ID_CAMNORMAL, FALSE, 1, 0, NULL, 60, Cam_Ease_All);
-        objAnimSet(player, _data_5E0[1], 0.0f, 1);
-        objAnimSetBlend(player, _data_5E4[0], 0);
+        objAnimSet(self, _data_5E0[1], 0.0f, 1);
+        objAnimSetBlend(self, _data_5E4[0], 0);
         fsa->animTickDelta = 0.015f;
-        mod_func_8001A3FC(player->modelInsts[player->modelInstIdx], 0, 0, 1.0f, player->srt.scale, &jointCoords, &sp48);
-        objData->unk430.unk18.y = jointCoords.f[2] * objData->unk430.unk24.x;
-        objData->unk430.unk18.z = jointCoords.f[2] * objData->unk430.unk24.z;
-        player->srt.transl.y = objData->unk430.unk8;
+        mod_func_8001A3FC(self->modelInsts[self->modelInstIdx], 0, 0, 1.0f, self->srt.scale, &jointCoords, &sp48);
+        objdata->unk430.unk18.y = jointCoords.f[2] * objdata->unk430.unk24.x;
+        objdata->unk430.unk18.z = jointCoords.f[2] * objdata->unk430.unk24.z;
+        self->srt.transl.y = objdata->unk430.unk8;
         fsa->unk270 = PLAYER_STATE_Wall_Clambering_Drop_Down;
         fsa->animExitAction = player_func_12514;
     }
 
     {
-        s32 nextState = player_state22(player, fsa, updateRate);
+        s32 nextState = player_state22(self, fsa, updateRate);
         if (nextState != 0) { return nextState; }
     }
 
-    player->velocity.y = 0.0f;
+    self->velocity.y = 0.0f;
 
-    objAnim_func_80024DD0(player, 0, 1, objData->unk430.unk5C);
-    if (player->animProgress > 0.99f) {
-        player->globalPosition.x = objData->unk7EC.x;
-        player->globalPosition.z = objData->unk7EC.z;
-        camInverseTransformPointByObject(player->globalPosition.x, 0.0f, player->globalPosition.z, &player->srt.transl.x, &tempY, &player->srt.transl.z, player->parent);
-        player_func_7260(player, objData);
-        objAnimSet(player, objData->modAnims[0], 0.0f, 1);
-        return FSA_NEXTSTATE_ASYNC(PLAYER_STATE_Standing);
+    objAnim_func_80024DD0(self, 0, 1, objdata->unk430.unk5C);
+    if (self->animProgress > 0.99f) {
+        self->globalPosition.x = objdata->unk7EC.x;
+        self->globalPosition.z = objdata->unk7EC.z;
+        camInverseTransformPointByObject(self->globalPosition.x, 0.0f, self->globalPosition.z, &self->srt.transl.x, &tempY, &self->srt.transl.z, self->parent);
+        player_func_7260(self, objdata);
+        objAnimSet(self, objdata->modAnims[0], 0.0f, 1);
+        return FSA_NEXT_ASYNC(PLAYER_STATE_Standing);
     }
 
-    x = player->srt.transl.x + (objData->unk430.unk18.y * player->animProgress);
-    y = player->srt.transl.y - (objData->unk430.unk18.x * (1.0f - player->animProgress));
-    z = player->srt.transl.z + (objData->unk430.unk18.z * player->animProgress);
+    x = self->srt.transl.x + (objdata->unk430.unk18.y * self->animProgress);
+    y = self->srt.transl.y - (objdata->unk430.unk18.x * (1.0f - self->animProgress));
+    z = self->srt.transl.z + (objdata->unk430.unk18.z * self->animProgress);
     gDLL_2_Camera->vtbl->reposition_player(x, y, z);
-    shadowsSetCustomObjPos(player, x, y, z);
-    player_func_7260(player, objData);
+    shadowsSetCustomObjPos(self, x, y, z);
+    player_func_7260(self, objdata);
 
     return 0;
 }
@@ -6528,49 +6518,49 @@ static void player_func_12514(Object* player, ObjFSA_Data *fsa) {
 }
 
 // offset: 0x125BC | func: 91
-s32 player_state31(Object* player, ObjFSA_Data* fsa, f32 arg2) {
+s32 player_state31(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     f32 temp_fs0;
     f32 temp_fs1;
     f32 f2;
     f32 f0;
     s32 i;
-    DLL27_Data *temp_s3;
+    DLL27_Data *collider;
 
     if (fsa->enteredAnimState != 0) {
         fsa->unk270 = PLAYER_STATE_31;
     }
     fsa->flags |= 0x200000;
-    temp_s3 = &fsa->unk4;
+    collider = &fsa->unk4;
     if (fsa->enteredAnimState != 0) {
-        dll_amSfx->Play(player, SOUND_3D8_Water_Splash, MAX_VOLUME, NULL, NULL, 0, NULL);
+        dll_amSfx->Play(self, SOUND_3D8_Water_Splash, MAX_VOLUME, NULL, NULL, 0, NULL);
         for (i = 0; i < 3; i++) {
-            temp_fs0 = ((f32) mathRnd(-0x32, 0x32) / 10.0f) + player->srt.transl.x;
-            temp_fs1 = ((f32) mathRnd(-0x32, 0x32) / 10.0f) + player->srt.transl.z;
-            gDLL_24_Waterfx->vtbl->spawn_splash(temp_fs0, temp_s3->waterY, temp_fs1, 4.0f);
-            gDLL_24_Waterfx->vtbl->spawn_circular_ripple(temp_fs0, temp_s3->waterY, temp_fs1, 0, 0.0f, 3);
+            temp_fs0 = (mathRnd(-50, 50) / 10.0f) + self->srt.transl.x;
+            temp_fs1 = (mathRnd(-50, 50) / 10.0f) + self->srt.transl.z;
+            gDLL_24_Waterfx->vtbl->spawn_splash(temp_fs0, collider->waterY, temp_fs1, 4.0f);
+            gDLL_24_Waterfx->vtbl->spawn_circular_ripple(temp_fs0, collider->waterY, temp_fs1, 0, 0.0f, 3);
         }
     }
-    if (temp_s3->underwaterDist > 25.0f && temp_s3->floorDist < 100.0f) {
-        return 0x21;
+    if (collider->underwaterDist > 25.0f && collider->floorDist < 100.0f) {
+        return FSA_NEXT(PLAYER_STATE_Swim_Treading_In_Place);
     }
-    if (temp_s3->unk25C & 0x10) {
-        return 2;
+    if (collider->unk25C & 0x10) {
+        return FSA_NEXT(PLAYER_STATE_Standing);
     }
-    f0 = temp_s3->waterY - 6.0f;
-    f2 = f0 - player->srt.transl.y;
+    f0 = collider->waterY - 6.0f;
+    f2 = f0 - self->srt.transl.y;
     if (f2 > 25.0f) {
         f2 = 25.0f;
     }
-    player->velocity.y += (f2 / 25.0f) * 0.13f * gUpdateRateF;
-    player->velocity.y -= 0.1f * gUpdateRateF;
-    player->velocity.y *= 0.96f;
-    if (player->velocity.y > 1.4f) {
-        player->velocity.y = 1.4f;
+    self->velocity.y += (f2 / 25.0f) * 0.13f * gUpdateRateF;
+    self->velocity.y -= 0.1f * gUpdateRateF;
+    self->velocity.y *= 0.96f;
+    if (self->velocity.y > 1.4f) {
+        self->velocity.y = 1.4f;
     }
-    player->velocity.x *= 0.98f;
-    player->velocity.z *= 0.98f;
+    self->velocity.x *= 0.98f;
+    self->velocity.z *= 0.98f;
     for (i = 0; i < 4; i++) {
-        gDLL_17_partfx->vtbl->spawn(player, PARTICLE_202, NULL, PARTFXFLAG_NONE, -1, NULL);
+        gDLL_17_partfx->vtbl->spawn(self, PARTICLE_202, NULL, PARTFXFLAG_NONE, -1, NULL);
     }
     return 0;
 }
@@ -6637,7 +6627,7 @@ static void player_func_128F4(f32* velocityX, f32* velocityZ, f32 deltaT, Object
 }
 
 // offset: 0x12BF0 | func: 93
-s32 player_stateSwimTreadingInPlace(Object* player, ObjFSA_Data* fsa, f32 arg2) {
+s32 player_stateSwimTreadingInPlace(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     s32 pad;
     DLL27_Data* temp_s0;
     f32 spC4;
@@ -6648,102 +6638,102 @@ s32 player_stateSwimTreadingInPlace(Object* player, ObjFSA_Data* fsa, f32 arg2) 
     f32 sp74;
     f32 sp70;
     s32 i;
-    Player_Data* temp_s1;
+    Player_Data* objdata;
     SRT sp50;
 
-    temp_s1 = player->data;
+    objdata = self->data;
     if (fsa->enteredAnimState != 0) {
         fsa->unk270 = PLAYER_STATE_Swim_Treading_In_Place;
     }
     fsa->flags |= 0x200000;
     fsa->unk340 |= 2;
     if (fsa->enteredAnimState != 0) {
-        temp_s1->unk880 = mathRnd(300, 600);
-        temp_s1->unk88A = 0;
-        objAnimSet(player, 0x412, 0.0f, 0U);
+        objdata->unk880 = mathRnd(300, 600);
+        objdata->unk88A = 0;
+        objAnimSet(self, 0x412, 0.0f, 0);
         fsa->animTickDelta = 0.015f;
         if (fsa->prevAnimState == PLAYER_STATE_31) {
-            temp_s1->unk67C = 1;
+            objdata->unk67C = 1;
         } else {
-            temp_s1->unk67C = 0;
+            objdata->unk67C = 0;
         }
-        temp_s1->unk674 = 0.0f;
-        temp_s1->unk678 = 0.0f;
+        objdata->unk674 = 0.0f;
+        objdata->unk678 = 0.0f;
         if (fsa->prevAnimState != PLAYER_STATE_Swim_Forward) {
-            temp_s1->unk838 = 0.0f;
+            objdata->unk838 = 0.0f;
         }
     }
     temp_s0 = &fsa->unk4;
-    temp_s1->unk838 += gUpdateRateF;
-    if ((temp_s1->unk838 > 120.0f) && (temp_s1->flags & 0x80000)) {
-        gDLL_3_Animation->vtbl->start_obj_sequence(0xB, player, -1);
+    objdata->unk838 += gUpdateRateF;
+    if ((objdata->unk838 > 120.0f) && (objdata->flags & 0x80000)) {
+        gDLL_3_Animation->vtbl->start_obj_sequence(0xB, self, -1);
     } else {
         if ((temp_s0->underwaterDist <= 0.0f) && (temp_s0->floorDist > 20.0f)) {
-            return -0xD;
+            return FSA_NEXT_ASYNC(PLAYER_STATE_Falling);
         }
         if ((temp_s0->underwaterDist < 23.0f) && (temp_s0->unk25C & 0x10)) {
-            return -1;
+            return FSA_NEXT_ASYNC(PLAYER_STATE_Standing);
         }
         spC4 = temp_s0->waterY - 6.0f;
-        spC4 += mathSinfInterp(temp_s1->unk88A);
-        temp_s1->unk88A += gUpdateRateF * 128.0f;
-        var_fa0 = spC4 - player->srt.transl.f[1];
+        spC4 += mathSinfInterp(objdata->unk88A);
+        objdata->unk88A += gUpdateRateF * 128.0f;
+        var_fa0 = spC4 - self->srt.transl.y;
         if (var_fa0 > 25.0f) {
             var_fa0 = 25.0f;
         }
-        player->velocity.f[1] += (var_fa0 / 25.0f) * 0.13f * gUpdateRateF;
-        player->velocity.f[1] -= 0.1f * gUpdateRateF;
-        player->velocity.f[1] *= 0.96f;
-        if (player->velocity.f[1] > 1.4f) {
-            player->velocity.f[1] = 1.4f;
+        self->velocity.y += (var_fa0 / 25.0f) * 0.13f * gUpdateRateF;
+        self->velocity.y -= 0.1f * gUpdateRateF;
+        self->velocity.y *= 0.96f;
+        if (self->velocity.y > 1.4f) {
+            self->velocity.y = 1.4f;
         }
         if (fsa->analogInputPower > 0.1f) {
-            player->srt.yaw += ((fsa->unk32A * arg2) / 24.0f) * 182.0f;
+            self->srt.yaw += ((fsa->unk32A * updateRate) / 24.0f) * 182.0f;
         }
         if (var_fa0 < 25.0f) {
             if (fsa->unk308 & 0x200) {
-                sp50.transl.f[0] = player->srt.transl.f[0];
-                sp50.transl.f[1] = 0.0f;
-                sp50.transl.f[2] = player->srt.transl.f[2];
-                sp50.yaw = player->srt.yaw;
+                sp50.transl.x = self->srt.transl.x;
+                sp50.transl.y = 0.0f;
+                sp50.transl.z = self->srt.transl.z;
+                sp50.yaw = self->srt.yaw;
                 sp50.scale = 1.0f;
                 sp50.pitch = 0;
                 sp50.roll = 0;
                 mathYprXyzMtx(&sp7C, &sp50);
-                sp78 = (mathRnd(-0x14, 0x14) / 10.0f) + 5.0f;
-                sp70 = (mathRnd(-0x14, 0x14) / 10.0f) + 2.0f;
+                sp78 = (mathRnd(-20, 20) / 10.0f) + 5.0f;
+                sp70 = (mathRnd(-20, 20) / 10.0f) + 2.0f;
                 mathMtxXFMF(&sp7C, sp78, 0.0f, sp70, &sp78, &sp74, &sp70);
                 gDLL_24_Waterfx->vtbl->spawn_circular_ripple(sp78, temp_s0->waterY, sp70, 0, 0.0f, 3);
-                sp78 = (mathRnd(-0x14, 0x14) / 10.0f) + -5.0f;
-                sp70 = (mathRnd(-0x14, 0x14) / 10.0f) + 2.0f;
+                sp78 = (mathRnd(-20, 20) / 10.0f) + -5.0f;
+                sp70 = (mathRnd(-20, 20) / 10.0f) + 2.0f;
                 mathMtxXFMF(&sp7C, sp78, 0.0f, sp70, &sp78, &sp74, &sp70);
                 gDLL_24_Waterfx->vtbl->spawn_circular_ripple(sp78, temp_s0->waterY, sp70, 0, 0.0f, 3);
             }
-            if ((player->velocity.f[1] > -0.1f) && (player->velocity.f[1] < 0.1f)) {
-                temp_s1->unk880 -= gUpdateRate;
-                if (temp_s1->unk880 <= 0) {
+            if ((self->velocity.y > -0.1f) && (self->velocity.y < 0.1f)) {
+                objdata->unk880 -= gUpdateRate;
+                if (objdata->unk880 <= 0) {
                     if (mathRnd(0, 1)) {
-                        dll_amSfx->Play(player, SOUND_3EC_Water_Wade_Slow_A, MAX_VOLUME, NULL, NULL, 0, NULL);
+                        dll_amSfx->Play(self, SOUND_3EC_Water_Wade_Slow_A, MAX_VOLUME, NULL, NULL, 0, NULL);
                     } else {
-                        dll_amSfx->Play(player, SOUND_3ED_Water_Wade_Slow_B, MAX_VOLUME, NULL, NULL, 0, NULL);
+                        dll_amSfx->Play(self, SOUND_3ED_Water_Wade_Slow_B, MAX_VOLUME, NULL, NULL, 0, NULL);
                     }
-                    temp_s1->unk880 = mathRnd(0x12C, 0x258);
+                    objdata->unk880 = mathRnd(300, 600);
                 }
             }
         }
-        if ((player->velocity.f[1] < 0.0f) && (temp_s1->unk67C != 0)) {
+        if ((self->velocity.y < 0.0f) && (objdata->unk67C != 0)) {
             for (i = 0; i < 4; i++) {
-                gDLL_17_partfx->vtbl->spawn(player, 0x202, NULL, 0, -1, NULL);
+                dll_partfx->spawn(self, PARTICLE_202, NULL, 0, -1, NULL);
             }
         } else {
-            temp_s1->unk67C = 0U;
+            objdata->unk67C = 0;
             for (i = 0; i < 2; i++) {
-                gDLL_17_partfx->vtbl->spawn(player, 0x201, NULL, 0, -1, NULL);
+                dll_partfx->spawn(self, PARTICLE_201, NULL, 0, -1, NULL);
             }
         }
-        player_func_128F4(&player->velocity.x, &player->velocity.z, arg2, player);
-        player->velocity.f[0] *= 0.98f;
-        player->velocity.f[2] *= 0.98f;
+        player_func_128F4(&self->velocity.x, &self->velocity.z, updateRate, self);
+        self->velocity.x *= 0.98f;
+        self->velocity.z *= 0.98f;
         if (fsa->analogInputPower < 0.05f) {
             fsa->unk328 = 0;
             fsa->unk32A = 0;
@@ -6756,12 +6746,12 @@ s32 player_stateSwimTreadingInPlace(Object* player, ObjFSA_Data* fsa, f32 arg2) 
         if (var_fv0 > 1.0f) {
             var_fv0 = 1.0f;
         }
-        fsa->speed += (((var_fv0 * 1.6f) - fsa->speed) / 24.0f) * arg2;
+        fsa->speed += (((var_fv0 * 1.6f) - fsa->speed) / 24.0f) * updateRate;
         if (fsa->speed > 1.65f) {
             fsa->speed = 1.65f;
         }
         if ((fsa->prevAnalogInputPower >= 0.42000002f) && (fsa->analogInputPower >= 0.42000002f) && (*_data_724 <= fsa->speed)) {
-            return 0x22;
+            return FSA_NEXT(PLAYER_STATE_Swim_Forward);
         }
     }
 
@@ -6769,14 +6759,14 @@ s32 player_stateSwimTreadingInPlace(Object* player, ObjFSA_Data* fsa, f32 arg2) 
 }
 
 // offset: 0x13524 | func: 94
-s32 player_stateSwimForward(Object* player, ObjFSA_Data* fsa, f32 arg2) {
+s32 player_stateSwimForward(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     f32 temp_fs0;
     f32 temp_fv0;
     f32 temp_fv1;
     f32 var_fs1;
     f32 var_fv0;
     f32 sp120;
-    DLL27_Data* dll27data;
+    DLL27_Data* collider;
     Player_Data* objdata;
     f32 sp114;
     f32 sp110;
@@ -6786,20 +6776,20 @@ s32 player_stateSwimForward(Object* player, ObjFSA_Data* fsa, f32 arg2) {
     SRT spB0;
     Player_Data3B4 playerdata;
 
-    objdata = player->data;
+    objdata = self->data;
     if (fsa->enteredAnimState != 0) {
         fsa->unk270 = PLAYER_STATE_Swim_Forward;
     }
     if ((fsa->unk4.underwaterDist < 24.0f) && (fsa->unk4.unk25C & 0x10)) {
-        return -1;
+        return FSA_NEXT_ASYNC(PLAYER_STATE_Standing);
     }
-    if (player_func_7E6C(player, objdata, fsa, &playerdata, arg2, 0x400) == 5) {
+    if (player_func_7E6C(self, objdata, fsa, &playerdata, updateRate, 0x400) == 5) {
         _bss_200 = -1;
-        return 0x13;
+        return FSA_NEXT(PLAYER_STATE_Ledge_Climb_Over);
     }
     fsa->flags |= 0x200000;
     if (fsa->enteredAnimState != 0) {
-        player->srt.yaw += fsa->unk32A * 0xB6;
+        self->srt.yaw += fsa->unk32A * 0xB6;
         fsa->unk328 = 0;
         fsa->unk32A = 0;
         if (fsa->prevAnimState != PLAYER_STATE_Swim_Treading_In_Place) {
@@ -6807,22 +6797,22 @@ s32 player_stateSwimForward(Object* player, ObjFSA_Data* fsa, f32 arg2) {
         }
     }
     objdata->unk838 += gUpdateRateF;
-    dll27data = &fsa->unk4;
+    collider = &fsa->unk4;
     if ((objdata->unk838 > 120.0f) && (objdata->flags & 0x80000)) {
-        gDLL_3_Animation->vtbl->start_obj_sequence(0xB, player, -1);
+        gDLL_3_Animation->vtbl->start_obj_sequence(0xB, self, -1);
     } else {
-        temp_fs0 = dll27data->waterY - 6.0f;
+        temp_fs0 = collider->waterY - 6.0f;
         temp_fs0 += mathSinfInterp(objdata->unk88A);
         objdata->unk88A += gUpdateRateF * 128.0f;
-        sp120 = temp_fs0 - player->srt.transl.f[1];
+        sp120 = temp_fs0 - self->srt.transl.y;
         if (sp120 > 25.0f) {
             sp120 = 25.0f;
         }
-        player->velocity.f[1] += (sp120 / 25.0f) * 0.13f * gUpdateRateF;
-        player->velocity.f[1] -= 0.1f * gUpdateRateF;
-        player->velocity.f[1] *= 0.96f;
-        if (player->velocity.f[1] > 1.4f) {
-            player->velocity.f[1] = 1.4f;
+        self->velocity.y += (sp120 / 25.0f) * 0.13f * gUpdateRateF;
+        self->velocity.y -= 0.1f * gUpdateRateF;
+        self->velocity.y *= 0.96f;
+        if (self->velocity.y > 1.4f) {
+            self->velocity.y = 1.4f;
         }
         if (fsa->analogInputPower < 0.05f) {
             fsa->unk328 = 0;
@@ -6839,49 +6829,49 @@ s32 player_stateSwimForward(Object* player, ObjFSA_Data* fsa, f32 arg2) {
         temp_fv1 = var_fv0 * 0.7f;
         var_fs1 = temp_fv1;
         if (fsa->unk328 < 0x5A) {
-            player->srt.yaw = (s16) (s32) ((f32) player->srt.yaw + ((((f32) fsa->unk32A * arg2) / 28.0f) * 182.0f));
+            self->srt.yaw += (((fsa->unk32A * updateRate) / 28.0f) * 182.0f);
         } else {
             var_fs1 = -temp_fv1;
         }
-        player_func_128F4(player->velocity.f, &player->velocity.f[2], arg2, player);
-        temp_fs0 = mathSinfInterp(player->srt.yaw);
-        temp_fv0 = mathCosfInterp(player->srt.yaw);
-        fsa->unk27C = (player->velocity.f[0] * temp_fv0) - (player->velocity.f[2] * temp_fs0);
-        fsa->unk278 = (-player->velocity.f[2] * temp_fv0) - (player->velocity.f[0] * temp_fs0);
-        fsa->speed += ((var_fs1 - fsa->speed) / 25.0f) * arg2;
+        player_func_128F4(self->velocity.f, &self->velocity.z, updateRate, self);
+        temp_fs0 = mathSinfInterp(self->srt.yaw);
+        temp_fv0 = mathCosfInterp(self->srt.yaw);
+        fsa->unk27C = (self->velocity.x * temp_fv0) - (self->velocity.z * temp_fs0);
+        fsa->unk278 = (-self->velocity.z * temp_fv0) - (self->velocity.x * temp_fs0);
+        fsa->speed += ((var_fs1 - fsa->speed) / 25.0f) * updateRate;
         fsa->unk278 += fsa->speed;
         fsa->unk278 *= 0.98f;
         fsa->unk27C *= 0.97f;
         if (fsa->speed < *_data_728) {
-            return 0x21;
+            return FSA_NEXT(PLAYER_STATE_Swim_Treading_In_Place);
         }
-        if (player->curModAnimId != 0x413) {
-            objAnimSet(player, 0x413, 0.0f, 0U);
+        if (self->curModAnimId != 0x413) {
+            objAnimSet(self, 0x413, 0.0f, 0);
         }
-        objGetAnimChange(player, fsa->speed, &fsa->animTickDelta);
+        objGetAnimChange(self, fsa->speed, &fsa->animTickDelta);
         if (sp120 < 25.0f) {
-            spB0.transl.f[0] = player->srt.transl.f[0];
-            spB0.transl.f[1] = 0.0f;
-            spB0.transl.f[2] = player->srt.transl.f[2];
-            spB0.yaw = player->srt.yaw;
+            spB0.transl.x = self->srt.transl.x;
+            spB0.transl.y = 0.0f;
+            spB0.transl.z = self->srt.transl.z;
+            spB0.yaw = self->srt.yaw;
             spB0.scale = 1.0f;
             spB0.pitch = 0;
             spB0.roll = 0;
             mathYprXyzMtx(&spCC, &spB0);
             if (fsa->unk308 & 0x200) {
                 for (i = 0; i < 2; i++) {
-                    sp114 = (mathRnd(-0x14, 0x14) / 10.0f) + 10.0f;
-                    sp10C = (mathRnd(-0x14, 0x14) / 10.0f) + -17.0f;
+                    sp114 = (mathRnd(-20, 20) / 10.0f) + 10.0f;
+                    sp10C = (mathRnd(-20, 20) / 10.0f) + -17.0f;
                     mathMtxXFMF(&spCC, sp114, 0.0f, sp10C, &sp114, &sp110, &sp10C);
-                    gDLL_24_Waterfx->vtbl->spawn_circular_ripple(sp114, dll27data->waterY, sp10C, 0, 0.0f, 3);
+                    gDLL_24_Waterfx->vtbl->spawn_circular_ripple(sp114, collider->waterY, sp10C, 0, 0.0f, 3);
                 }
             }
             if (fsa->unk308 & 0x400) {
                 for (i = 0; i < 2; i++) {
-                    sp114 = (mathRnd(-0x14, 0x14) / 10.0f) + -10.0f;
-                    sp10C = (mathRnd(-0x14, 0x14) / 10.0f) + -17.0f;
+                    sp114 = (mathRnd(-20, 20) / 10.0f) + -10.0f;
+                    sp10C = (mathRnd(-20, 20) / 10.0f) + -17.0f;
                     mathMtxXFMF(&spCC, sp114, 0.0f, sp10C, &sp114, &sp110, &sp10C);
-                    gDLL_24_Waterfx->vtbl->spawn_circular_ripple(sp114, dll27data->waterY, sp10C, 0, 0.0f, 3);
+                    gDLL_24_Waterfx->vtbl->spawn_circular_ripple(sp114, collider->waterY, sp10C, 0, 0.0f, 3);
                 }
             }
         }
@@ -6890,10 +6880,7 @@ s32 player_stateSwimForward(Object* player, ObjFSA_Data* fsa, f32 arg2) {
 }
 
 // offset: 0x13D08 | func: 95
-/**
-  * PLAYER_STATE_Vehicle_Getting_On
-  */
-s32 player_stateVehicleGettingOn(Object* player, ObjFSA_Data* fsa, f32 updateRate) {
+s32 player_stateVehicleGettingOn(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     s32 pad;
     s32 mountSide;
     ObjectShadow* shadow;
@@ -6909,11 +6896,11 @@ s32 player_stateVehicleGettingOn(Object* player, ObjFSA_Data* fsa, f32 updateRat
     s16 sp48;
     ModelInstance* modelInstance;
 
-    objdata = player->data;
+    objdata = self->data;
     vehicle = objdata->vehicle;
 
     {
-        s32 nextState = player_state22(player, fsa, updateRate);
+        s32 nextState = player_state22(self, fsa, updateRate);
         if (nextState != 0) { return nextState; }
     }
 
@@ -6924,8 +6911,8 @@ s32 player_stateVehicleGettingOn(Object* player, ObjFSA_Data* fsa, f32 updateRat
         fsa->unk270 = PLAYER_STATE_Vehicle_Getting_On;
     }
 
-    func_800267A4(player);
-    player->velocity.y = 0.0f;
+    func_800267A4(self);
+    self->velocity.y = 0.0f;
 
     if (fsa->enteredAnimState != 0) {
         objdata->unk8A9 = 1;
@@ -6970,44 +6957,44 @@ s32 player_stateVehicleGettingOn(Object* player, ObjFSA_Data* fsa, f32 updateRat
                 break;
         }
 
-        player->srt.yaw = vehicle->srt.yaw;
-        objAnimSet(player, objdata->unk76C[animIdx], 0.0f, 4U);
-        modelInstance = player->modelInsts[player->modelInstIdx];
-        mod_func_8001A3FC(modelInstance, 0, 0, 0.0f, player->srt.scale, &sp74, &sp48);
-        mod_func_8001A3FC(modelInstance, 0, 0, 1.0f, player->srt.scale, &sp68, &sp48);
+        self->srt.yaw = vehicle->srt.yaw;
+        objAnimSet(self, objdata->unk76C[animIdx], 0.0f, 4);
+        modelInstance = self->modelInsts[self->modelInstIdx];
+        mod_func_8001A3FC(modelInstance, 0, 0, 0.0f, self->srt.scale, &sp74, &sp48);
+        mod_func_8001A3FC(modelInstance, 0, 0, 1.0f, self->srt.scale, &sp68, &sp48);
         dll_vehicle(vehicle)->GetRiderPosition(vehicle, &goalX, &goalY, &goalZ);
-        goalX -= player->srt.transl.f[0];
-        goalY -= player->srt.transl.f[1];
-        goalZ -= player->srt.transl.f[2];
-        objdata->unk738.f[0] = player->srt.transl.f[0];
-        objdata->unk738.f[1] = player->srt.transl.f[1];
-        objdata->unk738.f[2] = player->srt.transl.f[2];
-        objdata->unk744.f[0] = goalX;
-        objdata->unk744.f[1] = goalY - sp68.f[1];
-        objdata->unk744.f[2] = goalZ;
-        player->srt.flags |= OBJFLAG_MANUAL_PREV_POSITIONS;
-        player->shadow->flags |= OBJ_SHADOW_FLAG_FADE_OUT;
+        goalX -= self->srt.transl.x;
+        goalY -= self->srt.transl.y;
+        goalZ -= self->srt.transl.z;
+        objdata->unk738.x = self->srt.transl.x;
+        objdata->unk738.y = self->srt.transl.y;
+        objdata->unk738.z = self->srt.transl.z;
+        objdata->unk744.x = goalX;
+        objdata->unk744.y = goalY - sp68.y;
+        objdata->unk744.z = goalZ;
+        self->srt.flags |= OBJFLAG_MANUAL_PREV_POSITIONS;
+        self->shadow->flags |= OBJ_SHADOW_FLAG_FADE_OUT;
         fsa->animTickDelta = 0.022f;
     }
 
-    player->srt.transl.f[0] = objdata->unk738.f[0] + (player->animProgress * objdata->unk744.x);
-    player->srt.transl.f[1] = objdata->unk738.f[1] + (player->animProgress * objdata->unk744.y);
-    player->srt.transl.f[2] = objdata->unk738.f[2] + (player->animProgress * objdata->unk744.z);
+    self->srt.transl.x = objdata->unk738.x + (self->animProgress * objdata->unk744.x);
+    self->srt.transl.y = objdata->unk738.y + (self->animProgress * objdata->unk744.y);
+    self->srt.transl.z = objdata->unk738.z + (self->animProgress * objdata->unk744.z);
     dll_vehicle(vehicle)->GetCameraPosition(vehicle, &goalX, &goalY, &goalZ);
 
     //Linear interpolate the player's position onto the vehicle as the animation progresses
-    pos.z = ((goalX - objdata->unk738.x) * player->animProgress) + objdata->unk738.x;
-    pos.y = ((goalY - objdata->unk738.y) * player->animProgress) + objdata->unk738.y;
-    pos.x = ((goalZ - objdata->unk738.z) * player->animProgress) + objdata->unk738.z;
+    pos.z = ((goalX - objdata->unk738.x) * self->animProgress) + objdata->unk738.x;
+    pos.y = ((goalY - objdata->unk738.y) * self->animProgress) + objdata->unk738.y;
+    pos.x = ((goalZ - objdata->unk738.z) * self->animProgress) + objdata->unk738.z;
     gDLL_2_Camera->vtbl->reposition_player(pos.z, pos.y, pos.x);
 
     if ((fsa->enteredAnimState == FALSE) && fsa->unk33A) {
-        objAnimSet(player, objdata->unk76C[0], 0.0f, 1);
+        objAnimSet(self, objdata->unk76C[0], 0.0f, 1);
         dll_vehicle(vehicle)->SetMountState(vehicle, VEHICLE_Mounted);
         if (vehicle->id == OBJ_BWLog) {
-            return FSA_NEXTSTATE_SYNC(PLAYER_STATE_Log_Riding);
+            return FSA_NEXT(PLAYER_STATE_Log_Riding);
         } else {
-            return FSA_NEXTSTATE_SYNC(PLAYER_STATE_Vehicle_Riding);
+            return FSA_NEXT(PLAYER_STATE_Vehicle_Riding);
         }
     }
 
@@ -7015,7 +7002,7 @@ s32 player_stateVehicleGettingOn(Object* player, ObjFSA_Data* fsa, f32 updateRat
 }
 
 // offset: 0x1426C | func: 96
-s32 player_state35(Object* player, ObjFSA_Data* fsa, f32 arg2) {
+s32 player_state35(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     if (mainGetBits(BIT_2D0) != 0) {
         return -1;
     }
@@ -7024,8 +7011,8 @@ s32 player_state35(Object* player, ObjFSA_Data* fsa, f32 arg2) {
 }
 
 // offset: 0x142C4 | func: 97
-s32 player_stateVehicleRiding(Object* player, ObjFSA_Data* fsa, f32 arg2) {
-    Player_Data* objData;
+s32 player_stateVehicleRiding(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
+    Player_Data* objdata;
     Object* vehicle;
     f32 maxSpeed;
     f32 sp40;
@@ -7035,32 +7022,32 @@ s32 player_stateVehicleRiding(Object* player, ObjFSA_Data* fsa, f32 arg2) {
     s32 sp30;
 
     gDLL_2_Camera->vtbl->apply_highlight_flags(2);
-    objData = player->data;
+    objdata = self->data;
     fsa->unk4.mode = 0;
     fsa->animExitAction = player_func_14B70;
-    func_800267A4(player);
-    vehicle = objData->vehicle;
+    func_800267A4(self);
+    vehicle = objdata->vehicle;
     if (vehicle == NULL) {
-        player->curModAnimIdLayered = -1;
+        self->curModAnimIdLayered = -1;
         return 0;
     }
     if (fsa->enteredAnimState != 0) {
-        if (objData->unk76C == NULL) {
-            objData->unk76C = (s16 *)_data_158;
+        if (objdata->unk76C == NULL) {
+            objdata->unk76C = _data_158;
         }
         // @bug: sp30 may be uninitialized
-        if (objData->unk770 & 2) {
+        if (objdata->unk770 & 2) {
             sp30 = 8;
-            objAnimSetLayered(player, *objData->unk76C, 0.0f, 0);
-            objAnimAdvanceLayered(player, 0.0f, 0, 0); // arg2 should be 0.0f
-            objAnimSetLayered(player, objData->unk76C[1], 0.0f, 0xA);
-            objAnimAdvanceLayered(player, 0.0f, 0, 0); // arg2 should be 0.0f
+            objAnimSetLayered(self, objdata->unk76C[0], 0.0f, 0);
+            objAnimAdvanceLayered(self, 0.0f, 0, 0); // arg2 should be 0.0f
+            objAnimSetLayered(self, objdata->unk76C[1], 0.0f, 0xA);
+            objAnimAdvanceLayered(self, 0.0f, 0, 0); // arg2 should be 0.0f
         }
-        objAnimSet(player, *objData->unk76C, 0.0f, (u8)sp30);
-        objAnimAdvance(player, 0.0f, 0.0f, NULL);
+        objAnimSet(self, *objdata->unk76C, 0.0f, sp30);
+        objAnimAdvance(self, 0.0f, 0.0f, NULL);
     }
-    if (objData->unk770 & 4) {
-        objAnimSetProgress(player, vehicle->animProgress);
+    if (objdata->unk770 & 4) {
+        objAnimSetProgress(self, vehicle->animProgress);
         fsa->animTickDelta = 0;
     } else {
         tValueSpeed = dll_vehicle(vehicle)->Func16(vehicle, &maxSpeed);
@@ -7070,36 +7057,36 @@ s32 player_stateVehicleRiding(Object* player, ObjFSA_Data* fsa, f32 arg2) {
             fsa->animTickDelta = ((tValueSpeed * 0.05f) + 0.01f);
         }
     }
-    if (objData->unk770 & 1) {
+    if (objdata->unk770 & 1) {
         dll_vehicle(vehicle)->GetPlayerAnim(vehicle, &sp40, &sp34);
         sp38 = (sp40 * 1023.0f);
         if (sp38 < 0) {
             sp38 = -sp38;
         }
         if (sp34 != 0) {
-            objAnimSetBlend(player, objData->unk76C[3], sp38);
-            objAnimSetBlendLayered(player, objData->unk76C[5], sp38);
+            objAnimSetBlend(self, objdata->unk76C[3], sp38);
+            objAnimSetBlendLayered(self, objdata->unk76C[5], sp38);
         } else {
-            objAnimSetBlend(player, objData->unk76C[2], sp38);
-            objAnimSetBlendLayered(player, objData->unk76C[4], sp38);
+            objAnimSetBlend(self, objdata->unk76C[2], sp38);
+            objAnimSetBlendLayered(self, objdata->unk76C[4], sp38);
         }
     }
-    if (objData->unk770 & 1) {
-        objAnim_func_80024DD0(player, 0, 2, 0);
-        objAnim_func_80024DD0(player, 1, 2, 0);
+    if (objdata->unk770 & 1) {
+        objAnim_func_80024DD0(self, 0, 2, 0);
+        objAnim_func_80024DD0(self, 1, 2, 0);
     }
-    if (objData->unk770 & 2) {
-        objAnim_func_80024DD0(player, 1, 0, tValueSpeed * 1023.0f);
-        objAnimAdvanceLayered(player, fsa->animTickDelta, arg2, 0);
+    if (objdata->unk770 & 2) {
+        objAnim_func_80024DD0(self, 1, 0, tValueSpeed * 1023.0f);
+        objAnimAdvanceLayered(self, fsa->animTickDelta, updateRate, 0);
     }
-    if (dll_vehicle(vehicle)->CanDismount(vehicle, player) != 0) {
-        return 0x27;
+    if (dll_vehicle(vehicle)->CanDismount(vehicle, self) != 0) {
+        return FSA_NEXT(PLAYER_STATE_Vehicle_Getting_Off);
     }
     return 0;
 }
 
 // offset: 0x146D8 | func: 98
-s32 player_stateLogRiding(Object* player, ObjFSA_Data* fsa, f32 updateRate) {
+s32 player_stateLogRiding(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     Player_Data* objdata;
     Object* log;
     s32 roll;
@@ -7112,28 +7099,28 @@ s32 player_stateLogRiding(Object* player, ObjFSA_Data* fsa, f32 updateRate) {
     s32 soundHandle;
 
     gDLL_2_Camera->vtbl->apply_highlight_flags(2);
-    objdata = player->data;
+    objdata = self->data;
     fsa->unk4.mode = 0;
     fsa->animExitAction = player_func_14B70;
-    func_800267A4(player);
+    func_800267A4(self);
 
     log = objdata->vehicle;
     if (log == NULL) {
-        player->curModAnimIdLayered = -1;
+        self->curModAnimIdLayered = -1;
         return 0;
     }
 
     log = objdata->vehicle;
-    if (dll_vehicle(log)->CanDismount(log, player)) {
-        seqJoint = objExpr_func_80034804(player, 9);
+    if (dll_vehicle(log)->CanDismount(log, self)) {
+        seqJoint = objExpr_func_80034804(self, 9);
         if (seqJoint != NULL) {
             seqJoint->roll = 0;
             seqJoint->pitch = 0;
         }
-        return FSA_NEXTSTATE_SYNC(38);
+        return FSA_NEXT(PLAYER_STATE_Vehicle_Getting_Off);
     }
 
-    seqJoint = objExpr_func_80034804(player, 9);
+    seqJoint = objExpr_func_80034804(self, 9);
     if (seqJoint != NULL) {
         roll = log->srt.roll;
         if (log->srt.roll < -M_30_DEGREES) {
@@ -7163,8 +7150,8 @@ s32 player_stateLogRiding(Object* player, ObjFSA_Data* fsa, f32 updateRate) {
     }
 
     dll_vehicle(log)->GetPlayerAnim(log, &animProgress, &animIdx);
-    curModAnimId = player->curModAnimId;    
-    switch (player->curModAnimId) {
+    curModAnimId = self->curModAnimId;    
+    switch (self->curModAnimId) {
     case 0x1B:
         fsa->animTickDelta = 0.007f;
         curModAnimId = objdata->unk76C[animIdx];
@@ -7173,18 +7160,18 @@ s32 player_stateLogRiding(Object* player, ObjFSA_Data* fsa, f32 updateRate) {
         break;
     case 0x453:
     case 0x454:
-        objAnimSetProgress(player, animProgress);
+        objAnimSetProgress(self, animProgress);
         if (animProgress == 1.0f) {
             curModAnimId = objdata->unk76C[0];
         }
         break;
     default:
         if (fsa->unk308 & 1) {
-            soundHandle = dll_amSfx->Play(player, SOUND_A78_Water_Paddle, mathRnd(0x50, MAX_VOLUME), NULL, NULL, 0, NULL);
+            soundHandle = dll_amSfx->Play(self, SOUND_A78_Water_Paddle, mathRnd(0x50, MAX_VOLUME), NULL, NULL, 0, NULL);
             dll_amSfx->SetPitch(soundHandle, (mathRnd(-15, 15) / 100.0f) + 1.0f);
         }
         if ((fsa->unk308 & 0x80) && (mathRnd(0, 0x64) >= 0x47)) {
-            soundHandle = dll_amSfx->Play(player, objdata->unk3B8[mathRnd(10, 14)], mathRnd(0x50, MAX_VOLUME), NULL, NULL, 0, NULL);
+            soundHandle = dll_amSfx->Play(self, objdata->unk3B8[mathRnd(10, 14)], mathRnd(0x50, MAX_VOLUME), NULL, NULL, 0, NULL);
             dll_amSfx->SetPitch(soundHandle, (mathRnd(-15, 15) / 100.0f) + 1.0f);
         }
         fsa->animTickDelta = 0.01f;
@@ -7194,8 +7181,8 @@ s32 player_stateLogRiding(Object* player, ObjFSA_Data* fsa, f32 updateRate) {
         break;
     }
 
-    if (curModAnimId != player->curModAnimId) {
-        objAnimSet(player, curModAnimId, 0.0f, 0);
+    if (curModAnimId != self->curModAnimId) {
+        objAnimSet(self, curModAnimId, 0.0f, 0);
     }
 
     return 0;
@@ -7217,7 +7204,7 @@ static void player_func_14B70(Object* player, ObjFSA_Data *fsa) {
 }
 
 // offset: 0x14BE8 | func: 100
-s32 player_stateVehicleGettingOff(Object* player, ObjFSA_Data* fsa, f32 arg2) {
+s32 player_stateVehicleGettingOff(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     Object* vehicle;
     s32 dismountSide;
     f32 temp;
@@ -7236,16 +7223,16 @@ s32 player_stateVehicleGettingOff(Object* player, ObjFSA_Data* fsa, f32 arg2) {
     if (fsa->enteredAnimState != 0) {
         fsa->unk270 = PLAYER_STATE_Vehicle_Getting_Off;
     }
-    objdata = player->data;
+    objdata = self->data;
     vehicle = objdata->vehicle;
     {
-        s32 temp_v0 = player_state22(player, fsa, arg2);
-        if (temp_v0 != 0) { return temp_v0; }
+        s32 nextState = player_state22(self, fsa, updateRate);
+        if (nextState != 0) { return nextState; }
     }
-    func_800267A4(player);
-    player->velocity.f[1] = 0.0f;
+    func_800267A4(self);
+    self->velocity.y = 0.0f;
     if (fsa->enteredAnimState != 0) {
-        dll_vehicle(vehicle)->GetRiderPosition(vehicle, &player->srt.transl.x, &player->srt.transl.y, &player->srt.transl.z);
+        dll_vehicle(vehicle)->GetRiderPosition(vehicle, &self->srt.transl.x, &self->srt.transl.y, &self->srt.transl.z);
         if ((vehicle->id == OBJ_IMSnowBike) || (vehicle->id == OBJ_CRSnowBike)) {
             gDLL_2_Camera->vtbl->change_camera_module(DLL_ID_CAMNORMAL, FALSE, 1, 0, NULL, 100, Cam_Ease_All);
         } else {
@@ -7254,42 +7241,42 @@ s32 player_stateVehicleGettingOff(Object* player, ObjFSA_Data* fsa, f32 arg2) {
         dismountSide = dll_vehicle(vehicle)->GetDismountSide(vehicle);
         dll_vehicle(vehicle)->SetMountState(vehicle, VEHICLE_Dismounting);
         switch (dismountSide) {
-            case 1:
+        case 1:
             var_v0_2 = 8;
             break;
-            case 2:
-            default:
+        case 2:
+        default:
             var_v0_2 = 9;
             break;
         }
-        player->srt.yaw = vehicle->srt.yaw;
-        player->srt.pitch = 0;
-        player->srt.roll = 0;
-        objAnimSet(player, objdata->unk76C[var_v0_2], 0.0f, 1U);
-        sp50 = player->modelInsts[player->modelInstIdx];
-        mod_func_8001A3FC(sp50, 0U, 0, 0.0f, player->srt.scale, &sp8C, &sp54.yaw);
-        mod_func_8001A3FC(sp50, 0U, 0, 1.0f, player->srt.scale, &sp80, &sp54.yaw);
-        sp54.yaw = player->srt.yaw;
+        self->srt.yaw = vehicle->srt.yaw;
+        self->srt.pitch = 0;
+        self->srt.roll = 0;
+        objAnimSet(self, objdata->unk76C[var_v0_2], 0.0f, 1);
+        sp50 = self->modelInsts[self->modelInstIdx];
+        mod_func_8001A3FC(sp50, 0, 0, 0.0f, self->srt.scale, &sp8C, &sp54.yaw);
+        mod_func_8001A3FC(sp50, 0, 0, 1.0f, self->srt.scale, &sp80, &sp54.yaw);
+        sp54.yaw = self->srt.yaw;
         sp54.pitch = 0;
         sp54.roll = 0;
         mathRotateRPY(&sp54, sp80.f);
-        sp80.f[0] += player->srt.transl.f[0];
-        sp80.f[2] += player->srt.transl.f[2];
-        player->srt.transl.f[1] -= sp8C.f[1];
-        temp_fv0 = gDLL_27->vtbl->func_DF4(player, sp80.f[0], player->srt.transl.f[1], sp80.f[2], 20.0f);
-        objdata->unk738.x = sp80.f[0];
+        sp80.x += self->srt.transl.x;
+        sp80.z += self->srt.transl.z;
+        self->srt.transl.y -= sp8C.y;
+        temp_fv0 = gDLL_27->vtbl->func_DF4(self, sp80.x, self->srt.transl.y, sp80.z, 20.0f);
+        objdata->unk738.x = sp80.x;
         objdata->unk738.y = temp_fv0;
-        objdata->unk738.z = sp80.f[2];
-        objdata->unk744.y = player->srt.transl.f[1] - objdata->unk738.y;
+        objdata->unk738.z = sp80.z;
+        objdata->unk744.y = self->srt.transl.y - objdata->unk738.y;
         objdata->unk750 = dismountSide;
-        player->srt.flags &= ~OBJFLAG_MANUAL_PREV_POSITIONS;
-        player->curModAnimIdLayered = -1;
+        self->srt.flags &= ~OBJFLAG_MANUAL_PREV_POSITIONS;
+        self->curModAnimIdLayered = -1;
         fsa->animTickDelta = 0.016f;
     }
-    temp_fv0 = (1.0f - player->animProgress);
-    player->srt.transl.y = objdata->unk738.y + (objdata->unk744.y * temp_fv0);
+    temp_fv0 = (1.0f - self->animProgress);
+    self->srt.transl.y = objdata->unk738.y + (objdata->unk744.y * temp_fv0);
     sp54.transl.x = temp_fv0;
-    seqJointEarL = objExpr_func_80034804(player, 5);
+    seqJointEarL = objExpr_func_80034804(self, 5);
     temp_fv0 = sp54.transl.x;
     // @fake
     seqJointEarL++;
@@ -7299,51 +7286,54 @@ s32 player_stateVehicleGettingOff(Object* player, ObjFSA_Data* fsa, f32 arg2) {
         seqJointEarL->roll = vehicle->srt.roll * temp_fv0;
     }
     dll_vehicle(vehicle)->GetCameraPosition(vehicle, &sp70, &sp74, &sp78);
-    gDLL_2_Camera->vtbl->reposition_player(((objdata->unk738.x - sp70) * player->animProgress) + sp70, ((objdata->unk738.y - sp74) * player->animProgress) + sp74, temp= ((objdata->unk738.z - sp78) * player->animProgress) + sp78);
+    gDLL_2_Camera->vtbl->reposition_player(
+        ((objdata->unk738.x - sp70) * self->animProgress) + sp70, 
+        ((objdata->unk738.y - sp74) * self->animProgress) + sp74, 
+        temp= ((objdata->unk738.z - sp78) * self->animProgress) + sp78);
     if ((fsa->enteredAnimState == 0) && (fsa->unk33A != 0)) {
         if (seqJointEarL != NULL) {
             seqJointEarL->pitch = 0;
             seqJointEarL->roll = 0;
         }
-        player->shadow->flags &= ~OBJ_SHADOW_FLAG_FADE_OUT;
-        player->globalPosition.x = objdata->unk7EC.x;
-        player->globalPosition.z = objdata->unk7EC.z;
-        camInverseTransformPointByObject(player->globalPosition.x, 0.0f, player->globalPosition.z, player->srt.transl.f, &sp54.scale, &player->srt.transl.z, player->parent);
+        self->shadow->flags &= ~OBJ_SHADOW_FLAG_FADE_OUT;
+        self->globalPosition.x = objdata->unk7EC.x;
+        self->globalPosition.z = objdata->unk7EC.z;
+        camInverseTransformPointByObject(self->globalPosition.x, 0.0f, self->globalPosition.z, &self->srt.transl.x, &sp54.scale, &self->srt.transl.z, self->parent);
         if (objdata->unk750 == 1) {
-            player->srt.yaw += 0x4000;
+            self->srt.yaw += 0x4000;
         } else {
-            player->srt.yaw -= 0x4000;
+            self->srt.yaw -= 0x4000;
         }
-        objAnimSet(player, 0, 0.0f, 1U);
-        objAnim_func_80024DD0(player, 0, 0, 0);
+        objAnimSet(self, 0, 0.0f, 1);
+        objAnim_func_80024DD0(self, 0, 0, 0);
         dll_vehicle(vehicle)->SetMountState(vehicle, VEHICLE_NoRider);
-        player_func_7260(player, (Player_Data* ) objdata);
-        func_8002674C(player);
+        player_func_7260(self, objdata);
+        func_8002674C(self);
         objdata->vehicle = 0;
-        return -1;
+        return FSA_NEXT_ASYNC(PLAYER_STATE_Standing);
     }
     return 0;
 }
 
 // offset: 0x151A0 | func: 101
-s32 player_stateCrawl(Object* player, ObjFSA_Data* fsa, f32 arg2) {
+s32 player_stateCrawl(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     CurveSetup* sp64;
     f32 var_fv0;
     s32 sp5C;
     s32 temp_v0_3;
-    Player_Data* temp_s0;
+    Player_Data* objdata;
     s32 v0;
 
-    temp_s0 = player->data;
+    objdata = self->data;
     if (fsa->enteredAnimState != 0) {
         fsa->unk270 = PLAYER_STATE_Crawl;
     }
     {
-        s32 temp_v0 = player_state22(player, fsa, arg2);
-        if (temp_v0 != 0) { return temp_v0; }
+        s32 nextState = player_state22(self, fsa, updateRate);
+        if (nextState != 0) { return nextState; }
     }
-    player->velocity.y = 0.0f;
-    switch (player->curModAnimId) {
+    self->velocity.y = 0.0f;
+    switch (self->curModAnimId) {
     case 0x40D:
         var_fv0 = fsa->yAnalogInput / 60.0f;
         if (var_fv0 < 0.0f) {
@@ -7362,62 +7352,62 @@ s32 player_stateCrawl(Object* player, ObjFSA_Data* fsa, f32 arg2) {
         } else {
             fsa->unk278 = 0.0f;
         }
-        objGetAnimChange(player, fsa->unk278, &fsa->animTickDelta);
+        objGetAnimChange(self, fsa->unk278, &fsa->animTickDelta);
         // incorrect cast?
-        v0 = curves_func_800053B0(&temp_s0->unk4E8, fsa->unk278 / gUpdateRateF);
+        v0 = curves_func_800053B0(&objdata->unk4E8, fsa->unk278 / gUpdateRateF);
         fsa->unk278 = 0.0f;
         if (v0 != 0) {
-            objAnimSet(player, 0x40F, 0.0f, 0U);
+            objAnimSet(self, 0x40F, 0.0f, 0);
             gDLL_2_Camera->vtbl->change_camera_module(DLL_ID_CAMNORMAL, TRUE, 1, 0, NULL, 0, Cam_Ease_All);
         } else {
-            player->srt.transl.f[0] = temp_s0->unk4E8.unk68.f[0];
-            player->srt.transl.f[1] = temp_s0->unk4E8.unk68.f[1];
-            player->srt.transl.f[2] = temp_s0->unk4E8.unk68.f[2];
-            player->srt.yaw = mathAtan2f(-temp_s0->unk4E8.unk74, -temp_s0->unk4E8.unk7C);
-            player->srt.pitch = mathAtan2f(temp_s0->unk4E8.unk78, sqrtf(SQ(temp_s0->unk4E8.unk74) + SQ(temp_s0->unk4E8.unk7C)));
+            self->srt.transl.x = objdata->unk4E8.unk68.x;
+            self->srt.transl.y = objdata->unk4E8.unk68.y;
+            self->srt.transl.z = objdata->unk4E8.unk68.z;
+            self->srt.yaw = mathAtan2f(-objdata->unk4E8.unk74, -objdata->unk4E8.unk7C);
+            self->srt.pitch = mathAtan2f(objdata->unk4E8.unk78, sqrtf(SQ(objdata->unk4E8.unk74) + SQ(objdata->unk4E8.unk7C)));
         }
         break;
     case 0x40F:
         fsa->animTickDelta = 0.015f;
-        gDLL_18_objfsa->vtbl->func7(player, fsa, arg2, 1);
+        gDLL_18_objfsa->vtbl->func7(self, fsa, updateRate, 1);
         if (fsa->unk33A != 0) {
-            return 2;
+            return FSA_NEXT(PLAYER_STATE_Standing);
         }
         break;
     case 0x40E:
         fsa->animTickDelta = 0.015f;
-        gDLL_18_objfsa->vtbl->func7(player, fsa, arg2, 1);
-        curves_func_800053B0(&temp_s0->unk4E8, fsa->unk278 / gUpdateRateF);
+        gDLL_18_objfsa->vtbl->func7(self, fsa, updateRate, 1);
+        curves_func_800053B0(&objdata->unk4E8, fsa->unk278 / gUpdateRateF);
         fsa->unk278 = 0.0f;
-        player->srt.transl.f[0] = temp_s0->unk4E8.unk68.f[0];
-        player->srt.transl.f[1] = temp_s0->unk4E8.unk68.f[1];
-        player->srt.transl.f[2] = temp_s0->unk4E8.unk68.f[2];
-        player->srt.yaw = mathAtan2f(temp_s0->unk4D8.x, temp_s0->unk4D8.z);
-        player->srt.pitch = mathAtan2f(temp_s0->unk4D8.y, sqrtf(SQ(temp_s0->unk4D8.x) + SQ(temp_s0->unk4D8.z)));
+        self->srt.transl.x = objdata->unk4E8.unk68.x;
+        self->srt.transl.y = objdata->unk4E8.unk68.y;
+        self->srt.transl.z = objdata->unk4E8.unk68.z;
+        self->srt.yaw = mathAtan2f(objdata->unk4D8.x, objdata->unk4D8.z);
+        self->srt.pitch = mathAtan2f(objdata->unk4D8.y, sqrtf(SQ(objdata->unk4D8.x) + SQ(objdata->unk4D8.z)));
         if (fsa->unk33A != 0) {
-            objAnimSet(player, 0x40D, 0.0f, 0U);
+            objAnimSet(self, 0x40D, 0.0f, 0);
         }
         break;
     default:
         sp5C = 0x1F;
-        temp_v0_3 = gDLL_26_Curves->vtbl->func_1E4(player->srt.transl.f[0], player->srt.transl.f[1], player->srt.transl.f[2], &sp5C, 1, 0);
+        temp_v0_3 = gDLL_26_Curves->vtbl->func_1E4(self->srt.transl.x, self->srt.transl.y, self->srt.transl.z, &sp5C, 1, 0);
         if (temp_v0_3 != -1) {
             sp64 = gDLL_26_Curves->vtbl->FindByUID(temp_v0_3);
-            player->srt.transl.f[0] = sp64->pos.x;
-            player->srt.transl.f[1] = sp64->pos.y;
-            player->srt.transl.f[2] = sp64->pos.z;
-            player->srt.yaw = mathAtan2f(temp_s0->unk4D8.x, temp_s0->unk4D8.z);
-            player->srt.pitch = mathAtan2f(temp_s0->unk4D8.y, sqrtf(SQ(temp_s0->unk4D8.x) + SQ(temp_s0->unk4D8.z)));
-            temp_s0->unk4E8.numControlPoints = gDLL_26_Curves->vtbl->func_E40(sp64, &temp_s0->unk584, &temp_s0->unk5D4, &temp_s0->unk624, NULL);
-            temp_s0->unk4E8.unk80 = 0;
-            temp_s0->unk4E8.unk84 = &temp_s0->unk584;
-            temp_s0->unk4E8.unk88 = &temp_s0->unk5D4;
-            temp_s0->unk4E8.unk8C = &temp_s0->unk624;
-            temp_s0->unk4E8.splineFunc = curvesHermite;
-            temp_s0->unk4E8.splineConverterFunc = curvesHermiteConverter;
-            curvesMove(&temp_s0->unk4E8);
+            self->srt.transl.x = sp64->pos.x;
+            self->srt.transl.y = sp64->pos.y;
+            self->srt.transl.z = sp64->pos.z;
+            self->srt.yaw = mathAtan2f(objdata->unk4D8.x, objdata->unk4D8.z);
+            self->srt.pitch = mathAtan2f(objdata->unk4D8.y, sqrtf(SQ(objdata->unk4D8.x) + SQ(objdata->unk4D8.z)));
+            objdata->unk4E8.numControlPoints = gDLL_26_Curves->vtbl->func_E40(sp64, &objdata->unk584, &objdata->unk5D4, &objdata->unk624, NULL);
+            objdata->unk4E8.unk80 = 0;
+            objdata->unk4E8.unk84 = &objdata->unk584;
+            objdata->unk4E8.unk88 = &objdata->unk5D4;
+            objdata->unk4E8.unk8C = &objdata->unk624;
+            objdata->unk4E8.splineFunc = curvesHermite;
+            objdata->unk4E8.splineConverterFunc = curvesHermiteConverter;
+            curvesMove(&objdata->unk4E8);
         }
-        objAnimSet(player, 0x40E, 0.0f, 0U);
+        objAnimSet(self, 0x40E, 0.0f, 0);
         gDLL_2_Camera->vtbl->change_camera_module(DLL_ID_CAMCRAWL, TRUE, 0, 0, NULL, 40, Cam_Ease_All);
         break;
     }
@@ -7427,27 +7417,27 @@ s32 player_stateCrawl(Object* player, ObjFSA_Data* fsa, f32 arg2) {
 
 
 // offset: 0x15744 | func: 102
-s32 player_statePushBlockAway(Object* player, ObjFSA_Data* fsa, f32 arg2) {
-    Player_Data* sp34;
+s32 player_statePushBlockAway(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
+    Player_Data* objdata;
     f32 var_fv0;
     f32 var_fv1;
     s32 var_a0;
     s32 var_v0;
     s32 var_v0_2;
 
-    sp34 = player->data;
+    objdata = self->data;
     if (fsa->enteredAnimState != 0) {
         fsa->unk270 = PLAYER_STATE_Push_Block_Away;
     }
-    player_func_A024(player, fsa);
+    player_func_A024(self, fsa);
     if (fsa->enteredAnimState != 0) {
-        var_fv0 = sp34->unk680.unk0.x;
+        var_fv0 = objdata->unk680.unk0.x;
         var_a0 = 0;
         if (var_fv0 < 0.0f) {
             var_a0 = 1;
             var_fv0 = -var_fv0;
         }
-        var_fv1 = sp34->unk680.unk0.z;
+        var_fv1 = objdata->unk680.unk0.z;
         var_v0_2 = 0;
         if (var_fv1 < 0.0f) {
             var_v0_2 = 1;
@@ -7455,27 +7445,27 @@ s32 player_statePushBlockAway(Object* player, ObjFSA_Data* fsa, f32 arg2) {
         }
         if (var_fv1 < var_fv0) {
             if (var_a0 != 0) {
-                sp34->unk680.unk2E = 0;
+                objdata->unk680.unk2E = 0;
             } else {
-                sp34->unk680.unk2E = 1;
+                objdata->unk680.unk2E = 1;
             }
         } else if (var_v0_2 != 0) {
-            sp34->unk680.unk2E = 2;
+            objdata->unk680.unk2E = 2;
         } else {
-            sp34->unk680.unk2E = 3;
+            objdata->unk680.unk2E = 3;
         }
-        objAnimSet(player, 0x57, 0.0f, 0U);
+        objAnimSet(self, 0x57, 0.0f, 0);
         fsa->animTickDelta = 0.016f;
-        dll_amSfx->Play(player, sp34->unk3B8[mathRnd(0, 3) + 15], MAX_VOLUME, NULL, NULL, 0, NULL);
+        dll_amSfx->Play(self, objdata->unk3B8[mathRnd(0, 3) + 15], MAX_VOLUME, NULL, NULL, 0, NULL);
     }
     if (fsa->unk33A != 0) {
-        return -1;
+        return FSA_NEXT_ASYNC(PLAYER_STATE_Standing);
     }
     return 0;
 }
 
 // offset: 0x158E0 | func: 103
-s32 player_stateBlockPushing(Object* player, ObjFSA_Data* arg1, f32 arg2) {
+s32 player_stateBlockPushing(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     u8 temp_v1;
     s32 var_a3;
     f32 sp64;
@@ -7488,71 +7478,71 @@ s32 player_stateBlockPushing(Object* player, ObjFSA_Data* arg1, f32 arg2) {
     f32 temp_fv0_2;
     AttentionCam_Params sp44;
 
-    if (arg1->enteredAnimState != 0) {
-        arg1->unk270 = PLAYER_STATE_Block_Pushing;
+    if (fsa->enteredAnimState != 0) {
+        fsa->unk270 = PLAYER_STATE_Block_Pushing;
     }
-    objdata = player->data;
+    objdata = self->data;
     objdata->unk8BD |= 4;
-    if (arg1->enteredAnimState != 0) {
+    if (fsa->enteredAnimState != 0) {
         objdata->unk8A9 = 1;
         sp44.endThresholdDegrees = 0;
         sp44.playWhooshSound = TRUE;
         sp44.doIntersectCheck = TRUE;
         gDLL_2_Camera->vtbl->change_camera_module(DLL_ID_ATTENTIONCAM, TRUE, 0, sizeof(sp44), &sp44, 0, Cam_Ease_All);
-        arg1->flags |= 0x4000;
-        arg1->animExitAction = player_func_16204;
-        arg1->unk278 = 0.0f;
+        fsa->flags |= 0x4000;
+        fsa->animExitAction = player_func_16204;
+        fsa->unk278 = 0.0f;
     }
-    arg1->unk27C = 0.0f;
+    fsa->unk27C = 0.0f;
     sp54 = -1;
     sp50 = objdata->unk680.unk2C;
     sp58 = objdata->unk680.unk28;
-    switch (player->curModAnimId) {
+    switch (self->curModAnimId) {
     case 0x5E:
-        arg1->animTickDelta = 0.035f;
-        if (!(arg1->unk30C & 0x8000)) {
-            arg1->animTickDelta = -0.035f;
+        fsa->animTickDelta = 0.035f;
+        if (!(fsa->unk30C & 0x8000)) {
+            fsa->animTickDelta = -0.035f;
         }
-        gDLL_18_objfsa->vtbl->func7(player, arg1, arg2, 1);
-        if ((player->animProgress < 0.1f) && (arg1->animTickDelta < 0.0f)) {
-            return 2;
+        gDLL_18_objfsa->vtbl->func7(self, fsa, updateRate, 1);
+        if ((self->animProgress < 0.1f) && (fsa->animTickDelta < 0.0f)) {
+            return FSA_NEXT(PLAYER_STATE_Standing);
         }
-        if (arg1->unk33A != 0) {
-            if (player->animProgress == 1.0f) {
-                objAnimSet(player, 0x5F, 0.0f, 0U);
+        if (fsa->unk33A != 0) {
+            if (self->animProgress == 1.0f) {
+                objAnimSet(self, 0x5F, 0.0f, 0);
                 break;
             }
-            return 2;
+            return FSA_NEXT(PLAYER_STATE_Standing);
         }
     case 0x73:
         break;
     case 0x5F:
-        temp_fv0_2 = arg1->yAnalogInput;
-        arg1->animTickDelta = 0.01f;
-        arg1->unk278 = 0.0f;
+        temp_fv0_2 = fsa->yAnalogInput;
+        fsa->animTickDelta = 0.01f;
+        fsa->unk278 = 0.0f;
         if (temp_fv0_2 > 10.0f) {
             objdata->unk680.unk2C++;
-            objAnimSet(player, 0x48, 0.0f, 0U);
+            objAnimSet(self, 0x48, 0.0f, 0);
         } else if (temp_fv0_2 < -10.0f) {
             objdata->unk680.unk2C--;
-            objAnimSet(player, 0x62, 0.0f, 0U);
+            objAnimSet(self, 0x62, 0.0f, 0);
         }
-        if (!(arg1->unk30C & 0x8000)) {
-            objAnimSet(player, 0x5E, 0.99f, 0U);
+        if (!(fsa->unk30C & 0x8000)) {
+            objAnimSet(self, 0x5E, 0.99f, 0);
         }
         break;
     case 0x48:
-        arg1->animTickDelta = 0.024f;
-        gDLL_18_objfsa->vtbl->func7(player, arg1, arg2, 0);
-        if (arg1->unk33A != 0) {
+        fsa->animTickDelta = 0.024f;
+        gDLL_18_objfsa->vtbl->func7(self, fsa, updateRate, 0);
+        if (fsa->unk33A != 0) {
             sp50++;
             sp54 = 0x4A;
         }
         break;
     case 0x62:
-        arg1->animTickDelta = 0.015f;
-        gDLL_18_objfsa->vtbl->func7(player, arg1, arg2, 1);
-        if (arg1->unk33A != 0) {
+        fsa->animTickDelta = 0.015f;
+        gDLL_18_objfsa->vtbl->func7(self, fsa, updateRate, 1);
+        if (fsa->unk33A != 0) {
             sp50--;
             sp54 = 0x63;
         }
@@ -7560,18 +7550,18 @@ s32 player_stateBlockPushing(Object* player, ObjFSA_Data* arg1, f32 arg2) {
     case 0x4A:
     case 0x4B:
         objdata->flags |= 0x200;
-        arg1->animTickDelta = 0.02f;
+        fsa->animTickDelta = 0.02f;
         if (sp58 != NULL) {
-            arg1->animTickDelta += mathSinfInterp(-player->srt.pitch) * 0.02f;
+            fsa->animTickDelta += mathSinfInterp(-self->srt.pitch) * 0.02f;
             var_a3 = 1;
         } else {
-            arg1->unk278 = 0.0f;
+            fsa->unk278 = 0.0f;
             var_a3 = 0;
         }
-        gDLL_18_objfsa->vtbl->func7(player, arg1, arg2, var_a3);
-        if ((arg1->unk33A != 0) || (objdata->unk680.unk2D != 0)) {
-            if ((arg1->yAnalogInput > 10.0f) && (objdata->unk680.unk2D == 0)) {
-                if (player->curModAnimId == 0x4A) {
+        gDLL_18_objfsa->vtbl->func7(self, fsa, updateRate, var_a3);
+        if ((fsa->unk33A != 0) || (objdata->unk680.unk2D != 0)) {
+            if ((fsa->yAnalogInput > 10.0f) && (objdata->unk680.unk2D == 0)) {
+                if (self->curModAnimId == 0x4A) {
                     sp50++;
                     sp54 = 0x4B;
                 } else {
@@ -7580,8 +7570,8 @@ s32 player_stateBlockPushing(Object* player, ObjFSA_Data* arg1, f32 arg2) {
                 }
             } else {
                 sp50 = 0;
-                arg1->unk33A = 0;
-                if (player->curModAnimId == 0x4A) {
+                fsa->unk33A = 0;
+                if (self->curModAnimId == 0x4A) {
                     sp54 = 0x4E;
                 } else {
                     sp54 = 0x4D;
@@ -7589,27 +7579,27 @@ s32 player_stateBlockPushing(Object* player, ObjFSA_Data* arg1, f32 arg2) {
             }
         }
         if (sp58 != NULL) {
-            camTransformPointByObject(objdata->unk680.unk10.x, objdata->unk680.unk10.y, objdata->unk680.unk10.z, player->srt.transl.f, &sp64, &player->srt.transl.f[2], sp58);
-            player->srt.transl.f[0] += objdata->unk680.unk0.x * 14.5f;
-            player->srt.transl.f[2] += objdata->unk680.unk0.z * 14.5f;
-            player_func_7260(player, objdata);
-            player->srt.pitch = arg1->unk4.relativeFloorPitchSmooth;
+            camTransformPointByObject(objdata->unk680.unk10.x, objdata->unk680.unk10.y, objdata->unk680.unk10.z, &self->srt.transl.x, &sp64, &self->srt.transl.z, sp58);
+            self->srt.transl.x += objdata->unk680.unk0.x * 14.5f;
+            self->srt.transl.z += objdata->unk680.unk0.z * 14.5f;
+            player_func_7260(self, objdata);
+            self->srt.pitch = fsa->unk4.relativeFloorPitchSmooth;
         }
         break;
     case 0x63:
     case 0x64:
-        arg1->animTickDelta = 0.015f;
+        fsa->animTickDelta = 0.015f;
         if (sp58 != NULL) {
-            arg1->animTickDelta += mathSinfInterp(player->srt.pitch) * 0.015f;
+            fsa->animTickDelta += mathSinfInterp(self->srt.pitch) * 0.015f;
             var_a3 = 1;
         } else {
-            arg1->unk278 = 0.0f;
+            fsa->unk278 = 0.0f;
             var_a3 = 0;
         }
-        gDLL_18_objfsa->vtbl->func7(player, arg1, arg2, var_a3);
-        if (arg1->unk33A != 0) {
-            if (arg1->yAnalogInput < -10.0f) {
-                if (player->curModAnimId == 0x63) {
+        gDLL_18_objfsa->vtbl->func7(self, fsa, updateRate, var_a3);
+        if (fsa->unk33A != 0) {
+            if (fsa->yAnalogInput < -10.0f) {
+                if (self->curModAnimId == 0x63) {
                     sp50--;
                     sp54 = 0x64;
                 } else {
@@ -7618,57 +7608,57 @@ s32 player_stateBlockPushing(Object* player, ObjFSA_Data* arg1, f32 arg2) {
                 }
             } else {
                 sp50 = 0;
-                arg1->unk33A = 0;
+                fsa->unk33A = 0;
                 sp54 = 0x65;
             }
         }
         if (sp58 != NULL) {
-            camTransformPointByObject(objdata->unk680.unk10.x, objdata->unk680.unk10.y, objdata->unk680.unk10.z, player->srt.transl.f, &sp64, &player->srt.transl.f[2], sp58);
-            player->srt.transl.f[0] += objdata->unk680.unk0.x * 9.0f;
-            player->srt.transl.f[2] += objdata->unk680.unk0.z * 9.0f;
-            player_func_7260(player, objdata);
-            player->srt.pitch = arg1->unk4.relativeFloorPitchSmooth;
+            camTransformPointByObject(objdata->unk680.unk10.x, objdata->unk680.unk10.y, objdata->unk680.unk10.z, &self->srt.transl.x, &sp64, &self->srt.transl.z, sp58);
+            self->srt.transl.x += objdata->unk680.unk0.x * 9.0f;
+            self->srt.transl.z += objdata->unk680.unk0.z * 9.0f;
+            player_func_7260(self, objdata);
+            self->srt.pitch = fsa->unk4.relativeFloorPitchSmooth;
         }
         break;
     case 0x4D:
     case 0x4E:
     case 0x65:
-        arg1->animTickDelta = 0.028f;
-        gDLL_18_objfsa->vtbl->func7(player, arg1, arg2, 1);
-        if (arg1->unk33A != 0) {
-            return 2;
+        fsa->animTickDelta = 0.028f;
+        gDLL_18_objfsa->vtbl->func7(self, fsa, updateRate, 1);
+        if (fsa->unk33A != 0) {
+            return FSA_NEXT(PLAYER_STATE_Standing);
         }
         break;
     default:
         objdata->unk680.unk2C = 0;
-        player->srt.yaw = mathAtan2f(objdata->unk680.unk0.x, objdata->unk680.unk0.z);
+        self->srt.yaw = mathAtan2f(objdata->unk680.unk0.x, objdata->unk680.unk0.z);
         if (sp58 != NULL) {
-            camTransformPointByObject(objdata->unk680.unk10.x, objdata->unk680.unk10.y, objdata->unk680.unk10.z, player->srt.transl.f, &sp64, &player->srt.transl.f[2], sp58);
-            player->srt.transl.f[0] += objdata->unk680.unk0.x * 11.45f;
-            player->srt.transl.f[2] += objdata->unk680.unk0.z * 11.45f;
-            player_func_7260(player, objdata);
+            camTransformPointByObject(objdata->unk680.unk10.x, objdata->unk680.unk10.y, objdata->unk680.unk10.z, &self->srt.transl.x, &sp64, &self->srt.transl.z, sp58);
+            self->srt.transl.x += objdata->unk680.unk0.x * 11.45f;
+            self->srt.transl.z += objdata->unk680.unk0.z * 11.45f;
+            player_func_7260(self, objdata);
         } else {
-            player->srt.transl.f[0] = objdata->unk680.unk10.x + (objdata->unk680.unk0.x * 11.45f);
-            player->srt.transl.f[2] = objdata->unk680.unk10.z + (objdata->unk680.unk0.z * 11.45f);
-            player_func_7260(player, objdata);
+            self->srt.transl.x = objdata->unk680.unk10.x + (objdata->unk680.unk0.x * 11.45f);
+            self->srt.transl.z = objdata->unk680.unk10.z + (objdata->unk680.unk0.z * 11.45f);
+            player_func_7260(self, objdata);
         }
-        objAnimSet(player, 0x5E, 0.0f, 0U);
+        objAnimSet(self, 0x5E, 0.0f, 0);
         break;
     }
 
     if (sp58 != NULL) {
-        temp_v1 = ((DLL_Unknown *)sp58->dll)->vtbl->func[7].withFiveArgsCustom3(sp58, player, (s8) objdata->unk680.unk2C, &sp60, &sp5C);
+        temp_v1 = ((DLL_Unknown *)sp58->dll)->vtbl->func[7].withFiveArgsCustom3(sp58, self, (s8) objdata->unk680.unk2C, &sp60, &sp5C);
         if (temp_v1 == 1) {
-            player->srt.transl.f[0] = sp58->srt.transl.f[0] + sp60;
-            player->srt.transl.f[2] = sp58->srt.transl.f[2] + sp5C;
-            player_func_7260(player, objdata);
+            self->srt.transl.x = sp58->srt.transl.x + sp60;
+            self->srt.transl.z = sp58->srt.transl.z + sp5C;
+            player_func_7260(self, objdata);
         } else if (temp_v1 == 2) {
             objdata->unk680.unk2D = 1;
         }
     }
     if (sp54 != -1) {
         objdata->unk680.unk2C = sp50;
-        objAnimSet(player, sp54, 0.0f, 0U);
+        objAnimSet(self, sp54, 0.0f, 0);
     }
     return 0;
 }
@@ -7717,37 +7707,36 @@ s32 player_state42(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
             fsa->animStateTime = 0;
         }
     } else {
-        var_fv0 = (objdata->unk708->srt.transl.f[1] - self->srt.transl.f[1]) / 70.0f;
+        var_fv0 = (objdata->unk708->srt.transl.y - self->srt.transl.y) / 70.0f;
         if (var_fv0 > 0.2f) {
             var_fv0 += 0.4f;
         }
-        objAnimSet(self, 0xC7, var_fv0, 0U);
+        objAnimSet(self, 0xC7, var_fv0, 0);
         objdata->unk710 = 1.0f;
     }
     return 0;
 }
 
 // offset: 0x164DC | func: 106
-s32 player_stateCollecting(Object* player, ObjFSA_Data* fsa, f32 arg2) {
-    Player_Data* sp24;
+s32 player_stateCollecting(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
+    Player_Data* objdata = self->data;
 
-    sp24 = player->data;
     fsa->animExitAction = player_func_1660C;
     fsa->unk27C = 0.0f;
-    func_800267A4(player);
-    sp24->unk8A9 = 1;
-    if (player->curModAnimId == 0xC7) {
+    func_800267A4(self);
+    objdata->unk8A9 = 1;
+    if (self->curModAnimId == 0xC7) {
         fsa->animTickDelta = 0.02f;
         fsa->unk278 = 0.0f;
-        sp24->unk708->srt.flags |= OBJFLAG_INVISIBLE;
-        func_800267A4(sp24->unk708);
-        if (player->animProgress > 0.8f) {
-            sp24->unk708 = NULL;
-            return 2;
+        objdata->unk708->srt.flags |= OBJFLAG_INVISIBLE;
+        func_800267A4(objdata->unk708);
+        if (self->animProgress > 0.8f) {
+            objdata->unk708 = NULL;
+            return FSA_NEXT(PLAYER_STATE_Standing);
         }
-        sp24->unk708->srt.scale = sp24->unk708->def->scale * (1.0f - player->animProgress);
+        objdata->unk708->srt.scale = objdata->unk708->def->scale * (1.0f - self->animProgress);
     } else {
-        objAnimSet(player, 0xC7, 0.0f, 0U);
+        objAnimSet(self, 0xC7, 0.0f, 0);
     }
     return 0;
 }
@@ -7758,8 +7747,8 @@ static void player_func_1660C(Object* player, ObjFSA_Data* fsa) {
 }
 
 // offset: 0x16648 | func: 108
-s32 player_stateRopeClimbStart(Object* player, ObjFSA_Data* fsa, f32 updateRate) {
-    Player_Data* objdata = player->data;
+s32 player_stateRopeClimbStart(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
+    Player_Data* objdata = self->data;
     s32 pad;
     Vec3f sp7C;
     Vec3f sp70;
@@ -7768,13 +7757,13 @@ s32 player_stateRopeClimbStart(Object* player, ObjFSA_Data* fsa, f32 updateRate)
     f32 var_fv0;
     s16 pad_sp62;
     s16 sp60;
-    ModelInstance* modelInstance = player->modelInsts[player->modelInstIdx];
+    ModelInstance* modelInstance = self->modelInsts[self->modelInstIdx];
     s32 pad2;
     Vec3f sp4C;
     u8 animArg;
 
     {
-        s32 nextState = player_state22(player, fsa, updateRate);
+        s32 nextState = player_state22(self, fsa, updateRate);
         if (nextState) { return nextState; }
     }
 
@@ -7786,86 +7775,86 @@ s32 player_stateRopeClimbStart(Object* player, ObjFSA_Data* fsa, f32 updateRate)
     switch (_bss_200) {
     case 0:
         if (fsa->unk33A != 0) {
-            player->globalPosition.x = objdata->unk7EC.x;
-            player->globalPosition.y = objdata->unk7EC.y;
-            player->globalPosition.z = objdata->unk7EC.z;
-            camInverseTransformPointByObject(player->globalPosition.x, player->globalPosition.y, player->globalPosition.z, &player->srt.transl.x, &player->srt.transl.y, &player->srt.transl.z, player->parent);
-            objAnimSet(player, _data_69C[1], 0.0f, 1);
+            self->globalPosition.x = objdata->unk7EC.x;
+            self->globalPosition.y = objdata->unk7EC.y;
+            self->globalPosition.z = objdata->unk7EC.z;
+            camInverseTransformPointByObject(self->globalPosition.x, self->globalPosition.y, self->globalPosition.z, &self->srt.transl.x, &self->srt.transl.y, &self->srt.transl.z, self->parent);
+            objAnimSet(self, _data_69C[1], 0.0f, 1);
             fsa->animTickDelta = 0.01f;
             _bss_202 = _bss_200 = 1;
-            mod_func_8001A3FC(modelInstance, 0, 0, 0.0f, player->srt.scale, &sp7C, &sp60);
-            player->srt.transl.y -= sp7C.f[1];
+            mod_func_8001A3FC(modelInstance, 0, 0, 0.0f, self->srt.scale, &sp7C, &sp60);
+            self->srt.transl.y -= sp7C.f[1];
             temp_fa1 = (_bss_1B0[2] + (objdata->unk6B0.unk0.y - objdata->unk7EC.y));
-            player->velocity.y = sqrtf(-temp_fa1 * -5.6f);
-            player->velocity.y = sqrtf(-temp_fa1 * -0.34f);
+            self->velocity.y = sqrtf(-temp_fa1 * -5.6f);
+            self->velocity.y = sqrtf(-temp_fa1 * -0.34f);
             sp4C.f[0] = _bss_1F8[0] * objdata->unk6B0.unkC.x;
             sp4C.f[1] = _bss_1F8[0] * objdata->unk6B0.unkC.y;
             sp4C.f[2] = _bss_1F8[0] * objdata->unk6B0.unkC.z;
             sp70.f[0] = objdata->unk6B0.unk1C.x + sp4C.x;
             sp70.f[1] = objdata->unk6B0.unk1C.y + sp4C.y;
             sp70.f[2] = objdata->unk6B0.unk1C.z + sp4C.z;
-            fsa->unk2EC.f[0] = sp70.f[0] - player->srt.transl.x;
+            fsa->unk2EC.f[0] = sp70.f[0] - self->srt.transl.x;
             fsa->unk2EC.f[1] = 0.0f;
-            fsa->unk2EC.f[2] = sp70.f[2] - player->srt.transl.z;
-            _bss_204 = player->srt.transl.x;
-            _bss_208 = player->srt.transl.z;
+            fsa->unk2EC.f[2] = sp70.f[2] - self->srt.transl.z;
+            _bss_204 = self->srt.transl.x;
+            _bss_208 = self->srt.transl.z;
         } else {
-            player->velocity.y = 0.0f;
-            gDLL_18_objfsa->vtbl->func10(player, fsa, updateRate, 0.1f);
+            self->velocity.y = 0.0f;
+            gDLL_18_objfsa->vtbl->func10(self, fsa, updateRate, 0.1f);
         }
         break;
     case 1:
         temp_fa1 = _bss_1B0[2] + objdata->unk6B0.unk0.y;
-        player->velocity.y += -0.17f * updateRate;
+        self->velocity.y += -0.17f * updateRate;
         var_fv0 = (objdata->unk7EC.y - objdata->unk6B0.unk0.z) / (temp_fa1 - objdata->unk6B0.unk0.z);
         if (var_fv0 < 0.0f) {
             var_fv0 = 0.0f;
         } else if (var_fv0 > 1.0f) {
             var_fv0 = 1.0f;
         }
-        player->srt.transl.x = (fsa->unk2EC.f[0] * var_fv0) + _bss_204;
-        player->srt.transl.z = (fsa->unk2EC.f[2] * var_fv0) + _bss_208;
+        self->srt.transl.x = (fsa->unk2EC.f[0] * var_fv0) + _bss_204;
+        self->srt.transl.z = (fsa->unk2EC.f[2] * var_fv0) + _bss_208;
         if ((temp_fa1 - 1.0f) <= objdata->unk7EC.y) {
             if (objdata->unk848 == 0) {
-                objdata->unk848 = dll_amSfx->Play(player, SOUND_768_Rope_Climb, MAX_VOLUME, NULL, NULL, 0, NULL);
+                objdata->unk848 = dll_amSfx->Play(self, SOUND_768_Rope_Climb, MAX_VOLUME, NULL, NULL, 0, NULL);
                 dll_amSfx->SetPitch(objdata->unk848, (mathRnd(-15, 15) / 100.0f) + 1.0f);
             }
             _bss_200 = 7;
             animArg = 1;
             animTickDelta = 0.035f;
-            objAnimSet(player, 16, 0.0f, 1);
+            objAnimSet(self, 16, 0.0f, 1);
             fsa->animTickDelta = 0.035f;
-            player->srt.transl.x = objdata->unk6B0.unk1C.x;
-            player->srt.transl.y = objdata->unk6B0.unk1C.y;
-            player->srt.transl.z = objdata->unk6B0.unk1C.z;
-            player->velocity.y = 0.0f;
+            self->srt.transl.x = objdata->unk6B0.unk1C.x;
+            self->srt.transl.y = objdata->unk6B0.unk1C.y;
+            self->srt.transl.z = objdata->unk6B0.unk1C.z;
+            self->velocity.y = 0.0f;
         }
         break;
     case 7:
     case 8:
         if (fsa->unk33A != 0) {
-            player->globalPosition.x = objdata->unk7EC.x;
-            player->globalPosition.y = objdata->unk7EC.y;
-            player->globalPosition.z = objdata->unk7EC.z;
-            camInverseTransformPointByObject(player->globalPosition.x, player->globalPosition.y, player->globalPosition.z, &player->srt.transl.x, &player->srt.transl.y, &player->srt.transl.z, player->parent);
-            player_func_7260(player, objdata);
-            objAnimSet(player, _data_6C0[0], 0.0f, 1);
-            return FSA_NEXTSTATE_SYNC(PLAYER_STATE_Rope_Climb);
+            self->globalPosition.x = objdata->unk7EC.x;
+            self->globalPosition.y = objdata->unk7EC.y;
+            self->globalPosition.z = objdata->unk7EC.z;
+            camInverseTransformPointByObject(self->globalPosition.x, self->globalPosition.y, self->globalPosition.z, &self->srt.transl.x, &self->srt.transl.y, &self->srt.transl.z, self->parent);
+            player_func_7260(self, objdata);
+            objAnimSet(self, _data_6C0[0], 0.0f, 1);
+            return FSA_NEXT(PLAYER_STATE_Rope_Climb);
         }
         break;
     case 2:
         if (fsa->unk33A != 0) {
             if (fsa->yAnalogInput > 5.0f) {
-                player->globalPosition.x = objdata->unk7EC.x;
-                player->globalPosition.y = objdata->unk7EC.y;
-                player->globalPosition.z = objdata->unk7EC.z;
-                camInverseTransformPointByObject(player->globalPosition.x, player->globalPosition.y, player->globalPosition.z, &player->srt.transl.x, &player->srt.transl.y, &player->srt.transl.z, player->parent);
-                player_func_7260(player, objdata);
-                objAnimSet(player, _data_6C0[0], 0.0f, 1);
-                return FSA_NEXTSTATE_SYNC(PLAYER_STATE_Rope_Climb);
+                self->globalPosition.x = objdata->unk7EC.x;
+                self->globalPosition.y = objdata->unk7EC.y;
+                self->globalPosition.z = objdata->unk7EC.z;
+                camInverseTransformPointByObject(self->globalPosition.x, self->globalPosition.y, self->globalPosition.z, &self->srt.transl.x, &self->srt.transl.y, &self->srt.transl.z, self->parent);
+                player_func_7260(self, objdata);
+                objAnimSet(self, _data_6C0[0], 0.0f, 1);
+                return FSA_NEXT(PLAYER_STATE_Rope_Climb);
             }
             if (fsa->yAnalogInput < -5.0f) {
-                return FSA_NEXTSTATE_SYNC(PLAYER_STATE_Rope_Climb_End);
+                return FSA_NEXT(PLAYER_STATE_Rope_Climb_End);
             }
             _bss_200 = 3;
             animTickDelta = 0.008f;
@@ -7873,22 +7862,22 @@ s32 player_stateRopeClimbStart(Object* player, ObjFSA_Data* fsa, f32 updateRate)
         break;
     case 3:
         if (fsa->yAnalogInput > 5.0f) {
-            player->globalPosition.x = objdata->unk7EC.x;
-            player->globalPosition.y = objdata->unk7EC.y;
-            player->globalPosition.z = objdata->unk7EC.z;
-            camInverseTransformPointByObject(player->globalPosition.x, player->globalPosition.y, player->globalPosition.z, &player->srt.transl.x, &player->srt.transl.y, &player->srt.transl.z, player->parent);
-            player_func_7260(player, objdata);
-            objAnimSet(player, _data_6C0[0], 0.0f, 1);
-            return FSA_NEXTSTATE_SYNC(PLAYER_STATE_Rope_Climb);
+            self->globalPosition.x = objdata->unk7EC.x;
+            self->globalPosition.y = objdata->unk7EC.y;
+            self->globalPosition.z = objdata->unk7EC.z;
+            camInverseTransformPointByObject(self->globalPosition.x, self->globalPosition.y, self->globalPosition.z, &self->srt.transl.x, &self->srt.transl.y, &self->srt.transl.z, self->parent);
+            player_func_7260(self, objdata);
+            objAnimSet(self, _data_6C0[0], 0.0f, 1);
+            return FSA_NEXT(PLAYER_STATE_Rope_Climb);
         }
         if (fsa->yAnalogInput < -5.0f) {
-            return FSA_NEXTSTATE_SYNC(PLAYER_STATE_Rope_Climb_End);
+            return FSA_NEXT(PLAYER_STATE_Rope_Climb_End);
         }
         break;
     default:
         _bss_200 = 0;
         animTickDelta = 0.029f;
-        fsa->unk2F8 = objdata->unk6B0.unk54 - player->srt.yaw;
+        fsa->unk2F8 = objdata->unk6B0.unk54 - self->srt.yaw;
         if (objdata->unk6B0.unk45 == 0) {
             fsa->unk2F8 += M_180_DEGREES;
         }
@@ -7903,24 +7892,24 @@ s32 player_stateRopeClimbStart(Object* player, ObjFSA_Data* fsa, f32 updateRate)
     }
 
     if (_bss_202 != _bss_200) {
-        objAnimSet(player, _data_69C[_bss_200], 0.0f, animArg);
+        objAnimSet(self, _data_69C[_bss_200], 0.0f, animArg);
         fsa->animTickDelta = animTickDelta;
     }
 
-    player_func_7260(player, objdata);
+    player_func_7260(self, objdata);
 
     return 0;
 }
 
 // offset: 0x16EB4 | func: 109
-s32 player_stateRopeClimb(Object* player, ObjFSA_Data* fsa, f32 updateRate) {
+s32 player_stateRopeClimb(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     f32 stickY;
     f32 animProgress;
     f32 animTickDelta;
     Vec3f sp80;
     Vec3f sp74;
     ModelInstance* modelInstance;
-    Player_Data* objData;
+    Player_Data* objdata;
     s16 pad_sp6A;
     s16 sp68;
     f32 x;
@@ -7929,30 +7918,30 @@ s32 player_stateRopeClimb(Object* player, ObjFSA_Data* fsa, f32 updateRate) {
     Object* rope;
     s32 pad;
 
-    objData = player->data;
+    objdata = self->data;
 
     if (fsa->enteredAnimState) {
-        if ((player->curModAnimId == _data_6C0[0]) || (player->curModAnimId == _data_6C8[0])) {
+        if ((self->curModAnimId == _data_6C0[0]) || (self->curModAnimId == _data_6C8[0])) {
             _bss_200 = 8;
         } else {
             _bss_200 = 9;
         }
 
         // @fake
-        if ((s32)&player->srt.transl.x) {}
-        if ((s32)&player->srt.transl.y) {}
-        if ((s32)&player->srt.transl.z) {}
+        if ((s32)&self->srt.transl.x) {}
+        if ((s32)&self->srt.transl.y) {}
+        if ((s32)&self->srt.transl.z) {}
     }
 
     {
-        s32 nextState = player_state22(player, fsa, updateRate);
+        s32 nextState = player_state22(self, fsa, updateRate);
         if (nextState) { return nextState; }
     }
 
-    x = player->srt.transl.x;
-    y = player->srt.transl.y;
-    z = player->srt.transl.z;
-    player->velocity.y = 0.0f;
+    x = self->srt.transl.x;
+    y = self->srt.transl.y;
+    z = self->srt.transl.z;
+    self->velocity.y = 0.0f;
 
     stickY = fsa->yAnalogInput / 60.0f;
     if (stickY < 0.0f) {
@@ -7962,12 +7951,12 @@ s32 player_stateRopeClimb(Object* player, ObjFSA_Data* fsa, f32 updateRate) {
         stickY = 0.1f;
     }
     // @fake
-    if (!objData) {}
+    if (!objdata) {}
     if (stickY > 0.8f) {
         stickY = 0.8f;
     }
 
-    modelInstance = player->modelInsts[player->modelInstIdx];
+    modelInstance = self->modelInsts[self->modelInstIdx];
     animProgress = 0.0f;
     animTickDelta = fsa->animTickDelta;
     _bss_202 = _bss_200;
@@ -7977,9 +7966,9 @@ s32 player_stateRopeClimb(Object* player, ObjFSA_Data* fsa, f32 updateRate) {
     case 9:
     case 12:
     case 13:
-        rope = objData->unk6B0.unk38;
-        dll_DFropenode(rope)->func8(rope, objData->unk6B0.unk48, &player->srt.transl.x, &player->srt.transl.y, &player->srt.transl.z);
-        player->curModAnimIdLayered = -1;
+        rope = objdata->unk6B0.unk38;
+        dll_DFropenode(rope)->func8(rope, objdata->unk6B0.unk48, &self->srt.transl.x, &self->srt.transl.y, &self->srt.transl.z);
+        self->curModAnimIdLayered = -1;
         animTickDelta = 0.0f;
         if (_bss_200 & 1) {
             _bss_200 = 1;
@@ -7991,33 +7980,33 @@ s32 player_stateRopeClimb(Object* player, ObjFSA_Data* fsa, f32 updateRate) {
     case 7:
     case 10:
     case 11:
-        return FSA_NEXTSTATE_SYNC(PLAYER_STATE_Rope_Climb_End);
+        return FSA_NEXT(PLAYER_STATE_Rope_Climb_End);
     case 4:
     case 5:
-        rope = objData->unk6B0.unk38;
-        dll_DFropenode(rope)->func8(rope, objData->unk6B0.unk48, &player->srt.transl.x, &player->srt.transl.y, &player->srt.transl.z);
+        rope = objdata->unk6B0.unk38;
+        dll_DFropenode(rope)->func8(rope, objdata->unk6B0.unk48, &self->srt.transl.x, &self->srt.transl.y, &self->srt.transl.z);
         if (fsa->yAnalogInput > 5.0f) {
-            objAnimSetProgress(player, 0.0f);
+            objAnimSetProgress(self, 0.0f);
         } else if (fsa->yAnalogInput < -5.0f) {
-            objAnimSetProgress(player, 0.0f);
+            objAnimSetProgress(self, 0.0f);
         } else if ((fsa->unk310 & A_BUTTON) && (mainGetBits(BIT_Player_Rope_Controls_No_Letting_Go) == FALSE)) {
-            objAnimSet(player, 18, 0.0f, 1);
+            objAnimSet(self, 18, 0.0f, 1);
             fsa->animTickDelta = 0.2f;
             fsa->unk278 = 0.0f;
-            player->velocity.y = 0.0f;
-            return FSA_NEXTSTATE_SYNC(PLAYER_STATE_Rope_Climb_End);
+            self->velocity.y = 0.0f;
+            return FSA_NEXT(PLAYER_STATE_Rope_Climb_End);
         } else {
             break;
         }
     default:
-        if (player->animProgress == 0.0f) {
+        if (self->animProgress == 0.0f) {
             if (fsa->yAnalogInput > 5.0f) {
-                if (((objData->unk6B0.unk48 < 0.3f) && (objData->unk6B0.unk45 == 1)) || ((objData->unk6B0.unk48 > 6.7f) && (objData->unk6B0.unk45 == 0))) {
-                    objAnimSet(player, 18, 0.0f, 1);
+                if (((objdata->unk6B0.unk48 < 0.3f) && (objdata->unk6B0.unk45 == 1)) || ((objdata->unk6B0.unk48 > 6.7f) && (objdata->unk6B0.unk45 == 0))) {
+                    objAnimSet(self, 18, 0.0f, 1);
                     fsa->animTickDelta = 0.2f;
                     fsa->unk278 = 0.0f;
-                    player->velocity.y = 0.0f;
-                    return FSA_NEXTSTATE_SYNC(PLAYER_STATE_Rope_Climb_End);
+                    self->velocity.y = 0.0f;
+                    return FSA_NEXT(PLAYER_STATE_Rope_Climb_End);
                 }
 
                 animTickDelta = (stickY * 0.033999998f) + 0.015f;
@@ -8029,10 +8018,10 @@ s32 player_stateRopeClimb(Object* player, ObjFSA_Data* fsa, f32 updateRate) {
                     }
                 }
             } else if (fsa->yAnalogInput < -5.0f) {
-                pad_sp6A = objData->unk6B0.unk45;
-                objData->unk6B0.unk45 = pad_sp6A == 0;
-                objData->unk6B0.unk50 = -objData->unk6B0.unk50;
-                player->srt.yaw += M_180_DEGREES;
+                pad_sp6A = objdata->unk6B0.unk45;
+                objdata->unk6B0.unk45 = pad_sp6A == 0;
+                objdata->unk6B0.unk50 = -objdata->unk6B0.unk50;
+                self->srt.yaw += M_180_DEGREES;
                 animProgress = 0.99f;
                 animTickDelta = -((stickY * 0.013000001f) + 0.015f);
                 if (_bss_200 & 1) {
@@ -8040,7 +8029,7 @@ s32 player_stateRopeClimb(Object* player, ObjFSA_Data* fsa, f32 updateRate) {
                 } else {
                     _bss_200 = 3;
                 }
-            } else if (objAnim_func_80024E2C(player) == 0) {
+            } else if (objAnim_func_80024E2C(self) == 0) {
                 animTickDelta = 0.01f;
                 if (((_bss_200 & 1) != FALSE) && (_bss_200 != 5)) {
                     _bss_200 = 5;
@@ -8051,12 +8040,12 @@ s32 player_stateRopeClimb(Object* player, ObjFSA_Data* fsa, f32 updateRate) {
             }
         }
 
-        if (player->animProgress == 1.0f) {
+        if (self->animProgress == 1.0f) {
             if (fsa->yAnalogInput < -5.0f) {
-                pad_sp6A = objData->unk6B0.unk45;
-                objData->unk6B0.unk45 = pad_sp6A == 0;
-                objData->unk6B0.unk50 = -objData->unk6B0.unk50;
-                player->srt.yaw += M_180_DEGREES;
+                pad_sp6A = objdata->unk6B0.unk45;
+                objdata->unk6B0.unk45 = pad_sp6A == 0;
+                objdata->unk6B0.unk50 = -objdata->unk6B0.unk50;
+                self->srt.yaw += M_180_DEGREES;
                 animTickDelta = -((stickY * 0.01f) + 0.025f);
                 if (_bss_200 < 2) {
                     _bss_200 += 2;
@@ -8068,16 +8057,16 @@ s32 player_stateRopeClimb(Object* player, ObjFSA_Data* fsa, f32 updateRate) {
                     _bss_200 ^= 1;
                     animProgress = 0.0f;
                 }
-                rope = objData->unk6B0.unk38;
-                dll_DFropenode(rope)->func9(rope, &objData->unk6B0.unk4C, objData->unk6B0.unk50);
-                objData->unk6B0.unk48 = objData->unk6B0.unk4C;
-                player->animProgress = 0.0f;
+                rope = objdata->unk6B0.unk38;
+                dll_DFropenode(rope)->func9(rope, &objdata->unk6B0.unk4C, objdata->unk6B0.unk50);
+                objdata->unk6B0.unk48 = objdata->unk6B0.unk4C;
+                self->animProgress = 0.0f;
             }
         }
 
         if (fsa->unk308 & 1) {
-            objData->unk848 = dll_amSfx->Play(player, SOUND_768_Rope_Climb, mathRnd(0x32, MAX_VOLUME), NULL, NULL, 0, NULL);
-            dll_amSfx->SetPitch(objData->unk848, (mathRnd(-15, 15) / 100.0f) + 1.0f);
+            objdata->unk848 = dll_amSfx->Play(self, SOUND_768_Rope_Climb, mathRnd(0x32, MAX_VOLUME), NULL, NULL, 0, NULL);
+            dll_amSfx->SetPitch(objdata->unk848, (mathRnd(-15, 15) / 100.0f) + 1.0f);
         }
 
         if (animTickDelta < 0.0f) {
@@ -8086,14 +8075,14 @@ s32 player_stateRopeClimb(Object* player, ObjFSA_Data* fsa, f32 updateRate) {
             animTickDelta = (stickY * 0.033999998f) + 0.015f;
         }
 
-        rope = objData->unk6B0.unk38;
-        dll_DFropenode(rope)->func8(rope, objData->unk6B0.unk48, &player->srt.transl.x, &player->srt.transl.y, &player->srt.transl.z);
-        stickY = objData->unk6B0.unk4C;
-        rope = objData->unk6B0.unk38;
-        dll_DFropenode(rope)->func9(rope, &stickY, objData->unk6B0.unk50 * player->animProgress);
-        rope = objData->unk6B0.unk38;
+        rope = objdata->unk6B0.unk38;
+        dll_DFropenode(rope)->func8(rope, objdata->unk6B0.unk48, &self->srt.transl.x, &self->srt.transl.y, &self->srt.transl.z);
+        stickY = objdata->unk6B0.unk4C;
+        rope = objdata->unk6B0.unk38;
+        dll_DFropenode(rope)->func9(rope, &stickY, objdata->unk6B0.unk50 * self->animProgress);
+        rope = objdata->unk6B0.unk38;
         dll_DFropenode(rope)->func8(rope, stickY, &x, &y, &z);
-        rope = objData->unk6B0.unk38;
+        rope = objdata->unk6B0.unk38;
         dll_DFropenode(rope)->func10(rope, stickY, 1.0f);
         break;
     }
@@ -8102,166 +8091,162 @@ s32 player_stateRopeClimb(Object* player, ObjFSA_Data* fsa, f32 updateRate) {
     fsa->animTickDelta = animTickDelta;
 
     if (_bss_202 != _bss_200) {
-        objAnimSet(player, _data_6B0[_bss_200], animProgress, 1);
-        if ((_bss_200 < 2) && (objData->unk6B0.unk46 == 0)) {
-            mod_func_8001A3FC(modelInstance, 0, 0, 0.0f, player->srt.scale, &sp80, &sp68);
-            mod_func_8001A3FC(modelInstance, 0, 0, 1.0f, player->srt.scale, &sp74, &sp68);
-            objData->unk6B0.unk28.x = sp74.f[0] - sp80.f[0];
-            objData->unk6B0.unk28.z = sp74.f[2] - sp80.f[2];
-            objData->unk6B0.unk50 = sqrtf(SQ(objData->unk6B0.unk28.x) + SQ(objData->unk6B0.unk28.z));
-            if (objData->unk6B0.unk45 == 1) {
-                objData->unk6B0.unk50 = -objData->unk6B0.unk50;
+        objAnimSet(self, _data_6B0[_bss_200], animProgress, 1);
+        if ((_bss_200 < 2) && (objdata->unk6B0.unk46 == 0)) {
+            mod_func_8001A3FC(modelInstance, 0, 0, 0.0f, self->srt.scale, &sp80, &sp68);
+            mod_func_8001A3FC(modelInstance, 0, 0, 1.0f, self->srt.scale, &sp74, &sp68);
+            objdata->unk6B0.unk28.x = sp74.f[0] - sp80.f[0];
+            objdata->unk6B0.unk28.z = sp74.f[2] - sp80.f[2];
+            objdata->unk6B0.unk50 = sqrtf(SQ(objdata->unk6B0.unk28.x) + SQ(objdata->unk6B0.unk28.z));
+            if (objdata->unk6B0.unk45 == 1) {
+                objdata->unk6B0.unk50 = -objdata->unk6B0.unk50;
             }
-            objData->unk6B0.unk46 = 1;
+            objdata->unk6B0.unk46 = 1;
         }
     }
 
-    player_func_7260(player, player->data);
+    player_func_7260(self, self->data);
 
     return 0;
 }
 
 // offset: 0x178A0 | func: 110
-s32 player_stateRopeEnd(Object* player, ObjFSA_Data* fsa, f32 updateRate) {
-    player_func_7260(player, player->data);
-    return FSA_NEXTSTATE_SYNC(PLAYER_STATE_Falling);
+s32 player_stateRopeEnd(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
+    player_func_7260(self, self->data);
+    return FSA_NEXT(PLAYER_STATE_Falling);
 }
 
 // offset: 0x178EC | func: 111
-s32 player_state47(Object* player, ObjFSA_Data* fsa, f32 arg2) {
-    Player_Data* temp_s2;
+s32 player_state47(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
+    Player_Data* objdata = self->data;
 
-    temp_s2 = player->data;
     if (fsa->enteredAnimState != 0) {
-        objAnimSet(player, 0xEF, 0.0f, 1U);
+        objAnimSet(self, 0xEF, 0.0f, 1);
         fsa->animTickDelta = 0.015f;
         fsa->unk278 = 0.0f;
         fsa->unk27C = 0.0f;
-        player->velocity.f[0] = 0.0f;
-        player->velocity.f[1] = 0.0f;
-        player->velocity.f[2] = 0.0f;
+        self->velocity.x = 0.0f;
+        self->velocity.y = 0.0f;
+        self->velocity.z = 0.0f;
     }
-    if ((temp_s2->unk708 != NULL) && (player->animProgress > 0.66f)) {
-        ((DLL_Unknown *)temp_s2->unk708->dll)->vtbl->func[7].withFiveArgsCustom2(
-            temp_s2->unk708,
-            player,
-            2.0f * -mathSinfInterp(player->srt.yaw),
+    if ((objdata->unk708 != NULL) && (self->animProgress > 0.66f)) {
+        ((DLL_Unknown *)objdata->unk708->dll)->vtbl->func[7].withFiveArgsCustom2(
+            objdata->unk708,
+            self,
+            2.0f * -mathSinfInterp(self->srt.yaw),
             0x40400000,
-            2.0f * -mathCosfInterp(player->srt.yaw)
+            2.0f * -mathCosfInterp(self->srt.yaw)
         );
-        temp_s2->unk708->srt.flags &= ~OBJFLAG_INVISIBLE;
-        func_8002674C(temp_s2->unk708);
-        temp_s2->unk708 = NULL;
+        objdata->unk708->srt.flags &= ~OBJFLAG_INVISIBLE;
+        func_8002674C(objdata->unk708);
+        objdata->unk708 = NULL;
     }
     if (fsa->unk33A != 0) {
         gDLL_1_cmdmenu->vtbl->disable_buttons(0);
-        return 2;
+        return FSA_NEXT(PLAYER_STATE_Standing);
     }
     return 0;
 }
 
 // offset: 0x17A88 | func: 112
-s32 player_stateHurtTumbling(Object* player, ObjFSA_Data* fsa, f32 arg2) {
+s32 player_stateHurtTumbling(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     fsa->unk341 = 3;
     if (fsa->enteredAnimState != 0) {
-        objAnimSet(player, 0x88, 0.25f, 0U);
+        objAnimSet(self, 0x88, 0.25f, 0);
     }
 
     fsa->animTickDelta = 0.01f;
     fsa->unk278 = 0.0f;
-    gDLL_18_objfsa->vtbl->func7(player, fsa, arg2, 2);
+    gDLL_18_objfsa->vtbl->func7(self, fsa, updateRate, 2);
     if (fsa->unk33A != 0) {
-        return player_func_A018() + 1;
+        return FSA_NEXT(player_func_A018());
     }
     return 0;
 }
 
 // offset: 0x17B5C | func: 113
-s32 player_stateHurtStunned(Object* player, ObjFSA_Data* fsa, f32 arg2) {
-    s32 var_v0;
-
-    player_func_A024(player, fsa);
+s32 player_stateHurtStunned(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
+    player_func_A024(self, fsa);
     fsa->unk341 = 3;
     if (fsa->enteredAnimState != 0) {
-        objAnimSet(player, 0x42F, 0.0f, 0U);
+        objAnimSet(self, 0x42F, 0.0f, 0);
     }
     fsa->animTickDelta = 0.006f;
     if (fsa->unk33A != 0) {
-        return player_func_A018() + 1;
+        return FSA_NEXT(player_func_A018());
     }
     return 0;
 }
 
 // offset: 0x17C14 | func: 114
-s32 player_stateHurtFlattened(Object* player, ObjFSA_Data* fsa, f32 arg2) {
-    Object* sp34;
-    Player_Data* sp30;
+s32 player_stateHurtFlattened(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
+    Object* hitBy;
+    Player_Data* objdata;
 
-    sp30 = player->data;
+    objdata = self->data;
     fsa->unk341 = 3;
     if (fsa->enteredAnimState != 0) {
-        func_80025F40(player, &sp34, NULL, NULL);
-        player->srt.yaw = mathAtan2f(-sp34->velocity.f[0], -sp34->velocity.f[2]);
-        objAnimSet(player, 0x407, 0.0f, 0U);
+        func_80025F40(self, &hitBy, NULL, NULL);
+        self->srt.yaw = mathAtan2f(-hitBy->velocity.x, -hitBy->velocity.z);
+        objAnimSet(self, 0x407, 0.0f, 0);
         fsa->animTickDelta = 0.015f;
     }
-    switch (player->curModAnimId) {
+    switch (self->curModAnimId) {
     case 0x407:
         if (fsa->unk33A != 0) {
-            if (sp30->stats->health <= 0) {
-                return 0x35;
+            if (objdata->stats->health <= 0) {
+                return FSA_NEXT(PLAYER_STATE_Dead);
             }
-            objAnimSet(player, 0x408, 0.0f, 0U);
+            objAnimSet(self, 0x408, 0.0f, 0);
             fsa->animTickDelta = 0.02f;
         }
         break;
     case 0x408:
         if (fsa->unk33A != 0) {
-            return player_func_A018() + 1;
+            return FSA_NEXT(player_func_A018());
         }
         break;
     }
 
-    gDLL_18_objfsa->vtbl->func7(player, fsa, arg2, 1);
+    gDLL_18_objfsa->vtbl->func7(self, fsa, updateRate, 1);
     return 0;
 }
 
 // offset: 0x17DA8 | func: 115
-s32 player_state51(Object* player, ObjFSA_Data* fsa, f32 arg2) {
-    Player_Data* sp24;
+s32 player_state51(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
+    Player_Data* objdata = self->data;
 
-    sp24 = player->data;
     fsa->unk341 = 3;
     if (fsa->enteredAnimState != 0) {
-        objAnimSet(player, 0x44C, 0.0f, 0);
+        objAnimSet(self, 0x44C, 0.0f, 0);
         fsa->animTickDelta = 0.013f;
     }
-    switch (player->curModAnimId) {
+    switch (self->curModAnimId) {
     case 0x44C:
         if (fsa->unk33A != 0) {
-            if (sp24->stats->health <= 0) {
-                return 0x35;
+            if (objdata->stats->health <= 0) {
+                return FSA_NEXT(PLAYER_STATE_Dead);
             }
-            objAnimSet(player, 0x44D, 0.0f, 0);
+            objAnimSet(self, 0x44D, 0.0f, 0);
             fsa->animTickDelta = 0.02f;
         }
         break;
     case 0x44D:
         if (fsa->unk33A != 0) {
-            return player_func_A018() + 1;
+            return FSA_NEXT(player_func_A018());
         }
         break;
     }
 
-    gDLL_18_objfsa->vtbl->func7(player, fsa, arg2, 1);
+    gDLL_18_objfsa->vtbl->func7(self, fsa, updateRate, 1);
     return 0;
 }
 
 // offset: 0x17EF0 | func: 116
-s32 player_stateDead(Object* player, ObjFSA_Data* fsa, f32 arg2) {
+s32 player_stateDead(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     if (fsa->enteredAnimState != 0) {
-        player_func_9F1C(player, 0);
-        gDLL_3_Animation->vtbl->start_obj_sequence(8, player, -1);
+        player_func_9F1C(self, /*revivingNotAllowed*/FALSE);
+        gDLL_3_Animation->vtbl->start_obj_sequence(8, self, -1);
     }
     fsa->unk341 = 3;
     fsa->unk278 = 0.0f;
@@ -8270,29 +8255,29 @@ s32 player_stateDead(Object* player, ObjFSA_Data* fsa, f32 arg2) {
 }
 
 // offset: 0x17F90 | func: 117
-s32 player_stateTargettingIdle(Object* player, ObjFSA_Data* fsa, f32 arg2) {
-    s32 temp_v0;
+s32 player_stateTargettingIdle(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
+    s32 nextState;
 
     if (fsa->enteredAnimState != 0) {
-        objAnimSet(player, 0x89, 0.0f, 0);
-        player_func_A024(player, fsa);
+        objAnimSet(self, 0x89, 0.0f, 0);
+        player_func_A024(self, fsa);
     }
     fsa->animTickDelta = 0.012f;
     fsa->unk2B0 = 4.0f;
-    gDLL_18_objfsa->vtbl->func16(player, fsa, arg2, 1.65f);
-    gDLL_18_objfsa->vtbl->turn_to_target(player, fsa, arg2, 4);
+    gDLL_18_objfsa->vtbl->func16(self, fsa, updateRate, 1.65f);
+    gDLL_18_objfsa->vtbl->turn_to_target(self, fsa, updateRate, 4);
     if (fsa->speed > 0.0f) {
-        return 0x37;
+        return FSA_NEXT(PLAYER_STATE_Targetting_Moving);
     }
-    temp_v0 = player_state56(player, fsa, arg2);
-    if (temp_v0 != 0) {
-        return temp_v0;
+    nextState = player_state56(self, fsa, updateRate);
+    if (nextState != 0) {
+        return nextState;
     }
     return 0;
 }
 
 // offset: 0x180D4 | func: 118
-s32 player_stateTargettingMoving(Object* player, ObjFSA_Data* fsa, f32 arg2) {
+s32 player_stateTargettingMoving(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     u8 temp_t4;
     u8 sp56;
     f32 sp50;
@@ -8305,10 +8290,10 @@ s32 player_stateTargettingMoving(Object* player, ObjFSA_Data* fsa, f32 arg2) {
     s32 pad;
 
     sp56 = 0;
-    while (player->curModAnimId != _data_128[sp56] && sp56 < 0xC) {
+    while (self->curModAnimId != _data_128[sp56] && sp56 < 12) {
         sp56++;
     }
-    if (sp56 >= 0xC) {
+    if (sp56 >= 12) {
         sp56 = 0;
     }
     if (sp56 & 1) {
@@ -8321,43 +8306,43 @@ s32 player_stateTargettingMoving(Object* player, ObjFSA_Data* fsa, f32 arg2) {
         sp50 = 0.0f;
         var_ft4 = 0.0f;
     }
-    player->velocity.x += ((sp50 - player->velocity.x) * arg2) / fsa->unk2B0;
-    player->velocity.z += ((var_ft4 - player->velocity.z) * arg2) / fsa->unk2B0;
-    fsa->speed = sqrtf(SQ(player->velocity.x) + SQ(player->velocity.z));
+    self->velocity.x += ((sp50 - self->velocity.x) * updateRate) / fsa->unk2B0;
+    self->velocity.z += ((var_ft4 - self->velocity.z) * updateRate) / fsa->unk2B0;
+    fsa->speed = sqrtf(SQ(self->velocity.x) + SQ(self->velocity.z));
     if (fsa->speed < 0.04f) {
         fsa->speed = 0.0f;
-        player->velocity.x = 0.0f;
-        player->velocity.z = 0.0f;
+        self->velocity.x = 0.0f;
+        self->velocity.z = 0.0f;
     }
-    sp48 = mathSinfInterp(player->srt.yaw);
-    temp_fv0 = mathCosfInterp(player->srt.yaw);
-    fsa->unk27C = (player->velocity.x * temp_fv0) - (player->velocity.z * sp48);
-    fsa->unk278 = (-player->velocity.z * temp_fv0) - (player->velocity.x * sp48);
-    gDLL_18_objfsa->vtbl->turn_to_target(player, fsa, arg2, 4);
+    sp48 = mathSinfInterp(self->srt.yaw);
+    temp_fv0 = mathCosfInterp(self->srt.yaw);
+    fsa->unk27C = (self->velocity.x * temp_fv0) - (self->velocity.z * sp48);
+    fsa->unk278 = (-self->velocity.z * temp_fv0) - (self->velocity.x * sp48);
+    gDLL_18_objfsa->vtbl->turn_to_target(self, fsa, updateRate, 4);
     temp_t4 = (sp56 >> 1);
     if (fsa->speed < _data_748[temp_t4]) {
         if (sp56 == 4) {
-            return 0x36;
+            return FSA_NEXT(PLAYER_STATE_Targetting_Idle);
         }
         sp56 -= 4;
     } else if (_data_748[temp_t4 + 1] <= fsa->speed) {
         if (sp56 == 0) {
             if (fsa->unk278 > 0.0f) {
-                objAnimSet(player, _data_128[0], 0.0f, 0);
+                objAnimSet(self, _data_128[0], 0.0f, 0);
             } else {
-                objAnimSet(player, _data_128[1], 0.0f, 0);
+                objAnimSet(self, _data_128[1], 0.0f, 0);
             }
         }
         sp56 += 4;
     }
-    if (fsa->unk278 > 0.0f && player->curModAnimId != _data_128[sp56]) {
-        objAnimSet(player, _data_128[sp56], player->animProgress, 0);
+    if (fsa->unk278 > 0.0f && self->curModAnimId != _data_128[sp56]) {
+        objAnimSet(self, _data_128[sp56], self->animProgress, 0);
         fsa->unk33A = 0;
-    } else if (fsa->unk278 < 0.0f && player->curModAnimId != _data_128[sp56 + 1]) {
-        objAnimSet(player, _data_128[sp56 + 1], player->animProgress, 0);
+    } else if (fsa->unk278 < 0.0f && self->curModAnimId != _data_128[sp56 + 1]) {
+        objAnimSet(self, _data_128[sp56 + 1], self->animProgress, 0);
         fsa->unk33A = 0;
     }
-    if (objGetAnimChange(player, fsa->speed, &sp40) != 0) {
+    if (objGetAnimChange(self, fsa->speed, &sp40) != 0) {
         fsa->animTickDelta = sp40;
     }
     if (fsa->speed != 0.0f) {
@@ -8373,11 +8358,11 @@ s32 player_stateTargettingMoving(Object* player, ObjFSA_Data* fsa, f32 arg2) {
         temp_v0 = 0x3FF;
     }
     if (fsa->unk27C > 0.0f) {
-        objAnimSetBlend(player, _data_128[sp56 + 3], temp_v0);
+        objAnimSetBlend(self, _data_128[sp56 + 3], temp_v0);
     } else {
-        objAnimSetBlend(player, _data_128[sp56 + 2], temp_v0);
+        objAnimSetBlend(self, _data_128[sp56 + 2], temp_v0);
     }
-    temp_v0 = player_state56(player, fsa, arg2);
+    temp_v0 = player_state56(self, fsa, updateRate);
     if (temp_v0 != 0) {
         return temp_v0;
     }
@@ -8393,37 +8378,37 @@ struct Dummy368 { int x; };
 struct Dummy369 { int x; };
 
 // offset: 0x18630 | func: 119
-s32 player_stateAttacking(Object* player, ObjFSA_Data* fsa, f32 arg2) {
+s32 player_stateAttacking(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     /*0x1C*/ static f32 _bss_1C;
     u8 sp47;
-    Object* sp40;
-    Player_Data* sp3C;
+    Object* weapon;
+    Player_Data* objdata;
 
-    sp3C = player->data;
-    sp40 = player->linkedObject;
+    objdata = self->data;
+    weapon = self->linkedObject;
     fsa->unk341 = 1;
     if (fsa->enteredAnimState == 0) {
         sp47 = 0;
         if (fsa->animTickDelta > 0.0f) {
             if (!(fsa->unk34A & 1)) {
-                if (sp3C->unk3B4[sp3C->unk8A1].unk24 < player->animProgress) {
-                    dll_amSfx->Play(player, sp3C->unk3B4[sp3C->unk8A1].unk2C, MAX_VOLUME, NULL, NULL, 0, NULL);
+                if (objdata->unk3B4[objdata->unk8A1].unk24 < self->animProgress) {
+                    dll_amSfx->Play(self, objdata->unk3B4[objdata->unk8A1].unk2C, MAX_VOLUME, NULL, NULL, 0, NULL);
                     fsa->unk34A |= 1;
                 }
             }
-            if (!(fsa->unk34A & 2) && ((&sp3C->unk3B4[sp3C->unk8A1])->unk28 < player->animProgress)) {
-                dll_amSfx->Play(player, sp3C->unk3B8[mathRnd(0, 2)], MAX_VOLUME, NULL, NULL, 0, NULL);
+            if (!(fsa->unk34A & 2) && ((&objdata->unk3B4[objdata->unk8A1])->unk28 < self->animProgress)) {
+                dll_amSfx->Play(self, objdata->unk3B8[mathRnd(0, 2)], MAX_VOLUME, NULL, NULL, 0, NULL);
                 fsa->unk34A |= 2;
             }
         }
-        if (sp3C->unk3B4[sp3C->unk8A1].unk9 >= 0) {
-            if ((sp3C->unk3B4[sp3C->unk8A1].unk18 < player->animProgress) || ((fsa->animTickDelta < 0.0f) && (player->animProgress < _bss_1C))) {
+        if (objdata->unk3B4[objdata->unk8A1].unk9 >= 0) {
+            if ((objdata->unk3B4[objdata->unk8A1].unk18 < self->animProgress) || ((fsa->animTickDelta < 0.0f) && (self->animProgress < _bss_1C))) {
                 fsa->unk33E |= 2;
             }
-            if (sp3C->unk3B4[sp3C->unk8A1].unk10 < player->animProgress) {
+            if (objdata->unk3B4[objdata->unk8A1].unk10 < self->animProgress) {
                 fsa->unk33E |= 1;
             }
-            if (sp3C->unk3B4[sp3C->unk8A1].unk14 < player->animProgress) {
+            if (objdata->unk3B4[objdata->unk8A1].unk14 < self->animProgress) {
                 fsa->unk33E &= ~1;
             }
             if (fsa->unk310 & 0x8000) {
@@ -8432,70 +8417,70 @@ s32 player_stateAttacking(Object* player, ObjFSA_Data* fsa, f32 arg2) {
                 }
             }
             if ((fsa->unk33E & 4) && (fsa->unk33E & 2)) {
-                sp3C->unk8A1 = (u8) (&sp3C->unk3B4[sp3C->unk8A1])->unk9;
+                objdata->unk8A1 = (u8) (&objdata->unk3B4[objdata->unk8A1])->unk9;
                 sp47 = 1;
             }
         }
     } else {
-        if (sp40->controlNo == OBJCONTROL_Weapon) {
-            ((DLL_IWeapon *)sp40->dll)->vtbl->func11(sp40);
+        if (weapon->controlNo == OBJCONTROL_Weapon) {
+            ((DLL_IWeapon *)weapon->dll)->vtbl->func11(weapon);
         }
         sp47 = 1;
-        sp3C->flags &= ~0x40;
-        player->objhitInfo->unk61 = 0;
-        player_func_A024(player, fsa);
+        objdata->flags &= ~0x40;
+        self->objhitInfo->unk61 = 0;
+        player_func_A024(self, fsa);
         fsa->animExitAction = player_func_18DB0;
     }
     if (sp47 != 0) {
-        player->unk5C = &sp3C->unk3B4[sp3C->unk8A1].unk34;
-        if (sp3C->unk3B4[sp3C->unk8A1].unk0 != player->curModAnimId && sp3C->unk3B4[sp3C->unk8A1].unk2 != player->curModAnimId ) {
-            objAnimSet(player, fsa->target != NULL ? sp3C->unk3B4[sp3C->unk8A1].unk0 : sp3C->unk3B4[sp3C->unk8A1].unk2, 0.0f, 0U);
+        self->unk5C = &objdata->unk3B4[objdata->unk8A1].unk34;
+        if (objdata->unk3B4[objdata->unk8A1].unk0 != self->curModAnimId && objdata->unk3B4[objdata->unk8A1].unk2 != self->curModAnimId ) {
+            objAnimSet(self, fsa->target != NULL ? objdata->unk3B4[objdata->unk8A1].unk0 : objdata->unk3B4[objdata->unk8A1].unk2, 0.0f, 0);
         }
         fsa->unk33E &= ~0xEF;
-        fsa->animTickDelta = (&sp3C->unk3B4[sp3C->unk8A1])->unkC;
+        fsa->animTickDelta = (&objdata->unk3B4[objdata->unk8A1])->unkC;
         fsa->unk34A = 0;
         fsa->unk27C = 0.0f;
         if (fsa->target == NULL) {
             if (fsa->analogInputPower > 0.3f) {
-                player->srt.yaw += fsa->unk32A * 0xB6;
+                self->srt.yaw += fsa->unk32A * 0xB6;
                 fsa->unk328 = 0;
                 fsa->unk32A = 0;
             }
         } else {
-            gDLL_18_objfsa->vtbl->turn_to_target(player, fsa, arg2, 2);
+            gDLL_18_objfsa->vtbl->turn_to_target(self, fsa, updateRate, 2);
         }
-        if (player->objhitInfo != NULL) {
-            player->objhitInfo->unk61 = 0;
+        if (self->objhitInfo != NULL) {
+            self->objhitInfo->unk61 = 0;
         }
-        if (sp40->controlNo == OBJCONTROL_Weapon) {
-            ((DLL_IWeapon *)sp40->dll)->vtbl->func12(sp40, 1);
-            ((DLL_IWeapon *)sp40->dll)->vtbl->func13(sp40, sp3C->unk3B4[sp3C->unk8A1].unk30);
-            ((DLL_IWeapon *)sp40->dll)->vtbl->func18(sp40, sp3C->unk3B4[sp3C->unk8A1].unk1C, sp3C->unk3B4[sp3C->unk8A1].unk20);
+        if (weapon->controlNo == OBJCONTROL_Weapon) {
+            ((DLL_IWeapon *)weapon->dll)->vtbl->func12(weapon, 1);
+            ((DLL_IWeapon *)weapon->dll)->vtbl->func13(weapon, objdata->unk3B4[objdata->unk8A1].unk30);
+            ((DLL_IWeapon *)weapon->dll)->vtbl->func18(weapon, objdata->unk3B4[objdata->unk8A1].unk1C, objdata->unk3B4[objdata->unk8A1].unk20);
         }
     }
-    player->objhitInfo->unk5F = sp3C->unk3B4[sp3C->unk8A1].unk4;
-    player->objhitInfo->unk60 = sp3C->unk3B4[sp3C->unk8A1].unk8;
-    gDLL_18_objfsa->vtbl->func7(player, fsa, arg2, 1);
-    if (player->animProgress > 0.99f) {
-        player->objhitInfo->unk61 = 0;
+    self->objhitInfo->unk5F = objdata->unk3B4[objdata->unk8A1].unk4;
+    self->objhitInfo->unk60 = objdata->unk3B4[objdata->unk8A1].unk8;
+    gDLL_18_objfsa->vtbl->func7(self, fsa, updateRate, 1);
+    if (self->animProgress > 0.99f) {
+        self->objhitInfo->unk61 = 0;
         if (fsa->target != NULL) {
-            gDLL_18_objfsa->vtbl->func17(player, fsa);
-            return 0x36;
+            gDLL_18_objfsa->vtbl->func17(self, fsa);
+            return FSA_NEXT(PLAYER_STATE_Targetting_Idle);
         }
-        return 2;
+        return FSA_NEXT(PLAYER_STATE_Standing);
     }
-    if ((player->animProgress > 0.7f) && (sp3C->unk3B4[sp3C->unk8A1].unk9 < 0) && (fsa->unk310 & 0x8000)) {
-        player->objhitInfo->unk61 = 0;
+    if ((self->animProgress > 0.7f) && (objdata->unk3B4[objdata->unk8A1].unk9 < 0) && (fsa->unk310 & 0x8000)) {
+        self->objhitInfo->unk61 = 0;
         if (fsa->target != NULL) {
-            gDLL_18_objfsa->vtbl->turn_to_target(player, fsa, arg2, 2);
-            return 0x3C;
+            gDLL_18_objfsa->vtbl->turn_to_target(self, fsa, updateRate, 2);
+            return FSA_NEXT(PLAYER_STATE_59);
         }
         if (fsa->analogInputPower > 0.3f) {
-            player->srt.yaw += fsa->unk32A * 0xB6;
+            self->srt.yaw += fsa->unk32A * 0xB6;
             fsa->unk328 = 0;
             fsa->unk32A = 0;
         }
-        return 0x3D;
+        return FSA_NEXT(PLAYER_STATE_60);
     }
     return 0;
 }
@@ -8511,11 +8496,11 @@ static void player_func_18DB0(Object* player, ObjFSA_Data* fsa) {
 }
 
 // offset: 0x18E10 | func: 121
-static s32 player_state56(Object* player, ObjFSA_Data* fsa, f32 arg2) {
-    Player_Data *objdata = player->data;
+static s32 player_state56(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
+    Player_Data *objdata = self->data;
 
     if (fsa->unk33D != 1) {
-        return -1;
+        return FSA_NEXT_ASYNC(PLAYER_STATE_Standing);
     }
 
     if (objdata->unk878 == 1 || objdata->unk878 == 2) {
@@ -8523,26 +8508,26 @@ static s32 player_state56(Object* player, ObjFSA_Data* fsa, f32 arg2) {
     }
 
     if (fsa->unk310 & 0x8000) {
-        return 0x3C;
+        return FSA_NEXT(PLAYER_STATE_59);
     }
 
     if (fsa->unk310 & 0x4000) {
-        return 0x3E;
+        return FSA_NEXT(PLAYER_STATE_61);
     }
 
     return 0;
 }
 
 // offset: 0x18E80 | func: 122
-static s32 player_state57(Object* player, ObjFSA_Data* fsa, f32 arg2) {
+static s32 player_state57(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     if (fsa->unk310 & 0x8000) {
-        return 0x3D;
+        return FSA_NEXT(PLAYER_STATE_60);
     }
     return 0;
 }
 
 // offset: 0x18EAC | func: 123
-s32 player_stateAimingSpell(Object* player, ObjFSA_Data* fsa, f32 arg2) {
+s32 player_stateAimingSpell(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     static f32 _bss_20;
     static f32 _bss_24;
     static f32 _bss_28;
@@ -8567,76 +8552,76 @@ s32 player_stateAimingSpell(Object* player, ObjFSA_Data* fsa, f32 arg2) {
     s16 temp_ft5;
     u32 temp_a0_4;
     s32 i;
-    Player_Data* temp_s1;
+    Player_Data* objdata;
 
-    temp_s1 = player->data;
+    objdata = self->data;
     if (fsa->enteredAnimState != 0) {
         if (fsa->target != NULL) {
-            objAnimSet(player, 0x43E, 0.0f, 0);
-            player_func_6DD8(player, temp_s1, _bss_220);
+            objAnimSet(self, 0x43E, 0.0f, 0);
+            player_func_6DD8(self, objdata, _bss_220);
             fsa->animTickDelta = 0.015f;
-        } else if (temp_s1->unk8A8 != 0) {
-            objAnimSet(player, 0x43D, 0.0f, 0);
+        } else if (objdata->unk8A8 != 0) {
+            objAnimSet(self, 0x43D, 0.0f, 0);
             fsa->animTickDelta = 0.04f;
         } else {
-            objAnimSet(player, 0x448, 0.0f, 0);
-            if (player->id == OBJ_Krystal) {
+            objAnimSet(self, 0x448, 0.0f, 0);
+            if (self->id == OBJ_Krystal) {
                 fsa->animTickDelta = 0.035f;
             } else {
                 fsa->animTickDelta = 0.024f;
             }
         }
         fsa->animExitAction = player_func_1AAD8;
-        player_func_A024(player, fsa);
-        temp_s1->unk830 = 0.0f;
-        temp_s1->unk82C = 0.0f;
-        weapon = player->linkedObject;
+        player_func_A024(self, fsa);
+        objdata->unk830 = 0.0f;
+        objdata->unk82C = 0.0f;
+        weapon = self->linkedObject;
         _bss_34 = 0;
         _bss_28 = _bss_30 = _bss_20 = _bss_2C = 0.0f;
         ((DLL_Unknown*)weapon->dll)->vtbl->func[14].withTwoArgs((s32)weapon, 0);
     }
-    switch (player->curModAnimId) {
+    switch (self->curModAnimId) {
     case 0x43D: // entering aim (weapon already pulled out)
         if (fsa->unk33A != 0) {
-            objAnimSet(player, 0x43E, 0.0f, 0);
-            player_func_6DD8(player, temp_s1, BIT_Spell_Projectile);
-            dll_amSfx->Play(player, SOUND_BA4_Spell_Aim_Hum_Loop, MAX_VOLUME, &temp_s1->unk848, NULL, 0, NULL);
+            objAnimSet(self, 0x43E, 0.0f, 0);
+            player_func_6DD8(self, objdata, BIT_Spell_Projectile);
+            dll_amSfx->Play(self, SOUND_BA4_Spell_Aim_Hum_Loop, MAX_VOLUME, &objdata->unk848, NULL, 0, NULL);
             fsa->animTickDelta = 0.015f;
         }
         break;
     case 0x449: // exiting aim
         if (fsa->unk33A != 0) {
             if (fsa->target != NULL) {
-                return 0x36;
+                return FSA_NEXT(PLAYER_STATE_Targetting_Idle);
             }
-            return -1;
+            return FSA_NEXT_ASYNC(PLAYER_STATE_Standing);
         }
         break;
     case 0x448: // entering aim and pulling out weapon
-        if ((player->animProgress > 0.4f) && (temp_s1->unk8A8 == 0)) {
-            dll_amSfx->Play(player, temp_s1->unk3B8[4], MAX_VOLUME, NULL, NULL, 0, NULL);
-            temp_s1->unk8A8 = 2;
-            temp_s1->unk8A9 = 2;
-            weapon = player->linkedObject;
+        if ((self->animProgress > 0.4f) && (objdata->unk8A8 == 0)) {
+            dll_amSfx->Play(self, objdata->unk3B8[4], MAX_VOLUME, NULL, NULL, 0, NULL);
+            objdata->unk8A8 = 2;
+            objdata->unk8A9 = 2;
+            weapon = self->linkedObject;
             ((DLL_Unknown*)weapon->dll)->vtbl->func[7].withOneS32OneF32((s32)weapon, 0.15f);
         }
         if (fsa->unk33A != 0) {
-            objAnimSet(player, 0x43E, 0.0f, 0);
-            player_func_6DD8(player, temp_s1, BIT_Spell_Projectile);
-            dll_amSfx->Play(player, SOUND_BA4_Spell_Aim_Hum_Loop, MAX_VOLUME, &temp_s1->unk848, NULL, 0, NULL);
+            objAnimSet(self, 0x43E, 0.0f, 0);
+            player_func_6DD8(self, objdata, BIT_Spell_Projectile);
+            dll_amSfx->Play(self, SOUND_BA4_Spell_Aim_Hum_Loop, MAX_VOLUME, &objdata->unk848, NULL, 0, NULL);
             fsa->animTickDelta = 0.015f;
         }
         break;
     case 0x43E: // aiming
         if (fsa->target != NULL) {
             if (fsa->target->unk74 != NULL) {
-                var_fv0 = fsa->target->unk74->refPoint.x - player->srt.transl.x;
-                sp8C = fsa->target->unk74->refPoint.y - player->srt.transl.y;
-                var_fv1 = fsa->target->unk74->refPoint.z - player->srt.transl.z;
+                var_fv0 = fsa->target->unk74->refPoint.x - self->srt.transl.x;
+                sp8C = fsa->target->unk74->refPoint.y - self->srt.transl.y;
+                var_fv1 = fsa->target->unk74->refPoint.z - self->srt.transl.z;
             } else {
-                var_fv0 = fsa->target->srt.transl.x - player->srt.transl.x;
-                sp8C = fsa->target->srt.transl.y - player->srt.transl.y;
-                var_fv1 = fsa->target->srt.transl.z - player->srt.transl.z;
+                var_fv0 = fsa->target->srt.transl.x - self->srt.transl.x;
+                sp8C = fsa->target->srt.transl.y - self->srt.transl.y;
+                var_fv1 = fsa->target->srt.transl.z - self->srt.transl.z;
             }
             var_fv0 = (s16) (mathAtan2f(sp8C, sqrtf(SQ(var_fv0) + SQ(var_fv1))) - 0x800);
             var_fv0 /= 5461.0f;
@@ -8648,7 +8633,7 @@ s32 player_stateAimingSpell(Object* player, ObjFSA_Data* fsa, f32 arg2) {
             var_fv1 = _bss_28;
             var_fv0 -= var_fv1;
 
-            var_fv1 += (var_fv0) * 0.01f * arg2;
+            var_fv1 += (var_fv0) * 0.01f * updateRate;
             _bss_28 = var_fv1;
         } else {
             if (_bss_220 == BIT_Spell_Grenade) {
@@ -8666,65 +8651,65 @@ s32 player_stateAimingSpell(Object* player, ObjFSA_Data* fsa, f32 arg2) {
                     var_fa0 = 1.0f;
                 }
             }
-            var_fa0 -= temp_s1->unk830;
-            temp_s1->unk830 += var_fa0 * 0.1f * arg2;
+            var_fa0 -= objdata->unk830;
+            objdata->unk830 += var_fa0 * 0.1f * updateRate;
             var_fv1 = fsa->xAnalogInput / 60.0f;
             if (var_fv1 < -1.0f) {
                 var_fv1 = -1.0f;
             } else if (var_fv1 > 1.0f) {
                 var_fv1 = 1.0f;
             }
-            var_fv1 -= temp_s1->unk82C;
-            temp_s1->unk82C += var_fv1 * 0.1f * arg2;
-            if (temp_s1->unk82C > 0.0f) {
-                var_fv1 = temp_s1->unk82C - 0.75f;
+            var_fv1 -= objdata->unk82C;
+            objdata->unk82C += var_fv1 * 0.1f * updateRate;
+            if (objdata->unk82C > 0.0f) {
+                var_fv1 = objdata->unk82C - 0.75f;
                 if (var_fv1 < 0.0f) {
                     var_fv1 = 0.0f;
                 }
             } else {
-                var_fv1 = temp_s1->unk82C + 0.75f;
+                var_fv1 = objdata->unk82C + 0.75f;
                 if (var_fv1 > 0.0f) {
                     var_fv1 = 0.0f;
                 }
             }
-            player->srt.yaw = (player->srt.yaw + (var_fv1 * -1000.0f));
+            self->srt.yaw = (self->srt.yaw + (var_fv1 * -1000.0f));
         }
-        magic = (s32) temp_s1->stats->magic;
-        weapon = player->linkedObject;
+        magic = objdata->stats->magic;
+        weapon = self->linkedObject;
         fxTransform.scale = ((DLL_Unknown*)weapon->dll)->vtbl->func[16].withOneArgS32((s32)weapon);
-        if ((temp_s1->unk766 & 0x8000) && (magic == 0)) {
-            dll_amSfx->Play(player, SOUND_912_Object_Refused, MAX_VOLUME, NULL, NULL, 0, NULL);
+        if ((objdata->unk766 & 0x8000) && (magic == 0)) {
+            dll_amSfx->Play(self, SOUND_912_Object_Refused, MAX_VOLUME, NULL, NULL, 0, NULL);
         }
-        if ((temp_s1->unk764 & 0x8000) && (magic != 0)) {
+        if ((objdata->unk764 & 0x8000) && (magic != 0)) {
             // @fake
             if (_bss_34) {}
             if (_bss_34 != 0) {
-                _bss_2C -= arg2;
+                _bss_2C -= updateRate;
                 if (_bss_2C < 400.0f) {
                     _bss_2C = 400.0f;
                     _bss_34 ^= 1;
                 }
             } else {
-                _bss_2C += arg2;
+                _bss_2C += updateRate;
                 if (_bss_2C > 420.0f) {
                     _bss_2C = 420.0f;
                     _bss_34 ^= 1;
                 }
             }
             if (_bss_220 != 0x5CE) { // 5ce = ice blast
-                if ((_bss_2C >= 10.0f) && (temp_s1->unk848 == 0)) {
-                    dll_amSfx->Play(player, SOUND_6AB_Electric_Arcing_Loop, 1U, &temp_s1->unk848, NULL, 0, NULL);
-                    dll_amSfx->SetPitch(temp_s1->unk848, 0.5f);
+                if ((_bss_2C >= 10.0f) && (objdata->unk848 == 0)) {
+                    dll_amSfx->Play(self, SOUND_6AB_Electric_Arcing_Loop, 1, &objdata->unk848, NULL, 0, NULL);
+                    dll_amSfx->SetPitch(objdata->unk848, 0.5f);
                 } else if (_bss_2C < 10.0f) {
-                    if (temp_s1->unk848 != 0) {
-                        dll_amSfx->Stop(temp_s1->unk848);
-                        temp_s1->unk848 = 0U;
+                    if (objdata->unk848 != 0) {
+                        dll_amSfx->Stop(objdata->unk848);
+                        objdata->unk848 = 0;
                     }
                 }
                 if (_bss_2C >= 420.0f) {
-                    _bss_30 -= arg2;
+                    _bss_30 -= updateRate;
                     if (_bss_30 <= 0.0f) {
-                        dll_amSfx->Play(player, SOUND_6AD_Electric_Crackle, mathRnd(0x20, 0x60), NULL, NULL, 0, NULL);
+                        dll_amSfx->Play(self, SOUND_6AD_Electric_Crackle, mathRnd(0x20, 0x60), NULL, NULL, 0, NULL);
                         _bss_30 = mathRnd(0x4B0, 0x708);
                     }
                 } else if (_bss_2C < 0.0f) {
@@ -8733,9 +8718,9 @@ s32 player_stateAimingSpell(Object* player, ObjFSA_Data* fsa, f32 arg2) {
                 if (fxTransform.scale == 0.0f) {
                     if (_bss_2C > 120.0f) {
                         if (magic >= 3) {
-                            weapon = player->linkedObject;
+                            weapon = self->linkedObject;
                             ((DLL_Unknown*)weapon->dll)->vtbl->func[14].withTwoArgs((s32)weapon, 1);
-                            dll_amSfx->Play(player, SOUND_6AC_Electric_Zap, 0x60U, NULL, NULL, 0, NULL);
+                            dll_amSfx->Play(self, SOUND_6AC_Electric_Zap, 0x60, NULL, NULL, 0, NULL);
                         } else {
                             _bss_2C = 120.0f;
                         }
@@ -8744,9 +8729,9 @@ s32 player_stateAimingSpell(Object* player, ObjFSA_Data* fsa, f32 arg2) {
                     fsa->animTickDelta = 0.02f;
                     if (_bss_2C > 300.0f) {
                         if (magic >= 9) {
-                            weapon = player->linkedObject;
+                            weapon = self->linkedObject;
                             ((DLL_Unknown*)weapon->dll)->vtbl->func[14].withTwoArgs((s32)weapon, 2);
-                            dll_amSfx->Play(player, SOUND_6AC_Electric_Zap, MAX_VOLUME, NULL, NULL, 0, NULL);
+                            dll_amSfx->Play(self, SOUND_6AC_Electric_Zap, MAX_VOLUME, NULL, NULL, 0, NULL);
                         } else {
                             _bss_2C = 300.0f;
                         }
@@ -8754,7 +8739,7 @@ s32 player_stateAimingSpell(Object* player, ObjFSA_Data* fsa, f32 arg2) {
                 } else {
                     fsa->animTickDelta = 0.027f;
                 }
-                if (temp_s1->unk848 != 0) {
+                if (objdata->unk848 != 0) {
                     sp80 = ((_bss_2C / 420.0f) * 0.5f) + 0.5f;
                     if (sp80 > 1.0f) {
                         sp80 = 1.0f;
@@ -8762,15 +8747,15 @@ s32 player_stateAimingSpell(Object* player, ObjFSA_Data* fsa, f32 arg2) {
                     if (_bss_220 == BIT_Spell_Grenade) {
                         temp_ft5 = ((sp80 - 0.5f) * 127.0f);
                         diPrintf("throwdist %d\n", temp_ft5);
-                        weapon = player->linkedObject;
+                        weapon = self->linkedObject;
                         ((DLL_Unknown*)weapon->dll)->vtbl->func[14].withTwoArgs((s32)weapon, temp_ft5);
                     }
-                    dll_amSfx->SetPitch(temp_s1->unk848, sp80);
-                    dll_amSfx->SetVol(temp_s1->unk848, 127.0f * sp80);
+                    dll_amSfx->SetPitch(objdata->unk848, sp80);
+                    dll_amSfx->SetVol(objdata->unk848, 127.0f * sp80);
                 }
-                _bss_20 -= arg2;
+                _bss_20 -= updateRate;
                 if (_bss_20 <= 0.0f) {
-                    gDLL_17_partfx->vtbl->spawn(player->linkedObject, PARTICLE_3EC, &fxTransform, PARTFXFLAG_2, -1, NULL);
+                    gDLL_17_partfx->vtbl->spawn(self->linkedObject, PARTICLE_3EC, &fxTransform, PARTFXFLAG_2, -1, NULL);
                     if (fxTransform.scale == 0.0f) {
                         _bss_20 = 8.0f;
                     } else if (fxTransform.scale == 1.0f) {
@@ -8782,70 +8767,70 @@ s32 player_stateAimingSpell(Object* player, ObjFSA_Data* fsa, f32 arg2) {
             } else {
                 if (_bss_220 == BIT_Spell_Ice_Blast) {
                     //Using Ice Blast Spell
-                    if (temp_s1->unk848 == 0) {
-                        dll_amSfx->Play(player->linkedObject, SOUND_95A_Frigid_Air_Loop, 1U, &temp_s1->unk848, NULL, 0, NULL);
+                    if (objdata->unk848 == 0) {
+                        dll_amSfx->Play(self->linkedObject, SOUND_95A_Frigid_Air_Loop, 1, &objdata->unk848, NULL, 0, NULL);
                     }
                     if (*_bss_210 == 0) {
-                        player_func_1DC48(player);
+                        player_func_1DC48(self);
                     }
                     if (_bss_210[3] == 0) {
-                        _bss_210[3] = player_func_1DD94(player, 0x249);
+                        _bss_210[3] = player_func_1DD94(self, 0x249);
                     }
-                    _bss_24 -= arg2;
+                    _bss_24 -= updateRate;
                     if (_bss_24 <= 0.0f) {
                         if (_data_7C0 == NULL) {
-                            _data_7C0 = dllLoad(DLL_ID_176, 1U);
+                            _data_7C0 = dllLoad(DLL_ID_176, 1);
                         }
                         if (_data_7C0 != NULL) {
-                            _data_7C0->vtbl->Spawn(player->linkedObject, player->id == 0, 0, 0x10404, -1, 0);
+                            _data_7C0->vtbl->Spawn(self->linkedObject, self->id == 0, 0, 0x10404, -1, 0);
                         }
                         _bss_24 = 35.0f;
                     }
                     if (_bss_1AA == 0) {
-                        var_fv0 = (*_data_7C4 - player->linkedObject->srt.pitch);
+                        var_fv0 = (*_data_7C4 - self->linkedObject->srt.pitch);
                         var_fv0 /= 3000.0f;
                         sp80 = 0.7f + var_fv0;
-                        dll_amSfx->SetVol(temp_s1->unk848, (127.0f * sp80));
+                        dll_amSfx->SetVol(objdata->unk848, (127.0f * sp80));
                         if (sp80 > 0.775f) {
                             sp80 = 0.775f;
                         } else if (sp80 < 0.625f) {
                             sp80 = 0.625f;
                         }
-                        dll_amSfx->SetPitch(temp_s1->unk848, sp80);
-                        *_data_7C4 = player->linkedObject->srt.pitch;
+                        dll_amSfx->SetPitch(objdata->unk848, sp80);
+                        *_data_7C4 = self->linkedObject->srt.pitch;
                     }
-                    if (player->id == 0) {
+                    if (self->id == 0) {
                         fxTransform.pitch = -0x8000;
                     }
                     if (mathRnd(0, 2) == 0) {
-                        gDLL_17_partfx->vtbl->spawn(player->linkedObject, PARTICLE_525, &fxTransform, PARTFXFLAG_1, -1, NULL);
+                        gDLL_17_partfx->vtbl->spawn(self->linkedObject, PARTICLE_525, &fxTransform, PARTFXFLAG_1, -1, NULL);
                     }
                     if (mathRnd(0, 2) == 0) {
-                        gDLL_17_partfx->vtbl->spawn(player->linkedObject, PARTICLE_526, &fxTransform, PARTFXFLAG_1, -1, NULL);
+                        gDLL_17_partfx->vtbl->spawn(self->linkedObject, PARTICLE_526, &fxTransform, PARTFXFLAG_1, -1, NULL);
                     }
                     if (mathRnd(0, 2) == 0) {
-                        gDLL_17_partfx->vtbl->spawn(player->linkedObject, PARTICLE_529, &fxTransform, PARTFXFLAG_1, -1, NULL);
+                        gDLL_17_partfx->vtbl->spawn(self->linkedObject, PARTICLE_529, &fxTransform, PARTFXFLAG_1, -1, NULL);
                     }
                 }
             }
         }
-        if (temp_s1->unk830 > 0.0f) {
-            objAnimSetBlend(player, 0x441, temp_s1->unk830 * 1023.0f);
+        if (objdata->unk830 > 0.0f) {
+            objAnimSetBlend(self, 0x441, objdata->unk830 * 1023.0f);
         } else {
-            objAnimSetBlend(player, 0x440, -temp_s1->unk830 * 1023.0f);
+            objAnimSetBlend(self, 0x440, -objdata->unk830 * 1023.0f);
         }
-        objExpr_func_80034804(player, 9)->yaw = temp_s1->unk82C * -10240.0f;
-        temp_s1->flags &= ~0x400;
-        if ((fsa->target == NULL) && (player_func_1A9D4(player, &temp_s1->aimX, &temp_s1->aimY, &temp_s1->aimZ, temp_s1->unk82C, temp_s1->unk830) != 0)) {
-            temp_s1->flags |= 0x400;
+        objExpr_func_80034804(self, 9)->yaw = objdata->unk82C * -10240.0f;
+        objdata->flags &= ~0x400;
+        if ((fsa->target == NULL) && (player_func_1A9D4(self, &objdata->aimX, &objdata->aimY, &objdata->aimZ, objdata->unk82C, objdata->unk830) != 0)) {
+            objdata->flags |= 0x400;
         }
-        if ((((fsa->target != NULL) && !(temp_s1->unk764 & 0x8000)) || ((fsa->target == NULL) && (temp_s1->unk768 & 0x8000))) && (magic != 0) && (_bss_220 != BIT_Spell_Ice_Blast)) {
-            gDLL_13_Expgfx->vtbl->func4(player->linkedObject);
-            fxTransform.transl.x = player->linkedObject->srt.transl.x;
-            fxTransform.transl.y = player->linkedObject->srt.transl.y;
-            fxTransform.transl.z = player->linkedObject->srt.transl.z;
-            for (sp9C = 0; sp9C < 0x14; sp9C++) {
-                gDLL_17_partfx->vtbl->spawn(player->linkedObject, PARTICLE_3ED, &fxTransform, PARTFXFLAG_200000 | PARTFXFLAG_1, -1, NULL);
+        if ((((fsa->target != NULL) && !(objdata->unk764 & 0x8000)) || ((fsa->target == NULL) && (objdata->unk768 & 0x8000))) && (magic != 0) && (_bss_220 != BIT_Spell_Ice_Blast)) {
+            gDLL_13_Expgfx->vtbl->func4(self->linkedObject);
+            fxTransform.transl.x = self->linkedObject->srt.transl.x;
+            fxTransform.transl.y = self->linkedObject->srt.transl.y;
+            fxTransform.transl.z = self->linkedObject->srt.transl.z;
+            for (sp9C = 0; sp9C < 20; sp9C++) {
+                gDLL_17_partfx->vtbl->spawn(self->linkedObject, PARTICLE_3ED, &fxTransform, PARTFXFLAG_200000 | PARTFXFLAG_1, -1, NULL);
             }
             if (fxTransform.scale == 0.0f) {
                 magic = 1;
@@ -8854,38 +8839,38 @@ s32 player_stateAimingSpell(Object* player, ObjFSA_Data* fsa, f32 arg2) {
             } else {
                 magic = 9;
             }
-            player_AddMagic(player, -magic);
-            _bss_224(player, fsa, temp_s1->unk830);
+            player_AddMagic(self, -magic);
+            _bss_224(self, fsa, objdata->unk830);
             fsa->animTickDelta = 0.02f;
-            objAnimSet(player, 0x43F, 0.0f, 0);
-            if (temp_s1->unk830 > 0.0f) {
-                objAnimSetBlend(player, 0x44B, temp_s1->unk830 * 1023.0f);
+            objAnimSet(self, 0x43F, 0.0f, 0);
+            if (objdata->unk830 > 0.0f) {
+                objAnimSetBlend(self, 0x44B, objdata->unk830 * 1023.0f);
             } else {
-                objAnimSetBlend(player, 0x44A, -temp_s1->unk830 * 1023.0f);
+                objAnimSetBlend(self, 0x44A, -objdata->unk830 * 1023.0f);
             }
             if (fxTransform.scale < 2.0f) {
                 _bss_34 = 0;
             } else {
                 _bss_34 = 2;
             }
-            if (temp_s1->unk848 != 0) {
-                dll_amSfx->Stop(temp_s1->unk848);
-                temp_s1->unk848 = 0U;
+            if (objdata->unk848 != 0) {
+                dll_amSfx->Stop(objdata->unk848);
+                objdata->unk848 = 0;
             }
-            weapon = player->linkedObject;
+            weapon = self->linkedObject;
             _bss_30 = 0.0f;
             _bss_20 = 0.0f;
             _bss_2C = 0.0f;
             ((DLL_Unknown*)weapon->dll)->vtbl->func[14].withTwoArgs((s32)weapon, 0);
-            temp_s1->flags &= ~0x400;
-        } else if ((temp_s1->unk768 & 0x8000) && (magic != 0) && (_bss_220 == BIT_Spell_Ice_Blast)) {
+            objdata->flags &= ~0x400;
+        } else if ((objdata->unk768 & 0x8000) && (magic != 0) && (_bss_220 == BIT_Spell_Ice_Blast)) {
             if (_data_7C0 != 0) {
                 dllFree(_data_7C0);
             }
             _data_7C0 = 0;
-            if (temp_s1->unk848 != 0) {
-                dll_amSfx->Stop(temp_s1->unk848);
-                temp_s1->unk848 = 0U;
+            if (objdata->unk848 != 0) {
+                dll_amSfx->Stop(objdata->unk848);
+                objdata->unk848 = 0;
             }
             for (i = 0; i < 4; i++) {
                 weapon = _bss_210[i];
@@ -8897,40 +8882,40 @@ s32 player_stateAimingSpell(Object* player, ObjFSA_Data* fsa, f32 arg2) {
         }
         break;
     case 0x43F: // fired spell
-        if (temp_s1->unk830 > 0.0f) {
-            objAnimSetBlend(player, 0x44B, temp_s1->unk830 * 1023.0f);
+        if (objdata->unk830 > 0.0f) {
+            objAnimSetBlend(self, 0x44B, objdata->unk830 * 1023.0f);
         } else {
-            objAnimSetBlend(player, 0x44A, -temp_s1->unk830 * 1023.0f);
+            objAnimSetBlend(self, 0x44A, -objdata->unk830 * 1023.0f);
         }
-        temp_s1->flags &= ~0x400;
-        if ((fsa->target == NULL) && (player_func_1A9D4(player, &temp_s1->aimX, &temp_s1->aimY, &temp_s1->aimZ, temp_s1->unk82C, temp_s1->unk830) != 0)) {
-            temp_s1->flags |= 0x400;
+        objdata->flags &= ~0x400;
+        if ((fsa->target == NULL) && (player_func_1A9D4(self, &objdata->aimX, &objdata->aimY, &objdata->aimZ, objdata->unk82C, objdata->unk830) != 0)) {
+            objdata->flags |= 0x400;
         }
         if (fsa->unk33A != 0) {
             _bss_34--;
             if (_bss_34 < 0 || _bss_220 == BIT_Spell_Grenade) {
                 _bss_34 = 0;
                 if (fsa->target != NULL) {
-                    return 0x36;
+                    return FSA_NEXT(PLAYER_STATE_Targetting_Idle);
                 }
-                objAnimSet(player, 0x43E, 0.0f, 0);
-                if (temp_s1->unk830 > 0.0f) {
-                    objAnimSetBlend(player, 0x441, temp_s1->unk830 * 1023.0f);
+                objAnimSet(self, 0x43E, 0.0f, 0);
+                if (objdata->unk830 > 0.0f) {
+                    objAnimSetBlend(self, 0x441, objdata->unk830 * 1023.0f);
                 } else {
-                    objAnimSetBlend(player, 0x440, -temp_s1->unk830 * 1023.0f);
+                    objAnimSetBlend(self, 0x440, -objdata->unk830 * 1023.0f);
                 }
                 fsa->animTickDelta = 0.015f;
-                dll_amSfx->Play(player, SOUND_BA4_Spell_Aim_Hum_Loop, MAX_VOLUME, &temp_s1->unk848, NULL, 0, NULL);
+                dll_amSfx->Play(self, SOUND_BA4_Spell_Aim_Hum_Loop, MAX_VOLUME, &objdata->unk848, NULL, 0, NULL);
             } else {
-                fxTransform.transl.x = player->linkedObject->srt.transl.x;
-                fxTransform.transl.y = player->linkedObject->srt.transl.y;
-                fxTransform.transl.z = player->linkedObject->srt.transl.z;
+                fxTransform.transl.x = self->linkedObject->srt.transl.x;
+                fxTransform.transl.y = self->linkedObject->srt.transl.y;
+                fxTransform.transl.z = self->linkedObject->srt.transl.z;
                 for (sp9C = 0; sp9C < 0x14; sp9C++) {
-                    gDLL_17_partfx->vtbl->spawn(player->linkedObject, PARTICLE_3ED, &fxTransform, PARTFXFLAG_200000 | PARTFXFLAG_1, -1, NULL);
+                    gDLL_17_partfx->vtbl->spawn(self->linkedObject, PARTICLE_3ED, &fxTransform, PARTFXFLAG_200000 | PARTFXFLAG_1, -1, NULL);
                 }
-                _bss_224(player, fsa, temp_s1->unk830);
+                _bss_224(self, fsa, objdata->unk830);
                 fsa->animTickDelta = 0.02f;
-                objAnimSet(player, 0x43F, 0.0f, 0);
+                objAnimSet(self, 0x43F, 0.0f, 0);
             }
         }
         break;
@@ -8938,8 +8923,8 @@ s32 player_stateAimingSpell(Object* player, ObjFSA_Data* fsa, f32 arg2) {
         break;
     }
 
-    if (fsa->target == NULL && ((temp_s1->flags & 0x400000 && temp_s1->unk766 & 0x4000) || !(temp_s1->flags & 0x401000)) && player->curModAnimId != 0x449) {
-        objAnimSet(player, 0x449, 0.0f, 0);
+    if (fsa->target == NULL && ((objdata->flags & 0x400000 && objdata->unk766 & 0x4000) || !(objdata->flags & 0x401000)) && self->curModAnimId != 0x449) {
+        objAnimSet(self, 0x449, 0.0f, 0);
         fsa->animTickDelta = 0.04f;
         camDLLID = gDLL_2_Camera->vtbl->get_dll_ID();
         if ((camDLLID != DLL_ID_CAMNORMAL) && (camDLLID != DLL_ID_CAMSEQ)) {
@@ -8947,7 +8932,7 @@ s32 player_stateAimingSpell(Object* player, ObjFSA_Data* fsa, f32 arg2) {
         }
     }
     if (fsa->target != NULL) {
-        gDLL_18_objfsa->vtbl->turn_to_target(player, fsa, arg2, 4);
+        gDLL_18_objfsa->vtbl->turn_to_target(self, fsa, updateRate, 4);
     }
     return 0;
 }
@@ -9013,40 +8998,39 @@ static void player_func_1AAD8(Object* player, ObjFSA_Data *fsa) {
 }
 
 // offset: 0x1AC3C | func: 126
-s32 player_state59(Object* player, ObjFSA_Data* fsa, f32 arg2) {
-    Player_Data* temp_s0;
+s32 player_state59(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
+    Player_Data* objdata = self->data;
 
-    temp_s0 = player->data;
-    if (temp_s0->unk87C == 0x2D) {
-        return 0x3B;
+    if (objdata->unk87C == 0x2D) {
+        return FSA_NEXT(PLAYER_STATE_Aiming_Spell);
     }
 
     if (fsa->unk33F == 2 && fsa->analogInputPower > 0.3f) {
-        objAnimSet(player, temp_s0->unk3B4->unk0, 0.0f, 0U);
-        temp_s0->unk8A1 = 0;
-        return 0x38;
+        objAnimSet(self, objdata->unk3B4->unk0, 0.0f, 0);
+        objdata->unk8A1 = 0;
+        return FSA_NEXT(PLAYER_STATE_Attacking);
     }
 
     if (fsa->unk33F == 3 && fsa->analogInputPower > 0.3f) {
-        objAnimSet(player, temp_s0->unk3B4[3].unk0, 0.0f, 0U);
-        temp_s0->unk8A1 = 3;
-        return 0x38;
+        objAnimSet(self, objdata->unk3B4[3].unk0, 0.0f, 0);
+        objdata->unk8A1 = 3;
+        return FSA_NEXT(PLAYER_STATE_Attacking);
     }
 
     if (fsa->unk33F == 1 && fsa->analogInputPower > 0.3f) {
-        objAnimSet(player, temp_s0->unk3B4[1].unk0, 0.0f, 0U);
-        temp_s0->unk8A1 = 1;
-        return 0x38;
+        objAnimSet(self, objdata->unk3B4[1].unk0, 0.0f, 0);
+        objdata->unk8A1 = 1;
+        return FSA_NEXT(PLAYER_STATE_Attacking);
     }
 
-    objAnimSet(player, temp_s0->unk3B4[1].unk0, 0.0f, 0U);
-    temp_s0->unk8A1 = 1;
-    return 0x38;
+    objAnimSet(self, objdata->unk3B4[1].unk0, 0.0f, 0);
+    objdata->unk8A1 = 1;
+    return FSA_NEXT(PLAYER_STATE_Attacking);
 }
 
 // offset: 0x1ADA4 | func: 127
 // selects which melee attack to do
-s32 player_state60(Object* player, ObjFSA_Data* fsa, f32 arg2) {
+s32 player_state60(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     s32 pad[2];
     f32 sp4C;
     f32 temp_fv0;
@@ -9055,21 +9039,21 @@ s32 player_state60(Object* player, ObjFSA_Data* fsa, f32 arg2) {
     u8 altAttack;
     u8 normalAttack;
     Vec3f vec;
-    Player_Data* objdata = player->data;
+    Player_Data* objdata = self->data;
 
     altAttack = 0;
     normalAttack = 1;
     // change melee attack selection logic depending on certain nearby objects
     range = 100.0f;
-    obj = objGetNearestTypeTo(OBJTYPE_63, player, &range);
+    obj = objGetNearestTypeTo(OBJTYPE_63, self, &range);
     if (obj != NULL) {
-        vec.f[0] = obj->srt.transl.f[0] - player->srt.transl.f[0];
-        vec.f[1] = obj->srt.transl.f[1] - player->srt.transl.f[1];
-        vec.f[2] = obj->srt.transl.f[2] - player->srt.transl.f[2];
+        vec.f[0] = obj->srt.transl.f[0] - self->srt.transl.f[0];
+        vec.f[1] = obj->srt.transl.f[1] - self->srt.transl.f[1];
+        vec.f[2] = obj->srt.transl.f[2] - self->srt.transl.f[2];
         vec.f[1] = 0.0f;
         vec3Normalize(&vec);
-        sp4C = mathSinfInterp(player->srt.yaw);
-        temp_fv0 = mathCosfInterp(player->srt.yaw);
+        sp4C = mathSinfInterp(self->srt.yaw);
+        temp_fv0 = mathCosfInterp(self->srt.yaw);
         switch (obj->def->playerAttackConfig) {
             case 3: // magic plant
                 if ((vec.f[0] * temp_fv0) < (vec.f[2] * sp4C)) {
@@ -9103,60 +9087,58 @@ s32 player_state60(Object* player, ObjFSA_Data* fsa, f32 arg2) {
     }
     if ((fsa->unk33F == 2) && (fsa->analogInputPower > 0.3f)) {
         // moving straight foward, do alternate attack
-        objAnimSet(player, objdata->unk3B4[altAttack].unk2, 0.0f, 0);
+        objAnimSet(self, objdata->unk3B4[altAttack].unk2, 0.0f, 0);
         objdata->unk8A1 = altAttack;
-        return 0x38;
+        return FSA_NEXT(PLAYER_STATE_Attacking);
     } else {
         // do normal attack
-        objAnimSet(player, objdata->unk3B4[normalAttack].unk2, 0.0f, 0);
+        objAnimSet(self, objdata->unk3B4[normalAttack].unk2, 0.0f, 0);
         objdata->unk8A1 = normalAttack;
-        return 0x38;
+        return FSA_NEXT(PLAYER_STATE_Attacking);
     }
 }
 
 // offset: 0x1AFF8 | func: 128
-s32 player_state61(Object* player, ObjFSA_Data* fsa, f32 arg2) {
-    Player_Data* objdata;
-    u8 temp_v0;
+s32 player_state61(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
+    Player_Data* objdata = self->data;
 
-    objdata = player->data;
     if (fsa->unk33F == 3) {
-        return 0x41;
+        return FSA_NEXT(PLAYER_STATE_Targetting_Dodge_Right);
     }
     if (fsa->unk33F == 4) {
-        return 0x43;
+        return FSA_NEXT(PLAYER_STATE_Targetting_Dodge_Backflip);
     }
     if (fsa->unk33F == 2) {
-        objAnimSet(player, objdata->unk3B4[5].unk0, 0.0f, 0U);
+        objAnimSet(self, objdata->unk3B4[5].unk0, 0.0f, 0);
         objdata->unk8A1 = 5;
-        return 0x38;
+        return FSA_NEXT(PLAYER_STATE_Attacking);
     }
     if (fsa->unk33F == 1) {
-        return 0x40;
+        return FSA_NEXT(PLAYER_STATE_Targetting_Dodge_Left);
     }
-    return 0x3F;
+    return FSA_NEXT(PLAYER_STATE_Targetting_Dodge_Neutral);
 }
 
 // offset: 0x1B0A8 | func: 129
-s32 player_stateTargettingDodgeNeutral(Object* player, ObjFSA_Data* fsa, f32 arg2) {
+s32 player_stateTargettingDodgeNeutral(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     if (fsa->enteredAnimState != 0) {
-        objAnimSet(player, 0xF8, 0.0f, 0U);
+        objAnimSet(self, 0xF8, 0.0f, 0);
         fsa->animTickDelta = 0.017f;
-        player_func_A024(player, fsa);
+        player_func_A024(self, fsa);
     }
 
-    gDLL_18_objfsa->vtbl->turn_to_target(player, fsa, arg2, 1);
-    gDLL_18_objfsa->vtbl->func7(player, fsa, arg2, 2);
+    gDLL_18_objfsa->vtbl->turn_to_target(self, fsa, updateRate, 1);
+    gDLL_18_objfsa->vtbl->func7(self, fsa, updateRate, 2);
     if (fsa->unk33A != 0) {
-        return 0x4C;
+        return FSA_NEXT(PLAYER_STATE_75);
     }
 
-    if (player->animProgress > 0.8f) {
+    if (self->animProgress > 0.8f) {
         if (fsa->unk310 & 0x4000) {
-            return -0x3D;
+            return FSA_NEXT_ASYNC(PLAYER_STATE_61);
         }
         if (fsa->unk310 & 0x8000) {
-            return -0x3B;
+            return FSA_NEXT_ASYNC(PLAYER_STATE_59);
         }
     }
 
@@ -9164,144 +9146,140 @@ s32 player_stateTargettingDodgeNeutral(Object* player, ObjFSA_Data* fsa, f32 arg
 }
 
 // offset: 0x1B1E8 | func: 130
-s32 player_stateTargettingDodgeLeft(Object* player, ObjFSA_Data* fsa, f32 arg2) {
-    Player_Data* objdata;
+s32 player_stateTargettingDodgeLeft(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
+    Player_Data* objdata = self->data;
 
-    objdata = player->data;
     if (fsa->enteredAnimState != 0) {
-        objdata->flags = (s32) (objdata->flags | 0x800);
+        objdata->flags |= 0x800;
         fsa->animExitAction = player_func_1BAC8;
-        objAnimSet(player, 0x94, 0.0f, 0U);
+        objAnimSet(self, 0x94, 0.0f, 0);
         fsa->animTickDelta = 0.021f;
         fsa->unk34A = 0;
-        player_func_A024(player, fsa);
+        player_func_A024(self, fsa);
     }
-    gDLL_18_objfsa->vtbl->turn_to_target(player, fsa, arg2, 1);
-    gDLL_18_objfsa->vtbl->func7(player, fsa, arg2, 2);
+    gDLL_18_objfsa->vtbl->turn_to_target(self, fsa, updateRate, 1);
+    gDLL_18_objfsa->vtbl->func7(self, fsa, updateRate, 2);
     if (fsa->unk308 & 1) {
-        dll_amSfx->Play(player, objdata->unk3B8[5], MAX_VOLUME, NULL, NULL, 0, NULL);
+        dll_amSfx->Play(self, objdata->unk3B8[5], MAX_VOLUME, NULL, NULL, 0, NULL);
     }
-    if (!(fsa->unk34A & 1) && (player->animProgress > 0.2f)) {
-        dll_amSfx->Play(player, objdata->unk3B8[7], MAX_VOLUME, NULL, NULL, 0, NULL);
+    if (!(fsa->unk34A & 1) && (self->animProgress > 0.2f)) {
+        dll_amSfx->Play(self, objdata->unk3B8[7], MAX_VOLUME, NULL, NULL, 0, NULL);
         fsa->unk34A |= 1;
     }
     if (fsa->unk33A != 0) {
-        return 0x4C;
+        return FSA_NEXT(PLAYER_STATE_75);
     }
-    if (player->animProgress > 0.85f) {
+    if (self->animProgress > 0.85f) {
         if (fsa->unk310 & 0x4000) {
-            return -0x3D;
+            return FSA_NEXT_ASYNC(PLAYER_STATE_61);
         }
         if (fsa->unk310 & 0x8000) {
-            return -0x3B;
+            return FSA_NEXT_ASYNC(PLAYER_STATE_59);
         }
     }
     return 0;
 }
 
 // offset: 0x1B414 | func: 131
-s32 player_stateTargettingDodgeRight(Object* player, ObjFSA_Data* fsa, f32 arg2) {
-    Player_Data* objdata;
+s32 player_stateTargettingDodgeRight(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
+    Player_Data* objdata = self->data;
 
-    objdata = player->data;
     if (fsa->enteredAnimState != 0) {
         objdata->flags |= 0x800;
         fsa->animExitAction = player_func_1BAC8;
-        objAnimSet(player, 0x95, 0.0f, 0U);
+        objAnimSet(self, 0x95, 0.0f, 0);
         fsa->animTickDelta = 0.021f;
         fsa->unk34A = 0;
-        player_func_A024(player, fsa);
+        player_func_A024(self, fsa);
     }
-    gDLL_18_objfsa->vtbl->turn_to_target(player, fsa, arg2, 1);
-    gDLL_18_objfsa->vtbl->func7(player, fsa, arg2, 2);
+    gDLL_18_objfsa->vtbl->turn_to_target(self, fsa, updateRate, 1);
+    gDLL_18_objfsa->vtbl->func7(self, fsa, updateRate, 2);
     if (fsa->unk308 & 1) {
-        dll_amSfx->Play(player, objdata->unk3B8[5], MAX_VOLUME, NULL, NULL, 0, NULL);
+        dll_amSfx->Play(self, objdata->unk3B8[5], MAX_VOLUME, NULL, NULL, 0, NULL);
     }
-    if (!(fsa->unk34A & 1) && (player->animProgress > 0.2f)) {
-        dll_amSfx->Play(player, objdata->unk3B8[6], MAX_VOLUME, NULL, NULL, 0, NULL);
+    if (!(fsa->unk34A & 1) && (self->animProgress > 0.2f)) {
+        dll_amSfx->Play(self, objdata->unk3B8[6], MAX_VOLUME, NULL, NULL, 0, NULL);
         fsa->unk34A |= 1;
     }
     if (fsa->unk33A != 0) {
-        return 0x4C;
+        return FSA_NEXT(PLAYER_STATE_75);
     }
-    if (player->animProgress > 0.85f) {
+    if (self->animProgress > 0.85f) {
         if (fsa->unk310 & 0x4000) {
-            return -0x3D;
+            return FSA_NEXT_ASYNC(PLAYER_STATE_61);
         }
         if (fsa->unk310 & 0x8000) {
-            return -0x3B;
+            return FSA_NEXT_ASYNC(PLAYER_STATE_59);
         }
     }
     return 0;
 }
 
 // offset: 0x1B640 | func: 132
-s32 player_state65(Object* player, ObjFSA_Data* fsa, f32 arg2) {
-    Player_Data* objdata;
+s32 player_state65(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
+    Player_Data* objdata = self->data;
 
-    objdata = player->data;
     if (fsa->enteredAnimState != 0) {
-        objAnimSet(player, 0x96, 0.0f, 0U);
+        objAnimSet(self, 0x96, 0.0f, 0);
         fsa->animTickDelta = 0.025f;
-        player_func_A024(player, fsa);
+        player_func_A024(self, fsa);
     }
-    gDLL_18_objfsa->vtbl->turn_to_target(player, fsa, arg2, 0x10);
-    gDLL_18_objfsa->vtbl->func7(player, fsa, arg2, 1);
-    if (!(fsa->unk34A & 1) && player->animProgress > 0.2f) {
-        dll_amSfx->Play(player, objdata->unk3B8[6], MAX_VOLUME, NULL, NULL, 0, NULL);
+    gDLL_18_objfsa->vtbl->turn_to_target(self, fsa, updateRate, 0x10);
+    gDLL_18_objfsa->vtbl->func7(self, fsa, updateRate, 1);
+    if (!(fsa->unk34A & 1) && self->animProgress > 0.2f) {
+        dll_amSfx->Play(self, objdata->unk3B8[6], MAX_VOLUME, NULL, NULL, 0, NULL);
         fsa->unk34A |= 1;
     }
-    if (!(fsa->unk34A & 2) && player->animProgress > 0.7f) {
-        dll_amSfx->Play(player, objdata->unk3B8[5], MAX_VOLUME, NULL, NULL, 0, NULL);
+    if (!(fsa->unk34A & 2) && self->animProgress > 0.7f) {
+        dll_amSfx->Play(self, objdata->unk3B8[5], MAX_VOLUME, NULL, NULL, 0, NULL);
         fsa->unk34A |= 2;
     }
     if (fsa->unk33A != 0) {
-        return 0x4C;
+        return FSA_NEXT(PLAYER_STATE_75);
     }
-    if (player->animProgress > 0.85f) {
+    if (self->animProgress > 0.85f) {
         if (fsa->unk310 & 0x4000) {
-            return -0x3D;
+            return FSA_NEXT_ASYNC(PLAYER_STATE_61);
         }
         if (fsa->unk310 & 0x8000) {
-            return -0x3B;
+            return FSA_NEXT_ASYNC(PLAYER_STATE_59);
         }
     }
     return 0;
 }
 
 // offset: 0x1B878 | func: 133
-s32 player_stateTargettingDodgeBackflip(Object* player, ObjFSA_Data* fsa, f32 arg2) {
-    Player_Data* objdata;
+s32 player_stateTargettingDodgeBackflip(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
+    Player_Data* objdata = self->data;
 
-    objdata = player->data;
     if (fsa->enteredAnimState != 0) {
         objdata->flags |= 0x800;
         fsa->animExitAction = player_func_1BAC8;
-        objAnimSet(player, 0x97, 0.0f, 0U);
+        objAnimSet(self, 0x97, 0.0f, 0);
         fsa->animTickDelta = 0.018f;
-        player_func_A024(player, fsa);
+        player_func_A024(self, fsa);
     }
-    gDLL_18_objfsa->vtbl->turn_to_target(player, fsa, arg2, 0x10);
-    gDLL_18_objfsa->vtbl->func7(player, fsa, arg2, 1);
-    if (!(fsa->unk34A & 1) && (player->animProgress > 0.2f)) {
-        dll_amSfx->Play(player, objdata->unk3B8[7], MAX_VOLUME, NULL, NULL, 0, NULL);
+    gDLL_18_objfsa->vtbl->turn_to_target(self, fsa, updateRate, 0x10);
+    gDLL_18_objfsa->vtbl->func7(self, fsa, updateRate, 1);
+    if (!(fsa->unk34A & 1) && (self->animProgress > 0.2f)) {
+        dll_amSfx->Play(self, objdata->unk3B8[7], MAX_VOLUME, NULL, NULL, 0, NULL);
         fsa->unk34A |= 1;
     }
-    if (!(fsa->unk34A & 2) && (player->animProgress > 0.7f)) {
-        dll_amSfx->Play(player, objdata->unk3B8[5], MAX_VOLUME, NULL, NULL, 0, NULL);
+    if (!(fsa->unk34A & 2) && (self->animProgress > 0.7f)) {
+        dll_amSfx->Play(self, objdata->unk3B8[5], MAX_VOLUME, NULL, NULL, 0, NULL);
         fsa->unk34A |= 2;
     }
 
     if (fsa->unk33A != 0) {
-        return 0x4C;
+        return FSA_NEXT(PLAYER_STATE_75);
     }
 
-    if (player->animProgress > 0.85f) {
+    if (self->animProgress > 0.85f) {
         if (fsa->unk310 & 0x4000) {
-            return -0x3D;
+            return FSA_NEXT_ASYNC(PLAYER_STATE_61);
         }
         if (fsa->unk310 & 0x8000) {
-            return -0x3B;
+            return FSA_NEXT_ASYNC(PLAYER_STATE_59);
         }
     }
     return 0;
@@ -9314,42 +9292,42 @@ static void player_func_1BAC8(Object* player, ObjFSA_Data *fsa) {
 }
 
 // offset: 0x1BAE8 | func: 135
-s32 player_state67(Object* player, ObjFSA_Data* fsa, f32 arg2) {
+s32 player_state67(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     if (fsa->target == NULL) {
-        return -1;
+        return FSA_NEXT_ASYNC(PLAYER_STATE_Standing);
     }
     if (fsa->enteredAnimState != 0) {
-        objAnimSet(player, 0x402, 0.0f, 0U);
-        player_func_A024(player, fsa);
+        objAnimSet(self, 0x402, 0.0f, 0);
+        player_func_A024(self, fsa);
     }
     fsa->animTickDelta = 0.012f;
     fsa->unk2B0 = 4.0f;
-    gDLL_18_objfsa->vtbl->func16(player, fsa, arg2, 1.65f);
-    gDLL_18_objfsa->vtbl->turn_to_target(player, fsa, arg2, 4);
+    gDLL_18_objfsa->vtbl->func16(self, fsa, updateRate, 1.65f);
+    gDLL_18_objfsa->vtbl->turn_to_target(self, fsa, updateRate, 4);
     if (fsa->speed > 0.0f) {
-        return 0x46;
+        return FSA_NEXT(PLAYER_STATE_69);
     }
     return 0;
 }
 
 // offset: 0x1BC14 | func: 136
-s32 player_state68(Object* player, ObjFSA_Data *fsa, f32 arg2) {
+s32 player_state68(Object* self, ObjFSA_Data *fsa, f32 updateRate) {
     return 0;
 }
 
 // offset: 0x1BC2C | func: 137
-s32 player_state69(Object* player, ObjFSA_Data* fsa, f32 arg2) {
+s32 player_state69(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     u8 temp_t4;
     u8 i;
 
     if (fsa->target == NULL) {
-        return -1;
+        return FSA_NEXT_ASYNC(PLAYER_STATE_Standing);
     }
 
-    for (i = 0; player->curModAnimId != _data_140[i] && i < 0xC; i++) {
+    for (i = 0; self->curModAnimId != _data_140[i] && i < 12; i++) {
     }
 
-    if (i >= 0xC) {
+    if (i >= 12) {
         i = 0;
     }
 
@@ -9357,45 +9335,45 @@ s32 player_state69(Object* player, ObjFSA_Data* fsa, f32 arg2) {
         i--;
     }
 
-    gDLL_18_objfsa->vtbl->func16(player, fsa, arg2, 1.65f);
-    gDLL_18_objfsa->vtbl->turn_to_target(player, fsa, arg2, 4);
+    gDLL_18_objfsa->vtbl->func16(self, fsa, updateRate, 1.65f);
+    gDLL_18_objfsa->vtbl->turn_to_target(self, fsa, updateRate, 4);
     temp_t4 = (i >> 1);
     if (fsa->speed < _data_760[temp_t4]) {
         if (i == 4) {
-            return 0x44;
+            return FSA_NEXT(PLAYER_STATE_67);
         }
         i -= 4;
     } else if (_data_760[temp_t4 + 1] <= fsa->speed) {
         if (i == 0) {
             if (fsa->unk278 > 0.0f) {
-                objAnimSet(player, _data_140[0], 0.0f, 0U);
+                objAnimSet(self, _data_140[0], 0.0f, 0);
             } else {
-                objAnimSet(player, _data_140[1], 0.0f, 0U);
+                objAnimSet(self, _data_140[1], 0.0f, 0);
             }
         }
         i += 4;
     }
 
-    gDLL_18_objfsa->vtbl->func18(player, fsa, _data_140[i], _data_140[i + 1]);
-    gDLL_18_objfsa->vtbl->func19(player, fsa, _data_140[i + 2], _data_140[i + 3]);
+    gDLL_18_objfsa->vtbl->func18(self, fsa, _data_140[i], _data_140[i + 1]);
+    gDLL_18_objfsa->vtbl->func19(self, fsa, _data_140[i + 2], _data_140[i + 3]);
     return 0;
 }
 
 // offset: 0x1BEBC | func: 138
-s32 player_state70(Object* player, ObjFSA_Data *arg1, f32 arg2) {
+s32 player_state70(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     Player_Data* objdata;
 
-    if (arg1->enteredAnimState != 0) {
-        player->shadow->flags |= OBJ_SHADOW_FLAG_FADE_OUT;
-        arg1->animExitAction = player_func_1BF8C;
+    if (fsa->enteredAnimState != 0) {
+        self->shadow->flags |= OBJ_SHADOW_FLAG_FADE_OUT;
+        fsa->animExitAction = player_func_1BF8C;
     }
     gDLL_1_cmdmenu->vtbl->disable_buttons(L_CBUTTONS | R_CBUTTONS | D_CBUTTONS);
-    objdata = player->data;
+    objdata = self->data;
     objdata->flags &= ~2;
-    if (player->curModAnimId != 0x300) {
-        objAnimSet(player, 0x300, 0.0f, 0U);
+    if (self->curModAnimId != 0x300) {
+        objAnimSet(self, 0x300, 0.0f, 0);
     }
-    arg1->animTickDelta = 0.005f;
+    fsa->animTickDelta = 0.005f;
     return 0;
 }
 
@@ -9406,265 +9384,256 @@ static void player_func_1BF8C(Object* player, ObjFSA_Data *fsa) {
 }
 
 // offset: 0x1BFAC | func: 140
-s32 player_state71(Object* player, ObjFSA_Data* arg1, f32 arg2) {
-    if (arg1->enteredAnimState != 0) {
-        objAnimSet(player, 0xE, 0.0f, 0U);
-        arg1->unk33A = 0;
+s32 player_state71(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
+    if (fsa->enteredAnimState != 0) {
+        objAnimSet(self, 0xE, 0.0f, 0);
+        fsa->unk33A = 0;
     }
 
-    arg1->animTickDelta = 0.009f;
-    if (arg1->unk33A != 0) {
-        return 0x49;
+    fsa->animTickDelta = 0.009f;
+    if (fsa->unk33A != 0) {
+        return FSA_NEXT(PLAYER_STATE_72);
     }
     return 0;
 }
 
 // offset: 0x1C02C | func: 141
-s32 player_state72(Object* player, ObjFSA_Data* arg1, f32 arg2) {
-    if (arg1->enteredAnimState != 0) {
-        arg1->unk34B = 0;
+s32 player_state72(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
+    if (fsa->enteredAnimState != 0) {
+        fsa->unk34B = 0;
     }
-    arg1->unk34B++;
-    if (arg1->unk33A != 0 && arg1->unk34B >= 0x1F) {
-        return 2;
+    fsa->unk34B++;
+    if (fsa->unk33A != 0 && fsa->unk34B > 30) {
+        return FSA_NEXT(PLAYER_STATE_Standing);
     }
     return 0;
 }
 
 // offset: 0x1C07C | func: 142
-s32 player_stateFloating(Object* player, ObjFSA_Data* arg1, f32 arg2) {
+s32 player_stateFloating(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     f32 var_fv0;
     Player_Data* objdata;
 
-    objdata = player->data;
-    arg1->flags |= 0x200000;
+    objdata = self->data;
+    fsa->flags |= 0x200000;
     if (objdata->unk808 == 0.0f) {
-        return 0xE;
+        return FSA_NEXT(PLAYER_STATE_Falling);
     }
-    if (arg1->enteredAnimState != 0) {
-        objAnimSet(player, 0x12, 0.0f, 1U);
+    if (fsa->enteredAnimState != 0) {
+        objAnimSet(self, 0x12, 0.0f, 1);
     }
     var_fv0 = (objdata->unk808 + 1.0f) * 0.5f;
     CLAMP(var_fv0, 0.0f, 1.0f)
     var_fv0 = 1.0f - var_fv0;
-    objAnimSetProgress(player, var_fv0);
-    gDLL_18_objfsa->vtbl->func16(player, arg1, arg2, 1.0f);
-    arg1->unk2B0 = 16.0f;
-    arg1->animTickDelta = 0.01f;
-    player->velocity.f[1] = objdata->unk808 * arg2;
-    gDLL_18_objfsa->vtbl->func8(player, arg1, arg2, (f32) arg1->unk32A, 32.0f);
+    objAnimSetProgress(self, var_fv0);
+    gDLL_18_objfsa->vtbl->func16(self, fsa, updateRate, 1.0f);
+    fsa->unk2B0 = 16.0f;
+    fsa->animTickDelta = 0.01f;
+    self->velocity.y = objdata->unk808 * updateRate;
+    gDLL_18_objfsa->vtbl->func8(self, fsa, updateRate, fsa->unk32A, 32.0f);
     return 0;
 }
 
 // offset: 0x1C230 | func: 143
-s32 player_state74(Object* player, ObjFSA_Data* arg1, f32 arg2) {
+s32 player_state74(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     Player_Data* objdata;
     f32 var_fv0;
     Vec3f sp34;
 
-    objdata = player->data;
-    arg1->flags |= 0x200000;
+    objdata = self->data;
+    fsa->flags |= 0x200000;
     if (objdata->unk8A4 == 0) {
-        return 0xE;
+        return FSA_NEXT(PLAYER_STATE_Falling);
     }
-    gDLL_18_objfsa->vtbl->func16(player, arg1, arg2, 1.0f);
-    arg1->unk2B0 = 16.0f;
+    gDLL_18_objfsa->vtbl->func16(self, fsa, updateRate, 1.0f);
+    fsa->unk2B0 = 16.0f;
     if (objdata->unk820 != NULL) {
-        sp34.f[0] = objdata->unk820->globalPosition.f[0] - player->globalPosition.f[0];
-        sp34.f[1] = objdata->unk820->globalPosition.f[1] - player->globalPosition.f[1];
-        sp34.f[2] = objdata->unk820->globalPosition.f[2] - player->globalPosition.f[2];
-        player->velocity.f[0] += (sp34.f[0] / 3000.0f) * arg2;
-        player->velocity.f[1] += (sp34.f[1] / 3000.0f) * arg2;
-        player->velocity.f[2] += (sp34.f[2] / 3000.0f) * arg2;
+        sp34.f[0] = objdata->unk820->globalPosition.x - self->globalPosition.x;
+        sp34.f[1] = objdata->unk820->globalPosition.y - self->globalPosition.y;
+        sp34.f[2] = objdata->unk820->globalPosition.z - self->globalPosition.z;
+        self->velocity.x += (sp34.f[0] / 3000.0f) * updateRate;
+        self->velocity.y += (sp34.f[1] / 3000.0f) * updateRate;
+        self->velocity.z += (sp34.f[2] / 3000.0f) * updateRate;
     }
-    if (arg1->enteredAnimState != 0) {
-        objAnimSet(player, 0x12, 0.0f, 1U);
+    if (fsa->enteredAnimState != 0) {
+        objAnimSet(self, 0x12, 0.0f, 1);
     }
-    var_fv0 = player->velocity.y;
+    var_fv0 = self->velocity.y;
     CLAMP(var_fv0, 0.0f, 1.0f)
     var_fv0 = 1.0f - var_fv0;
-    objAnimSetProgress(player, var_fv0);
-    arg1->animTickDelta = 0.01f;
-    gDLL_18_objfsa->vtbl->func8(player, arg1, arg2, (f32) arg1->unk32A, 32.0f);
+    objAnimSetProgress(self, var_fv0);
+    fsa->animTickDelta = 0.01f;
+    gDLL_18_objfsa->vtbl->func8(self, fsa, updateRate, fsa->unk32A, 32.0f);
     return 0;
 }
 
 // offset: 0x1C460 | func: 144
-s32 player_state75(Object* player, ObjFSA_Data* fsa, f32 arg2) {
+s32 player_state75(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     if (fsa->enteredAnimState != 0) {
-        objAnimSet(player, 0x89, 0.0f, 0U);
+        objAnimSet(self, 0x89, 0.0f, 0);
         fsa->unk33A = 0;
     }
-    gDLL_18_objfsa->vtbl->turn_to_target(player, fsa, arg2, 4);
+    gDLL_18_objfsa->vtbl->turn_to_target(self, fsa, updateRate, 4);
     fsa->animTickDelta = 0.0f;
     {
-        s32 temp_v0 = player_state56(player, fsa, arg2);
-        if (temp_v0 != 0) {
-            return temp_v0;
+        s32 nextState = player_state56(self, fsa, updateRate);
+        if (nextState != 0) {
+            return nextState;
         }
     }
 
     if (fsa->animStateTime >= 4) {
-        gDLL_18_objfsa->vtbl->func17(player, fsa);
-        return 0x36;
+        gDLL_18_objfsa->vtbl->func17(self, fsa);
+        return FSA_NEXT(PLAYER_STATE_Targetting_Idle);
     }
 
     return 0;
 }
 
 // offset: 0x1C564 | func: 145
-s32 player_state76(Object* player, ObjFSA_Data* arg1, f32 arg2) {
-    if (arg1->enteredAnimState != 0) {
-        objAnimSet(player, 0x89, 0.0f, 0U);
-        arg1->unk33A = 0;
+s32 player_state76(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
+    if (fsa->enteredAnimState != 0) {
+        objAnimSet(self, 0x89, 0.0f, 0);
+        fsa->unk33A = 0;
     }
-    gDLL_18_objfsa->vtbl->turn_to_target(player, arg1, arg2, 4);
-    gDLL_18_objfsa->vtbl->func17(player, arg1);
-    return 0x36;
+    gDLL_18_objfsa->vtbl->turn_to_target(self, fsa, updateRate, 4);
+    gDLL_18_objfsa->vtbl->func17(self, fsa);
+    return FSA_NEXT(PLAYER_STATE_Targetting_Idle);
 }
 
 // offset: 0x1C620 | func: 146
-/**
-  * PLAYER_STATE_Hurt_Knocked_Down
-  */
-s32 player_stateHurtKnockedDown(Object* player, ObjFSA_Data* fsa, f32 updateRate) {
+s32 player_stateHurtKnockedDown(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     f32 lateralSpeed;
     s32 yawDiff;
-    Player_Data* objdata;
+    Player_Data* objdata = self->data;
 
-    objdata = player->data;
-
-    switch (player->curModAnimId) {
+    switch (self->curModAnimId) {
     case Player_MODANIM_450:
         fsa->animTickDelta = 0.02f;
-        if ((player->velocity.y < 1.0f) && (fsa->unk4.unk25C & 0x10)) {
+        if ((self->velocity.y < 1.0f) && (fsa->unk4.unk25C & 0x10)) {
             //@bug: this accesses the sound array way out-of-bounds, and is probably intended to be SOUND_227_Thud
-            dll_amSfx->Play(player, objdata->unk3B8[SOUND_227_Thud], MAX_VOLUME, NULL, NULL, 0, NULL);
-            objAnimSet(player, Player_MODANIM_C3, 0.0f, 0);
+            dll_amSfx->Play(self, objdata->unk3B8[SOUND_227_Thud], MAX_VOLUME, NULL, NULL, 0, NULL);
+            objAnimSet(self, Player_MODANIM_C3, 0.0f, 0);
         }
-        lateralSpeed = SQ(player->velocity.x) + SQ(player->velocity.z);
+        lateralSpeed = SQ(self->velocity.x) + SQ(self->velocity.z);
         if (lateralSpeed > 1.0f) {
-            yawDiff = mathAtan2f(player->velocity.x, player->velocity.z) - (player->srt.yaw & 0xFFFF);
+            yawDiff = mathAtan2f(self->velocity.x, self->velocity.z) - (self->srt.yaw & 0xFFFF);
             CIRCLE_WRAP(yawDiff)
-            player->srt.yaw += (yawDiff * (s32) updateRate) >> 3;
+            self->srt.yaw += (yawDiff * (s32) updateRate) >> 3;
         }
         break;
     case Player_MODANIM_C1:
         fsa->animTickDelta = 0.05f;
-        if ((player->velocity.y < 1.0f) && (fsa->unk4.unk25C & 0x10)) {
+        if ((self->velocity.y < 1.0f) && (fsa->unk4.unk25C & 0x10)) {
             //@bug: this accesses the sound array way out-of-bounds, and is probably intended to just be SOUND_227_Thud
-            dll_amSfx->Play(player, objdata->unk3B8[SOUND_227_Thud], MAX_VOLUME, NULL, NULL, 0, NULL);
-            objAnimSet(player, Player_MODANIM_C3, 0.0f, 0);
+            dll_amSfx->Play(self, objdata->unk3B8[SOUND_227_Thud], MAX_VOLUME, NULL, NULL, 0, NULL);
+            objAnimSet(self, Player_MODANIM_C3, 0.0f, 0);
         }
-        lateralSpeed = SQ(player->velocity.x) + SQ(player->velocity.z);
+        lateralSpeed = SQ(self->velocity.x) + SQ(self->velocity.z);
         if (lateralSpeed > 1.0f) {
-            yawDiff = mathAtan2f(player->velocity.x, player->velocity.z) - (player->srt.yaw & 0xFFFF);
+            yawDiff = mathAtan2f(self->velocity.x, self->velocity.z) - (self->srt.yaw & 0xFFFF);
             CIRCLE_WRAP(yawDiff)
-            player->srt.yaw += (yawDiff * (s32) updateRate) >> 3;
+            self->srt.yaw += (yawDiff * (s32) updateRate) >> 3;
         }
         break;
     case Player_MODANIM_C3:
         fsa->animTickDelta = 0.05f;
         if (fsa->unk33A) {
             if (objdata->stats->health > 0) {
-                objAnimSet(player, Player_MODANIM_C5, 0.0f, 0);
+                objAnimSet(self, Player_MODANIM_C5, 0.0f, 0);
             } else {
-                player_func_9F1C(player, FALSE);
-                return FSA_NEXTSTATE_ASYNC(PLAYER_STATE_78);
+                player_func_9F1C(self, FALSE);
+                return FSA_NEXT_ASYNC(PLAYER_STATE_78);
             }
         }
-        player->velocity.x = 0.0f;
-        player->velocity.z = 0.0f;
+        self->velocity.x = 0.0f;
+        self->velocity.z = 0.0f;
         break;
     case Player_MODANIM_C5:
         fsa->animTickDelta = 0.01f;
         if (fsa->unk33A) {
-            return FSA_NEXTSTATE_ASYNC(PLAYER_STATE_Standing);
+            return FSA_NEXT_ASYNC(PLAYER_STATE_Standing);
         }
         break;
     default:
-        objAnimSet(player, Player_MODANIM_C1, 0.0f, 0);
+        objAnimSet(self, Player_MODANIM_C1, 0.0f, 0);
         break;
     }
 
     fsa->unk340 |= 2;
 
-    player->velocity.x *= 0.96f;
-    player->velocity.z *= 0.96f;
+    self->velocity.x *= 0.96f;
+    self->velocity.z *= 0.96f;
 
     return 0;
 }
 
 // offset: 0x1C9D8 | func: 147
-s32 player_state78(Object* player, ObjFSA_Data* fsa, f32 updateRate) {
-    Player_Data* objdata = player->data;
+s32 player_state78(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
+    Player_Data* objdata = self->data;
 
     fsa->unk341 = 3;
     
     if (objdata->stats->health > 0) {
-        objAnimSet(player, Player_MODANIM_C5, 0.0f, 0);
-        return FSA_NEXTSTATE_ASYNC(PLAYER_STATE_Hurt_Knocked_Down);
+        objAnimSet(self, Player_MODANIM_C5, 0.0f, 0);
+        return FSA_NEXT_ASYNC(PLAYER_STATE_Hurt_Knocked_Down);
     }
 
     return 0;
 }
 
 // offset: 0x1CA44 | func: 148
-s32 player_stateHurtStagger(Object* player, ObjFSA_Data* arg1, f32 arg2) {
-    Player_Data* objdata;
-    s32 var_v0;
+s32 player_stateHurtStagger(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
+    Player_Data* objdata = self->data;
 
-    objdata = player->data;
-    arg1->unk341 = 3;
-    if (arg1->enteredAnimState != 0) {
-        objAnimSet(player, 0xA2, 0.0f, 0U);
-        arg1->unk33A = 0;
+    fsa->unk341 = 3;
+    if (fsa->enteredAnimState != 0) {
+        objAnimSet(self, 0xA2, 0.0f, 0);
+        fsa->unk33A = 0;
     }
-    arg1->unk27C = 0.0f;
-    arg1->animTickDelta = 0.025f;
-    gDLL_18_objfsa->vtbl->func7(player, arg1, arg2, 3);
-    var_v0 = 0;
-    if (arg1->unk33A != 0) {
+    fsa->unk27C = 0.0f;
+    fsa->animTickDelta = 0.025f;
+    gDLL_18_objfsa->vtbl->func7(self, fsa, updateRate, 3);
+    if (fsa->unk33A != 0) {
         if (objdata->stats->health <= 0) {
-            return 0x35;
+            return FSA_NEXT(PLAYER_STATE_Dead);
         }
-        return player_func_A018() + 1;
+        return FSA_NEXT(player_func_A018());
     }
     return 0;
 }
 
 
 // offset: 0x1CB3C | func: 149
-s32 player_stateHurtStagger2(Object* player, ObjFSA_Data* arg1, f32 arg2) {
-    Player_Data* objdata;
+s32 player_stateHurtStagger2(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
+    Player_Data* objdata = self->data;
 
-    objdata = player->data;
-    arg1->unk341 = 3;
-    if (arg1->enteredAnimState != 0) {
-        objAnimSet(player, 0xA3, 0.0f, 0U);
-        arg1->unk33A = 0;
+    fsa->unk341 = 3;
+    if (fsa->enteredAnimState != 0) {
+        objAnimSet(self, 0xA3, 0.0f, 0);
+        fsa->unk33A = 0;
     }
-    arg1->unk27C = 0.0f;
-    arg1->animTickDelta = 0.025f;
-    gDLL_18_objfsa->vtbl->func7(player, arg1, arg2, 3);
-    if (arg1->unk33A != 0) {
+    fsa->unk27C = 0.0f;
+    fsa->animTickDelta = 0.025f;
+    gDLL_18_objfsa->vtbl->func7(self, fsa, updateRate, 3);
+    if (fsa->unk33A != 0) {
         if (objdata->stats->health <= 0) {
-            return 0x35;
+            return FSA_NEXT(PLAYER_STATE_Dead);
         }
 
-        return player_func_A018() + 1;
+        return FSA_NEXT(player_func_A018());
     }
 
     return 0;
 }
 
 // offset: 0x1CC34 | func: 150
-s32 player_aiStateStub(Object* player, ObjFSA_Data* fsa, f32 updateRate) {
+s32 player_aiStateStub(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     return 0;
 }
 
 // offset: 0x1CC4C | func: 151 | export: 7
-Object *player_GetVehicle(Object* player) {
+Object* player_GetVehicle(Object* player) {
     Player_Data* objdata = player->data;
     return objdata->vehicle;
 }

@@ -155,7 +155,7 @@ typedef struct Player_Data {
 /*39C*/ Vec3f unk39C;
 /*3A8*/ u8 pad3A8[0x3B4 - 0x3A8];
 /*3B4*/ Player_Data3B4* unk3B4;
-/*3B8*/ s16 *unk3B8; //soundIDs
+/*3B8*/ u16* unk3B8; // sound IDs
 /*3BC*/ Player3BCCallback unk3BC;
 /*3C0*/ s16* modAnims; //current modanim index array?
 /*3C4*/ f32* unk3C4; //array of floats - seem to be speed thresholds for different walking animations?
