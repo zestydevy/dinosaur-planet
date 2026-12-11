@@ -646,7 +646,7 @@ void dll_32_func_1314(Gfx** gdl, Mtx** mtxs, Object* a2) {
         return;
     }
 
-    if (((DLL_210_Player*)player->dll)->vtbl->func44(player) == 0) {
+    if (((DLL_210_Player*)player->dll)->vtbl->Func44(player) == 0) {
         if (direction == -1) {
             for (var_s2 = 0x13; var_s2 < sp90; var_s2++) {
                 if ((a2->id != 0) || (var_s2 != 0x2A)) {

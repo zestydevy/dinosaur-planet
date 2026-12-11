@@ -111,7 +111,7 @@ void CCgrub_obj_Control(Object* self) {
             STUBBED_PRINTF("grub has been collected\n");
 
             player = objGetPlayer();
-            foodbag = ((DLL_210_Player*)player->dll)->vtbl->func66(player, 16);
+            foodbag = ((DLL_210_Player*)player->dll)->vtbl->Func66(player, 16);
 
             if (((DLL_IFoodbag*)foodbag->dll)->vtbl->is_obtained(foodbag)) {
                 STUBBED_PRINTF("adding grub to foodbag\n");

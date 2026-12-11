@@ -208,7 +208,7 @@ void dll_488_control(Object *self) {
                 objdata->unk13 = 5;
                 return;
             }
-            ((DLL_210_Player*)sp48->dll)->vtbl->func51(sp48, -1);
+            ((DLL_210_Player*)sp48->dll)->vtbl->Func51(sp48, -1);
             mainSetBits(BIT_DB_Entered_Shrine_1, 0);
             gDLL_5_AMSEQ->vtbl->play_ex(3, 0x2A, 0x50, (s16) (u8) objdata->unk8, 0);
             objdata->unkA = 1;

@@ -100,7 +100,7 @@ void CRCloudRace_do(Object *self) {
         if (mainGetBits(BIT_4A0)) {
             mainSetBits(BIT_CF_Killed_Sharpclaw_In_Treasure_Room, 1);
         }
-        if (((DLL_210_Player*)player->dll)->vtbl->get_vehicle(player)) {
+        if (((DLL_210_Player*)player->dll)->vtbl->GetVehicle(player)) {
             mainSetBits(BIT_Play_Seq_0206_CF_Race_Bike_Intro, 1);
             mainSetBits(BIT_CF_Race_Started, 1);
             objdata->state = STATE_Race;
@@ -143,7 +143,7 @@ void CRCloudRace_do_race(Object *self, CRCloudRace_Data *objdata) {
         }
     } else {
         mainSetBits(BIT_Play_Seq_02AA_CF_Lose_Race, 1);
-        if (mainGetBits(BIT_Played_Seq_02AA_CF_Lose_Race) && !((DLL_210_Player*)player->dll)->vtbl->get_vehicle(player)) {
+        if (mainGetBits(BIT_Played_Seq_02AA_CF_Lose_Race) && !((DLL_210_Player*)player->dll)->vtbl->GetVehicle(player)) {
             mainSetBits(BIT_CF_Race_Started, 0);
             // reset sequences
             mainSetBits(BIT_Play_Seq_0206_CF_Race_Bike_Intro, 0);

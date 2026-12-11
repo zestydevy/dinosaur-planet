@@ -31,7 +31,7 @@ void SidekickToy_setup(Object* self, ObjSetup* objsetup, s32 arg2) {
     self->srt.flags |= OBJFLAG_INVISIBLE;
     self->stateFlags |= (OBJSTATE_UPDATE_DISABLED | OBJSTATE_PRINT_DISABLED);
     if (player) {
-        ((DLL_210_Player*)player->dll)->vtbl->func9(player, self);
+        ((DLL_210_Player*)player->dll)->vtbl->Func9(player, self);
     }
     self->unkAF |= ARROW_FLAG_8_No_Targetting;
     objdata->collisionRadius = self->objhitInfo->unk52;
@@ -216,9 +216,9 @@ void SidekickToy_free(Object* self, s32 arg1) {
     
     player = objGetPlayer();
     if (player) {
-        ((DLL_210_Player*)player->dll)->vtbl->func8(player, &collectedObject);
+        ((DLL_210_Player*)player->dll)->vtbl->Func8(player, &collectedObject);
         if (collectedObject == self) {
-            ((DLL_210_Player*)player->dll)->vtbl->func9(player, 0);
+            ((DLL_210_Player*)player->dll)->vtbl->Func9(player, 0);
         }
     }
     mainSetBits(BIT_Tricky_Ball_Unlocked, 1);

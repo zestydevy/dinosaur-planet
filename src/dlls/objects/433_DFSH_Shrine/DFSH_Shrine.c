@@ -118,7 +118,7 @@ void DFShrine_obj_Control(Object* self) {
 
     // @debug code: restore the player's magic and ensure they have the Forcefield Spell
     if (sFirstTick) {
-        dll_player(player)->add_magic(player, 20);
+        dll_player(player)->AddMagic(player, 20);
         mainSetBits(BIT_Spell_Forcefield, TRUE);
         sFirstTick = FALSE;
     }
@@ -279,7 +279,7 @@ void DFShrine_obj_Control(Object* self) {
             objdata->bgmVolumeRate = 1;
             gDLL_3_Animation->vtbl->start_obj_sequence(2, self, -1);
             objdata->stateCooldown = 10;
-        } else if (dll_player(player)->get_spirit_bits(player, PLAYER_SPIRIT_1)) {
+        } else if (dll_player(player)->GetSpiritBits(player, PLAYER_SPIRIT_1)) {
             // Test passed, but the player is already carrying the spirit
             objdata->bgmVolume = 1;
             gDLL_5_AMSEQ->vtbl->play_ex(3, 0x2C, 0x50, (u8) objdata->bgmVolume, 0);
@@ -298,7 +298,7 @@ void DFShrine_obj_Control(Object* self) {
         // Spirit granted
         mainSetBits(BIT_125, FALSE);
         objdata->state = DFShrine_STATE_5_Warp_Away;
-        dll_player(player)->set_spirit_bits(player, PLAYER_SPIRIT_1, TRUE);
+        dll_player(player)->SetSpiritBits(player, PLAYER_SPIRIT_1, TRUE);
         gDLL_29_Gplay->vtbl->set_act(MAP_WARLOCK_MOUNTAIN, 2);
         break;
     case DFShrine_STATE_5_Warp_Away:

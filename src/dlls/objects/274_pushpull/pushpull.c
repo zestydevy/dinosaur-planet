@@ -610,7 +610,7 @@ s32 dll_274_func_27C8(Object* self, DLL274_Data* objData) {
         return 0;
     } 
     
-    if (((DLL_210_Player*)player->dll)->vtbl->func66(player, 0xA)) {
+    if (((DLL_210_Player*)player->dll)->vtbl->Func66(player, 0xA)) {
         if (objData->unk78) {
             dll_amSfx->Stop(objData->unk78);
             objData->unk78 = 0;

@@ -794,7 +794,7 @@ s32 RopeBaddie_logicState0Top(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     objData = baddie->objdata;
 
     if (target != NULL) {
-        if ((dll_player(target)->func45(target) == objData->rope) && (fsa->animState != RopeBaddie_ASTATE_2_Turning) && ((4.0f * gUpdateRateF) < fsa->logicStateTime)) {
+        if ((dll_player(target)->Func45(target) == objData->rope) && (fsa->animState != RopeBaddie_ASTATE_2_Turning) && ((4.0f * gUpdateRateF) < fsa->logicStateTime)) {
             dll_BaddieControl->func4(self, fsa->target, 0x10, &turnAmount, &yawDiff, &distance);
             if (turnAmount < 4 || turnAmount >= 12) {
                 return FSA_NEXT(RopeBaddie_LSTATE_2_Chase);
@@ -833,7 +833,7 @@ s32 RopeBaddie_logicState2Chase(Object* self, ObjFSA_Data* fsa, f32 updateRate) 
     target = fsa->target;
 
     //Return to non-combat state if the target's lost, or if the player's no longer on a rope
-    if ((target == NULL) || dll_player(target)->func45(target) == NULL) {
+    if ((target == NULL) || dll_player(target)->Func45(target) == NULL) {
         gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, RopeBaddie_ASTATE_0_Walking);
         return FSA_NEXT(RopeBaddie_LSTATE_0_Top);
     }

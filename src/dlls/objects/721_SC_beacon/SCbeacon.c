@@ -100,7 +100,7 @@ void SCbeacon_obj_Control(Object* self) {
         break;
     case SCbeacon_STATE_Bowl_Empty:
         //Play a Tumbleweed depositing sequence when the player is holding a Tumbleweed while nearby
-        if (playerIsNearby && (((DLL_210_Player*)player->dll)->vtbl->func48(player) == OBJ_Tumbleweed1twig)) {
+        if (playerIsNearby && (((DLL_210_Player*)player->dll)->vtbl->Func48(player) == OBJ_Tumbleweed1twig)) {
             gDLL_3_Animation->vtbl->start_obj_sequence(objData->seqIdxPlaceTwigs, self, -1); //@bug: doesn't play because objectID not returned
         }
         /* fallthrough */

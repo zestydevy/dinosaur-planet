@@ -955,7 +955,7 @@ static void tricky_state_1(Object* self, Tricky_Data* objData) {
                 }
             }
 
-            temp_v0_2 = (Object*) ((DLL_210_Player*)objData->player->dll)->vtbl->func66(objData->player, 16);
+            temp_v0_2 = (Object*) ((DLL_210_Player*)objData->player->dll)->vtbl->Func66(objData->player, 16);
             if (((DLL_Unknown *)temp_v0_2->dll)->vtbl->func[7].withOneArgS32((s32)temp_v0_2) != 0) {
                 blueFoodBit = BIT_Dino_Bag_Blue_Mushrooms;
                 cmdmenuCategory = CMDMENU_CATEGORY_6_Food;

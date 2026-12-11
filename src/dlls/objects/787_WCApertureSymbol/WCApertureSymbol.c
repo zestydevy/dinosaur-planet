@@ -92,7 +92,7 @@ void WCApertureSymbol_obj_Control(Object* self) {
         break;
     case STATE_Waiting_for_View:
         if (gDLL_2_Camera->vtbl->get_dll_ID() == DLL_ID_CAM1STPERSON) {
-            if ((((DLL_210_Player*)player->dll)->vtbl->func70(player) == VIEWING_TERRAIN_TYPE) && (vec3Distance(&player->globalPosition, &self->globalPosition) < 200.0f)) {
+            if ((((DLL_210_Player*)player->dll)->vtbl->Func70(player) == VIEWING_TERRAIN_TYPE) && (vec3Distance(&player->globalPosition, &self->globalPosition) < 200.0f)) {
                 gDLL_7_Newday->vtbl->func4(&time);
 
                 if (setup->type == WCApertureSymbol_MODELIDX_Sun) {

@@ -275,7 +275,7 @@ void RobotAnimPatrol_obj_Update(Object* self) {
         if (player != NULL) {
             objdata->updateRate = gUpdateRate;
             objdata->canSeePlayer = RobotAnimPatrol_checkForPlayer(self);
-            if (objdata->canSeePlayer && !objdata->prevCanSeePlayer && (((DLL_210_Player*)player->dll)->vtbl->func66(player, 1) != 0)) {
+            if (objdata->canSeePlayer && !objdata->prevCanSeePlayer && (((DLL_210_Player*)player->dll)->vtbl->Func66(player, 1) != 0)) {
                 objdata->targetIsPlayer = 1;
                 objdata->shouldShoot = 1;
                 objdata->target = player;

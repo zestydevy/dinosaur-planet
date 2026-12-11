@@ -435,7 +435,7 @@ static void GuardClaw_func_D80(Object* self, Baddie* baddie, ObjFSA_Data* fsa) {
     objdata->unkD = sp4B;
     baddie->unk3B0 &= ~0x40;
     player = objGetPlayer();
-    if (((DLL_210_Player*)player->dll)->vtbl->func50(player) == 8) {
+    if (((DLL_210_Player*)player->dll)->vtbl->Func50(player) == 8) {
         baddie->unk3B0 |= 0x40;
     } else if (baddie->unk3B0 & 0x80) {
         fsa->target = objGetSidekick();

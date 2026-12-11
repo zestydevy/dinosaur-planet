@@ -66,7 +66,7 @@ void SPItem_obj_Control(Object* self) {
         }
     //Check if A pressed while target overhead
     } else if (self->unkAF & ARROW_FLAG_1_Interacted) {
-        scarabCount = ((DLL_210_Player*)player->dll)->vtbl->get_scarabs(player);
+        scarabCount = ((DLL_210_Player*)player->dll)->vtbl->GetScarabs(player);
         initialPrice = dll_SPShop(objData->shop)->GetInitialPrice(objData->shop, objSetup->itemIndex);
         dll_SPShop(objData->shop)->SetCurrentItemIndex(objData->shop, objSetup->itemIndex);
         

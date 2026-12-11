@@ -121,7 +121,7 @@ void DFlevelcontrol_initialise(Object* self) {
 
     DFlevelcontrol_applyFX(self, TRUE);
 
-    if (dll_player(player)->get_spirit_bits(player, PLAYER_SPIRIT_1)) {
+    if (dll_player(player)->GetSpiritBits(player, PLAYER_SPIRIT_1)) {
         mainSetBits(BIT_DF_Returned_From_Shrine_With_Spirit, TRUE);
     }
 }

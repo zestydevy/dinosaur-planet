@@ -142,7 +142,7 @@ void GPbonfire_obj_Control(Object* self) {
             break;
         case STATE_1_WAIT_FOR_PLAYER_INTERACTION:
             if (playerIsNearby && 
-                ((DLL_210_Player*)player->dll)->vtbl->func48(player) == 0x4BB) {
+                ((DLL_210_Player*)player->dll)->vtbl->Func48(player) == 0x4BB) {
                 gDLL_3_Animation->vtbl->start_obj_sequence(objdata->sequenceIndexKindling, self, -1);
             }
             break;

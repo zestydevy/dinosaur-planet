@@ -27,7 +27,7 @@ _exports:
 .dword player_GetMagic
 .dword player_GetMagicMax
 .dword player_SetScarabs
-.dword player_AddScarab
+.dword player_AddScarabs
 .dword player_GetScarabs
 .dword player_GetScarabsLargestRecentlyCollected
 .dword player_SetHealth

@@ -829,7 +829,7 @@ void SharpClaw_func_17A0(Object* self, Baddie* baddie, ObjFSA_Data* fsa) {
     objData = baddie->objdata;
     player = objGetPlayer();
 
-    if (!(baddie->unk3B0 & SharpClaw_FLAG_40) && (dll_player(player)->func50(player) != BIT_Spell_Illusion)) {
+    if (!(baddie->unk3B0 & SharpClaw_FLAG_40) && (dll_player(player)->Func50(player) != BIT_Spell_Illusion)) {
         target = dll_BaddieControl->func17(self, fsa, baddie->unk3E2, M_180_DEGREES);
         if (target != NULL) {
             dll_BaddieControl->func9(self, fsa, &baddie->unk34C, baddie->unk39E, (s8*)&baddie->unk3B4, 0, 0, 0, 1);
@@ -905,7 +905,7 @@ void SharpClaw_func_18EC(Object* self, Baddie* baddie, ObjFSA_Data* fsa) {
             gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, SharpClaw_ASTATE_0_Idle);
         }
 
-        if ((fsa->enteredAnimState || fsa->unk33A) && !(baddie->unk3B0 & SharpClaw_FLAG_40) && (dll_player(player)->func50(player) != BIT_Spell_Illusion)) {
+        if ((fsa->enteredAnimState || fsa->unk33A) && !(baddie->unk3B0 & SharpClaw_FLAG_40) && (dll_player(player)->Func50(player) != BIT_Spell_Illusion)) {
             target = dll_BaddieControl->func17(self, fsa, baddie->unk3E2, M_180_DEGREES);
             if (target != NULL) {
                 dll_BaddieControl->func9(self, fsa, &baddie->unk34C, baddie->unk39E, (s8*)&baddie->unk3B4, 0, 0, 0, 1);

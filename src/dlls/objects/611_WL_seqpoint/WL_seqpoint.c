@@ -204,7 +204,7 @@ static int WL_seqpoint_anim_callback(Object* actor, Object* animObj, AnimObj_Dat
                 mainSetBits(BIT_125, 0);
                 break;
             case 10:
-                ((DLL_210_Player*)player->dll)->vtbl->set_spirit_bits(player, PLAYER_SPIRIT_1, TRUE);
+                ((DLL_210_Player*)player->dll)->vtbl->SetSpiritBits(player, PLAYER_SPIRIT_1, TRUE);
                 mainSetBits(BIT_Play_Seq_0170_WM_Return_to_Randorn_Quan_Ata_Lachu_Speaks, 1);
                 break;
             }
@@ -243,7 +243,7 @@ static int WL_seqpoint_anim_callback(Object* actor, Object* animObj, AnimObj_Dat
                     break;
                 case 4:
                     mainSetBits(BIT_WM_Spirit_Release_Effect, 0);
-                    ((DLL_210_Player*)player->dll)->vtbl->set_spirit_bits(player, PLAYER_SPIRIT_7, FALSE);
+                    ((DLL_210_Player*)player->dll)->vtbl->SetSpiritBits(player, PLAYER_SPIRIT_7, FALSE);
                     mainSetBits(BIT_222, 1);
                     break;
                 }
@@ -278,7 +278,7 @@ static int WL_seqpoint_anim_callback(Object* actor, Object* animObj, AnimObj_Dat
                 case 4:
                     mainSetBits(BIT_WM_Spirit_Release_Effect, 0);
                     mainSetBits(BIT_221, 1);
-                    ((DLL_210_Player*)player->dll)->vtbl->set_spirit_bits(player, PLAYER_SPIRIT_6, FALSE);
+                    ((DLL_210_Player*)player->dll)->vtbl->SetSpiritBits(player, PLAYER_SPIRIT_6, FALSE);
                     mainSetBits(BIT_31D, 1);
                     mainSetBits(BIT_31E, 1);
                     mainSetBits(BIT_31C, 1);
@@ -302,7 +302,7 @@ static int WL_seqpoint_anim_callback(Object* actor, Object* animObj, AnimObj_Dat
                 case 4:
                     mainSetBits(BIT_WM_Spirit_Release_Effect, 0);
                     mainSetBits(BIT_21F_Spirit_Collected, 1);
-                    ((DLL_210_Player*)player->dll)->vtbl->set_spirit_bits(player, PLAYER_SPIRIT_2, FALSE);
+                    ((DLL_210_Player*)player->dll)->vtbl->SetSpiritBits(player, PLAYER_SPIRIT_2, FALSE);
                     mainSetBits(BIT_231, 1);
                     mainSetBits(BIT_232, 1);
                     mainSetBits(BIT_Spirit_2_Release_Sabre, 1);
@@ -329,7 +329,7 @@ static int WL_seqpoint_anim_callback(Object* actor, Object* animObj, AnimObj_Dat
                 case 4:
                     mainSetBits(BIT_WM_Spirit_Release_Effect, 0);
                     mainSetBits(BIT_Set_During_Spirit_Release_1, 1);
-                    ((DLL_210_Player*)player->dll)->vtbl->set_spirit_bits(player, PLAYER_SPIRIT_1, FALSE);
+                    ((DLL_210_Player*)player->dll)->vtbl->SetSpiritBits(player, PLAYER_SPIRIT_1, FALSE);
                     mainSetBits(BIT_231, 1);
                     mainSetBits(BIT_232, 1);
                     mainSetBits(BIT_Play_Seq_0180_Release_Spirit_1, 1);
@@ -353,7 +353,7 @@ static int WL_seqpoint_anim_callback(Object* actor, Object* animObj, AnimObj_Dat
                 case 4:
                     mainSetBits(BIT_WM_Spirit_Release_Effect, 0);
                     mainSetBits(BIT_21C, 1);
-                    ((DLL_210_Player*)player->dll)->vtbl->set_spirit_bits(player, PLAYER_SPIRIT_3, FALSE);
+                    ((DLL_210_Player*)player->dll)->vtbl->SetSpiritBits(player, PLAYER_SPIRIT_3, FALSE);
                     mainSetBits(BIT_231, 1);
                     mainSetBits(BIT_232, 1);
                     mainSetBits(BIT_317, 1);
@@ -377,7 +377,7 @@ static int WL_seqpoint_anim_callback(Object* actor, Object* animObj, AnimObj_Dat
                 case 4:
                     mainSetBits(BIT_WM_Spirit_Release_Effect, 0);
                     mainSetBits(BIT_21D, 1);
-                    ((DLL_210_Player*)player->dll)->vtbl->set_spirit_bits(player, PLAYER_SPIRIT_4, FALSE);
+                    ((DLL_210_Player*)player->dll)->vtbl->SetSpiritBits(player, PLAYER_SPIRIT_4, FALSE);
                     mainSetBits(BIT_2F5, 1);
                     mainSetBits(BIT_2F6, 1);
                     mainSetBits(BIT_318, 1);

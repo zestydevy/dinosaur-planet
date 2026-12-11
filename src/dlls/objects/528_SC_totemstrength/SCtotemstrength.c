@@ -243,8 +243,8 @@ static int SCTotemStrength_anim_callback(Object* self, Object* overrideObj, Anim
             SCTotemStrength_set_level_state(self, 4);
             break;
         case SCTotemStrength_SEQCMD_5_Refill_Player_Health_Magic:
-            ((DLL_210_Player*)player->dll)->vtbl->set_health(player, 0x7F);
-            ((DLL_210_Player*)player->dll)->vtbl->set_magic(player, 0xFF);
+            ((DLL_210_Player*)player->dll)->vtbl->SetHealth(player, 0x7F);
+            ((DLL_210_Player*)player->dll)->vtbl->SetMagic(player, 0xFF);
             //break;
         default:
             break;

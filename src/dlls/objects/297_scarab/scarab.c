@@ -456,7 +456,7 @@ void scarab_collect(Object* self, Object* player, Scarab_Data* objData) {
     /** The amount of currency each Scarab type adds to the player's counter */
     u8 values[4] = {1, 5, 10, 50};
 
-    ((DLL_210_Player*)player->dll)->vtbl->add_scarab(player, values[objData->scarabTypeIndex]);
+    ((DLL_210_Player*)player->dll)->vtbl->AddScarabs(player, values[objData->scarabTypeIndex]);
 
     objData->destructDelayTimer = 80;
     objData->lifetime = 0;

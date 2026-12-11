@@ -109,7 +109,7 @@ void camlockon_func_1B8(Cam* cam) {
         return;
     }
     sp3C = cam->player;
-    if ((sp3C->controlNo == OBJCONTROL_Player) && (((DLL_210_Player*)sp3C->dll)->vtbl->func60(sp3C) == 0)) {
+    if ((sp3C->controlNo == OBJCONTROL_Player) && (((DLL_210_Player*)sp3C->dll)->vtbl->Func60(sp3C) == 0)) {
         camlockon_func_BC0(cam);
         return;
     }

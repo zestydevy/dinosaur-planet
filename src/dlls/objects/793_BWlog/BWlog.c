@@ -380,11 +380,11 @@ void BWlog_vehicle_SetMountState(Object *self, s32 state) {
 
     if (state != VEHICLE_NoRider) {
         objClearMapID(self);
-        ((DLL_210_Player*)player->dll)->vtbl->func28(player, 1);
+        ((DLL_210_Player*)player->dll)->vtbl->Func28(player, 1);
         gDLL_2_Camera->vtbl->change_mode(0, 0x2B);
     } else {
         objInferMapID(self);
-        ((DLL_210_Player*)player->dll)->vtbl->func29(player, 1);
+        ((DLL_210_Player*)player->dll)->vtbl->Func29(player, 1);
         gDLL_2_Camera->vtbl->change_mode(0, 1);
     }
 

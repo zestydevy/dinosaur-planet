@@ -85,7 +85,7 @@ void CCgasventControl_control(Object *self) {
         // hurt player?
         if (objdata->timer > DURATION) {
             objdata->timer -= DURATION;
-            if (((DLL_210_Player*)objdata->player->dll)->vtbl->func50(objdata->player) != BIT_Spell_Forcefield)
+            if (((DLL_210_Player*)objdata->player->dll)->vtbl->Func50(objdata->player) != BIT_Spell_Forcefield)
                 func_8002635C(objdata->player, self, Damage_Type_Toxic, 1, 0);
         }
         break;

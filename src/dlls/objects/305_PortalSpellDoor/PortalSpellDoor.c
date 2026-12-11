@@ -76,7 +76,7 @@ void PortalSpellDoor_control(Object* self) {
             objData->portalDoorAnim = NULL;
         }
 
-        ((DLL_210_Player*)player->dll)->vtbl->func51(player, -1);
+        ((DLL_210_Player*)player->dll)->vtbl->Func51(player, -1);
 
         mainSetBits(objSetup->gamebitActivated, TRUE);
 
@@ -84,7 +84,7 @@ void PortalSpellDoor_control(Object* self) {
         if (objSetup->hitsAnimatorID && !trackIntersectNeedsUpdate()) {
             trackToggleHitLine(objSetup->hitsAnimatorID, self->parent, 0);
         }
-    } else if ((((DLL_210_Player*)player->dll)->vtbl->func50(player) == BIT_Spell_Portal) && (objData->timer == -1)) {
+    } else if ((((DLL_210_Player*)player->dll)->vtbl->Func50(player) == BIT_Spell_Portal) && (objData->timer == -1)) {
         //Start countdown to door transformation
         objData->timer = 157;
     }

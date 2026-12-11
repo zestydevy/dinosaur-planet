@@ -412,7 +412,7 @@ void ECSHshrine_obj_Control(Object* self) {
         break;
     case ECShrine_STATE_Test_Successful:
         //Check if player has Spirit #2 (Diamond Bay: Test of Strength) @bug?: should check for Spirit #4?
-        if (((DLL_210_Player*)player->dll)->vtbl->get_spirit_bits(player, PLAYER_SPIRIT_2) != 0) {
+        if (((DLL_210_Player*)player->dll)->vtbl->GetSpiritBits(player, PLAYER_SPIRIT_2) != 0) {
             objdata->musCorridorVol = 1;
             gDLL_5_AMSEQ->vtbl->play_ex(3, 0x2C, 0x50, (u8) objdata->musCorridorVol, 0);
             objdata->musCorridorVolSpeed = 1;
@@ -429,7 +429,7 @@ void ECSHshrine_obj_Control(Object* self) {
     case ECShrine_STATE_Grant_Spirit:
         mainSetBits(BIT_143, 0);
         objdata->state = ECShrine_STATE_Warp_Away;
-        ((DLL_210_Player*)player->dll)->vtbl->set_spirit_bits(player, PLAYER_SPIRIT_4, TRUE);
+        ((DLL_210_Player*)player->dll)->vtbl->SetSpiritBits(player, PLAYER_SPIRIT_4, TRUE);
         gDLL_29_Gplay->vtbl->set_act(MAP_WARLOCK_MOUNTAIN, 5);
         break;
     case ECShrine_STATE_Warp_Away:

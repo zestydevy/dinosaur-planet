@@ -288,7 +288,7 @@ void DIMSnowHorn_obj_Control(Object* self) {
         (objData->characterIdx == DIMSnowHorn_IDX_1_Famished)
     ) {
         if ((objData->mountState == VEHICLE_NoRider) && (fsa->animState == DIMSnowHorn_ASTATE_8_Vehicle_Idle)) {
-            if ((((DLL_210_Player*)player->dll)->vtbl->func70(player) == 30) && (joyGetPressed(0) & A_BUTTON)) {
+            if ((((DLL_210_Player*)player->dll)->vtbl->Func70(player) == 30) && (joyGetPressed(0) & A_BUTTON)) {
                 joyDisableButtons(0, A_BUTTON);
                 mainSetBits(BIT_3E3, 1);
                 mainSetBits(BIT_5BA, 1);
@@ -560,7 +560,7 @@ s32 DIMSnowHorn_vehicle_CanMount(Object* self, Object* player) {
         return 0; 
     } 
     
-    if (((DLL_210_Player*) player->dll)->vtbl->func70(player) == 30) { 
+    if (((DLL_210_Player*) player->dll)->vtbl->Func70(player) == 30) { 
         if (joyGetPressed(0) & A_BUTTON) { 
             joyDisableButtons(0, A_BUTTON); 
             objData->flags |= DIMSnowHorn_FLAG_4;

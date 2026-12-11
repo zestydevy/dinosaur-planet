@@ -1159,7 +1159,7 @@ void cmdmenu_print(Gfx** gdl, Mtx** mtxs, Vtx** vtxs) {
     }
 
     //Draw Spell reticle when aiming (@bug: x coord not adjusted in widescreen)
-    if (((DLL_210_Player*)player->dll)->vtbl->func77(player, &screenX, &screenY)) {
+    if (((DLL_210_Player*)player->dll)->vtbl->Func77(player, &screenX, &screenY)) {
         texAnimateTexture(sCrosshairTex, &sCrosshairAnimRenderFlags, &sCrosshairAnimProgress);
         rcpScreenFullWrite(
             gdl, 
@@ -1963,7 +1963,7 @@ static void cmdmenu_draw_main(Gfx** gdl, Mtx** mtxs, Vtx** vtxs) {
 
     //Draw active spell icon
     {
-        activeSpellGamebit = ((DLL_210_Player*)player->dll)->vtbl->func50(player);
+        activeSpellGamebit = ((DLL_210_Player*)player->dll)->vtbl->Func50(player);
 
         //Clear the icon's data before any change
         if ((sActiveSpellIcon != NULL) && (activeSpellGamebit != sPrevActiveSpellGamebit)) {
@@ -3304,8 +3304,8 @@ static void cmdmenu_update_stats(void) {
     sidekick = objGetSidekick();
     scarabFrameOffset = 0;
 
-    stats.playerHealth = ((DLL_210_Player*)player->dll)->vtbl->get_health(player);
-    stats.playerHealthMax = ((DLL_210_Player*)player->dll)->vtbl->get_health_max(player);
+    stats.playerHealth = ((DLL_210_Player*)player->dll)->vtbl->GetHealth(player);
+    stats.playerHealthMax = ((DLL_210_Player*)player->dll)->vtbl->GetHealthMax(player);
 
     if (sidekick != NULL) {
         stats.sidekickBlueFood = ((DLL_ISidekick*)sidekick->dll)->vtbl->GetBlueFoodCount(sidekick);
@@ -3317,12 +3317,12 @@ static void cmdmenu_update_stats(void) {
         stats.sidekickMaxFood = 0;
     }
 
-    stats.playerMagic = ((DLL_210_Player*)player->dll)->vtbl->get_magic(player);
-    stats.playerMagicMax = ((DLL_210_Player*)player->dll)->vtbl->get_magic_max(player);
-    stats.playerScarabCount = ((DLL_210_Player*)player->dll)->vtbl->get_scarabs(player);
+    stats.playerMagic = ((DLL_210_Player*)player->dll)->vtbl->GetMagic(player);
+    stats.playerMagicMax = ((DLL_210_Player*)player->dll)->vtbl->GetMagicMax(player);
+    stats.playerScarabCount = ((DLL_210_Player*)player->dll)->vtbl->GetScarabs(player);
 
     //Check if the player collected a Scarab
-    if (((DLL_210_Player*)player->dll)->vtbl->get_scarabs_largest_recently_collected(player) != 0) {
+    if (((DLL_210_Player*)player->dll)->vtbl->GetScarabsLargestRecentlyCollected(player) != 0) {
         scarabFrameOffset = 7;
     }
     if (sAnimScarabSpin < scarabFrameOffset) {
@@ -3505,7 +3505,7 @@ static void cmdmenu_draw_player_stats(Gfx** gdl, Mtx** mtxs, Vtx** vtxs) {
         //Get opacity goal
         if ((sStatsChangeTimers.playerMagic >= 0.0f) || 
             (sStatsChangeTimers.unk14 >= 0.0f) || 
-            (((DLL_210_Player*)player->dll)->vtbl->func50(player) != -1)
+            (((DLL_210_Player*)player->dll)->vtbl->Func50(player) != -1)
         ) {
             goalOpacity = MAX_OPACITY_F;
         } else {

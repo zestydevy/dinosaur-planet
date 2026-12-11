@@ -392,81 +392,81 @@ enum Player_States {
 // AKA. krystal
 DLL_INTERFACE(DLL_210_Player) {
     /*:*/ DLL_INTERFACE_BASE(DLL_IObject);
-    /*7*/ Object *(*get_vehicle)(Object* player);
-    /*8*/ s32 (*func8)(Object* player, Object** arg1);
-    /*9*/ void (*func9)(Object* player, Object *arg1);
-    /*10*/ s32 (*func10)(Object* player, Object** arg1);
-    /*11*/ s32 (*func11)(Object* player, Object* arg1);
-    /*12*/ void (*set_magic)(Object* player, s32 amount);
-    /*13*/ void (*set_magic_max)(Object* player, s32 magicMax);
-    /*14*/ void (*add_magic)(Object* player, s32 amount);
-    /*15*/ void (*increase_magic_max)(Object* player, s32 amount);
-    /*16*/ s16 (*get_magic)(Object* player);
-    /*17*/ s16 (*get_magic_max)(Object* player);
-    /*18*/ void (*set_scarabs)(Object* player, s32 scarabs);
-    /*19*/ void (*add_scarab)(Object *player, s32 amount);
-    /*20*/ u16 (*get_scarabs)(Object* player);
-    /*21*/ s8 (*get_scarabs_largest_recently_collected)(Object* player); //Returns the largest Scarab size recently collected, and resets the recent Scarab record to 0. (Used to cause the Scarab UI to spin upon collection, etc.)
-    /*22*/ void (*set_health)(Object* player, s32 health);
-    /*23*/ void (*set_health_max)(Object* player, s32 healthMax);
-    /*24*/ void (*add_health)(Object* player, s32 amount);
-    /*25*/ void (*increase_health_max)(Object* player, s32 amount);
-    /*26*/ s8 (*get_health)(Object* player);
-    /*27*/ s8 (*get_health_max)(Object* player);
-    /*28*/ void (*func28)(Object* player, s32 arg1);
-    /*29*/ void (*func29)(Object* player, s32 arg1);
-    /*30*/ s32 (*func30)(Object* player);
-    /*31*/ void (*func31)(Object* player, s32 arg1);
-    /*32*/ u8 (*func32)(Object* player);
-    /*33*/ void (*func33)(Object* player, s32 arg1);
-    /*34*/ s32 (*func34)(Object* player);
-    /*35*/ s32 (*func35)(s32 player);
-    /*36*/ u8 (*func36)(Object* player, f32* arg1);
-    /*37*/ void (*func37)(Object* player, s32 arg1);
-    /*38*/ s32 (*get_spirit_bits)(Object* player, s32 mask); //Get Krazoa Spirit bit value (see PlayerSpirit enum)
-    /*39*/ void (*set_spirit_bits)(Object* player, s32 mask, s32 value); //Set Krazoa Spirit bit value (see PlayerSpirit enum)
-    /*40*/ s32 (*func40)(Object* player, u32 arg1);
-    /*41*/ void (*func41)(Object* player, UNK_TYPE_32 arg1, UNK_TYPE_32 arg2);
-    /*42*/ u8 (*func42)(Object* player);
-    /*43*/ int (*func43)(Object* player);
-    /*44*/ s32 (*func44)(Object* player); //is player currently blinking
-    /*45*/ Object *(*func45)(Object* player); //get player's DFropenode Object?
-    /*46*/ u8 (*func46)(Object* player);
-    /*47*/ u8 (*func47)(Object* player, Object *arg1, u8* arg2);
-    /*48*/ s16 (*func48)(Object* player); //returns objectID of player's held object (returns 0 if none held, or when player's objData->flags 0x10000 is set)
-    /*49*/ s16 (*func49)(Object* player);
-    /*50*/ s32 (*func50)(Object* player); //get used spell gamebitID
-    /*51*/ void (*func51)(Object* player, s32 arg1); //unequip spells
-    /*52*/ void *(*func52)(Object* player);
-    /*53*/ Object *(*func53)(Object* player);
-    /*54*/ HeadAnimation *(*func54)(Object* player);
-    /*55*/ void (*func55)(Object* player, f32 arg1, void** arg2, s8* arg3, Vec3f** arg4);
-    /*56*/ f32 (*func56)(Object* player);
-    /*57*/ DLL27_Data *(*func57)(Object* player);
-    /*58*/ void (*func58)(Object* player, f32 arg1);
-    /*59*/ void (*func59)(Object* player, u8 arg1, f32 arg2, f32 arg3, Object *arg4);
-    /*60*/ s32 (*func60)(Object* player);
-    /*61*/ void (*func61)(Object* player, s32 arg1);
-    /*62*/ void (*func62)(Object* player, s16* arg1, s16* arg2);
-    /*63*/ s32 (*func63)(Object* player);
-    /*64*/ void (*func64)(Object* player, Object *arg1, s32 arg2);
-    /*65*/ void (*func65)(Object* player, f32 arg1, f32 arg2, f32 arg3);
+    /*7*/ Object *(*GetVehicle)(Object* player);
+    /*8*/ s32 (*Func8)(Object* player, Object** arg1);
+    /*9*/ void (*Func9)(Object* player, Object *arg1);
+    /*10*/ s32 (*Func10)(Object* player, Object** arg1);
+    /*11*/ s32 (*Func11)(Object* player, Object* arg1);
+    /*12*/ void (*SetMagic)(Object* player, s32 amount);
+    /*13*/ void (*SetMagicMax)(Object* player, s32 magicMax);
+    /*14*/ void (*AddMagic)(Object* player, s32 amount);
+    /*15*/ void (*IncreaseMagicMax)(Object* player, s32 amount);
+    /*16*/ s16 (*GetMagic)(Object* player);
+    /*17*/ s16 (*GetMagicMax)(Object* player);
+    /*18*/ void (*SetScarabs)(Object* player, s32 scarabs);
+    /*19*/ void (*AddScarabs)(Object *player, s32 amount);
+    /*20*/ u16 (*GetScarabs)(Object* player);
+    /*21*/ s8 (*GetScarabsLargestRecentlyCollected)(Object* player); //Returns the largest Scarab size recently collected, and resets the recent Scarab record to 0. (Used to cause the Scarab UI to spin upon collection, etc.)
+    /*22*/ void (*SetHealth)(Object* player, s32 health);
+    /*23*/ void (*SetHealthMax)(Object* player, s32 healthMax);
+    /*24*/ void (*AddHealth)(Object* player, s32 amount);
+    /*25*/ void (*IncreaseHealthMax)(Object* player, s32 amount);
+    /*26*/ s8 (*GetHealth)(Object* player);
+    /*27*/ s8 (*GetHealthMax)(Object* player);
+    /*28*/ void (*Func28)(Object* player, s32 arg1);
+    /*29*/ void (*Func29)(Object* player, s32 arg1);
+    /*30*/ s32 (*Func30)(Object* player);
+    /*31*/ void (*Func31)(Object* player, s32 arg1);
+    /*32*/ u8 (*Func32)(Object* player);
+    /*33*/ void (*Func33)(Object* player, s32 arg1);
+    /*34*/ s32 (*Func34)(Object* player);
+    /*35*/ s32 (*Func35)(s32 player);
+    /*36*/ u8 (*Func36)(Object* player, f32* arg1);
+    /*37*/ void (*Func37)(Object* player, s32 arg1);
+    /*38*/ s32 (*GetSpiritBits)(Object* player, s32 mask); //Get Krazoa Spirit bit value (see PlayerSpirit enum)
+    /*39*/ void (*SetSpiritBits)(Object* player, s32 mask, s32 value); //Set Krazoa Spirit bit value (see PlayerSpirit enum)
+    /*40*/ s32 (*Func40)(Object* player, u32 arg1);
+    /*41*/ void (*Func41)(Object* player, UNK_TYPE_32 arg1, UNK_TYPE_32 arg2);
+    /*42*/ u8 (*Func42)(Object* player);
+    /*43*/ int (*Func43)(Object* player);
+    /*44*/ s32 (*Func44)(Object* player); //is player currently blinking
+    /*45*/ Object* (*Func45)(Object* player); //get player's DFropenode Object?
+    /*46*/ u8 (*Func46)(Object* player);
+    /*47*/ u8 (*Func47)(Object* player, Object *arg1, u8* arg2);
+    /*48*/ s16 (*Func48)(Object* player); //returns objectID of player's held object (returns 0 if none held, or when player's objData->flags 0x10000 is set)
+    /*49*/ s16 (*Func49)(Object* player);
+    /*50*/ s32 (*Func50)(Object* player); //get used spell gamebitID
+    /*51*/ void (*Func51)(Object* player, s32 arg1); //unequip spells
+    /*52*/ void* (*Func52)(Object* player);
+    /*53*/ Object* (*Func53)(Object* player);
+    /*54*/ HeadAnimation* (*Func54)(Object* player);
+    /*55*/ void (*Func55)(Object* player, f32 arg1, void** arg2, s8* arg3, Vec3f** arg4);
+    /*56*/ f32 (*Func56)(Object* player);
+    /*57*/ DLL27_Data* (*Func57)(Object* player);
+    /*58*/ void (*Func58)(Object* player, f32 arg1);
+    /*59*/ void (*Func59)(Object* player, u8 arg1, f32 arg2, f32 arg3, Object *arg4);
+    /*60*/ s32 (*Func60)(Object* player);
+    /*61*/ void (*Func61)(Object* player, s32 arg1);
+    /*62*/ void (*Func62)(Object* player, s16* arg1, s16* arg2);
+    /*63*/ s32 (*Func63)(Object* player);
+    /*64*/ void (*Func64)(Object* player, Object *arg1, s32 arg2);
+    /*65*/ void (*Func65)(Object* player, f32 arg1, f32 arg2, f32 arg3);
     // Returns an object pointer if arg1 is 15 or 16
-    /*66*/ void* (*func66)(Object* player, s32 arg1);
-    /*67*/ void (*func67)(Object* player, s32 arg1, f32 arg2);
-    /*68*/ void (*func68)(Object* player);
-    /*69*/ void (*func69)(Object* player, s32 arg1);
-    /*70*/ s8 (*func70)(Object* player);
+    /*66*/ void* (*Func66)(Object* player, s32 arg1);
+    /*67*/ void (*Func67)(Object* player, s32 arg1, f32 arg2);
+    /*68*/ void (*Func68)(Object* player);
+    /*69*/ void (*Func69)(Object* player, s32 arg1);
+    /*70*/ s8 (*Func70)(Object* player);
     // arg2 might be an s16 *
-    /*71*/ void (*func71)(Object* player, Vec3f* arg1, SRT* arg2, UNK_TYPE_32 arg3);
-    /*72*/ void (*func72)(Object* player, s16 arg1);
-    /*73*/ void (*func73)(Object* player, f32 arg1, f32 arg2);
-    /*74*/ s16 (*func74)(Object* player);
-    /*75*/ s32 (*func75)(Object* player, s32 arg1);
-    /*76*/ void (*func76)(Object* player);
-    /*77*/ s32 (*func77)(Object* player, s32* arg1, s32* arg2);
-    /*78*/ Object* (*func78)(Object* player); // get fishingnet
-    /*79*/ f32 (*func79)(Object* player);
+    /*71*/ void (*Func71)(Object* player, Vec3f* arg1, SRT* arg2, UNK_TYPE_32 arg3);
+    /*72*/ void (*Func72)(Object* player, s16 arg1);
+    /*73*/ void (*Func73)(Object* player, f32 arg1, f32 arg2);
+    /*74*/ s16 (*Func74)(Object* player);
+    /*75*/ s32 (*Func75)(Object* player, s32 arg1);
+    /*76*/ void (*Func76)(Object* player);
+    /*77*/ s32 (*Func77)(Object* player, s32* arg1, s32* arg2);
+    /*78*/ Object* (*Func78)(Object* player); // get fishingnet
+    /*79*/ f32 (*Func79)(Object* player);
 };
 
 #define dll_player(obj) (((DLL_210_Player*)obj->dll)->vtbl)

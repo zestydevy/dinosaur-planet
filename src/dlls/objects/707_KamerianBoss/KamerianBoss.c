@@ -456,7 +456,7 @@ void KamerianBoss_control(Object *self) {
         objdata->playerStartY = objdata->player->srt.transl.y;
     }
     if (objdata->player != NULL) {
-        ((DLL_210_Player*)objdata->player->dll)->vtbl->add_magic(objdata->player, 10);
+        ((DLL_210_Player*)objdata->player->dll)->vtbl->AddMagic(objdata->player, 10);
         if (objdata->rightPipeTimer) {
             if (gUpdateRate < objdata->rightPipeTimer) {
                 objdata->rightPipeTimer -= gUpdateRate;

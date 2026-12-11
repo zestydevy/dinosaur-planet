@@ -227,9 +227,9 @@ void camnormal_func_860(Cam* cam) {
     player = cam->player;
     if (player != NULL) {
         if (player->controlNo == OBJCONTROL_Player) {
-            ((DLL_210_Player*)player->dll)->vtbl->func36(player, &sp38);
+            ((DLL_210_Player*)player->dll)->vtbl->Func36(player, &sp38);
             bss_4 = gUpdateRateF * sp38;
-            switch (((DLL_210_Player*)player->dll)->vtbl->func42(player)) {
+            switch (((DLL_210_Player*)player->dll)->vtbl->Func42(player)) {
             default:
                 sState->unk14 = sState->unk58;
                 sState->unkAE = 8;
@@ -446,7 +446,7 @@ void camnormal_func_12E8(Cam* cam, Object* arg1, f32 arg2, f32 arg3) {
         spB8 = 30.0f;
     }
     if (arg1->controlNo == OBJCONTROL_Player) {
-        if (((DLL_210_Player*)arg1->dll)->vtbl->func79(arg1) <= 30.0f) {
+        if (((DLL_210_Player*)arg1->dll)->vtbl->Func79(arg1) <= 30.0f) {
             spD0 = (sState->unk4 * 0.8f) - sState->unk8;
             spD0 *= 0.05f;
             if (spD0 > 10.0f) {
@@ -795,7 +795,7 @@ static void camnormal_func_26E4(Cam* cam, Object* arg1) {
                 !(cam->highlightFlags & 2) && 
                 (((temp_v1 = mainGetBits(BIT_4AD), (temp_v1 == 0)) && (btns & Z_TRIG)) || ((temp_v1 != 0) && (btns & R_TRIG)) || (cam->targetFlags & 2)) && 
                 (arg1->controlNo == OBJCONTROL_Player) && 
-                ((((DLL_210_Player*)arg1->dll)->vtbl->func60(arg1) != 0))) {
+                ((((DLL_210_Player*)arg1->dll)->vtbl->Func60(arg1) != 0))) {
             gDLL_2_Camera->vtbl->change_camera_module(DLL_ID_CAMLOCKON, TRUE, 0, sizeof(&cam->highlight), &cam->highlight, 0x3C, Cam_Ease_All);
         } else if ((btns & U_CBUTTONS) && !(cam->highlightFlags & 1)) {
             cam1stPerson.unk0 = sState->unk4;

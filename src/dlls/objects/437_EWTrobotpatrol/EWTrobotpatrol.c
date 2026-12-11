@@ -479,8 +479,8 @@ static void EWTrobotpatrol_moveAndShoot(Object* self, EWTrobotpatrol_Data* objda
             }
             if (objdata->gunCooldown == 0) {
                 if (objdata->hasVoxLineOfSightToPlayer 
-                        && (((DLL_210_Player*)player->dll)->vtbl->func66(player, 9) == 0) 
-                        && (((DLL_210_Player*)player->dll)->vtbl->func66(player, 1) != 0)) {
+                        && (((DLL_210_Player*)player->dll)->vtbl->Func66(player, 9) == 0) 
+                        && (((DLL_210_Player*)player->dll)->vtbl->Func66(player, 1) != 0)) {
                     objdata2->gun.shouldShoot = 3;
                 }
                 objdata->gunCooldown = 150;
@@ -555,7 +555,7 @@ static void EWTrobotpatrol_checkForPlayer(Object* self, EWTrobotpatrol_Data* obj
         }
         if (objdata->alertMode != 2) {
             // Check if player is moving
-            temp_v0_3 = (s32)((DLL_210_Player*)player->dll)->vtbl->func66(player, 2);
+            temp_v0_3 = (s32)((DLL_210_Player*)player->dll)->vtbl->Func66(player, 2);
             if ((temp_v0_3 != 3) && (temp_v0_3 != 4)) {
                 objdata->alertMode = 0;
             } else {

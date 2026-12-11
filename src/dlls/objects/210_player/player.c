@@ -197,7 +197,7 @@ void player_Func_1D8B8(Object* player);
 void player_Func_1D4E0(Object* player, s32 arg1);
 s32 player_Func_1D2A8(Object* player, Object* arg1);
 void player_AddHealth(Object* player, s32 amount);
-void player_AddScarab(Object* player, s32 amount);
+void player_AddScarabs(Object* player, s32 amount);
 void player_AddMagic(Object* player, s32 amount);
 
 /*0x0*/ static const DLTri _rodata_0[] = {
@@ -550,7 +550,7 @@ void player_obj_Control(Object* player) {
     }
 
     if (joyGetButtons(0) & U_JPAD) {
-        player_AddScarab(player, 1);
+        player_AddScarabs(player, 1);
     }
     _bss_1AC = gUpdateRateF;
     if (_bss_1AC > 4.0f) {
@@ -9879,7 +9879,7 @@ void player_SetScarabs(Object* player, s32 scarabs) {
 }
 
 // offset: 0x1D07C | func: 171 | export: 19
-void player_AddScarab(Object* player, s32 amount) {
+void player_AddScarabs(Object* player, s32 amount) {
     s32 newScarabCount;
     Player_Data* objdata = player->data;
 

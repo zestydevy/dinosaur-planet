@@ -124,7 +124,7 @@ void WCPushBlock_obj_Control(Object* self) {
         self->velocity.x = 0.0f;
         self->velocity.z = 0.0f;
 
-        if (((DLL_210_Player*)player->dll)->vtbl->func47(player, self, &objdata->moveDirection)) {
+        if (((DLL_210_Player*)player->dll)->vtbl->Func47(player, self, &objdata->moveDirection)) {
             if (self->modelInstIdx == WCPushBlock_MODELIDX_Sun) {
                 if (objdata->moveDirection == WCPushBlock_DIRECTION_X_Positive) {
                     objdata->collidedType = dll_WCLevelControl(objdata->levelCtrl)->SunPuzzleMove(

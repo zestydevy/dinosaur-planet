@@ -89,7 +89,7 @@ void DFP_LevelControl_obj_Control(Object* self) {
     dMagicRefillTimer++; //@bug: framerate dependent
     if (dMagicRefillTimer > 1000) {
         dMagicRefillTimer = 0;
-        dll_player(player)->add_magic(player, 20);
+        dll_player(player)->AddMagic(player, 20);
     }
     
     mapWorldXZToMapID(player->srt.transl.x, player->srt.transl.z); //@bug: unused
@@ -117,7 +117,7 @@ void DFP_LevelControl_obj_Control(Object* self) {
                 lfxAction(self, self, 0x166, 0, 0, 0);
                 dll_amSfx->Play(self, SOUND_78C, MAX_VOLUME, 0, 0, 0, 0);
                 dll_amSfx->Play(self, SOUND_793, MAX_VOLUME, 0, 0, 0, 0);
-                dll_player(player)->add_magic(player, 20);
+                dll_player(player)->AddMagic(player, 20);
                 mainSetBits(BIT_Spell_Forcefield, 1);
             }
         }
@@ -176,7 +176,7 @@ static int DFP_LevelControl_animCallback(Object* self, Object* override, AnimObj
     //Create electrocution effects over player model
     if (objdata->zappedTimer > 0){
         objdata->zappedTimer -= (s16)gUpdateRateF;
-        dll_player(player)->func72(player, PARTICLE_51E);
+        dll_player(player)->Func72(player, PARTICLE_51E);
     }
 
     return 0;
@@ -197,7 +197,7 @@ void DFP_LevelControl_handleAct1(Object* self) {
         //Grant required Spells and refill magic
         mainSetBits(BIT_Spell_Projectile, 1);
         mainSetBits(BIT_Spell_Forcefield, 1);
-        dll_player(player)->add_magic(player, 20);
+        dll_player(player)->AddMagic(player, 20);
 
         //Zero out all floor tile rows
         for (i = 3; i < 9; i++){ 
@@ -277,7 +277,7 @@ void DFP_LevelControl_handleAct2(Object* self) {
         //Grant required Spells and refill magic
         mainSetBits(BIT_Spell_Projectile, 1);
         mainSetBits(BIT_Spell_Forcefield, 1);
-        dll_player(player)->add_magic(player, 20);
+        dll_player(player)->AddMagic(player, 20);
 
         //Zero out all floor tile rows
         for (i = 6; i < 9; i++){ 
@@ -346,7 +346,7 @@ void DFP_LevelControl_handleAct3(Object* self) {
         mainSetBits(BIT_Spell_Projectile, 1);
         mainSetBits(BIT_Spell_Forcefield, 1);
         mainSetBits(BIT_Krazoa_Translator, 1);
-        dll_player(player)->add_magic(player, 20);
+        dll_player(player)->AddMagic(player, 20);
 
         //Set safe tile indices for all 9 rows
         for (i = 0; i < 9; i++){ 

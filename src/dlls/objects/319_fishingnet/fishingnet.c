@@ -123,14 +123,14 @@ s32 fishingnet_State(Object* self, s32 flags, Object* caught) {
 
     objdata = self->data;
     player = objGetPlayer();
-    temp = ((DLL_210_Player*)player->dll)->vtbl->func32(player);
+    temp = ((DLL_210_Player*)player->dll)->vtbl->Func32(player);
     
     switch (flags) {
     case FISHINGNET_FLAG_Unk1:
         objdata->objCaught = NULL;
         if (temp == 0) {
             objdata->visible = TRUE;
-            ((DLL_210_Player*)player->dll)->vtbl->func31(player, 3);
+            ((DLL_210_Player*)player->dll)->vtbl->Func31(player, 3);
         }
         objdata->flags = FISHINGNET_FLAG_Unk1;
         break;
@@ -147,7 +147,7 @@ s32 fishingnet_State(Object* self, s32 flags, Object* caught) {
         objdata->objCaught = NULL;
         if (temp == 3) {
             objdata->visible = FALSE;
-            ((DLL_210_Player*)player->dll)->vtbl->func31(player, 0);
+            ((DLL_210_Player*)player->dll)->vtbl->Func31(player, 0);
         }
         objdata->flags = FISHINGNET_FLAG_Unk8;
         break;

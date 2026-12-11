@@ -454,7 +454,7 @@ static void RobotPatrol_moveAndShoot(Object* self, RobotPatrol_Data* objdata, Ro
                 objdata->gunCooldown = 0;
             }
             if (objdata->gunCooldown == 0) {
-                if ((objdata->hasVoxLineOfSightToPlayer != 0) && (((DLL_210_Player*)player->dll)->vtbl->func66(player, 9) == 0)) {
+                if ((objdata->hasVoxLineOfSightToPlayer != 0) && (((DLL_210_Player*)player->dll)->vtbl->Func66(player, 9) == 0)) {
                     objdata2->gun.shouldShoot = 3;
                 }
                 objdata->gunCooldown = 150;
@@ -530,7 +530,7 @@ static void RobotPatrol_checkForPlayer(Object* self, RobotPatrol_Data* objdata) 
         }
         if (objdata->alertMode != 2) {
             // Check if player is moving
-            temp_v0_3 = (s32)((DLL_210_Player*)player->dll)->vtbl->func66(player, 2);
+            temp_v0_3 = (s32)((DLL_210_Player*)player->dll)->vtbl->Func66(player, 2);
             if ((temp_v0_3 != 3) && (temp_v0_3 != 4)) {
                 objdata->alertMode = 0;
             } else {

@@ -263,15 +263,15 @@ s32 gameover_Update1(void) {
                     stats->dusters--;
 
                     //Restore max health
-                    ((DLL_210_Player*)player->dll)->vtbl->set_health(
+                    ((DLL_210_Player*)player->dll)->vtbl->SetHealth(
                         player, 
-                        ((DLL_210_Player*)player->dll)->vtbl->get_health_max(player)
+                        ((DLL_210_Player*)player->dll)->vtbl->GetHealthMax(player)
                     );
 
                     //Restore max magic
-                    ((DLL_210_Player*)player->dll)->vtbl->set_magic(
+                    ((DLL_210_Player*)player->dll)->vtbl->SetMagic(
                         player, 
-                        ((DLL_210_Player*)player->dll)->vtbl->get_magic_max(player)
+                        ((DLL_210_Player*)player->dll)->vtbl->GetMagicMax(player)
                     );
 
                     //Revive and continue with gameplay immediately

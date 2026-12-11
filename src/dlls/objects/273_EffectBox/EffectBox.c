@@ -124,7 +124,7 @@ void EffectBox_obj_Control(Object* self) {
                     case EffectBox_TARGET_Sidekick:
                         break;
                     case EffectBox_TARGET_Player:
-                        ((DLL_210_Player*)obj->dll)->vtbl->func67(obj, 1, setup->effect);
+                        ((DLL_210_Player*)obj->dll)->vtbl->Func67(obj, 1, setup->effect);
                         break;
                     case EffectBox_TARGET_Pushblock:
                         ((DLL_Unknown*)obj->dll)->vtbl->func[9].withTwoArgsCustom(obj, setup->effect);

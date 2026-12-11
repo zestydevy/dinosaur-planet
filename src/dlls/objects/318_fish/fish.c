@@ -721,7 +721,7 @@ static void fish_caughtByNet(Object* self) {
         mainSetBits(BIT_Gold_Nugget_LFV, 1);
     } else {
         player = objGetPlayer();
-        foodbag = ((DLL_210_Player*)player->dll)->vtbl->func66(player, 15);
+        foodbag = ((DLL_210_Player*)player->dll)->vtbl->Func66(player, 15);
         ((DLL_IFoodbag*)foodbag->dll)->vtbl->collect_food(foodbag, FOOD_Fish);
     }
 

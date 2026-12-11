@@ -216,7 +216,7 @@ static void capy_findFoodTarget(Object* self, Baddie* baddie, ObjFSA_Data* fsa) 
 
     player = objGetPlayer();
     if ((player == fsa->target) || ((fsa->target != NULL) && (fsa->target->id == OBJ_foodbagNewMeat))) {
-        foodbag = dll_player(player)->func66(player, 15);
+        foodbag = dll_player(player)->Func66(player, 15);
         if (foodbag != NULL) {
             dinoEgg = ((DLL_IFoodbag*)foodbag->dll)->vtbl->get_nearest_placed_food_of_type(foodbag, self, FOOD_Dino_Egg);
         }
@@ -460,7 +460,7 @@ s32 capy_animState5Eat(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
             } else {
                 objData->fed = TRUE;
                 player = objGetPlayer();
-                foodbag = dll_player(player)->func66(player, 15);
+                foodbag = dll_player(player)->Func66(player, 15);
                 if (foodbag != NULL) {
                     ((DLL_IFoodbag*)foodbag->dll)->vtbl->destroy_placed_food(foodbag, target);
                 }
