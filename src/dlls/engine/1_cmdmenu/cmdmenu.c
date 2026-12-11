@@ -1963,7 +1963,7 @@ static void cmdmenu_draw_main(Gfx** gdl, Mtx** mtxs, Vtx** vtxs) {
 
     //Draw active spell icon
     {
-        activeSpellGamebit = ((DLL_210_Player*)player->dll)->vtbl->Func50(player);
+        activeSpellGamebit = ((DLL_210_Player*)player->dll)->vtbl->GetCurrentSpell(player);
 
         //Clear the icon's data before any change
         if ((sActiveSpellIcon != NULL) && (activeSpellGamebit != sPrevActiveSpellGamebit)) {
@@ -3505,7 +3505,7 @@ static void cmdmenu_draw_player_stats(Gfx** gdl, Mtx** mtxs, Vtx** vtxs) {
         //Get opacity goal
         if ((sStatsChangeTimers.playerMagic >= 0.0f) || 
             (sStatsChangeTimers.unk14 >= 0.0f) || 
-            (((DLL_210_Player*)player->dll)->vtbl->Func50(player) != -1)
+            (((DLL_210_Player*)player->dll)->vtbl->GetCurrentSpell(player) != -1)
         ) {
             goalOpacity = MAX_OPACITY_F;
         } else {

@@ -472,7 +472,7 @@ static void WL_LevelControl_handleAct5(Object* self) {
 
     //Handle Sabre entering the hall with the GuardClaw
     if (mainGetBits(BIT_WM_Act5_Sabre_Entered_GuardClaw_Hall)) {
-        lastUsedSpell = dll_player(player)->Func50(player);
+        lastUsedSpell = dll_player(player)->GetCurrentSpell(player);
 
         //Warp the player away if they're not using the Illusion or Forcefield Spells
         if ((lastUsedSpell != BIT_Spell_Illusion) && 

@@ -84,7 +84,7 @@ void PortalSpellDoor_control(Object* self) {
         if (objSetup->hitsAnimatorID && !trackIntersectNeedsUpdate()) {
             trackToggleHitLine(objSetup->hitsAnimatorID, self->parent, 0);
         }
-    } else if ((((DLL_210_Player*)player->dll)->vtbl->Func50(player) == BIT_Spell_Portal) && (objData->timer == -1)) {
+    } else if ((((DLL_210_Player*)player->dll)->vtbl->GetCurrentSpell(player) == BIT_Spell_Portal) && (objData->timer == -1)) {
         //Start countdown to door transformation
         objData->timer = 157;
     }

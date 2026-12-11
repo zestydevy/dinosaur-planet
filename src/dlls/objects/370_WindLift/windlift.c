@@ -126,7 +126,7 @@ void WindLift_obj_Control(Object* self) {
                     objdata->unk170_0 = 0;
                 }
                 if (objdata->unk1C[0].unk10 & 0xE0) {
-                    ((DLL_210_Player*)player->dll)->vtbl->Func58(player, 0);
+                    ((DLL_210_Player*)player->dll)->vtbl->SetWindLiftVelocity(player, 0);
                     if (objdata->unk1C[0].unk10 & 0xE) {
                         objdata->unk1C[0].unk10 |= 2;
                     }
@@ -325,7 +325,7 @@ static void WindLift_func_880(Object* self, Object* obj, WindLift_Data_1C* arg2,
                         }
                     }
                     if (isPlayer) {
-                        ((DLL_210_Player*)obj->dll)->vtbl->Func58(obj, arg2->unkC);
+                        ((DLL_210_Player*)obj->dll)->vtbl->SetWindLiftVelocity(obj, arg2->unkC);
                         return;
                     }
                     obj->srt.transl.y += arg2->unkC * gUpdateRateF;
@@ -333,7 +333,7 @@ static void WindLift_func_880(Object* self, Object* obj, WindLift_Data_1C* arg2,
                 }
             } else {
                 if (isPlayer) {
-                    ((DLL_210_Player*)obj->dll)->vtbl->Func58(obj, 0);
+                    ((DLL_210_Player*)obj->dll)->vtbl->SetWindLiftVelocity(obj, 0);
                 }
                 if (!isPlayer && (xzDist < 113.0f)) {
                     temp = (((s32) (arg2->unk10 & 0xE0) >> 4) << 8) | windLiftID;

@@ -229,20 +229,20 @@ void camnormal_func_860(Cam* cam) {
         if (player->controlNo == OBJCONTROL_Player) {
             ((DLL_210_Player*)player->dll)->vtbl->Func36(player, &sp38);
             bss_4 = gUpdateRateF * sp38;
-            switch (((DLL_210_Player*)player->dll)->vtbl->Func42(player)) {
+            switch (((DLL_210_Player*)player->dll)->vtbl->GetAirState(player)) {
             default:
                 sState->unk14 = sState->unk58;
                 sState->unkAE = 8;
                 break;
-            case 1:
+            case PLAYER_AIR_STATE_Jumping:
                 sState->unk14 = 0.0f;
                 sState->unkAE = 0xFF;
                 break;
-            case 2:
+            case PLAYER_AIR_STATE_Falling:
                 sState->unk14 = 0.005f;
                 sState->unkAE = 0xC;
                 break;
-            case 3:
+            case PLAYER_AIR_STATE_Landing:
                 sState->unk14 = 0.055f;
                 sState->unkAE = 8;
                 break;
@@ -416,7 +416,7 @@ void camnormal_func_12E8(Cam* cam, Object* arg1, f32 arg2, f32 arg3) {
     spC0 = arg1->srt.transl.y + sState->unk8C + sState->unk8;
     if (arg1->controlNo == OBJCONTROL_Player) {
         sp40 = arg1->data;
-        collider = &sp40->unk0.unk4;
+        collider = &sp40->fsa.unk4;
         sp44.yaw = 0x8000 - mathAtan2f(spD4, spCC);
         sp44.pitch = 0;
         sp44.roll = 0;

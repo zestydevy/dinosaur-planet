@@ -70,7 +70,7 @@ void GP_LevelControl_control(Object *self) {
     objdata->mapID = mapWorldXZToMapID(player->srt.transl.x, player->srt.transl.z);
 
     // heat reducing energy cutscene
-    if (!gDLL_7_Newday->vtbl->func8(&time) && !mainGetBits(BIT_643) && ((DLL_210_Player*)player->dll)->vtbl->Func43(player) == 0) {
+    if (!gDLL_7_Newday->vtbl->func8(&time) && !mainGetBits(BIT_643) && ((DLL_210_Player*)player->dll)->vtbl->IsSwimming(player) == FALSE) {
         if (((DLL_210_Player*)player->dll)->vtbl->Func66(player, 10) != 0) {
             timerInc = 10.0f;
         } else {

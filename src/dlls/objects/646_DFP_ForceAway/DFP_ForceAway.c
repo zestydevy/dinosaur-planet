@@ -255,7 +255,7 @@ static void DFP_ForceAway_type2_control(Object* self) {
         if (xSide != objdata->prevPlayerXSide) {
             partSRT.yaw = 0x3FFF;
         }
-        if (((DLL_210_Player*)player->dll)->vtbl->Func50(player) == BIT_Spell_Forcefield) {
+        if (((DLL_210_Player*)player->dll)->vtbl->GetCurrentSpell(player) == BIT_Spell_Forcefield) {
             if (data_0 > 20) {
                 data_0 = 0;
                 mainSetBits(BIT_468_Forcefield_Spell_Taking_Damage, 1);
@@ -324,7 +324,7 @@ static void DFP_ForceAway_type3_control(Object* self) {
         objdata->cooldownTimer -= (s16) gUpdateRateF;
     }
     if ((axisCounter == 3) && (objdata->cooldownTimer <= 0)) {
-        if (((DLL_210_Player*)player->dll)->vtbl->Func50(player) == 0x1D7) {
+        if (((DLL_210_Player*)player->dll)->vtbl->GetCurrentSpell(player) == BIT_Spell_Forcefield) {
             mainSetBits(BIT_468_Forcefield_Spell_Taking_Damage, 1);
             dll_amSfx->Play(player, SOUND_B47, MAX_VOLUME, NULL, NULL, 0, NULL);
             gDLL_17_partfx->vtbl->spawn(player, PARTICLE_397, NULL, PARTFXFLAG_2, -1, NULL);

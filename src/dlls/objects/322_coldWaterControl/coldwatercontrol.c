@@ -34,7 +34,7 @@ void ColdWaterControl_control(Object* self) {
     player = objData->player;
     
     if (player != NULL) {
-        if (((DLL_210_Player*)player->dll)->vtbl->Func43(player)) {
+        if (((DLL_210_Player*)player->dll)->vtbl->IsSwimming(player)) {
             //Player is swimming
 
             //Reset objHits interaction when timer is at its initial value

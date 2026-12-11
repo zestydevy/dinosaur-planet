@@ -177,7 +177,7 @@ void DBEgg_obj_Control(Object* self) {
         break;
     case DB_EGG_STATE_4:
         self->unkAF |= ARROW_FLAG_8_No_Targetting;
-        fishingnet = dll_player(player)->Func78(player);
+        fishingnet = dll_player(player)->GetFishingNet(player);
         if (((DLL_319_fishingnet*)fishingnet->dll)->vtbl->State(fishingnet, FISHINGNET_GetFlags, NULL) == FISHINGNET_FLAG_Unk4) {
             objdata->state = DB_EGG_STATE_5;
             self->velocity.x = 0;
@@ -292,7 +292,7 @@ void DBEgg_obj_Update(Object* self) {
     
     if ((damageType == Damage_Type_Fishing_Net) && (objData->state != DB_EGG_STATE_4)) {
         player = objGetPlayer();
-        fishingnet = dll_player(player)->Func78(player);
+        fishingnet = dll_player(player)->GetFishingNet(player);
         if (((DLL_319_fishingnet*)fishingnet->dll)->vtbl->State(fishingnet, FISHINGNET_GetFlags, NULL) != FISHINGNET_FLAG_Unk2) {
             self->objhitInfo->unk58 &= ~ObjHitInfo_FLAG_1;
             ((DLL_319_fishingnet*)fishingnet->dll)->vtbl->State(fishingnet, FISHINGNET_FLAG_Unk2, self);

@@ -125,8 +125,8 @@ void SHkillermushroom_control(Object* self) {
         //Harm the player if they're in range
         if (!(objData->flags & SHkillermushroom_FLAG_Disable_Spore_Damage) &&
             (vec3Distance(&self->globalPosition, &player->globalPosition) <= objData->sporeInhaleRange) &&
-            (((DLL_210_Player*)player->dll)->vtbl->Func42(player) == 0) &&
-            (((DLL_210_Player*)player->dll)->vtbl->Func43(player) == 0)
+            (((DLL_210_Player*)player->dll)->vtbl->GetAirState(player) == PLAYER_AIR_STATE_Grounded) &&
+            (((DLL_210_Player*)player->dll)->vtbl->IsSwimming(player) == FALSE)
         ) {
             func_8002635C(player, self, Damage_Type_Toxic, 1, 0);
             objData->flags |= SHkillermushroom_FLAG_Disable_Spore_Damage;
@@ -194,8 +194,8 @@ void SHkillermushroom_control(Object* self) {
         //Harm the player if they're in range
         if (!(objData->flags & SHkillermushroom_FLAG_Disable_Spore_Damage) &&
             (vec3Distance(&self->globalPosition, &player->globalPosition) <= objData->sporeInhaleRange) &&
-            (((DLL_210_Player*)player->dll)->vtbl->Func42(player) == 0) &&
-            (((DLL_210_Player*)player->dll)->vtbl->Func43(player) == 0)
+            (((DLL_210_Player*)player->dll)->vtbl->GetAirState(player) == PLAYER_AIR_STATE_Grounded) &&
+            (((DLL_210_Player*)player->dll)->vtbl->IsSwimming(player) == FALSE)
         ) {
             func_8002635C(player, self, Damage_Type_Toxic, 1, 0);
             objData->flags |= SHkillermushroom_FLAG_Disable_Spore_Damage;

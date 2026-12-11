@@ -386,7 +386,7 @@ s32 DR_NPC_guardclaw_behaviour(Object* self) {
     objData = self->data;
 
     //Return TRUE when Illusion Spell is used
-    if (((DLL_210_Player*)player->dll)->vtbl->Func50(player) == BIT_Spell_Illusion) {
+    if (((DLL_210_Player*)player->dll)->vtbl->GetCurrentSpell(player) == BIT_Spell_Illusion) {
         return TRUE;
     }
 

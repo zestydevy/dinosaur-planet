@@ -134,7 +134,8 @@ void DIMMagicBridge_obj_Control(Object* self) {
     if (objData->visible == FALSE) {
         sp24 = dll_player(player)->Func36(player, &sp20);
 
-        if (mainGetBits(BIT_1EF) && (sp24 != 1) && dll_player(player)->Func42(player)) {
+        if (mainGetBits(BIT_1EF) && (sp24 != 1) 
+                && dll_player(player)->GetAirState(player) != PLAYER_AIR_STATE_Grounded) {
             dll_player(player)->Func37(player, 1);
         }
 

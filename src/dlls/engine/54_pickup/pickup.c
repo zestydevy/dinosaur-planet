@@ -209,11 +209,10 @@ void pickup_drop(Object* obj, Pickup* pickup) {
     player = objGetPlayer();
     pickup->state = PICKUP_NotHeld;
 
-    // Get held object
-    ((DLL_210_Player*)player->dll)->vtbl->Func10(player, &heldObj);
+    ((DLL_210_Player*)player->dll)->vtbl->GetHeldObj(player, &heldObj);
     // If we are the held object, drop
     if (heldObj == obj) {
-        ((DLL_210_Player*)player->dll)->vtbl->Func11(player, NULL);
+        ((DLL_210_Player*)player->dll)->vtbl->SetHeldObj(player, NULL);
     }
 }
 

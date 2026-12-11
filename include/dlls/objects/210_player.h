@@ -142,12 +142,20 @@ typedef struct UnkArg2 {
     u8 pad2F;
 } UnkArg2;
 
+enum PlayerAirState {
+    PLAYER_AIR_STATE_Grounded = 0,
+    PLAYER_AIR_STATE_Jumping = 1,
+    PLAYER_AIR_STATE_Falling = 2,
+    // does not count rolling landings from freefall
+    PLAYER_AIR_STATE_Landing = 3
+};
+
 struct Player_Data;
 
 typedef void (*Player3BCCallback)(Object* self, struct Player_Data* objdata, f32 updateRate);
 
 typedef struct Player_Data {
-/*000*/ ObjFSA_Data unk0;
+/*000*/ ObjFSA_Data fsa;
 /*34C*/ PlayerStats* stats; //health, Dusters, etc!
 /*350*/ s32 flags;
 /*354*/ HeadAnimation unk354;
@@ -181,7 +189,7 @@ typedef struct Player_Data {
 /*67F*/ s8 pad67F;
 /*680*/ UnkArg2 unk680;
 /*6B0*/ UnkArg4 unk6B0;
-/*708*/ Object *unk708; //collected Object
+/*708*/ Object* unk708; //collected Object
 /*70C*/ s16 unk70C;
 /*70E*/ u16 pad70E;
 /*710*/ f32 unk710;
@@ -202,7 +210,7 @@ typedef struct Player_Data {
 /*766*/ u16 unk766;
 /*768*/ u16 unk768;
 /*76A*/ u16 pad76A;
-/*76C*/ s16 *unk76C; // mod anim indexes
+/*76C*/ s16* unk76C; // mod anim indexes
 /*770*/ u8 unk770;
 /*771*/ s8 unk771[0x774 - 0x771];
 /*774*/ Vec3f unk774;
@@ -212,13 +220,13 @@ typedef struct Player_Data {
 /*7FC*/ f32 unk7FC;
 /*800*/ f32 unk800;
 /*804*/ f32 unk804;
-/*808*/ f32 unk808;
+/*808*/ f32 windliftVelocity;
 /*80C*/ s32 aimX;
 /*810*/ s32 aimY;
 /*814*/ s32 aimZ;
 /*818*/ f32 unk818;
 /*81C*/ f32 unk81C;
-/*820*/ Object *unk820;
+/*820*/ Object* unk820;
 /*824*/ f32 unk824;
 /*828*/ f32 unk828;
 /*82C*/ f32 unk82C;
@@ -230,13 +238,13 @@ typedef struct Player_Data {
 /*844*/ f32 unk844;
 /*844*/ u32 unk848;
 /*84C*/ f32 unk84C;
-/*850*/ Object *unk850;
+/*850*/ Object* unk850;
 /*854*/ s32 unk854;
-/*858*/ Object *vehicle; // the object's DLL is DLL_IVehicle (or one of it's implementations)
-/*85C*/ Object *foodbag; // the object's DLL is DLL_IFoodbag (or one of it's implementations)
-/*860*/ Object *sidekickFoodbag;
+/*858*/ Object* vehicle; // the object's DLL is DLL_IVehicle (or one of it's implementations)
+/*85C*/ Object* foodbag; // the object's DLL is DLL_IFoodbag (or one of it's implementations)
+/*860*/ Object* sidekickFoodbag;
 /*864*/ Object* fishingnet;
-/*868*/ Object* unk868; //held object (baskets etc.)
+/*868*/ Object* heldObj; //held object (baskets etc.)
 /*86C*/ f32 unk86C;
 /*870*/ u8 unk870;
 /*871*/ u8 unk871;
@@ -245,7 +253,7 @@ typedef struct Player_Data {
 /*876*/ u16 pad876;
 /*878*/ s16 unk878;
 /*87A*/ s16 unk87A;
-/*87C*/ s16 unk87C; //last used spell's gamebit
+/*87C*/ s16 currSpell; //last used spell's gamebit
 /*87E*/ s16 unk87E;
 /*880*/ s16 unk880;
 /*882*/ u16 pad882;
@@ -279,7 +287,7 @@ typedef struct Player_Data {
 /*8B5*/ s8 unk8B5;
 /*8B6*/ u8 unk8B6;
 /*8B7*/ u8 unk8B7;
-/*8B8*/ s8 unk8B8;
+/*8B8*/ s8 airState; // PlayerAirState
 /*8B9*/ s8 unk8B9;
 /*8BA*/ u8 spirits; //Krazoa Spirit bitfield
 /*8BB*/ u8 unk8BB; // player has magic? (bitfield for magic spells obtained?)
@@ -395,8 +403,8 @@ DLL_INTERFACE(DLL_210_Player) {
     /*7*/ Object *(*GetVehicle)(Object* player);
     /*8*/ s32 (*Func8)(Object* player, Object** arg1);
     /*9*/ void (*Func9)(Object* player, Object *arg1);
-    /*10*/ s32 (*Func10)(Object* player, Object** arg1);
-    /*11*/ s32 (*Func11)(Object* player, Object* arg1);
+    /*10*/ s32 (*GetHeldObj)(Object* player, Object** heldObj);
+    /*11*/ s32 (*SetHeldObj)(Object* player, Object* obj);
     /*12*/ void (*SetMagic)(Object* player, s32 amount);
     /*13*/ void (*SetMagicMax)(Object* player, s32 magicMax);
     /*14*/ void (*AddMagic)(Object* player, s32 amount);
@@ -427,23 +435,23 @@ DLL_INTERFACE(DLL_210_Player) {
     /*39*/ void (*SetSpiritBits)(Object* player, s32 mask, s32 value); //Set Krazoa Spirit bit value (see PlayerSpirit enum)
     /*40*/ s32 (*Func40)(Object* player, u32 arg1);
     /*41*/ void (*Func41)(Object* player, UNK_TYPE_32 arg1, UNK_TYPE_32 arg2);
-    /*42*/ u8 (*Func42)(Object* player);
-    /*43*/ int (*Func43)(Object* player);
+    /*42*/ u8 (*GetAirState)(Object* player);
+    /*43*/ int (*IsSwimming)(Object* player);
     /*44*/ s32 (*Func44)(Object* player); //is player currently blinking
     /*45*/ Object* (*Func45)(Object* player); //get player's DFropenode Object?
     /*46*/ u8 (*Func46)(Object* player);
     /*47*/ u8 (*Func47)(Object* player, Object *arg1, u8* arg2);
     /*48*/ s16 (*Func48)(Object* player); //returns objectID of player's held object (returns 0 if none held, or when player's objData->flags 0x10000 is set)
     /*49*/ s16 (*Func49)(Object* player);
-    /*50*/ s32 (*Func50)(Object* player); //get used spell gamebitID
+    /*50*/ s32 (*GetCurrentSpell)(Object* player); //get used spell gamebitID
     /*51*/ void (*Func51)(Object* player, s32 arg1); //unequip spells
     /*52*/ void* (*Func52)(Object* player);
-    /*53*/ Object* (*Func53)(Object* player);
+    /*53*/ Object* (*GetTarget)(Object* player);
     /*54*/ HeadAnimation* (*Func54)(Object* player);
     /*55*/ void (*Func55)(Object* player, f32 arg1, void** arg2, s8* arg3, Vec3f** arg4);
     /*56*/ f32 (*Func56)(Object* player);
     /*57*/ DLL27_Data* (*Func57)(Object* player);
-    /*58*/ void (*Func58)(Object* player, f32 arg1);
+    /*58*/ void (*SetWindLiftVelocity)(Object* player, f32 velocity);
     /*59*/ void (*Func59)(Object* player, u8 arg1, f32 arg2, f32 arg3, Object *arg4);
     /*60*/ s32 (*Func60)(Object* player);
     /*61*/ void (*Func61)(Object* player, s32 arg1);
@@ -465,7 +473,7 @@ DLL_INTERFACE(DLL_210_Player) {
     /*75*/ s32 (*Func75)(Object* player, s32 arg1);
     /*76*/ void (*Func76)(Object* player);
     /*77*/ s32 (*Func77)(Object* player, s32* arg1, s32* arg2);
-    /*78*/ Object* (*Func78)(Object* player); // get fishingnet
+    /*78*/ Object* (*GetFishingNet)(Object* player);
     /*79*/ f32 (*Func79)(Object* player);
 };
 

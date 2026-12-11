@@ -246,7 +246,7 @@ void WCSunTempleLaser_obj_Control(Object* self) {
                 distance = (player->srt.transl.x * sin) + (cos * player->srt.transl.z) + worldOriginInObjectSpaceZ;
                 if ((0.0f < distance) && (distance < 170.0f)) {
                     //Zap the player if they're not using the Forcefield Spell
-                    if (((DLL_210_Player*)player->dll)->vtbl->Func50(player) != BIT_Spell_Forcefield) {
+                    if (((DLL_210_Player*)player->dll)->vtbl->GetCurrentSpell(player) != BIT_Spell_Forcefield) {
                         dll_amSfx->Play(self, SOUND_228_Laser_Zap, MAX_VOLUME, NULL, NULL, 0, NULL);
                         
                         for (i = 0; i < 4; i++) {
