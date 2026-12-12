@@ -91,7 +91,7 @@ DLL_INTERFACE(DLL_33_BaddieControl) {
 /*11*/ s32 (*func11)(Object* arg0, Baddie* baddie, u8 arg2);
 /*12*/ s32 (*func12)(Object* arg0, AnimObj_Data* arg1, Baddie* baddie, ObjFSA_StateCallback *arg3, ObjFSA_StateCallback *arg4, s16 arg5);
 /*13*/ s32 (*func13)(Object* arg0, Baddie* baddie, ObjFSA_StateCallback *arg2, ObjFSA_StateCallback *arg3, s16 arg4, f32* arg5, f32* arg6, s32* arg7);
-/*14*/ Object* (*func14)(Object* arg0, Baddie* baddie, u16 *arg2, s32 arg3, s32 arg4, s16 arg5, s16 arg6);
+/*14*/ Object* (*func14)(Object* arg0, ObjFSA_Data* fsa, u16 *arg2, s32 arg3, s32 arg4, s16 arg5, s16 arg6);
 /*15*/ void (*free)(Object* arg0, Baddie* baddie, u8 arg2);
 /*16*/ s32 (*func16)(Object* obj, ObjFSA_Data* fsa, f32 maxTargetDist, s32 checkTargetDist);
 /*17*/ Object *(*func17)(Object* baddieObj, ObjFSA_Data* fsa, f32 distanceThreshold, s32 angleThreshold);

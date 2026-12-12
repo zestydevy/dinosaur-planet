@@ -1,0 +1,37 @@
+.text = 0x0:
+WallCrawler_fsaSetup = 0x0;
+WallCrawler_ctor = 0x9C;
+WallCrawler_dtor = 0xDC;
+WallCrawler_obj_Setup = 0xE8;
+WallCrawler_obj_Control = 0x1EC;
+WallCrawler_obj_Update = 0x334;
+WallCrawler_obj_Print = 0x384;
+WallCrawler_obj_Free = 0x3E4;
+WallCrawler_obj_GetModelFlags = 0x488;
+WallCrawler_obj_GetDataSize = 0x498;
+WallCrawler_baddie_GetState = 0x4AC;
+WallCrawler_baddie_SendMessage = 0x4BC;
+WallCrawler_animCallback = 0x4CC;
+WallCrawler_func_768 = 0x768;
+WallCrawler_func_964 = 0x964;
+WallCrawler_func_AFC = 0xAFC;
+WallCrawler_state0 = 0xC44;
+WallCrawler_state1 = 0xCC4;
+WallCrawler_state2 = 0xD94;
+WallCrawler_state3 = 0xDD4;
+WallCrawler_aiState0 = 0xE70;
+WallCrawler_aiState1 = 0xE88;
+WallCrawler_aiState2 = 0xEB0;
+WallCrawler_aiState3 = 0xFA8;
+WallCrawler_aiState4 = 0x1010;
+WallCrawler_aiState5 = 0x10F4;
+
+.rodata = 0x13A8:
+
+.data = 0x13B8:
+data_0 = 0x0; // absolute:0x13B8
+data_68 = 0x68; // absolute:0x1420
+
+.bss = 0x1448:
+sStateFuncs = 0x0; // absolute:0x1448
+sAIStateFuncs = 0x10; // absolute:0x1458

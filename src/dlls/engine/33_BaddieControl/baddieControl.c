@@ -787,7 +787,7 @@ s32 BaddieControl_func_1D88(Object* obj, ObjFSA_Data* fsa, Unk80009024 *arg2, s1
 }
 
 // offset: 0x1FAC | func: 17 | export: 14
-Object* BaddieControl_func_1FAC(Object* arg0, Baddie* baddie, u16 *arg2, s32 arg3, s32 arg4, s16 arg5, s16 arg6) {
+Object* BaddieControl_func_1FAC(Object* arg0, ObjFSA_Data* baddie, u16 *arg2, s32 arg3, s32 arg4, s16 arg5, s16 arg6) {
     return gDLL_2_Camera->vtbl->get_target_object();
 }
 

@@ -527,22 +527,21 @@ static const char rodata_120_0[] = "zbuft %f %f\n";
 // player_func_11A0 (matched)
 // player_func_1CA8 (matched)
 // player_func_1DDC (matched)
-// player_func_2534
+// player_func_2534 (matched)
 // player_func_7180 (matched)
 // player_func_47B8 (matched)
 // player_func_1DE64 (matched)
-// stack alloc: https://decomp.me/scratch/gO4st
+// stack alloc: https://decomp.me/scratch/bqlNV
 void player_obj_Control(Object* player) {
     Player_Data* data = player->data;
     s32 sp80;
     s32 i;
     s32 var_v0;
-    s16* var_v0_3;
+    s32 _pad;
     f32 sp70;
     f32 sp6C;
-    Object* tempObj;
-    s32 pad;
-    s32 pad2;
+    ObjFSA_Data* fsa = &data->fsa;
+    s32 _pad2;
     s32 sp48[6] = { 0, 1, 2, 3, 4, 5 };
 
     if (menuGetCurrent() == MENU_TITLE_SCREEN) {
@@ -562,33 +561,32 @@ void player_obj_Control(Object* player) {
         sp80 = 4;
     }
     if ((player->parent == NULL) && (mapWorldCoordsToBlockIndex(player->srt.transl.x, player->srt.transl.y, player->srt.transl.z) < 0)) {
-        data->fsa.target = NULL;
+        fsa->target = NULL;
         data->unk854 = 0;
         gDLL_2_Camera->vtbl->set_target_object(NULL);
     }
     _bss_20C = camGetMain();
-    player_func_1DDC(player, data, &data->fsa);
-    player_func_1CA8(player, data, &data->fsa);
+    player_func_1DDC(player, data, fsa);
+    player_func_1CA8(player, data, fsa);
     if (player->parent != NULL) {
         var_v0 = (M_180_DEGREES - _bss_20C->srt.yaw);
         var_v0 = (player->parent->srt.yaw & 0xFFFF) - (var_v0 & 0xFFFF);
         CIRCLE_WRAP(var_v0)
-        data->fsa.unk324 = var_v0 + M_180_DEGREES;
+        fsa->unk324 = var_v0 + M_180_DEGREES;
     } else {
-        data->fsa.unk324 = _bss_20C->srt.yaw;
+        fsa->unk324 = _bss_20C->srt.yaw;
     }
-
     data->unk8BC = gDLL_2_Camera->vtbl->get_dll_ID();
-    if (data->unk8BC == DLL_ID_CAM1STPERSON && data->fsa.animState != PLAYER_STATE_Standing) {
-        gDLL_18_objfsa->vtbl->set_anim_state(player, &data->fsa, PLAYER_STATE_Standing);
+    if (data->unk8BC == DLL_ID_CAM1STPERSON && fsa->animState != PLAYER_STATE_Standing) {
+        gDLL_18_objfsa->vtbl->set_anim_state(player, fsa, PLAYER_STATE_Standing);
     }
 
     data->unk7FC = 100000.0f;
     data->unk8BD = 1;
-    data->fsa.unk304 = 0;
-    for (i = 0; i < data->unk8AD; i++) { data->fsa.unk304 |= (1 << (data->unk8AE[i] & 0xFF)) & 0xFF; }
-    if (data->fsa.unk304 & 1 && data->fsa.animState != PLAYER_STATE_Fall_Reset) {
-        gDLL_18_objfsa->vtbl->set_anim_state(player, &data->fsa, PLAYER_STATE_Fall_Reset);
+    fsa->unk304 = 0;
+    for (i = 0; i < data->unk8AD; i++) { fsa->unk304 |= (1 << (data->unk8AE[i])); }
+    if (fsa->unk304 & 1 && fsa->animState != PLAYER_STATE_Fall_Reset) {
+        gDLL_18_objfsa->vtbl->set_anim_state(player, fsa, PLAYER_STATE_Fall_Reset);
     }
     if (data->vehicle == NULL) {
         sp70 = sp6C / _bss_1AC;
@@ -616,11 +614,10 @@ void player_obj_Control(Object* player) {
             player_func_1DE64(_data_38);
         }
     }
-    tempObj = player->linkedObject;
-    if (tempObj == NULL) {
+    if (player->linkedObject == NULL) {
         player->linkedObject = objSetupObject(objAllocSetup(sizeof(ObjSetup), _data_24[data->unk8B4]), OBJINIT_FLAG4, -1, -1, player->parent);
     } else {
-        tempObj->parent = player->parent;
+        player->linkedObject->parent = player->parent;
     }
     data->unk87E -= gUpdateRate;
     if (data->unk87E < 0) {
@@ -655,10 +652,10 @@ void player_obj_Control(Object* player) {
     gDLL_2_Camera->vtbl->apply_highlight_flags(data->unk8BD);
     data->unk870 = 0;
     data->unk8AD = 0;
-    player_func_2534(player, data, &data->fsa);
-    gDLL_27->vtbl->func_1E8(player, &data->fsa.unk4, gUpdateRateF);
-    gDLL_27->vtbl->func_5A8(player, &data->fsa.unk4);
-    gDLL_27->vtbl->func_624(player, &data->fsa.unk4, gUpdateRateF);
+    player_func_2534(player, data, fsa);
+    gDLL_27->vtbl->func_1E8(player, &fsa->unk4, gUpdateRateF);
+    gDLL_27->vtbl->func_5A8(player, &fsa->unk4);
+    gDLL_27->vtbl->func_624(player, &fsa->unk4, gUpdateRateF);
     if (data->heldObj != NULL) {
         player_func_47B8(player, data);
     }
@@ -1559,17 +1556,17 @@ void player_func_3B40(Object* player, Gfx** arg1, Mtx** arg2, Vtx** arg3, DLTri 
         curVtx++;
     }
     if (curVtx) {}
-    gDPSetOtherMode(
-        *arg1,
-        G_AD_PATTERN | G_CD_MAGICSQ | G_CK_NONE | G_TC_FILT | G_TF_BILERP | G_TT_NONE | G_TL_TILE | G_TD_CLAMP | G_TP_PERSP | G_CYC_2CYCLE | G_PM_NPRIMITIVE,
-        G_AC_NONE | G_ZS_PIXEL | Z_CMP | Z_UPD | IM_RD | CVG_DST_SAVE | ZMODE_XLU | FORCE_BL | G_RM_FOG_SHADE_A | GBL_c2(
-            G_BL_CLR_IN,
-            G_BL_0,
-            G_BL_CLR_MEM,
-            G_BL_1MA
-        )
-    )
-    dlApplyOtherMode(arg1);
+    // gDPSetOtherMode(
+    //     *arg1,
+    //     G_AD_PATTERN | G_CD_MAGICSQ | G_CK_NONE | G_TC_FILT | G_TF_BILERP | G_TT_NONE | G_TL_TILE | G_TD_CLAMP | G_TP_PERSP | G_CYC_2CYCLE | G_PM_NPRIMITIVE,
+    //     G_AC_NONE | G_ZS_PIXEL | Z_CMP | Z_UPD | IM_RD | CVG_DST_SAVE | ZMODE_XLU | FORCE_BL | G_RM_FOG_SHADE_A | GBL_c2(
+    //         G_BL_CLR_IN,
+    //         G_BL_0,
+    //         G_BL_CLR_MEM,
+    //         G_BL_1MA
+    //     )
+    // )
+    // dlApplyOtherMode(arg1);
     sp48.transl.x = player->srt.transl.x;
     sp48.transl.y = player->srt.transl.y;
     sp48.transl.z = player->srt.transl.z;
