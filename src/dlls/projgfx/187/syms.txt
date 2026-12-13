@@ -1,0 +1,10 @@
+.text = 0x0:
+dll_187_ctor = 0x0;
+dll_187_dtor = 0xC;
+dll_187_projgfx_Spawn = 0x18;
+
+.rodata = 0x528:
+str_0 = 0x0; // absolute:0x528
+
+.data = 0x578:
+data_0 = 0x0; // absolute:0x578
