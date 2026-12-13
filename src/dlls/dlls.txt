@@ -212,6 +212,7 @@
 226 = objects/226_tumbleweedbush
 227 = objects/227_tumbleweed
 228 = objects/228_Caictua
+229 = objects/229_BassaltWeavel
 232 = objects/232_VampireBat
 233 = objects/233_BigScorpionRobot
 234 = objects/234_ScorpionRobot
