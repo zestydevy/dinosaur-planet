@@ -190,6 +190,10 @@
 
 # projgfx
 186 = projgfx/186
+187 = projgfx/187
+188 = projgfx/188
+189 = projgfx/189
+190 = projgfx/190
 
 
 # objects

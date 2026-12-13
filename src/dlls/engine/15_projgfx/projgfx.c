@@ -6,6 +6,68 @@
 #include "sys/curves.h"
 #include "game/objects/setups/41_InvHit.h"
 
+typedef struct {
+    DLTri* unk0;
+    DLTri* unk4;
+    u8 pad8[0xA8 - 0x8];
+    Vtx_t* unkA8;
+    Object* unkAC;
+    Object* unkB0;
+    Object* unkB4;
+    Texture* unkB8;
+    LightAction* unkBC;
+    f32* unkC0;
+    f32* unkC4;
+    f32* unkC8;
+    f32* unkCC;
+    f32* unkD0;
+    f32* unkD4;
+    f32 unkD8;
+    f32 unkDC;
+    f32 unkE0;
+    f32 unkE4;
+    f32 unkE8;
+    SRT unkEC;
+    f32 unk104;
+    f32 unk108;
+    Vec3f unk10C;
+    f32 unk118;
+    s32 unk11C;
+    s32 unk120;
+    s32 unk124;
+    s32 unk128;
+    s16 unk12C;
+    s16 unk12E;
+    s16 unk130;
+    s16 unk132;
+    s16 unk134;
+    s16 unk136;
+    s16 unk138;
+    s16 unk13A;
+    s16 unk13C;
+    s16 unk13E;
+    s16 unk140;
+    s16 unk142;
+    s16 unk144;
+    s16 unk146;
+    s16 unk148; // maybe some sort of id?
+    s16 unk14A;
+    DLTri* unk14C;
+    s8 unk150;
+    s8 unk151;
+    u8 unk152;
+    u8 unk153;
+    u8 unk154;
+    u8 unk155;
+    u8 unk156;
+    u8 unk157;
+    u8 unk158; // dll id / type
+    u8 unk159;
+    u8 unk15A;
+    u8 unk15B;
+    u8 unk15C;
+} Projgfx_Bss0;
+
 /*0x0*/ static u32 data_0[] = {
     0xfc121603, 0xfffffff8, 0xfc121603, 0xfffffff8
 };
@@ -490,12 +552,12 @@
 /*0x1328*/ static u8 data_1328 = 0;
 /*0x132C*/ static u32 data_132C = 0;
 
-/*0x0*/ static ProjgfxStruct *bss_0[30];
+/*0x0*/ static Projgfx_Bss0 *bss_0[30];
 
 static void projgfx_func_344C(u8 arg0, s32 arg1);
 static void projgfx_func_3BC8(f32* arg0, f32* arg1, f32* arg2, f32* arg3, f32* arg4, f32* arg5, f32* arg6, f32* arg7, f32* arg8, s32 arg9);
 static s32 projgfx_func_3B60(void);
-static void projgfx_func_3774(ProjgfxStruct* arg0, s32 arg1, SRT* arg2);
+static void projgfx_func_3774(Projgfx_Bss0* arg0, s32 arg1, SRT* arg2);
 
 // offset: 0x0 | ctor
 void projgfx_ctor(void* dll) {
@@ -557,7 +619,7 @@ s16 projgfx_Func1(ProjgfxStruct* arg0, Object* arg1, UNK_TYPE_32 arg2) {
     }
     data_132C++;
     bss_0[temp_v0] = NULL;
-    bss_0[temp_v0] = mmAlloc(sizeof(ProjgfxStruct), ALLOC_TAG_PROJGFX_COL, ALLOC_NAME("pgfx:mlist"));
+    bss_0[temp_v0] = mmAlloc(sizeof(Projgfx_Bss0), ALLOC_TAG_PROJGFX_COL, ALLOC_NAME("pgfx:mlist"));
     if (bss_0[temp_v0] == NULL) {
         STUBBED_PRINTF("warning in projgfx dll no spare memory available\n");
         return -1;
@@ -569,7 +631,7 @@ s16 projgfx_Func1(ProjgfxStruct* arg0, Object* arg1, UNK_TYPE_32 arg2) {
     }
 
     bss_0[temp_v0]->unk148 = data_131C;
-    bss_0[temp_v0]->unkB0 = (Object* ) arg0->unk0;
+    bss_0[temp_v0]->unkB0 = arg0->unk0;
     bss_0[temp_v0]->unkB4 = arg1;
     bss_0[temp_v0]->unk15C = arg0->unk78;
     bss_0[temp_v0]->unk124 = arg0->unk48;
@@ -644,7 +706,7 @@ s16 projgfx_Func1(ProjgfxStruct* arg0, Object* arg1, UNK_TYPE_32 arg2) {
     bss_0[temp_v0]->unkD4 = NULL;
     bss_0[temp_v0]->unkA8 = NULL;
     bss_0[temp_v0]->unk0 = NULL;
-    bss_0[temp_v0]->unk4_ptr = NULL;
+    bss_0[temp_v0]->unk4 = NULL;
     bss_0[temp_v0]->unk14C = NULL;
     var_v0 = (bss_0[temp_v0]->unk13A) << 4 << 1;
     var_v0 += (bss_0[temp_v0]->unk13C << 4);
@@ -665,7 +727,7 @@ s16 projgfx_Func1(ProjgfxStruct* arg0, Object* arg1, UNK_TYPE_32 arg2) {
     bss_0[temp_v0]->unk14C = (DLTri*) temp_v1_2;
     bss_0[temp_v0]->unk0 = (DLTri*) temp_v1_2;
     temp_v1_2 += bss_0[temp_v0]->unk13A * sizeof(DLTri);
-    bss_0[temp_v0]->unk4_ptr = (void*) temp_v1_2;
+    bss_0[temp_v0]->unk4 = (DLTri*) temp_v1_2;
     temp_v1_2 += bss_0[temp_v0]->unk13A * sizeof(Vtx_t);
     bss_0[temp_v0]->unkA8 = (Vtx_t*) temp_v1_2;
     temp_v1_2 += bss_0[temp_v0]->unk13C * sizeof(Vtx_t);
@@ -1438,7 +1500,7 @@ s32 projgfx_Func7(UNK_TYPE_32 arg0, Vec3f* arg1, Vec3f* arg2, UNK_TYPE_32 arg3) 
 }
 
 // offset: 0x3774 | func: 9
-static void projgfx_func_3774(ProjgfxStruct* arg0, s32 arg1, SRT* arg2) {
+static void projgfx_func_3774(Projgfx_Bss0* arg0, s32 arg1, SRT* arg2) {
     Object* var_s1;
 
     if (arg0->unkB0 != NULL) {
