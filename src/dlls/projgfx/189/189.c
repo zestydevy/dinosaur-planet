@@ -1,4 +1,7 @@
-#include "common.h"
+#include "game/objects/object.h"
+#include "dlls/engine/15_projgfx.h"
+#include "sys/rand.h"
+#include "dll.h"
 
 // offset: 0x0 | ctor
 void dll_189_ctor(void* dll) { }

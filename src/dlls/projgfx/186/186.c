@@ -1,4 +1,4 @@
-#include "common.h"
+#include "game/objects/object.h"
 
 // offset: 0x0 | ctor
 void dll_186_ctor(void* dll) { }
