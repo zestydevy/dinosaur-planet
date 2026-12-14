@@ -53,9 +53,14 @@
 
 typedef void (*ProjectileFireFunc)(Object* obj, ObjFSA_Data* fsa, f32 arg2);
 
+static void player_func_11A0(Object* player, Player_Data* arg1, f32 arg2);
 static void player_func_1BC0(Object* player, Player_Data* arg1);
+static void player_func_1CA8(Object* player, Player_Data* arg1, ObjFSA_Data* fsa);
+static void player_func_1DDC(Object* player, Player_Data* arg1, ObjFSA_Data* fsa);
 static int player_func_24FC(Object* player, ObjFSA_Data* fsa);
+static void player_func_2534(Object* player, Player_Data* arg1, ObjFSA_Data* fsa);
 static void player_func_41F4(Object* player, Player_Data* arg1);
+static void player_func_47B8(Object* player, Player_Data* arg1);
 static int player_animCallback(Object* player, Object* arg1, AnimObj_Data* arg2, s8 arg3);
 static void player_animEndCallback(Object* player, Object* animObj, AnimObj_Data* animData);
 static void player_func_618C(Object* player, Player_Data* arg1, s32 arg2, f32 arg3);
@@ -63,6 +68,7 @@ static f32 player_func_63F0(Player_Data* player, f32 updateRate);
 static void player_func_64B4(Object* player, Player_Data* arg1, f32 arg2);
 static void player_func_692C(Object* player, Player_Data* arg1, f32 arg2);
 static void player_func_6DD8(Object* player, Player_Data* data, s32 arg2);
+static void player_func_7180(Object* player, Player_Data* objData, f32 updateRate);
 static void player_func_7260(Object* player, Player_Data* arg1);
 static s32 player_func_7300(Object* player, Player_Data* arg1, TrackLineIntersectResult* arg2, Player_Data490* arg3, Vec3f* arg4, f32 arg5);
 static s32 player_func_7AAC(Object* player, Player_Data* arg1, TrackLineIntersectResult* arg2, Vec3f* arg3, Player_Data430* arg4, s32 arg5);
@@ -185,12 +191,6 @@ static s32 player_aiStateStub(Object* self, ObjFSA_Data* fsa, f32 updateRate);
 // These funcs are partially matched but other funcs requires these are static
 /* static */ void player_func_363C(Object* player, Player_Data* arg1, Gfx** arg2, Mtx** arg3, Vtx** arg4);
 /* static */ void player_func_3B40(Object* player, Gfx** arg1, Mtx** arg2, Vtx** arg3, DLTri** arg4);
-/* static */ void player_func_11A0(Object* player, Player_Data* arg1, f32 arg2);
-/* static */ void player_func_47B8(Object* player, Player_Data* arg1);
-/* static */ void player_func_2534(Object* player, Player_Data* arg1, ObjFSA_Data* fsa);
-/* static */ void player_func_1CA8(Object* player, Player_Data* arg1, ObjFSA_Data* fsa);
-/* static */ void player_func_1DDC(Object* player, Player_Data* arg1, ObjFSA_Data* fsa);
-/* static */ void player_func_7180(Object* player, Player_Data* objData, f32 updateRate);
 
 // Used before declared / implemented
 void player_Func_1D8B8(Object* player);
@@ -443,35 +443,35 @@ void player_ctor(void* dll) {
 void player_dtor(void* dll) { }
 
 // offset: 0x444 | func: 1 | export: 0
-void player_obj_Setup(Object* player, ObjSetup* setup) {
+void player_obj_Setup(Object* self, ObjSetup* setup) {
     s32 i;
-    Player_Data* data;
+    Player_Data* objdata;
     DLL27_Data* collider;
 
-    data = player->data;
-    collider = &data->fsa.unk4;
-    objAddObjectType(player, OBJTYPE_Player);
-    objAddObjectType(player, OBJTYPE_39);
-    objSetPriority(player, OBJPRIORITY_PLAYER);
-    objInitMesgQueue(player, 20);
-    player->setup = NULL;
-    player->animCallback = player_animCallback;
+    objdata = self->data;
+    collider = &objdata->fsa.unk4;
+    objAddObjectType(self, OBJTYPE_Player);
+    objAddObjectType(self, OBJTYPE_39);
+    objSetPriority(self, OBJPRIORITY_PLAYER);
+    objInitMesgQueue(self, 20);
+    self->setup = NULL;
+    self->animCallback = player_animCallback;
     _bss_1A4 = 0;
-    data->stats = gDLL_29_Gplay->vtbl->get_player_stats();
-    player->srt.yaw = gDLL_29_Gplay->vtbl->get_player_saved_location()->rotationY << 8;
-    data->currSpell = NO_GAMEBIT;
-    data->unk800 = 1.0f;
-    data->unk890 = footstepsGetSfxBank(3);
-    data->unk894 = footstepsGetSfxBank(4);
-    data->unk898 = footstepsGetSfxBank(5);
-    data->unk89C = data->unk890;
-    if (player->id == OBJ_Krystal) {
-        data->unk8B4 = 0;
+    objdata->stats = gDLL_29_Gplay->vtbl->get_player_stats();
+    self->srt.yaw = gDLL_29_Gplay->vtbl->get_player_saved_location()->rotationY << 8;
+    objdata->currSpell = NO_GAMEBIT;
+    objdata->unk800 = 1.0f;
+    objdata->unk890 = footstepsGetSfxBank(3);
+    objdata->unk894 = footstepsGetSfxBank(4);
+    objdata->unk898 = footstepsGetSfxBank(5);
+    objdata->unk89C = objdata->unk890;
+    if (self->id == OBJ_Krystal) {
+        objdata->unk8B4 = 0;
     } else {
-        data->unk8B4 = 1;
+        objdata->unk8B4 = 1;
     }
-    gDLL_18_objfsa->vtbl->func0(player, &data->fsa, 81, 1);
-    data->fsa.unk274 = &data->unk774;
+    gDLL_18_objfsa->vtbl->func0(self, &objdata->fsa, 81, 1);
+    objdata->fsa.unk274 = &objdata->unk774;
     gDLL_27->vtbl->init(collider, 
         DLL27FLAG_2000000, 
         DLL27FLAG_1 | DLL27FLAG_2 | DLL27FLAG_4 | DLL27FLAG_20 | DLL27FLAG_80 | DLL27FLAG_40000, 
@@ -479,69 +479,56 @@ void player_obj_Setup(Object* player, ObjSetup* setup) {
     gDLL_27->vtbl->setup_hits_collider(collider, 1, _data_7C, _data_88, 1);
     gDLL_27->vtbl->setup_terrain_collider(collider, 2, _data_3C, _data_6C, _data_20);
     collider->boundsYExtension = 100;
-    player_func_7260(player, data);
-    player->objhitInfo->unkA1 = 0x29;
-    player->opacity = 255;
+    player_func_7260(self, objdata);
+    self->objhitInfo->unkA1 = 0x29;
+    self->opacity = 255;
     _bss_1A0 = 0;
-    if (player->shadow != NULL) {
-        player->shadow->flags |= (OBJ_SHADOW_FLAG_4000 | OBJ_SHADOW_FLAG_DYNAMIC_TEX | OBJ_SHADOW_FLAG_MAKE_TEX_SLOT(0));
-        player->shadow->maxDistScale = player->shadow->scale * 0.5f;
+    if (self->shadow != NULL) {
+        self->shadow->flags |= (OBJ_SHADOW_FLAG_4000 | OBJ_SHADOW_FLAG_DYNAMIC_TEX | OBJ_SHADOW_FLAG_MAKE_TEX_SLOT(0));
+        self->shadow->maxDistScale = self->shadow->scale * 0.5f;
     }
     gDLL_1_cmdmenu->vtbl->request_new_player_stats_snapshot();
-    data->foodbag = objSetupObject(objAllocSetup(sizeof(Generic_Setup), OBJ_foodbagGeneral), OBJINIT_STANDALONE | OBJINIT_FLAG4, -1, -1, player->parent);
-    data->sidekickFoodbag = objSetupObject(objAllocSetup(sizeof(Generic_Setup), OBJ_sidefoodbagGene), OBJINIT_STANDALONE | OBJINIT_FLAG4, -1, -1, player->parent);
-    data->modAnims = _data_98;
-    if (player->id == 0) {
-        data->unk3B4 = _data_2F8;
-        data->unk3B8 = _data_490;
-        data->unk3BC = player_func_692C;
-        data->unk8A0 = 6;
+    objdata->foodbag = objSetupObject(objAllocSetup(sizeof(Generic_Setup), OBJ_foodbagGeneral), OBJINIT_STANDALONE | OBJINIT_FLAG4, -1, -1, self->parent);
+    objdata->sidekickFoodbag = objSetupObject(objAllocSetup(sizeof(Generic_Setup), OBJ_sidefoodbagGene), OBJINIT_STANDALONE | OBJINIT_FLAG4, -1, -1, self->parent);
+    objdata->modAnims = _data_98;
+    if (self->id == 0) {
+        objdata->unk3B4 = _data_2F8;
+        objdata->unk3B8 = _data_490;
+        objdata->unk3BC = player_func_692C;
+        objdata->unk8A0 = 6;
     } else {
-        data->unk3B4 = _data_190;
-        data->unk3B8 = _data_460;
-        data->unk3BC = player_func_64B4;
-        data->unk8A0 = 6;
+        objdata->unk3B4 = _data_190;
+        objdata->unk3B8 = _data_460;
+        objdata->unk3BC = player_func_64B4;
+        objdata->unk8A0 = 6;
     }
-    for (i = 0; i < data->unk8A0; i++) {
-        data->unk3B4[i].unk34.data = mmAlloc(0x320, ALLOC_TAG_TEST_COL, ALLOC_NAME("chara:weapondata"));
-        objLoadWeapondata(player, player->id, &data->unk3B4[i].unk34, data->unk3B4[i].unk0, /*yieldLoad=*/FALSE);
+    for (i = 0; i < objdata->unk8A0; i++) {
+        objdata->unk3B4[i].unk34.data = mmAlloc(0x320, ALLOC_TAG_TEST_COL, ALLOC_NAME("chara:weapondata"));
+        objLoadWeapondata(self, self->id, &objdata->unk3B4[i].unk34, objdata->unk3B4[i].unk0, /*yieldLoad=*/FALSE);
     }
-    data->spirits = mainGetBits(BIT_Spirit_Bits);
+    objdata->spirits = mainGetBits(BIT_Spirit_Bits);
     for (i = 0; i < 7; i++) {
         if (mainGetBits(_data_4E0[i]) != 0) {
-            data->unk8BB |= (1 << i);
+            objdata->unk8BB |= (1 << i);
         }
     }
-    player_func_A058(player);
+    player_func_A058(self);
     sProjectileActiveSpell = BIT_Spell_Projectile;
     sProjectileFireFunc = player_projectileFireProjball;
 }
 
 // offset: 0x934 | func: 2 | export: 1
-#ifndef NON_MATCHING
-static const char rodata_120_0[] = "zbuft %f %f\n";
-/*0x4F0*/ static s32 _data_4F0[] = { 0, 1, 2, 3, 4, 5 };
-#pragma GLOBAL_ASM("asm/nonmatchings/dlls/objects/210_player/player_obj_Control.s")
-#else
-// Requires these as static:
-// player_func_11A0 (matched)
-// player_func_1CA8 (matched)
-// player_func_1DDC (matched)
-// player_func_2534 (matched)
-// player_func_7180 (matched)
-// player_func_47B8 (matched)
-// player_func_1DE64 (matched)
-// stack alloc: https://decomp.me/scratch/bqlNV
-void player_obj_Control(Object* player) {
-    Player_Data* data = player->data;
+void player_obj_Control(Object* self) {
+    Player_Data* objdata = self->data;
     s32 sp80;
-    s32 i;
+    s16* sounds;
+    ObjSetup* weaponSetup;
     s32 var_v0;
-    s32 _pad;
     f32 sp70;
     f32 sp6C;
-    ObjFSA_Data* fsa = &data->fsa;
-    s32 _pad2;
+    s32 _pad;
+    ObjFSA_Data* fsa = &objdata->fsa;
+    s32 i;
     s32 sp48[6] = { 0, 1, 2, 3, 4, 5 };
 
     if (menuGetCurrent() == MENU_TITLE_SCREEN) {
@@ -549,118 +536,119 @@ void player_obj_Control(Object* player) {
     }
 
     if (joyGetButtons(0) & U_JPAD) {
-        player_AddScarabs(player, 1);
+        player_AddScarabs(self, 1);
     }
     _bss_1AC = gUpdateRateF;
     if (_bss_1AC > 4.0f) {
         _bss_1AC = 4.0f;
     }
-    sp6C = player_func_63F0(data, gUpdateRateF);
+    sp6C = player_func_63F0(objdata, gUpdateRateF);
     sp80 = gUpdateRate;
     if (sp80 >= 5) {
         sp80 = 4;
     }
-    if ((player->parent == NULL) && (mapWorldCoordsToBlockIndex(player->srt.transl.x, player->srt.transl.y, player->srt.transl.z) < 0)) {
+    if ((self->parent == NULL) && (mapWorldCoordsToBlockIndex(self->srt.transl.x, self->srt.transl.y, self->srt.transl.z) < 0)) {
         fsa->target = NULL;
-        data->unk854 = 0;
+        objdata->unk854 = 0;
         gDLL_2_Camera->vtbl->set_target_object(NULL);
     }
     _bss_20C = camGetMain();
-    player_func_1DDC(player, data, fsa);
-    player_func_1CA8(player, data, fsa);
-    if (player->parent != NULL) {
+    player_func_1DDC(self, objdata, fsa);
+    player_func_1CA8(self, objdata, fsa);
+    if (self->parent != NULL) {
         var_v0 = (M_180_DEGREES - _bss_20C->srt.yaw);
-        var_v0 = (player->parent->srt.yaw & 0xFFFF) - (var_v0 & 0xFFFF);
-        CIRCLE_WRAP(var_v0)
+        var_v0 = (self->parent->srt.yaw & 0xFFFF) - (var_v0 & 0xFFFF);
+        CIRCLE_WRAP(var_v0);
         fsa->unk324 = var_v0 + M_180_DEGREES;
     } else {
         fsa->unk324 = _bss_20C->srt.yaw;
     }
-    data->unk8BC = gDLL_2_Camera->vtbl->get_dll_ID();
-    if (data->unk8BC == DLL_ID_CAM1STPERSON && fsa->animState != PLAYER_STATE_Standing) {
-        gDLL_18_objfsa->vtbl->set_anim_state(player, fsa, PLAYER_STATE_Standing);
+    objdata->unk8BC = gDLL_2_Camera->vtbl->get_dll_ID();
+    if (objdata->unk8BC == DLL_ID_CAM1STPERSON && fsa->animState != PLAYER_STATE_Standing) {
+        gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, PLAYER_STATE_Standing);
     }
 
-    data->unk7FC = 100000.0f;
-    data->unk8BD = 1;
+    objdata->unk7FC = 100000.0f;
+    objdata->unk8BD = 1;
     fsa->unk304 = 0;
-    for (i = 0; i < data->unk8AD; i++) { fsa->unk304 |= (1 << (data->unk8AE[i])); }
+    for (i = 0; i < objdata->unk8AD; i++) { fsa->unk304 |= (1 << (objdata->unk8AE[i])); }
     if (fsa->unk304 & 1 && fsa->animState != PLAYER_STATE_Fall_Reset) {
-        gDLL_18_objfsa->vtbl->set_anim_state(player, fsa, PLAYER_STATE_Fall_Reset);
+        gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, PLAYER_STATE_Fall_Reset);
     }
-    if (data->vehicle == NULL) {
+    if (objdata->vehicle == NULL) {
         sp70 = sp6C / _bss_1AC;
         for (i = 0; i < sp80; i++) {
             _bss_1AA = i;
-            player_func_11A0(player, data, sp70);
-            camGetObjectChildPosition(player, &player->globalPosition.x, &player->globalPosition.y, &player->globalPosition.z);
-            data->unk7EC.x += player->velocity.x;
-            data->unk7EC.y += player->velocity.y;
-            data->unk7EC.z += player->velocity.z;
+            player_func_11A0(self, objdata, sp70);
+            camGetObjectChildPosition(self, &self->globalPosition.x, &self->globalPosition.y, &self->globalPosition.z);
+            objdata->unk7EC.x += self->velocity.x;
+            objdata->unk7EC.y += self->velocity.y;
+            objdata->unk7EC.z += self->velocity.z;
         }
     } else {
         _bss_1AA = 0;
-        player_func_11A0(player, data, _bss_1AC);
+        player_func_11A0(self, objdata, _bss_1AC);
     }
     i = gDLL_1_cmdmenu->vtbl->was_used_item_in_gamebit_array(sp48, 6);
     if (i != -1) {
-        dll_amSfx->Play(player, (player->id != PLAYER_SABRE ? _data_4C0 : _data_4CC)[i], MAX_VOLUME, NULL, NULL, 0, NULL);
+        sounds = self->id != PLAYER_SABRE ? _data_4C0 : _data_4CC;
+        dll_amSfx->Play(self, sounds[i], MAX_VOLUME, NULL, NULL, 0, NULL);
     }
-    player_func_7180(player, data, gUpdateRateF);
-    if ((data->currSpell != NO_GAMEBIT) && ((joyGetPressed(0) & B_BUTTON) || (data->stats->magic == 0))) {
-        data->currSpell = NO_GAMEBIT;
-        data->unk8BF = -1;
+    player_func_7180(self, objdata, gUpdateRateF);
+    if ((objdata->currSpell != NO_GAMEBIT) && ((joyGetPressed(0) & B_BUTTON) || (objdata->stats->magic == 0))) {
+        objdata->currSpell = NO_GAMEBIT;
+        objdata->unk8BF = -1;
         if (*_data_38 != 0) {
             player_func_1DE64(_data_38);
         }
     }
-    if (player->linkedObject == NULL) {
-        player->linkedObject = objSetupObject(objAllocSetup(sizeof(ObjSetup), _data_24[data->unk8B4]), OBJINIT_FLAG4, -1, -1, player->parent);
+    if (self->linkedObject == NULL) {
+        weaponSetup = objAllocSetup(sizeof(ObjSetup), _data_24[objdata->unk8B4]);
+        self->linkedObject = objSetupObject(weaponSetup, OBJINIT_FLAG4, -1, -1, self->parent);
     } else {
-        player->linkedObject->parent = player->parent;
+        self->linkedObject->parent = self->parent;
     }
-    data->unk87E -= gUpdateRate;
-    if (data->unk87E < 0) {
-        data->unk87E = _data_28[data->unk8A5];
-        data->unk8A6 = _data_30[data->unk8A5];
+    objdata->unk87E -= gUpdateRate;
+    if (objdata->unk87E < 0) {
+        objdata->unk87E = _data_28[objdata->unk8A5];
+        objdata->unk8A6 = _data_30[objdata->unk8A5];
         if (gDLL_2_Camera->vtbl->get_dll_ID() == DLL_ID_CAM1STPERSON) {
-            data->unk8A6 = 0;
+            objdata->unk8A6 = 0;
         }
     }
-    if (data->unk818 > 0.0f) {
-        data->unk818 -= gUpdateRateF;
-        data->unk81C += gUpdateRateF * data->unk8B9;
-        if (data->unk81C < 0.0f) {
-            data->unk8B9 = -data->unk8B9;
-            data->unk81C = -data->unk81C;
-        } else if (data->unk81C > 120.0f) {
-            data->unk8B9 = -data->unk8B9;
-            data->unk81C = 120.0f - (data->unk81C - 120.0f);
+    if (objdata->unk818 > 0.0f) {
+        objdata->unk818 -= gUpdateRateF;
+        objdata->unk81C += gUpdateRateF * objdata->unk8B9;
+        if (objdata->unk81C < 0.0f) {
+            objdata->unk8B9 = -objdata->unk8B9;
+            objdata->unk81C = -objdata->unk81C;
+        } else if (objdata->unk81C > 120.0f) {
+            objdata->unk8B9 = -objdata->unk8B9;
+            objdata->unk81C = 120.0f - (objdata->unk81C - 120.0f);
         }
     }
-    if (data->unk8BE == 1) {
-        data->unk844 += data->unk840 * gUpdateRateF;
-        if (data->unk844 >= 40.0f) {
-            data->unk844 = 40.0f;
-            data->unk840 = 0;
-        } else if (data->unk844 <= 0) {
-            data->unk844 = 0;
-            data->unk840 = 0.2f;
+    if (objdata->unk8BE == 1) {
+        objdata->unk844 += objdata->unk840 * gUpdateRateF;
+        if (objdata->unk844 >= 40.0f) {
+            objdata->unk844 = 40.0f;
+            objdata->unk840 = 0;
+        } else if (objdata->unk844 <= 0) {
+            objdata->unk844 = 0;
+            objdata->unk840 = 0.2f;
         }
-        diPrintf("zbuft %f %f\n", &data->unk844, &data->unk840);
+        diPrintf("zbuft %f %f\n", &objdata->unk844, &objdata->unk840);
     }
-    gDLL_2_Camera->vtbl->apply_highlight_flags(data->unk8BD);
-    data->unk870 = 0;
-    data->unk8AD = 0;
-    player_func_2534(player, data, fsa);
-    gDLL_27->vtbl->func_1E8(player, &fsa->unk4, gUpdateRateF);
-    gDLL_27->vtbl->func_5A8(player, &fsa->unk4);
-    gDLL_27->vtbl->func_624(player, &fsa->unk4, gUpdateRateF);
-    if (data->heldObj != NULL) {
-        player_func_47B8(player, data);
+    gDLL_2_Camera->vtbl->apply_highlight_flags(objdata->unk8BD);
+    objdata->unk870 = 0;
+    objdata->unk8AD = 0;
+    player_func_2534(self, objdata, fsa);
+    gDLL_27->vtbl->func_1E8(self, &fsa->unk4, gUpdateRateF);
+    gDLL_27->vtbl->func_5A8(self, &fsa->unk4);
+    gDLL_27->vtbl->func_624(self, &fsa->unk4, gUpdateRateF);
+    if (objdata->heldObj != NULL) {
+        player_func_47B8(self, objdata);
     }
 }
-#endif
 
 static const char rodata_120_1[] = "WOBJ change\n";
 static const char rodata_120_2[] = "WOBJ change 2\n";
@@ -680,7 +668,7 @@ static const char rodata_120_15[] = " Firing Model fx ";
 static const char rodata_120_16[] = " hit sometime ";
 
 // offset: 0x11A0 | func: 3
-void player_func_11A0(Object* self, Player_Data* objdata, f32 updateRate) {
+static void player_func_11A0(Object* self, Player_Data* objdata, f32 updateRate) {
     f32 spCC;
     f32 spC8;
     f32 spC4;
@@ -895,7 +883,7 @@ void player_func_1BC0(Object* player, Player_Data* arg1) {
 }
 
 // offset: 0x1CA8 | func: 5
-void player_func_1CA8(Object* player, Player_Data* arg1, ObjFSA_Data* fsa) {
+static void player_func_1CA8(Object* player, Player_Data* arg1, ObjFSA_Data* fsa) {
     Object* temp_v0;
     f32 sp28;
 
@@ -931,7 +919,7 @@ void player_func_1CA8(Object* player, Player_Data* arg1, ObjFSA_Data* fsa) {
 }
 
 // offset: 0x1DDC | func: 6
-void player_func_1DDC(Object* player, Player_Data* arg1, ObjFSA_Data* fsa) {
+static void player_func_1DDC(Object* player, Player_Data* arg1, ObjFSA_Data* fsa) {
     Object* sender;
     s32 mesgArg;
     f32 temp_fv0;
@@ -1076,7 +1064,7 @@ static int player_func_24FC(Object *player, ObjFSA_Data *fsa) {
 }
 
 // offset: 0x2534 | func: 8
-void player_func_2534(Object* self, Player_Data* objData, ObjFSA_Data* fsa) {
+static void player_func_2534(Object* self, Player_Data* objData, ObjFSA_Data* fsa) {
     s32 hitType;
     s32 hitSphereID;
     s32 hitDamage;
@@ -1822,7 +1810,7 @@ void player_Func_4634(Object* player, s32 arg1, f32 effectIdx) { //@bug: effect 
     switch (arg1) {
     case 1:
         if (objdata1->unk8AD < 4) {
-            objdata1->unk8AE[objdata1->unk8AD] = effectIdx;
+            objdata1->unk8AE[objdata1->unk8AD] = (s32)effectIdx;
             objdata1->unk8AD++;
             return;
         }
@@ -1855,7 +1843,7 @@ void player_Func_4634(Object* player, s32 arg1, f32 effectIdx) { //@bug: effect 
 }
 
 // offset: 0x47B8 | func: 26
-void player_func_47B8(Object* self, Player_Data* objdata) {
+static void player_func_47B8(Object* self, Player_Data* objdata) {
     AABBs32 spB0;
     s32 pad2;
     s32 pad;
@@ -2697,7 +2685,7 @@ static void player_func_6DD8(Object* self, Player_Data* objdata, s32 spellBit) {
 }
 
 // offset: 0x7180 | func: 34
-void player_func_7180(Object* player, Player_Data* objData, f32 updateRate) {
+static void player_func_7180(Object* player, Player_Data* objData, f32 updateRate) {
     TextureAnimator* eyelidR;
     TextureAnimator* eyelidL;
 
@@ -4593,6 +4581,7 @@ struct Dummy165 { int x; };
 struct Dummy166 { int x; };
 struct Dummy167 { int x; };
 struct Dummy168 { int x; };
+struct Dummy169 { int x; };
 
 // offset: 0xC3D0 | func: 68
 s32 player_stateJump(Object* self, ObjFSA_Data* fsa, f32 updateRate) {

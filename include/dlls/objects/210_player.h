@@ -281,7 +281,7 @@ typedef struct Player_Data {
 /*8AB*/ u8 unk8AB;
 /*8AC*/ u8 pad8AC;
 /*8AD*/ u8 unk8AD; //effects count (number of values in unk8AE)
-/*8AE*/ s8 unk8AE[4]; //effects (applied through EffectBoxes for example)
+/*8AE*/ u8 unk8AE[4]; //effects (applied through EffectBoxes for example)
 /*8B2*/ u8 unk8B2[0x8B4 - 0x8B2];
 /*8B4*/ u8 unk8B4; //0 when Krystal, 1 when Sabre
 /*8B5*/ s8 unk8B5;
