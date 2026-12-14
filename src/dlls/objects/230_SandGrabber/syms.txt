@@ -1,0 +1,27 @@
+.text = 0x0:
+SandGrabber_ctor = 0x0;
+SandGrabber_dtor = 0x60;
+SandGrabber_obj_Setup = 0x6C;
+SandGrabber_func_1BC = 0x1BC;
+SandGrabber_obj_Control = 0x250;
+SandGrabber_obj_Update = 0x8D8;
+SandGrabber_obj_Print = 0x8E4;
+SandGrabber_obj_Free = 0x944;
+SandGrabber_obj_GetModelFlags = 0x9F8;
+SandGrabber_obj_GetDataSize = 0xA08;
+SandGrabber_state0 = 0xA1C;
+SandGrabber_state1 = 0xBFC;
+SandGrabber_state2 = 0xE70;
+SandGrabber_state3 = 0xFB0;
+SandGrabber_aiState0 = 0x10F4;
+
+.rodata = 0x11BC:
+str_0 = 0x0; // absolute:0x11BC
+
+.data = 0x11FC:
+data_0 = 0x0; // absolute:0x11FC
+data_1C = 0x1C; // absolute:0x1218
+
+.bss = 0x122C:
+bss_0 = 0x0; // absolute:0x122C
+bss_10 = 0x10; // absolute:0x123C

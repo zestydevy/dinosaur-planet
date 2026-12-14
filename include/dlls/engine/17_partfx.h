@@ -171,6 +171,7 @@ enum ParticleID {
     PARTICLE_3BE = 0x3BE,
     PARTICLE_3C4 = 0x3C4,
     PARTICLE_3C5 = 0x3C5,
+    PARTICLE_3CA = 0x3CA,
     PARTICLE_3DD = 0x3DD,
     PARTICLE_3DE = 0x3DE,
     /* --- DLL 42 END --- */

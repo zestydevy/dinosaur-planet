@@ -877,6 +877,12 @@ enum SoundID {
     SOUND_AC8_Ground_Impact = 0xAC8, // used by PointBack
     SOUND_AC9_Impact_Crumbling = 0xAC9, // used by PointBack
 
+    SOUND_AE0 = 0xAE0,
+    SOUND_AE1 = 0xAE1,
+    SOUND_AE2 = 0xAE2,
+    SOUND_AE3 = 0xAE3,
+    SOUND_AE4 = 0xAE4,
+
     SOUND_AFF_Gas_Disperse_Burst = 0xAFF, //Pollen
     
     SOUND_B01_Success_Chime = 0xB01, //NWtreebridge (via seq 0x92)
