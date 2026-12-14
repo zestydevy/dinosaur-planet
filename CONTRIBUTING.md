@@ -58,7 +58,7 @@ Before opening a pull request, you should make sure that:
 1. Any code additions/changes follow the project's [style guide](docs/StyleGuide.md).
     - Not a strict requirement but it helps!
 2. The ROM builds successfully in both matching and non-matching configurations.
-    - CI will test against:
+    - Please check that the following verify and build respectively:
         - `./dino.py configure && ./dino.py build`
         - `./dino.py configure --all-code && ./dino.py build --no-verify`
     - Non-matching (but equivalent) code should be `#ifdef`'d with `NON_MATCHING` and non-equivalent WIP code with `NON_EQUIVALENT`. When those defines are not set, the original assembly code of the function should be included via `#pragma GLOBAL_ASM`.
