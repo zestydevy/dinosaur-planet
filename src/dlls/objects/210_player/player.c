@@ -59,6 +59,8 @@ static void player_func_1CA8(Object* player, Player_Data* arg1, ObjFSA_Data* fsa
 static void player_func_1DDC(Object* player, Player_Data* arg1, ObjFSA_Data* fsa);
 static int player_func_24FC(Object* player, ObjFSA_Data* fsa);
 static void player_func_2534(Object* player, Player_Data* arg1, ObjFSA_Data* fsa);
+static void player_func_363C(Object* self, Player_Data* objdata, Gfx** gdl, Mtx** mtxs, Vtx** vtxs);
+static void player_func_3B40(Object* player, Gfx** gdl, Mtx** mtxs, Vtx** vtxs, DLTri **pols);
 static void player_func_41F4(Object* player, Player_Data* arg1);
 static void player_func_47B8(Object* player, Player_Data* arg1);
 static int player_animCallback(Object* player, Object* arg1, AnimObj_Data* arg2, s8 arg3);
@@ -187,10 +189,6 @@ static s32 player_state78(Object* self, ObjFSA_Data* fsa, f32 updateRate);
 static s32 player_stateHurtStagger(Object* self, ObjFSA_Data* fsa, f32 updateRate);
 static s32 player_stateHurtStagger2(Object* self, ObjFSA_Data* fsa, f32 updateRate);
 static s32 player_aiStateStub(Object* self, ObjFSA_Data* fsa, f32 updateRate);
-
-// These funcs are partially matched but other funcs requires these are static
-/* static */ void player_func_363C(Object* player, Player_Data* arg1, Gfx** arg2, Mtx** arg3, Vtx** arg4);
-/* static */ void player_func_3B40(Object* player, Gfx** arg1, Mtx** arg2, Vtx** arg3, DLTri** arg4);
 
 // Used before declared / implemented
 void player_Func_1D8B8(Object* player);
@@ -1317,15 +1315,11 @@ void player_obj_Update(Object* player) {
 }
 
 // offset: 0x307C | func: 10 | export: 3
-#ifndef NON_MATCHING
-#pragma GLOBAL_ASM("asm/nonmatchings/dlls/objects/210_player/player_obj_Print.s")
-#else
-// https://decomp.me/scratch/cPQdS
-void player_obj_Print(Object* player, Gfx** arg1, Mtx** arg2, Vtx** arg3, DLTri** arg4, s8 arg5) {
+void player_obj_Print(Object* self, Gfx** gdl, Mtx** mtxs, Vtx** vtxs, DLTri** pols, s8 visibility) {
     Object* sp8C;
-    s32 pad;
-    Player_Data* data;
-    ModelInstance* sp80;
+    s32 _pad;
+    Player_Data* objdata;
+    ModelInstance* modelInst;
     f32 sp7C;
     f32 sp78;
     f32 sp74;
@@ -1333,70 +1327,66 @@ void player_obj_Print(Object* player, Gfx** arg1, Mtx** arg2, Vtx** arg3, DLTri*
     f32 sp6C;
     f32 sp68;
     f32 sp64;
-    s32 pad2;
-    s32 pad3;
+    s32 _pad2;
+    s32 _pad3;
 
-    data = player->data;
-    sp80 = player->modelInsts[player->modelInstIdx];
-    if (arg5 == -1 || !(data->flags & 0x4001)) {
-        if ((data->vehicle != NULL) && ((player->stateFlags & OBJSTATE_IN_SEQ) || data->fsa.animState == PLAYER_STATE_Vehicle_Riding || data->fsa.animState == PLAYER_STATE_Log_Riding)) {
-            player_func_8EA4(player, data, data->vehicle, arg1, arg2, arg3, arg4, 1);
+    objdata = self->data;
+    modelInst = self->modelInsts[self->modelInstIdx];
+    if (visibility == -1 || !(objdata->flags & 0x4001)) {
+        if ((objdata->vehicle != NULL) && ((self->stateFlags & OBJSTATE_IN_SEQ) || objdata->fsa.animState == PLAYER_STATE_Vehicle_Riding || objdata->fsa.animState == PLAYER_STATE_Log_Riding)) {
+            player_func_8EA4(self, objdata, objdata->vehicle, gdl, mtxs, vtxs, pols, 1);
         }
-        if (data->unk8BE == 1) {
-            player_func_3B40(player, arg1, arg2, arg3, arg4);
+        if (objdata->unk8BE == 1) {
+            player_func_3B40(self, gdl, mtxs, vtxs, pols);
         }
-        gDLL_16->vtbl->func1(player);
-        if (data->vehicle != NULL && ((player->stateFlags & OBJSTATE_IN_SEQ) || data->fsa.animState == PLAYER_STATE_Vehicle_Riding || data->fsa.animState == PLAYER_STATE_Log_Riding)) {
-            dll_vehicle(data->vehicle)->HandleRiderScale(data->vehicle, player->def->scale);
+        gDLL_16->vtbl->func1(self);
+        if (objdata->vehicle != NULL && ((self->stateFlags & OBJSTATE_IN_SEQ) || objdata->fsa.animState == PLAYER_STATE_Vehicle_Riding || objdata->fsa.animState == PLAYER_STATE_Log_Riding)) {
+            dll_vehicle(objdata->vehicle)->HandleRiderScale(objdata->vehicle, self->def->scale);
         }
-        if (data->unk818 > 0.0f) {
-            objprintSetBlendColor(0xC8U, 0U, 0U, data->unk81C);
+        if (objdata->unk818 > 0.0f) {
+            objprintSetBlendColor(200, 0, 0, objdata->unk81C);
         }
-        player->srt.transl.y += data->unk83C;
-        objprintDrawModel(player, arg1, arg2, arg3, arg4, 1.0f);
-        player->srt.transl.y -= data->unk83C;
-        if (data->vehicle != NULL && ((player->stateFlags & OBJSTATE_IN_SEQ) || data->fsa.animState == PLAYER_STATE_Vehicle_Riding || data->fsa.animState == PLAYER_STATE_Log_Riding)) {
+        self->srt.transl.y += objdata->unk83C;
+        objprintDrawModel(self, gdl, mtxs, vtxs, pols, 1.0f);
+        self->srt.transl.y -= objdata->unk83C;
+        if (objdata->vehicle != NULL && ((self->stateFlags & OBJSTATE_IN_SEQ) || objdata->fsa.animState == PLAYER_STATE_Vehicle_Riding || objdata->fsa.animState == PLAYER_STATE_Log_Riding)) {
             objprintSetModelMatrixOverride(NULL);
         }
-        if (arg5 != 0) {
-            player_func_363C(player, data, arg1, arg2, arg3);
+        if (visibility != 0) {
+            player_func_363C(self, objdata, gdl, mtxs, vtxs);
         }
-        objGetAttachPointBoneWorldPositions(player, 4, 2, &data->unk39C);
-        objGetAttachPointWorldSpace(player, 9, &data->unk7EC.x, &data->unk7EC.y, &data->unk7EC.z, 0);
-        if (sp80->unk34 & 8) {
-            sp8C = data->unk850;
-            if (sp8C != NULL && (data->flags & 4)) {
+        objGetAttachPointBoneWorldPositions(self, 4, 2, &objdata->unk39C);
+        objGetAttachPointWorldSpace(self, 9, &objdata->unk7EC.x, &objdata->unk7EC.y, &objdata->unk7EC.z, 0);
+        if (modelInst->unk34 & 8) {
+            if (objdata->unk850 != NULL && (objdata->flags & 4)) {
+                sp8C = objdata->unk850;
                 sp64 = sp8C->srt.scale;
-                sp8C->srt.scale /= player->srt.scale;
-                pad = player->opacityWithFade;
-                if (pad > 0xFF) {
-                    pad = 0xFF;
-                }
-                objprintDrawChildModel(arg1, arg2, arg3, arg4, player, sp80, 0, 0, sp8C, 6, player->opacityWithFade > 0xFF ? 0xFF : player->opacityWithFade);
+                sp8C->srt.scale /= self->srt.scale;
+                objprintDrawChildModel(gdl, mtxs, vtxs, pols, self, modelInst, 0, 0, sp8C, 6, 
+                    self->opacityWithFade > 255 ? 255 : self->opacityWithFade);
                 sp8C->srt.scale = sp64;
             }
         }
-        if (data->fsa.animState == PLAYER_STATE_Block_Pushing) {
-            objGetAttachPointWorldSpace(player, 7, &data->unk680.unk1C, &data->unk680.unk20, &data->unk680.unk24, 0);
+        if (objdata->fsa.animState == PLAYER_STATE_Block_Pushing) {
+            objGetAttachPointWorldSpace(self, 7, &objdata->unk680.unk1C, &objdata->unk680.unk20, &objdata->unk680.unk24, 0);
         }
-        if (data->heldObj != NULL && data->heldObj->unkE0 == 1) {
-            objGetAttachPointWorldSpace(player, 6, &sp7C, &sp78, &sp74, 0);
-            objGetAttachPointWorldSpace(player, 7, &sp70, &sp6C, &sp68, 0);
+        if (objdata->heldObj != NULL && objdata->heldObj->unkE0 == 1) {
+            objGetAttachPointWorldSpace(self, 6, &sp7C, &sp78, &sp74, 0);
+            objGetAttachPointWorldSpace(self, 7, &sp70, &sp6C, &sp68, 0);
             sp7C = (sp7C + sp70) * 0.5f;
             sp78 = (sp78 + sp6C) * 0.5f;
             sp74 = (sp74 + sp68) * 0.5f;
-            sp7C -= mathSinfInterp(player->srt.yaw) * data->unk86C;
-            sp74 -= mathCosfInterp(player->srt.yaw) * data->unk86C;
-            data->heldObj->srt.transl.x = sp7C;
-            data->heldObj->srt.transl.y = sp78;
-            data->heldObj->srt.transl.z = sp74;
-            data->heldObj->srt.yaw = player->srt.yaw;
-            data->heldObj->dll->vtbl->Print(data->heldObj, arg1, arg2, arg3, arg4, -1);
+            sp7C -= mathSinfInterp(self->srt.yaw) * objdata->unk86C;
+            sp74 -= mathCosfInterp(self->srt.yaw) * objdata->unk86C;
+            objdata->heldObj->srt.transl.x = sp7C;
+            objdata->heldObj->srt.transl.y = sp78;
+            objdata->heldObj->srt.transl.z = sp74;
+            objdata->heldObj->srt.yaw = self->srt.yaw;
+            objdata->heldObj->dll->vtbl->Print(objdata->heldObj, gdl, mtxs, vtxs, pols, -1);
         }
-        shadowsUpdateDynamicTex(player, arg1, arg2, arg3, arg4);
+        shadowsUpdateDynamicTex(self, gdl, mtxs, vtxs, pols);
     }
 }
-#endif
 
 // FAKE: Dummy types to fix .bss reorderings
 struct Dummy464 { int x; };
@@ -1433,96 +1423,91 @@ struct Dummy494 { int x; };
 struct Dummy495 { int x; };
 
 // offset: 0x363C | func: 11
-void player_func_363C(Object* player, Player_Data* arg1, Gfx** arg2, Mtx** arg3, Vtx** arg4) {
+static void player_func_363C(Object* self, Player_Data* objdata, Gfx** gdl, Mtx** mtxs, Vtx** vtxs) {
     static SRT _bss_40;
     s32 i;
 
-    dll_modgfx->Func6(arg2, arg3, arg4, 1, player->linkedObject);
-    if (arg1->currSpell == BIT_Spell_Illusion) {
+    dll_modgfx->Func6(gdl, mtxs, vtxs, 1, self->linkedObject);
+    if (objdata->currSpell == BIT_Spell_Illusion) {
         _data_0 += gUpdateRate;
-        if ((_data_0 >= 0x65) && !(player->stateFlags & OBJSTATE_IN_SEQ)) {
-            player_AddMagic(player, -1);
+        if ((_data_0 >= 0x65) && !(self->stateFlags & OBJSTATE_IN_SEQ)) {
+            player_AddMagic(self, -1);
             _data_0 = 0;
         }
     }
-    if (((arg1->unk8BF == 1U) || (arg1->unk8BF == -1)) && (player->modelInstIdx == 2) && ((arg1->unk8BF == 1) || (arg1->unk8BF == -1))) {
-        player_func_1D8EC(player, arg1, gUpdateRate);
+    if (((objdata->unk8BF == 1U) || (objdata->unk8BF == -1)) && (self->modelInstIdx == 2) && ((objdata->unk8BF == 1) || (objdata->unk8BF == -1))) {
+        player_func_1D8EC(self, objdata, gUpdateRate);
     }
-    if (arg1->currSpell == BIT_Spell_Forcefield) {
-        gDLL_32_modelfx->vtbl->func4(arg2, arg3, player);
+    if (objdata->currSpell == BIT_Spell_Forcefield) {
+        gDLL_32_modelfx->vtbl->func4(gdl, mtxs, self);
         _data_0 += gUpdateRate;
-        if ((_data_0 >= 0x65) && !(player->stateFlags & OBJSTATE_IN_SEQ)) {
-            player_AddMagic(player, -1);
+        if ((_data_0 >= 0x65) && !(self->stateFlags & OBJSTATE_IN_SEQ)) {
+            player_AddMagic(self, -1);
             _data_0 = 0;
         }
     }
-    if (arg1->unk886 != 0) {
-        gDLL_32_modelfx->vtbl->func2(player, arg1->unk886, 0);
+    if (objdata->unk886 != 0) {
+        gDLL_32_modelfx->vtbl->func2(self, objdata->unk886, 0);
     }
-    arg1->unk886 = 0;
-    if (arg1->unk8BE == 1) {
-        player_func_9E00(player);
+    objdata->unk886 = 0;
+    if (objdata->unk8BE == 1) {
+        player_func_9E00(self);
     }
-    if (arg1->spirits != 0) {
-        gDLL_32_modelfx->vtbl->func5(arg2, arg3, player);
+    if (objdata->spirits != 0) {
+        gDLL_32_modelfx->vtbl->func5(gdl, mtxs, self);
     }
     if (gDLL_7_Newday->vtbl->func12() != 0) {
-        player_func_41F4(player, arg1);
+        player_func_41F4(self, objdata);
     }
-    if (arg1->flags & 0x60000) {
-        _bss_40.transl.x = player->srt.transl.x;
-        _bss_40.transl.y = player->srt.transl.y;
-        _bss_40.transl.z = player->srt.transl.z;
-        if (arg1->flags & 0x40000) {
-            gDLL_17_partfx->vtbl->spawn(player, PARTICLE_427, &_bss_40, PARTFXFLAG_200000 | PARTFXFLAG_1, -1, NULL);
-            gDLL_17_partfx->vtbl->spawn(player, PARTICLE_427, &_bss_40, PARTFXFLAG_200000 | PARTFXFLAG_1, -1, NULL);
-            gDLL_17_partfx->vtbl->spawn(player, PARTICLE_427, &_bss_40, PARTFXFLAG_200000 | PARTFXFLAG_1, -1, NULL);
+    if (objdata->flags & 0x60000) {
+        _bss_40.transl.x = self->srt.transl.x;
+        _bss_40.transl.y = self->srt.transl.y;
+        _bss_40.transl.z = self->srt.transl.z;
+        if (objdata->flags & 0x40000) {
+            gDLL_17_partfx->vtbl->spawn(self, PARTICLE_427, &_bss_40, PARTFXFLAG_200000 | PARTFXFLAG_1, -1, NULL);
+            gDLL_17_partfx->vtbl->spawn(self, PARTICLE_427, &_bss_40, PARTFXFLAG_200000 | PARTFXFLAG_1, -1, NULL);
+            gDLL_17_partfx->vtbl->spawn(self, PARTICLE_427, &_bss_40, PARTFXFLAG_200000 | PARTFXFLAG_1, -1, NULL);
         }
-        if (arg1->flags & 0x20000) {
+        if (objdata->flags & 0x20000) {
             for (i = 0; i < 0x14; i++) {
-                gDLL_17_partfx->vtbl->spawn(player, PARTICLE_427, &_bss_40, PARTFXFLAG_200000 | PARTFXFLAG_1, -1, NULL);
+                gDLL_17_partfx->vtbl->spawn(self, PARTICLE_427, &_bss_40, PARTFXFLAG_200000 | PARTFXFLAG_1, -1, NULL);
             }
             for (i = 0; i < 7; i++) {
                 _bss_40.transl.x += mathRnd(-0x32, 0x32) / 10.0f;
                 _bss_40.transl.z += mathRnd(-0x32, 0x32) / 10.0f;
-                gDLL_24_Waterfx->vtbl->spawn_splash(_bss_40.transl.x, player->srt.transl.y, _bss_40.transl.z, 4.0f);
-                gDLL_24_Waterfx->vtbl->spawn_circular_ripple(_bss_40.transl.x, player->srt.transl.y, _bss_40.transl.z, 0, 0.0f, 3);
+                gDLL_24_Waterfx->vtbl->spawn_splash(_bss_40.transl.x, self->srt.transl.y, _bss_40.transl.z, 4.0f);
+                gDLL_24_Waterfx->vtbl->spawn_circular_ripple(_bss_40.transl.x, self->srt.transl.y, _bss_40.transl.z, 0, 0.0f, 3);
             }
-            arg1->flags &= 0xFFFDFFFF;
+            objdata->flags &= 0xFFFDFFFF;
         }
     }
 }
 
 // offset: 0x3B40 | func: 12
-#ifndef NON_MATCHING
-#pragma GLOBAL_ASM("asm/nonmatchings/dlls/objects/210_player/player_func_3B40.s")
-#else
-// https://decomp.me/scratch/oPG0g
-void player_func_3B40(Object* player, Gfx** arg1, Mtx** arg2, Vtx** arg3, DLTri **arg4) {
-    Vtx* sp74;
+static void player_func_3B40(Object* player, Gfx** gdl, Mtx** mtxs, Vtx** vtxs, DLTri **pols) {
+    Vtx* vtxStart;
     Vtx *curVtx;
-    Vtx* sp70;
-    s32 var_v0_2;
+    s32 _pad;
+    s32 opacity;
     f32 sp64;
     s32 i;
     SRT sp48;
-    Player_Data* sp44;
-    Gfx* temp_v0_4;
+    Player_Data* objdata;
 
-    sp44 = player->data;
-    sp64 = sp44->unk844;
-    sp74 = *arg3;
-    curVtx = sp74;
-    if (sp64 < 0.0f) {
-        if (i) {}
-    } else {
-        curVtx = sp74;
+    objdata = player->data;
+    sp64 = objdata->unk844;
+    vtxStart = *vtxs;
+    curVtx = vtxStart;
+    if (objdata->unk844 < 0.0f) {
+        
+    } else if (objdata->unk844 < 40.0f) {
+
     }
-    dlSetPrimColor(arg1, 0xFFU, 0xFFU, 0xFFU, 0x80U);
-    gSPGeometryMode(*arg1, 0xFFFFFF, G_FOG| G_CULL_BACK | G_SHADE | G_SHADING_SMOOTH | G_ZBUFFER);
-    dlApplyGeometryMode(arg1);
-    gDPSetCombineLERP(*arg1, TEXEL0, 0, SHADE, 0, TEXEL0, 0, PRIMITIVE, 0, COMBINED, 0, PRIMITIVE, 0, 0, 0, 0, COMBINED);
-    dlApplyCombine(arg1);
+    dlSetPrimColor(gdl, 255, 255, 255, 128);
+    gSPGeometryMode(*gdl, 0xFFFFFF, G_FOG| G_CULL_BACK | G_SHADE | G_SHADING_SMOOTH | G_ZBUFFER);
+    dlApplyGeometryMode(gdl);
+    gDPSetCombineMode(*gdl, G_CC_DINO_MODULATERGB_PRIMA, G_CC_DINO_MODULATE_PRIM_PASS_A2);
+    dlApplyCombine(gdl);
 
     for (i = 0; i < 8; i++) {
         if (i < 4) {
@@ -1537,24 +1522,16 @@ void player_func_3B40(Object* player, Gfx** arg1, Mtx** arg2, Vtx** arg3, DLTri 
             curVtx->v.ob[0] = _rodata_C0[i].x * 20.0f;
             curVtx->v.ob[2] = _rodata_C0[i].z * 20.0f;
         }
-        curVtx->v.cn[0] = 0xFF;
+        curVtx->v.cn[0] = 255;
         curVtx->v.cn[1] = 0;
         curVtx->v.cn[2] = 0;
-        curVtx->v.cn[3] = 0x40;
+        curVtx->v.cn[3] = 64;
         curVtx++;
     }
-    if (curVtx) {}
-    // gDPSetOtherMode(
-    //     *arg1,
-    //     G_AD_PATTERN | G_CD_MAGICSQ | G_CK_NONE | G_TC_FILT | G_TF_BILERP | G_TT_NONE | G_TL_TILE | G_TD_CLAMP | G_TP_PERSP | G_CYC_2CYCLE | G_PM_NPRIMITIVE,
-    //     G_AC_NONE | G_ZS_PIXEL | Z_CMP | Z_UPD | IM_RD | CVG_DST_SAVE | ZMODE_XLU | FORCE_BL | G_RM_FOG_SHADE_A | GBL_c2(
-    //         G_BL_CLR_IN,
-    //         G_BL_0,
-    //         G_BL_CLR_MEM,
-    //         G_BL_1MA
-    //     )
-    // )
-    // dlApplyOtherMode(arg1);
+    gDPSetOtherMode(*gdl,
+        G_AD_PATTERN | G_CD_MAGICSQ | G_CK_NONE | G_TC_FILT | G_TF_BILERP | G_TT_NONE | G_TL_TILE | G_TD_CLAMP | G_TP_PERSP | G_CYC_2CYCLE | G_PM_NPRIMITIVE,
+        G_AC_NONE | G_ZS_PIXEL | Z_CMP | Z_UPD | IM_RD | CVG_DST_SAVE | ZMODE_XLU | FORCE_BL | G_RM_FOG_SHADE_A | GBL_c2(G_BL_CLR_IN, G_BL_0, G_BL_CLR_MEM, G_BL_1MA))
+    dlApplyOtherMode(gdl);
     sp48.transl.x = player->srt.transl.x;
     sp48.transl.y = player->srt.transl.y;
     sp48.transl.z = player->srt.transl.z;
@@ -1562,22 +1539,21 @@ void player_func_3B40(Object* player, Gfx** arg1, Mtx** arg2, Vtx** arg3, DLTri 
     sp48.scale = 0.05f;
     sp48.pitch = 0;
     sp48.roll = 0;
-    camSetupObjectSRTMatrix(arg1, arg2, &sp48, 1.0f, 0.0f, NULL);
-    gSPVertex((*arg1)++, OS_PHYSICAL_TO_K0(sp74), 8, 0);
-    dlTriangles(arg1, _rodata_0, 0xC);
-    if (sp44->unk844 >= 68.0f) {
-        var_v0_2 = player->opacity - (gUpdateRate * 4);
-        if (var_v0_2 < 0) {
-            var_v0_2 = 0;
+    camSetupObjectSRTMatrix(gdl, mtxs, &sp48, 1.0f, 0.0f, NULL);
+    gSPVertex((*gdl)++, OS_PHYSICAL_TO_K0(vtxStart), 8, 0);
+    dlTriangles(gdl, _rodata_0, ARRAYCOUNT(_rodata_0));
+    if (objdata->unk844 >= 68.0f) {
+        opacity = player->opacity - (gUpdateRate * 4);
+        if (opacity < 0) {
+            opacity = 0;
         }
-        player->opacity = var_v0_2;
+        player->opacity = opacity;
     }
-    *arg3 = curVtx;
+    *vtxs = curVtx;
 }
-#endif
 
 // offset: 0x3E50 | func: 13 | export: 4
-void player_obj_Free(Object* player, UNK_TYPE_32 arg1) {
+void player_obj_Free(Object* player, s32 onlySelf) {
     s32 i;
     Player_Data* data;
 
