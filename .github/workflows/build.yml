@@ -1,22 +1,17 @@
-name: build_pr
+name: build
 
 on:
-  pull_request_target:
+  push:
     branches: [ master ]
 
 jobs:
-  build_pr:
-    if: ${{ github.event.pull_request.head.repo.full_name != github.repository }}
-    runs-on: ubuntu-24.04
+  build:
+    runs-on: ubuntu-latest
     steps:
     - name: Checkout this repo
       uses: actions/checkout@v7
       with:
-        ref: ${{ github.event.pull_request.head.ref }}
-        repository: ${{ github.event.pull_request.head.repo.full_name }}
         submodules: recursive
-        # Required to allow PR actions to download the baserom
-        allow-unsafe-pr-checkout: true
     - name: Install system packages
       run: |
         sudo apt-get update
