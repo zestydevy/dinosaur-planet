@@ -25,7 +25,10 @@ def main():
                 if addr_str.lower().startswith("0x"):
                     addr = int(addr_str, base=16)
                 else:
-                    addr = int(addr_str)
+                    try:
+                        addr = int(addr_str, base=0)
+                    except:
+                        continue
                 map.setdefault(addr, []).append(pair[0])
 
     with open("symbol_addrs.txt", "r", encoding="utf-8") as syms_file:
