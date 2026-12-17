@@ -1,10 +1,14 @@
 #include "dlls/engine/18_objfsa.h"
 #include "dlls/engine/33_BaddieControl.h"
 #include "dlls/objects/common/weapon.h"
+#include "sys/main.h"
+#include "sys/objects.h"
+#include "sys/objprint.h"
 #include "sys/objtype.h"
 #include "sys/objlib.h"
 #include "sys/objmsg.h"
-#include "common.h"
+#include "sys/rand.h"
+#include "dll.h"
 
 // size: 0x10
 typedef struct {
@@ -514,6 +518,7 @@ void Tentacle_obj_Update(Object* self) { }
 void Tentacle_func_1B28(Object* self, Tentacle_Data_Unk0Unk* arg1, Gfx** gdl, Mtx** mtxs, s32 arg4, s32 arg5);
 #pragma GLOBAL_ASM("asm/nonmatchings/dlls/objects/231_Tentacle/Tentacle_func_1B28.s")
 #else
+// stack: https://decomp.me/scratch/MQgwj
 void Tentacle_func_1B28(Object* self, Tentacle_Data_Unk0Unk* arg1, Gfx** gdl, Mtx** mtxs, s32 arg4, s32 arg5) {
     Tentacle_Data_Unk0Unk* temp_v0_2;
     MtxF* sp98;
@@ -534,8 +539,8 @@ void Tentacle_func_1B28(Object* self, Tentacle_Data_Unk0Unk* arg1, Gfx** gdl, Mt
     Vtx* sp58;
     Vtx* sp40;
     f32 temp;
-    f32 fv1;
-    f32 fv0;
+    f32 temp2;
+    f32 temp3;
 
     sp98 = camGetViewMtx();
     temp_v0_2 = arg1 + 1;
@@ -562,15 +567,15 @@ void Tentacle_func_1B28(Object* self, Tentacle_Data_Unk0Unk* arg1, Gfx** gdl, Mt
     sp70[1] = sp64 - sp6C;
     sp70[0] = sp60 - sp68;
     if ((SQ(sp70[0]) + SQ(sp70[1])) > 0.0f) {
-        fv0 = (arg1->unkC * 3.0f) / sqrtf(SQ(sp70[0]) + SQ(sp70[1]));;
-        sp70[1] *= fv0;
-        sp70[0] *= fv0;
+        temp2 = (arg1->unkC * 3.0f) / sqrtf(SQ(sp70[0]) + SQ(sp70[1]));
+        sp70[1] *= temp2;
+        sp70[0] *= temp2;
     }
     temp = ((15 - arg5) / 15.0f);
     mathMtxXFMF(sp98, arg1->unk0 - gWorldX, arg1->unk4, arg1->unk8 - gWorldZ, &sp90, &sp8C, &sp88);
-    fv1 = sp70[1];
-    fv0 = sp70[0];
-    sp5E = Arctanf(fv1, fv0) & 0xFFFF;
+    temp3 = sp70[1];
+    temp2 = sp70[0];
+    sp5E = Arctanf(temp3, temp2) & 0xFFFF;
     var_fv1 = sp70[1];
     var_fv0 = sp70[0];
     sp58 = &bss_14[(arg4 * 15 + arg5) * 2];
@@ -585,14 +590,14 @@ void Tentacle_func_1B28(Object* self, Tentacle_Data_Unk0Unk* arg1, Gfx** gdl, Mt
     sp40->v.tc[0] = 0x200;
     sp58->v.tc[1] = 512.0f - (Cosf(sp5E + 0x8000) * 430.0f);
     sp40->v.tc[1] = 0x200;
-    sp58->v.cn[0] = ((29.0f * temp) + 59.0f);
-    sp58->v.cn[1] = ((61.0f * temp) + 123.0f);
-    sp58->v.cn[2] = ((10.0f * temp) + 21.0f);
-    sp58->v.cn[3] = ((207.0f * temp) + 48.0f);
-    sp40->v.cn[0] = ((29.0f * temp) + 59.0f);
-    sp40->v.cn[1] = ((61.0f * temp) + 123.0f);
-    sp40->v.cn[2] = ((10.0f * temp) + 21.0f);
-    sp40->v.cn[3] = ((207.0f * temp) + 48.0f);
+    sp58->v.cn[0] = ((29.0f * (temp)) + 59.0f);
+    sp58->v.cn[1] = ((61.0f * (temp)) + 123.0f);
+    sp58->v.cn[2] = ((10.0f * (temp)) + 21.0f);
+    sp58->v.cn[3] = ((207.0f * (temp)) + 48.0f);
+    sp40->v.cn[0] = ((29.0f * (temp)) + 59.0f);
+    sp40->v.cn[1] = ((61.0f * (temp)) + 123.0f);
+    sp40->v.cn[2] = ((10.0f * (temp)) + 21.0f);
+    sp40->v.cn[3] = ((207.0f * (temp)) + 48.0f);
     if (arg5 < 13) {
         gSPForceMatrix((*gdl)++, OS_PHYSICAL_TO_K0(camGetRSPProjectionMtx()));
         gSPVertex((*gdl)++, OS_PHYSICAL_TO_K0(sp58), 4, 0);
@@ -603,12 +608,12 @@ void Tentacle_func_1B28(Object* self, Tentacle_Data_Unk0Unk* arg1, Gfx** gdl, Mt
 
 // offset: 0x2300 | func: 11
 #ifndef NON_MATCHING
-void Tentacle_func_2300(Object*, Gfx**, Mtx**, Vtx**);
+void Tentacle_func_2300(Object* self, Gfx** gdl, Mtx** mtxs, Vtx** vtxs);
 #pragma GLOBAL_ASM("asm/nonmatchings/dlls/objects/231_Tentacle/Tentacle_func_2300.s")
 #else
-void Tentacle_func_2300(Object* arg0, Gfx** arg1, Mtx** arg2, Vtx** arg3) {
+void Tentacle_func_2300(Object* self, Gfx** gdl, Mtx** mtxs, Vtx** vtxs) {
     Baddie* baddie;
-    Tentacle_Data* sp88;
+    Tentacle_Data* objdata;
     f32 temp_fv0;
     s32 var_s3;
     s32 var_v1;
@@ -619,15 +624,15 @@ void Tentacle_func_2300(Object* arg0, Gfx** arg1, Mtx** arg2, Vtx** arg3) {
     Tentacle_Data_Unk300* sp50;
     Tentacle_Data_Unk0Unk* temp;
 
-    baddie = arg0->data;
-    sp88 = baddie->objdata;
-    sp50 = sp88->unk300;
+    baddie = self->data;
+    objdata = baddie->objdata;
+    sp50 = objdata->unk300;
     var_s3 = 0;
-    bss_14 = *arg3;
-    *arg3 = bss_14 + (30 * 3);
+    bss_14 = *vtxs;
+    *vtxs = bss_14 + (30 * 3);
     var_s0 = sp50;
     for (var_s5 = 0; var_s5 < 3; var_s5++) {
-        temp = sp88->unk0[var_s5].unk0;
+        temp = objdata->unk0[var_s5].unk0;
         var_s2 = 0;
         while (var_s2 < 15) {
             temp_fv0 = camGetAngleToPoint(
@@ -673,26 +678,30 @@ void Tentacle_func_2300(Object* arg0, Gfx** arg1, Mtx** arg2, Vtx** arg3) {
         }
     } while (var_v1 != FALSE);
 
-    gDPPipeSync((*arg1)++);
-    if (sp88->unk477_1) {
-        texDPTextures(arg1, data_10, NULL, 0x80000017, 0, 0, 1);
+    gDPPipeSync((*gdl)++);
+    if (objdata->unk477_1) {
+        texDPTextures(gdl, data_10, NULL, 
+            RENDER_NO_CULL | RENDER_UNK10 | RENDER_SEMI_TRANSPARENT | RENDER_Z_COMPARE | RENDER_ANTI_ALIASING, 
+            0, FALSE, TRUE);
     } else {
-        texDPTextures(arg1, data_10, NULL, 0x80000003, 0, 0, 1);
+        texDPTextures(gdl, data_10, NULL, 
+            RENDER_NO_CULL | RENDER_Z_COMPARE | RENDER_ANTI_ALIASING, 
+            0, FALSE, TRUE);
     }
-    gDPPipeSync((*arg1)++);
+    gDPPipeSync((*gdl)++);
 
     var_s0 = sp50;
     var_s2 = var_s3 - 1;
     if ((var_s3 - 2) != -2) {
         do {
             if (var_s0->unk5 < 14) {
-                Tentacle_func_1B28(arg0, &sp88->unk0[var_s0->unk4].unk0[var_s0->unk5], arg1, arg2, var_s0->unk4, var_s0->unk5);
+                Tentacle_func_1B28(self, &objdata->unk0[var_s0->unk4].unk0[var_s0->unk5], gdl, mtxs, var_s0->unk4, var_s0->unk5);
             }
             var_s0 += 1;
         } while (var_s2--);
     }
 
-    gDPPipeSync((*arg1)++);
+    gDPPipeSync((*gdl)++);
 }
 #endif
 
