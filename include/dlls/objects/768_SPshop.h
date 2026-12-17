@@ -79,7 +79,7 @@ typedef enum {
 DLL_INTERFACE(DLL_768_SPShop) {
     /*:*/ DLL_INTERFACE_BASE(DLL_IObject);
     /*7*/ u8 (*GetUnk0)(Object* self);
-    /*8*/ void (*PlaySequence)(Object* self, s32 playSequence, s32 sequenceIndex);
+    /*8*/ void (*PlaySequence)(Object* self, u32 playSequence, s32 sequenceIndex);
     /*9*/ int (*IsItemShown)(Object* self, s32 itemIndex);
     /*10*/ int (*IsItemHidden)(Object* self, s32 itemIndex);
     /*11*/ u8 (*GetMinimumPrice)(Object* self, s32 itemIndex);

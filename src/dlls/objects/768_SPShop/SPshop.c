@@ -191,7 +191,7 @@ u8 SPShop_GetUnk0(Object* self) {
 }
 
 // offset: 0x3A8 | func: 8 | export: 8
-void SPShop_PlaySequence(Object* self, s32 playSequence, s32 sequenceIndex) {
+void SPShop_PlaySequence(Object* self, u32 playSequence, s32 sequenceIndex) {
     SPShop_Data* objData = self->data;
     
     objData->seqValue = playSequence;

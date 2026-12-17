@@ -10,6 +10,8 @@
 #include "sys/rand.h"
 #include "dll.h"
 
+#include "prevent_bss_reordering.h"
+
 // size: 0x10
 typedef struct {
     f32 unk0;

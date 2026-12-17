@@ -64,4 +64,6 @@ DLL_INTERFACE(DLL_53_movelib) {
     /*12*/ s32 (*get_vtx_world_pos)(Object* obj, s32 vtx, Vec3f* outPos);
 };
 
+#define dll_movelib (((DLL_53_movelib*)gTempDLLInsts[1])->vtbl)
+
 #endif // _DLL_53_H

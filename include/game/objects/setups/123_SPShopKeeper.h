@@ -4,6 +4,9 @@
 #include "game/objects/object.h"
 
 // ctrl: 123 | size: 0x1c
-// TODO:
+typedef struct {
+    ObjSetup base;
+    u8 unk18;
+} SPShopKeeper_Setup;
 
 #endif

@@ -141,4 +141,6 @@ DLL_INTERFACE(DLL_18_objfsa) {
 /*22*/ void (*func22)(ObjFSA_Data *data, void *arg1);
 };
 
+#define dll_objfsa (gDLL_18_objfsa->vtbl)
+
 #endif // _DLL_18_H
