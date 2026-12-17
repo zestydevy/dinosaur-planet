@@ -1,0 +1,18 @@
+.text = 0x0:
+SPDrape_ctor = 0x0;
+SPDrape_dtor = 0xC;
+SPDrape_obj_Setup = 0x18;
+SPDrape_obj_Control = 0x128;
+SPDrape_obj_Update = 0x60C;
+SPDrape_obj_Print = 0x618;
+SPDrape_obj_Free = 0x630;
+SPDrape_obj_GetModelFlags = 0x698;
+SPDrape_obj_GetDataSize = 0x6A8;
+SPDrape_func_6BC = 0x6BC;
+SPDrape_func_7DC = 0x7DC;
+
+.rodata = 0x8B4:
+
+.data = 0x904:
+data_0 = 0x0; // absolute:0x904
+data_4 = 0x4; // absolute:0x908

@@ -748,6 +748,10 @@ enum SoundID {
     SOUND_88B_Pulley_Operating = 0x88B, 
     
     SOUND_88D_Footstep_Marsh = 0x88D, //Sticky squelchy footstep [FOOTSTEP FOLEY]
+
+    SOUND_899 = 0x899,
+    SOUND_89A = 0x89A,
+    SOUND_89B = 0x89B,
     
     SOUND_8A0_Deflate_Honk = 0x8A0,             //SHrocketmushroom
     SOUND_8A1_Spore_Launched = 0x8A1,           //SHrocketmushroom
