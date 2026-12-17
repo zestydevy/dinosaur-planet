@@ -889,6 +889,9 @@ enum SoundID {
     SOUND_B02_Gas_Disperse_Burst = 0xB02, //PollenFragment
     SOUND_B03_Acid_Hiss_Loop = 0xB03,     //PollenFragment
 
+    SOUND_B06 = 0xB06,
+    SOUND_B07 = 0xB07,
+
     SOUND_B16 = 0xB16,
     SOUND_B17 = 0xB17,
     SOUND_B18 = 0xB18,
