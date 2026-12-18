@@ -137,6 +137,15 @@ GENERIC_SETUP(Scarab_Setup,
 /*20*/ s16 unused4;
 )
 
+GENERIC_SETUP(SPScarab_Setup, 
+/*18*/ s8 yaw;
+/*19*/ s8 unk19;
+/*1A*/ s16 unk1A;
+/*1C*/ s16 unused2;
+/*1E*/ s16 unused3;
+/*20*/ s16 unused4;
+)
+
 GENERIC_SETUP(Scorpion_Setup, 
 /*18*/ s8 yaw;
 /*19*/ s8 unk19;

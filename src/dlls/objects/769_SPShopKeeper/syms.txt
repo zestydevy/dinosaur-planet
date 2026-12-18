@@ -1,0 +1,45 @@
+.text = 0x0:
+SPShopKeeper_fsaSetup = 0x0;
+SPShopKeeper_ctor = 0x8C;
+SPShopKeeper_dtor = 0xCC;
+SPShopKeeper_obj_Setup = 0xD8;
+SPShopKeeper_obj_Control = 0x204;
+SPShopKeeper_obj_Update = 0x378;
+SPShopKeeper_obj_Print = 0x384;
+SPShopKeeper_obj_Free = 0x428;
+SPShopKeeper_obj_GetModelFlags = 0x470;
+SPShopKeeper_obj_GetDataSize = 0x480;
+SPShopKeeper_pushState = 0x494;
+SPShopKeeper_popState = 0x4F4;
+SPShopKeeper_func_558 = 0x558;
+SPShopKeeper_func_564 = 0x564;
+SPShopKeeper_spawnScarabs = 0x570;
+SPShopKeeper_func_7E4 = 0x7E4;
+SPShopKeeper_func_954 = 0x954;
+SPShopKeeper_animCallback = 0xA1C;
+SPShopKeeper_animEndCallback = 0xE80;
+SPShopKeeper_animDecisionCallback = 0xFC8;
+SPShopKeeper_func_1294 = 0x1294;
+SPShopKeeper_state0 = 0x13BC;
+SPShopKeeper_state1 = 0x14A0;
+SPShopKeeper_state2 = 0x1918;
+SPShopKeeper_state3 = 0x1A74;
+SPShopKeeper_state4 = 0x1C00;
+SPShopKeeper_state5 = 0x1C58;
+SPShopKeeper_state6 = 0x1E78;
+SPShopKeeper_state7 = 0x1F04;
+SPShopKeeper_aiState0 = 0x1F1C;
+
+.rodata = 0x2068:
+str_0 = 0x0; // absolute:0x2068
+
+.data = 0x2118:
+data_0 = 0x0; // absolute:0x2118
+data_4 = 0x4; // absolute:0x211C
+data_C = 0xC; // absolute:0x2124
+data_10 = 0x10; // absolute:0x2128
+data_14 = 0x14; // absolute:0x212C
+
+.bss = 0x2138:
+sStateFuncs = 0x0; // absolute:0x2138
+sAIStateFuncs = 0x20; // absolute:0x2158

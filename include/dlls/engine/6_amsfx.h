@@ -728,7 +728,10 @@ enum SoundID {
     SOUND_842 = 0x842,
 
     SOUND_849 = 0x849, 
+    SOUND_84A = 0x84A,
+    SOUND_84B = 0x84B,
     
+    SOUND_850 = 0x850,
     SOUND_851_Laser_Blast = 0x851, // DRbullet
 
     SOUND_855 = 0x855,
@@ -748,6 +751,10 @@ enum SoundID {
     SOUND_88B_Pulley_Operating = 0x88B, 
     
     SOUND_88D_Footstep_Marsh = 0x88D, //Sticky squelchy footstep [FOOTSTEP FOLEY]
+
+    SOUND_899 = 0x899,
+    SOUND_89A = 0x89A,
+    SOUND_89B = 0x89B,
     
     SOUND_8A0_Deflate_Honk = 0x8A0,             //SHrocketmushroom
     SOUND_8A1_Spore_Launched = 0x8A1,           //SHrocketmushroom
@@ -888,6 +895,9 @@ enum SoundID {
     SOUND_B01_Success_Chime = 0xB01, //NWtreebridge (via seq 0x92)
     SOUND_B02_Gas_Disperse_Burst = 0xB02, //PollenFragment
     SOUND_B03_Acid_Hiss_Loop = 0xB03,     //PollenFragment
+
+    SOUND_B06 = 0xB06,
+    SOUND_B07 = 0xB07,
 
     SOUND_B16 = 0xB16,
     SOUND_B17 = 0xB17,

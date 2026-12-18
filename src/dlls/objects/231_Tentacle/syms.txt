@@ -1,0 +1,45 @@
+.text = 0x0:
+Tentacle_func_0 = 0x0;
+Tentacle_ctor = 0x50;
+Tentacle_dtor = 0x90;
+Tentacle_obj_Setup = 0xDC;
+Tentacle_func_3F8 = 0x3F8;
+Tentacle_func_49C = 0x49C;
+Tentacle_func_788 = 0x788;
+Tentacle_func_B60 = 0xB60;
+Tentacle_func_C8C = 0xC8C;
+Tentacle_func_1314 = 0x1314;
+Tentacle_obj_Control = 0x1360;
+Tentacle_obj_Update = 0x1B1C;
+Tentacle_func_1B28 = 0x1B28;
+Tentacle_func_2300 = 0x2300;
+Tentacle_obj_Print = 0x25A8;
+Tentacle_obj_Free = 0x265C;
+Tentacle_obj_GetModelFlags = 0x2700;
+Tentacle_obj_GetDataSize = 0x2710;
+Tentacle_func_2724 = 0x2724;
+Tentacle_func_27C8 = 0x27C8;
+Tentacle_func_280C = 0x280C;
+Tentacle_func_2868 = 0x2868;
+
+.rodata = 0x29D4:
+str_0 = 0x0; // absolute:0x29D4
+
+.data = 0x2A74:
+data_0 = 0x0; // absolute:0x2A74
+data_10 = 0x10; // absolute:0x2A84
+data_14 = 0x14; // absolute:0x2A88
+data_18 = 0x18; // absolute:0x2A8C
+data_1C = 0x1C; // absolute:0x2A90
+
+.bss = 0x2AA4:
+bss_0 = 0x0; // absolute:0x2AA4
+bss_8 = 0x8; // absolute:0x2AAC
+bss_14 = 0x14; // absolute:0x2AB8
+bss_18 = 0x18; // absolute:0x2ABC
+bss_20 = 0x20; // absolute:0x2AC4
+bss_120 = 0x120; // absolute:0x2BC4
+bss_128 = 0x128; // absolute:0x2BCC
+bss_12C = 0x12C; // absolute:0x2BD0
+bss_130 = 0x130; // absolute:0x2BD4
+bss_134 = 0x134; // absolute:0x2BD8
