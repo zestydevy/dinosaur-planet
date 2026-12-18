@@ -1,0 +1,20 @@
+.text = 0x0:
+DRLaserTurret_ctor = 0x0;
+DRLaserTurret_dtor = 0xC;
+DRLaserTurret_obj_Setup = 0x18;
+DRLaserTurret_obj_Control = 0x16C;
+DRLaserTurret_obj_Update = 0x69C;
+DRLaserTurret_obj_Print = 0x868;
+DRLaserTurret_obj_Free = 0x8F0;
+DRLaserTurret_obj_GetModelFlags = 0x980;
+DRLaserTurret_obj_GetDataSize = 0x990;
+DRLaserTurret_getTarget = 0x9A4;
+DRLaserTurret_rotateHead = 0xAF0;
+DRLaserTurret_shootBullet = 0xD74;
+DRLaserTurret_createBullet = 0xE98;
+DRLaserTurret_doTexAnim = 0xF54;
+
+.rodata = 0x10AC:
+
+.data = 0x111C:
+data_0 = 0x0; // absolute:0x111C

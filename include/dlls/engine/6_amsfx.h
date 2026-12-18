@@ -728,7 +728,10 @@ enum SoundID {
     SOUND_842 = 0x842,
 
     SOUND_849 = 0x849, 
+    SOUND_84A = 0x84A,
+    SOUND_84B = 0x84B,
     
+    SOUND_850 = 0x850,
     SOUND_851_Laser_Blast = 0x851, // DRbullet
 
     SOUND_855 = 0x855,
