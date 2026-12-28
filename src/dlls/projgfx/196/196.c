@@ -1,5 +1,6 @@
 #include "game/objects/object.h"
 #include "dlls/engine/15_projgfx.h"
+#include "sys/objects.h"
 #include "dll.h"
 
 // offset: 0x0 | ctor
