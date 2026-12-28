@@ -69,7 +69,18 @@ typedef struct {
     f32 unkC4;
     f32 unkC8;
     f32 unkCC;
-    u8 padD0[0x160 - 0xD0];
+    f32 unkD0;
+    f32 unkD4;
+    f32 unkD8;
+    f32 unkDC;
+    f32 unkE0;
+    f32 unkE4;
+    f32 unkE8;
+    f32 unkEC;
+    f32 unkF0;
+    f32 unkF4;
+    f32 unkF8;
+    u8 padFC[0x160 - 0xFC];
 } ProjgfxStruct;
 
 DLL_INTERFACE(DLL_15_projgfx) {
