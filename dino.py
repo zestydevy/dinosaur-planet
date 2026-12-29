@@ -79,7 +79,7 @@ class DinoCommandRunner:
     def clean_rebuild(self):
         self.clean()
         self.extract(core_only=False, use_cache=False, disassemble_all=False)
-        self.build(configure=False, force=False, no_verify=False, target=None)
+        self.build(configure=False, configure_all=False, force=False, no_verify=False, target=None)
 
     def update_submodules(self):
         print("Updating Git submodules...")
@@ -216,13 +216,21 @@ class DinoCommandRunner:
 
     def build(self, 
               configure: bool, 
+              configure_all: bool, 
               force: bool,  
               no_verify: bool,
               target: "str | None"):
         # Configure build script if it's missing
-        if configure or not BUILD_SCRIPT_PATH.exists():
-            self.configure()
+        if (configure or configure_all) or not BUILD_SCRIPT_PATH.exists():
+            configure_args = []
+            if configure_all:
+                configure_args.append("--all-code")
+            self.configure(configure_args)
             print()
+
+        # Configure all implies no verify (since this is a non-matching build)
+        if configure_all:
+            no_verify = True
         
         # If force is given, delete build artifacts first
         if force:
@@ -628,6 +636,7 @@ def main():
 
     build_cmd = subparsers.add_parser("build", help="Build ROM and verify that it matches.")
     build_cmd.add_argument("-c", "--configure", action="store_true", help="Re-configure the build script before building.", default=False)
+    build_cmd.add_argument("-a", "--configure-all-code", dest="configure_all", action="store_true", help="Re-configure the build script (to include non-matching and non-equivalent code) before building. Implies --no-verify.", default=False)
     build_cmd.add_argument("-f", "--force", action="store_true", help="Force a full rebuild.", default=False)
     build_cmd.add_argument("--no-verify", dest="no_verify", action="store_true", help="Don't verify the build ROM.", default=False)
     build_cmd.add_argument("target", nargs="?", help="The target to build. Don\'t specify to build the full ROM.")
@@ -675,6 +684,7 @@ def main():
         elif cmd == "build":
             runner.build(
                 configure=args.configure, 
+                configure_all=args.configure_all,
                 force=args.force, 
                 no_verify=args.no_verify,
                 target=args.target
