@@ -212,7 +212,7 @@ void DIMSnowHorn_obj_Setup(Object* self, Generic_Setup* objSetup, s32 reset) {
         self->objhitInfo->unkA1 = 9;
     }
     
-    gDLL_18_objfsa->vtbl->func0(self, &objData->fsa, 13, 1);
+    dll_objfsa->Init(self, &objData->fsa, 13, 1);
     objData->fsa.unk29C = 0.17f;
     objData->fsa.unk4.mode = 0;
     
@@ -287,7 +287,7 @@ void DIMSnowHorn_obj_Control(Object* self) {
     if ((objData->characterIdx == DIMSnowHorn_IDX_3_Blizzard) || 
         (objData->characterIdx == DIMSnowHorn_IDX_1_Famished)
     ) {
-        if ((objData->mountState == VEHICLE_NoRider) && (fsa->animState == DIMSnowHorn_ASTATE_8_Vehicle_Idle)) {
+        if ((objData->mountState == VEHICLE_NoRider) && (fsa->state == DIMSnowHorn_ASTATE_8_Vehicle_Idle)) {
             if ((((DLL_210_Player*)player->dll)->vtbl->Func70(player) == 30) && (joyGetPressed(0) & A_BUTTON)) {
                 joyDisableButtons(0, A_BUTTON);
                 mainSetBits(BIT_3E3, 1);
@@ -348,7 +348,7 @@ void DIMSnowHorn_tickVehicle(Object* self, s32 updateRate, s32 iterationNumber) 
     
     fsa = &objData->fsa;
     fsa->hitpoints = 0;
-    fsa->flags &= ~OBJFSA_FLAG_8000;
+    fsa->flags &= ~OBJFSA_AI_Enabled;
     
     if (objData->mountState == VEHICLE_Mounted) {
         //Lose energy while riding through the blizzard
@@ -382,12 +382,12 @@ void DIMSnowHorn_tickVehicle(Object* self, s32 updateRate, s32 iterationNumber) 
         fsa->yAnalogInput = 0.0f;
     }
 
-    fsa->flags |= OBJFSA_FLAG_400000;
+    fsa->flags |= OBJFSA_Disable_Collider;
     if (isLastIteration) {
-        fsa->flags &= ~OBJFSA_FLAG_400000;
+        fsa->flags &= ~OBJFSA_Disable_Collider;
     }
     
-    gDLL_18_objfsa->vtbl->tick(self, fsa, updateRate, gUpdateRateF, sAnimStateCallbacks, sLogicStateCallbacks);
+    dll_objfsa->Tick(self, fsa, updateRate, gUpdateRateF, sAnimStateCallbacks, sLogicStateCallbacks);
     DIMSnowHorn_createAnimParticles(self, objData, fsa);
 }
 
@@ -551,7 +551,7 @@ s32 DIMSnowHorn_vehicle_CanMount(Object* self, Object* player) {
     
     if ((objData->characterIdx == DIMSnowHorn_IDX_0_Shackled) || 
         (objData->characterIdx == DIMSnowHorn_IDX_2_Leap) || 
-        (fsa->animState != DIMSnowHorn_ASTATE_8_Vehicle_Idle)
+        (fsa->state != DIMSnowHorn_ASTATE_8_Vehicle_Idle)
     ) {
         return 0;
     }
@@ -642,7 +642,7 @@ void DIMSnowHorn_vehicle_GetPlayerAnim(Object* self, f32* animProgress, s32* ani
 f32 DIMSnowHorn_vehicle_Func16(Object* self, f32* oAnimDelta) {
     DIMSnowHorn_Data* objData = self->data;
     
-    if (objData->fsa.animState == DIMSnowHorn_ASTATE_11_Vehicle_Walking) {
+    if (objData->fsa.state == DIMSnowHorn_ASTATE_11_Vehicle_Walking) {
         *oAnimDelta = -objData->fsa.animTickDelta;
     } else {
         *oAnimDelta = 0.005f;
@@ -706,7 +706,7 @@ int DIMSnowHorn_animCallback(Object* self, Object* animObj, AnimObj_Data* animDa
                 mainSetBits(BIT_DIM_Gear_1, 1);
             }
         }
-        gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, DIMSnowHorn_ASTATE_1_Shackled_Idle);
+        dll_objfsa->SetState(self, fsa, DIMSnowHorn_ASTATE_1_Shackled_Idle);
         break;
     case DIMSnowHorn_IDX_1_Famished:
         animData->unk62 = 0;
@@ -732,16 +732,16 @@ int DIMSnowHorn_animCallback(Object* self, Object* animObj, AnimObj_Data* animDa
         } else {
             animState = DIMSnowHorn_ASTATE_8_Vehicle_Idle;
         }
-        gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, animState);
+        dll_objfsa->SetState(self, fsa, animState);
         break;
     case DIMSnowHorn_IDX_2_Leap:
         animData->unk62 = 0;
-        gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, DIMSnowHorn_ASTATE_3_Leap_Idle);
+        dll_objfsa->SetState(self, fsa, DIMSnowHorn_ASTATE_3_Leap_Idle);
         break;
     case DIMSnowHorn_IDX_3_Blizzard:
         if (self->seqSlot == SEQSLOT_NONE) {
             if (animData->unk62 == 0) {
-                gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, DIMSnowHorn_ASTATE_8_Vehicle_Idle);
+                dll_objfsa->SetState(self, fsa, DIMSnowHorn_ASTATE_8_Vehicle_Idle);
                 objData->chatSequenceIdx = 0;
             }
 
@@ -758,7 +758,7 @@ int DIMSnowHorn_animCallback(Object* self, Object* animObj, AnimObj_Data* animDa
             }
         } else {
             animData->unk62 = 0;
-            fsa->enteredAnimState = TRUE;
+            fsa->enteredState = TRUE;
         }
         break;
     }
@@ -831,18 +831,18 @@ int DIMSnowHorn_animCallbackVehicle(Object* self, Object* animObj, AnimObj_Data*
                 animData->prevTime = animData->time - 1;
                 outValue = FALSE;
             } else {
-                if (fsa->animState == DIMSnowHorn_ASTATE_11_Vehicle_Walking) {
-                    fsa->enteredAnimState = TRUE;
-                    fsa->prevAnimState = DIMSnowHorn_ASTATE_8_Vehicle_Idle;
-                    fsa->animState = fsa->prevAnimState;
+                if (fsa->state == DIMSnowHorn_ASTATE_11_Vehicle_Walking) {
+                    fsa->enteredState = TRUE;
+                    fsa->prevState = DIMSnowHorn_ASTATE_8_Vehicle_Idle;
+                    fsa->state = fsa->prevState;
                 }
                 fsa->xAnalogInput = -mathSinfInterp(-animObj->srt.yaw) * 60.0f;
                 fsa->yAnalogInput = -mathCosfInterp(-animObj->srt.yaw) * 60.0f;
-                gDLL_18_objfsa->vtbl->func3(&animObj->srt);
+                dll_objfsa->Func3(&animObj->srt);
                 fsa->unk30C = 0;
                 fsa->unk310 = 0;
                 fsa->unk324 = 0;
-                gDLL_18_objfsa->vtbl->tick(self, fsa, gUpdateRateF, gUpdateRateF, sAnimStateCallbacks, sLogicStateCallbacks);
+                dll_objfsa->Tick(self, fsa, gUpdateRateF, gUpdateRateF, sAnimStateCallbacks, sLogicStateCallbacks);
             }
         } else {
             dx = dx / otherDist;
@@ -851,11 +851,11 @@ int DIMSnowHorn_animCallbackVehicle(Object* self, Object* animObj, AnimObj_Data*
             fsa->yAnalogInput = dz * 50.0f;
             self->srt.transl.f[0] = animData->unk4C.f[0] + (distance * dx);
             self->srt.transl.f[2] = animData->unk4C.f[2] + (distance * dz);
-            gDLL_18_objfsa->vtbl->func3(&animObj->srt);
+            dll_objfsa->Func3(&animObj->srt);
             fsa->unk30C = 0;
             fsa->unk310 = 0;
             fsa->unk324 = 0;
-            gDLL_18_objfsa->vtbl->tick(self, fsa, gUpdateRateF, gUpdateRateF, sAnimStateCallbacks, sLogicStateCallbacks);
+            dll_objfsa->Tick(self, fsa, gUpdateRateF, gUpdateRateF, sAnimStateCallbacks, sLogicStateCallbacks);
         }
         dVehicleAnimCallbackMaxDistance = distance;
     } else {
@@ -960,10 +960,10 @@ s32 DIMSnowHorn_animState1ShackledIdle(Object* self, ObjFSA_Data* fsa, f32 updat
     
     DIMSnowHorn_stop(self, fsa);
 
-    fsa->flags |= OBJFSA_FLAG_200000;
+    fsa->flags |= OBJFSA_No_Gravity;
     
     //Play standing animation
-    if (fsa->enteredAnimState) {
+    if (fsa->enteredState) {
         fsa->animTickDelta = 0.005f;
         if (self->curModAnimId != dWalkingAnims[0]) {
             objAnimSet(self, dWalkingAnims[0], 0.0f, 0);
@@ -995,15 +995,15 @@ s32 DIMSnowHorn_animState2ShackledFidget(Object* self, ObjFSA_Data* fsa, f32 upd
     
     DIMSnowHorn_stop(self, fsa);
 
-    fsa->flags |= OBJFSA_FLAG_200000;
+    fsa->flags |= OBJFSA_No_Gravity;
     
-    if (fsa->enteredAnimState) {
+    if (fsa->enteredState) {
         animIdx = mathRnd(0, ARRAYCOUNT(dIdleFidgetAnims) - 1);
         fsa->animTickDelta = dIdleFidgetAnimSpeeds[animIdx];
         objAnimSet(self, dIdleFidgetAnims[animIdx], 0.0f, 0);
     }
     
-    if (fsa->unk33A) {
+    if (fsa->isAnimFinished) {
         return FSA_NEXT_ASYNC(DIMSnowHorn_ASTATE_1_Shackled_Idle);
     }
     
@@ -1021,10 +1021,10 @@ s32 DIMSnowHorn_animState3LeapIdle(Object* self, ObjFSA_Data* fsa, f32 updateRat
     
     DIMSnowHorn_stop(self, fsa);
 
-    fsa->flags |= OBJFSA_FLAG_200000;
+    fsa->flags |= OBJFSA_No_Gravity;
     
     //Play standing animation
-    if (fsa->enteredAnimState) {
+    if (fsa->enteredState) {
         fsa->animTickDelta = 0.005f;
         if (self->curModAnimId != dWalkingAnims[0]) {
             objAnimSet(self, dWalkingAnims[0], 0.0f, 0);
@@ -1063,15 +1063,15 @@ s32 DIMSnowHorn_animState4LeapFidget(Object* self, ObjFSA_Data* fsa, f32 updateR
     
     DIMSnowHorn_stop(self, fsa);
     
-    fsa->flags |= OBJFSA_FLAG_200000;
+    fsa->flags |= OBJFSA_No_Gravity;
 
-    if (fsa->enteredAnimState) {
+    if (fsa->enteredState) {
         animIdx = mathRnd(0, 1);
         fsa->animTickDelta = dIdleFidgetAnimSpeeds[animIdx];
         objAnimSet(self, dIdleFidgetAnims[animIdx], 0.0f, 0);
     }
     
-    if (fsa->unk33A) {
+    if (fsa->isAnimFinished) {
         return FSA_NEXT_ASYNC(DIMSnowHorn_ASTATE_3_Leap_Idle);
     }
     
@@ -1097,11 +1097,11 @@ s32 DIMSnowHorn_animState5FamishedFallen(Object* self, ObjFSA_Data* fsa, f32 upd
 
     DIMSnowHorn_stop(self, fsa);
     
-    fsa->flags |= OBJFSA_FLAG_200000;
+    fsa->flags |= OBJFSA_No_Gravity;
 
     objData = self->data;
     
-    if (fsa->enteredAnimState) {
+    if (fsa->enteredState) {
         fsa->animTickDelta = 0.005f;
         if (self->curModAnimId != SnowHorn_MODANIM0_19_Fallen_Idle_LOOP) {
             objAnimSet(self, SnowHorn_MODANIM0_19_Fallen_Idle_LOOP, 0.0f, 0);
@@ -1133,13 +1133,13 @@ s32 DIMSnowHorn_animState6FamishedMet(Object* self, ObjFSA_Data* fsa, f32 update
 
     DIMSnowHorn_stop(self, fsa);
 
-    fsa->flags |= OBJFSA_FLAG_200000;
+    fsa->flags |= OBJFSA_No_Gravity;
     
     objData = self->data;
     
     self->unkAF &= ~ARROW_FLAG_8_No_Targetting;
     
-    if (fsa->enteredAnimState) {
+    if (fsa->enteredState) {
         fsa->animTickDelta = 0.005f;
         if (self->curModAnimId != SnowHorn_MODANIM0_19_Fallen_Idle_LOOP) {
             objAnimSet(self, SnowHorn_MODANIM0_19_Fallen_Idle_LOOP, 0.0f, 0);
@@ -1170,10 +1170,10 @@ s32 DIMSnowHorn_animState7FamishedFedOnce(Object* self, ObjFSA_Data* fsa, f32 up
 
     DIMSnowHorn_stop(self, fsa);
     
-    fsa->flags |= OBJFSA_FLAG_200000;
+    fsa->flags |= OBJFSA_No_Gravity;
     
     objData = self->data;
-    if (fsa->enteredAnimState) {
+    if (fsa->enteredState) {
         fsa->animTickDelta = 0.005f;
         if (self->curModAnimId != SnowHorn_MODANIM0_19_Fallen_Idle_LOOP) {
             objAnimSet(self, SnowHorn_MODANIM0_19_Fallen_Idle_LOOP, 0.0f, 0);
@@ -1207,10 +1207,10 @@ s32 DIMSnowHorn_animState8VehicleIdle(Object* self, ObjFSA_Data* fsa, f32 update
     
     DIMSnowHorn_stop(self, fsa);
     
-    fsa->flags |= OBJFSA_FLAG_200000;
+    fsa->flags |= OBJFSA_No_Gravity;
 
-    if (fsa->enteredAnimState) {
-        fsa->animStateTime = 0;
+    if (fsa->enteredState) {
+        fsa->stateTime = 0;
         fsa->animTickDelta = 0.005f;
         fsa->unk2B0 = 8.0f;
         if (self->curModAnimId != dWalkingAnims[0]) {
@@ -1220,7 +1220,7 @@ s32 DIMSnowHorn_animState8VehicleIdle(Object* self, ObjFSA_Data* fsa, f32 update
     
     if (((self->curModAnimId == SnowHorn_MODANIM2_9_Walk_Outro_L) || 
          (self->curModAnimId == SnowHorn_MODANIM2_10_Walk_Outro_R)) 
-         && fsa->unk33A
+         && fsa->isAnimFinished
     ) {
         objAnimSet(self, dWalkingAnims[0], 0.0f, 0);
         fsa->animTickDelta = 0.005f;
@@ -1254,13 +1254,13 @@ s32 DIMSnowHorn_animState8VehicleIdle(Object* self, ObjFSA_Data* fsa, f32 update
 s32 DIMSnowHorn_animState9VehicleSit(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     DIMSnowHorn_Data* objData = self->data;
     
-    fsa->flags |= OBJFSA_FLAG_200000;
+    fsa->flags |= OBJFSA_No_Gravity;
 
     self->unkAF |= ARROW_FLAG_8_No_Targetting;
     
     switch (self->curModAnimId) {
     case SnowHorn_MODANIM2_6_Sit_Intro:
-        if (fsa->unk33A) {
+        if (fsa->isAnimFinished) {
             if (fsa->animTickDelta > 0.0f) {
                 objAnimSet(self, SnowHorn_MODANIM2_5_Sit_Idle_LOOP, 0.0f, 0);
                 fsa->animTickDelta = 0.005f;
@@ -1284,7 +1284,7 @@ s32 DIMSnowHorn_animState9VehicleSit(Object* self, ObjFSA_Data* fsa, f32 updateR
         }
         break;
     case SnowHorn_MODANIM2_7_Sit_Outro:
-        if (fsa->unk33A) {
+        if (fsa->isAnimFinished) {
             return FSA_NEXT(DIMSnowHorn_ASTATE_8_Vehicle_Idle);
         }
         break;
@@ -1301,7 +1301,7 @@ s32 DIMSnowHorn_animState9VehicleSit(Object* self, ObjFSA_Data* fsa, f32 updateR
 s32 DIMSnowHorn_animState10VehicleTurn(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     DIMSnowHorn_Data* objData = self->data;
 
-    fsa->flags |= OBJFSA_FLAG_200000;
+    fsa->flags |= OBJFSA_No_Gravity;
 
     if ((fsa->unk328 < objData->minTurn) || (fsa->analogInputPower == 0.0f)) {
         return FSA_NEXT(DIMSnowHorn_ASTATE_8_Vehicle_Idle);
@@ -1318,7 +1318,7 @@ s32 DIMSnowHorn_animState10VehicleTurn(Object* self, ObjFSA_Data* fsa, f32 updat
     }
     fsa->animTickDelta = 0.012f;
     
-    gDLL_18_objfsa->vtbl->func7(self, fsa, updateRate, 8);
+    dll_objfsa->Func7(self, fsa, updateRate, 8);
     
     if (fsa->unk310 & A_BUTTON) {
         return FSA_NEXT(DIMSnowHorn_ASTATE_12_Vehicle_Tusk_Attack);
@@ -1342,9 +1342,9 @@ s32 DIMSnowHorn_animState11VehicleWalk(Object* self, ObjFSA_Data* fsa, f32 updat
     s32 walkAnimIdx;
     f32 *thresholds;
 
-    fsa->flags |= OBJFSA_FLAG_200000;
+    fsa->flags |= OBJFSA_No_Gravity;
 
-    if (fsa->enteredAnimState) {
+    if (fsa->enteredState) {
         self->srt.yaw += fsa->unk32A * M_1_DEGREE;
         fsa->unk328 = 0;
         fsa->unk32A = 0;
@@ -1438,7 +1438,7 @@ s32 DIMSnowHorn_animState11VehicleWalk(Object* self, ObjFSA_Data* fsa, f32 updat
 
         //Check whether a walk intro animation should be played
         startingWalk = TRUE;
-        if (fsa->unk33A && (self->curModAnimId == SnowHorn_MODANIM2_8_Walk_Intro)){
+        if (fsa->isAnimFinished && (self->curModAnimId == SnowHorn_MODANIM2_8_Walk_Intro)){
             animChanged = TRUE;
             startingWalk = FALSE;
         }
@@ -1469,11 +1469,11 @@ s32 DIMSnowHorn_animState12VehicleAttack(Object* self, ObjFSA_Data* fsa, f32 upd
     objData = self->data;
     objHits = self->objhitInfo;
     
-    fsa->flags |= OBJFSA_FLAG_200000;
+    fsa->flags |= OBJFSA_No_Gravity;
     
     DIMSnowHorn_stop(self, fsa);
     
-    if (fsa->enteredAnimState) {
+    if (fsa->enteredState) {
         objData->flags &= ~DIMSnowHorn_FLAG_8;
         objHits->unk58 |= 0x200;
         objAnimSet(self, SnowHorn_MODANIM2_4_Tusk_Attack, 0.0f, 0);

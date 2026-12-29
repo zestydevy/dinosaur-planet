@@ -118,7 +118,7 @@ void SPShopKeeper_obj_Control(Object* self) {
         objdata->levCtrl = objGetNearestTypeTo(OBJTYPE_LevelControl, self, &dist);
     }
     objdata->unk83C = dll_player(player)->GetScarabs(player);
-    dll_objfsa->tick(self, &objdata->fsa, gUpdateRateF, gUpdateRateF, sStateFuncs, sAIStateFuncs);
+    dll_objfsa->Tick(self, &objdata->fsa, gUpdateRateF, gUpdateRateF, sStateFuncs, sAIStateFuncs);
     dll_movelib->func0(self, &objdata->moveData);
     objExprEyeIdle(self, &objdata->headAnim);
 }
@@ -131,7 +131,7 @@ void SPShopKeeper_obj_Print(Object* self, Gfx** gdl, Mtx** mtxs, Vtx** vtxs, DLT
     SPShopKeeper_Data* objdata = self->data;
 
     self->opacity = objdata->opacity;
-    if ((objdata->fsa.animState != 7) && (visibility != 0)) {
+    if ((objdata->fsa.state != 7) && (visibility != 0)) {
         objprintDrawModel(self, gdl, mtxs, vtxs, pols, 1.0f);
         dll_movelib->func3(self, &objdata->moveData, 0);
     }
@@ -322,12 +322,12 @@ static int SPShopKeeper_animCallback(Object* self, Object* animObj, AnimObj_Data
             break;
         case 2:
             STUBBED_PRINTF("DISAPPEAR\n");
-            dll_objfsa->set_anim_state(self, fsa, 3);
+            dll_objfsa->SetState(self, fsa, 3);
             objdata->opacity = 0;
             break;
         case 3:
             STUBBED_PRINTF("APPEAR\n");
-            dll_objfsa->set_anim_state(self, fsa, 2);
+            dll_objfsa->SetState(self, fsa, 2);
             objdata->opacity = 255;
             break;
         case 4:
@@ -512,12 +512,12 @@ static s32 SPShopKeeper_state1(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
 
     player = objGetPlayer();
     objdata = self->data;
-    if (fsa->enteredAnimState) {
+    if (fsa->enteredState) {
         objdata->unk838 = mathRnd(500, 1000);
         objdata->unk848 &= ~8;
     }
     if (objdata->unk848 & 8) {
-        if (fsa->unk33A != 0) {
+        if (fsa->isAnimFinished != 0) {
             if ((self->curModAnimId == 0x11) && (fsa->animTickDelta > 0)) {
                 objAnimSet(self, 0x12, 0.0f, 0);
             } else {
@@ -648,7 +648,7 @@ static s32 SPShopKeeper_state5(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     player = objGetPlayer();
     objdata = self->data;
     opacity = objdata->opacity;
-    if (fsa->enteredAnimState) {
+    if (fsa->enteredState) {
         if (genericStackIsEmpty(objdata->stack) != 0) {
             curveUID = gDLL_26_Curves->vtbl->func_1E4(
                 player->srt.transl.x, 

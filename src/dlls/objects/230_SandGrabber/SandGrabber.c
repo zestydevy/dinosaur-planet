@@ -72,9 +72,9 @@ void SandGrabber_obj_Setup(Object* self, Baddie_Setup* setup, s32 reset) {
     objdata->unk4_16 = 1;
     objdata->unk0 = 0.0f;
     objAnimSet(self, 0, 0.0f, 0);
-    baddie->fsa.animState = 0;
-    baddie->fsa.logicState = 0;
-    baddie->fsa.flags |= OBJFSA_FLAG_1000000;
+    baddie->fsa.state = 0;
+    baddie->fsa.aiState = 0;
+    baddie->fsa.flags |= OBJFSA_Disable_Physics;
     baddie->fsa.hitpoints = 1;
     baddie->unk3B6 = 0;
     baddie->unk3B4 = 0;
@@ -168,8 +168,8 @@ void SandGrabber_obj_Control(Object* self) {
                 }
                 dummy_label_632622: ; // @fake
             } else {
-                if ((baddie->fsa.animState != 2) && (baddie->fsa.animState != 3)) {
-                    gDLL_18_objfsa->vtbl->set_anim_state(self, &baddie->fsa, 2);
+                if ((baddie->fsa.state != 2) && (baddie->fsa.state != 3)) {
+                    dll_objfsa->SetState(self, &baddie->fsa, 2);
                     objdata->unk4_16 = 1;
                 }
                 objFreeObjectType(self, OBJTYPE_TrickyTarget);
@@ -178,7 +178,7 @@ void SandGrabber_obj_Control(Object* self) {
             dll_BaddieControl->func10(self, &baddie->fsa, 0.0f, -1);
             baddie->unk3AC = self->animObj;
             self->animObj = NULL;
-            gDLL_18_objfsa->vtbl->tick(self, &baddie->fsa, gUpdateRateF, gUpdateRateF, bss_0, bss_10);
+            dll_objfsa->Tick(self, &baddie->fsa, gUpdateRateF, gUpdateRateF, bss_0, bss_10);
             self->animObj = baddie->unk3AC;
         }
     }
@@ -249,7 +249,7 @@ static s32 SandGrabber_state0(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
             fsa->target = nearbyObj;
             fsa->targetDist = dist;
             self->srt.yaw = mathAtan2f(self->srt.transl.x - nearbyObj->srt.transl.x, self->srt.transl.z - nearbyObj->srt.transl.z);
-            gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, 1);
+            dll_objfsa->SetState(self, fsa, 1);
             objdata->unk4_16 = 1;
             self->srt.flags &= ~OBJFLAG_INVISIBLE;
         }
@@ -291,7 +291,7 @@ static s32 SandGrabber_state1(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
         }
     }
     if ((self->curModAnimId > 0) && (objdata->unk4_17)) {
-        gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, 0);
+        dll_objfsa->SetState(self, fsa, 0);
         objdata->unk4_16 = 1;
     }
     return 0;
@@ -314,7 +314,7 @@ static s32 SandGrabber_state2(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     }
     self->objhitInfo->unk5E = 0;
     if ((self->curModAnimId == 1) && (objdata->unk4_17)) {
-        gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, 3);
+        dll_objfsa->SetState(self, fsa, 3);
         objdata->unk4_16 = 1;
     }
     return 0;
@@ -332,7 +332,7 @@ static s32 SandGrabber_state3(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
         objdata->unk4_16 = 0;
         objSendMesgMany(0, OBJMSG_SEND_IGNORE_SENDER | OBJMSG_SEND_ALL, self, MSG_Clear_Target, self);
         dll_BaddieControl->drop_collectable(self, baddie->unk3E0, -1, 0);
-        gDLL_18_objfsa->vtbl->func21(self, fsa, 0x3C, 0xA, 0);
+        dll_objfsa->SpawnParticles(self, fsa, PARTICLE_3C, 10, 0);
         baddie->unk3B4 = 0;
     }
     self->objhitInfo->unk5E = 0;

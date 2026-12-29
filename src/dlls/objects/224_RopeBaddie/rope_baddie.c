@@ -184,8 +184,8 @@ void RopeBaddie_obj_Setup(Object* self, Baddie_Setup* objSetup, s32 reset) {
 
     self->animCallback = RopeBaddie_animCallback;
 
-    gDLL_18_objfsa->vtbl->set_anim_state(self, &baddie->fsa, RopeBaddie_ASTATE_0_Walking);
-    baddie->fsa.logicState = RopeBaddie_LSTATE_0_Top;
+    dll_objfsa->SetState(self, &baddie->fsa, RopeBaddie_ASTATE_0_Walking);
+    baddie->fsa.aiState = RopeBaddie_LSTATE_0_Top;
     baddie->fsa.unk278 = 0.0f;
 
     objData = baddie->objdata;
@@ -205,15 +205,15 @@ void RopeBaddie_obj_Control(Object* self) {
     if (self->unkDC) {
         if (gDLL_29_Gplay->vtbl->did_time_expire(objSetup->base.uID)) {
             dll_BaddieControl->setup(self, objSetup, baddie, 10, 6, 0x10E, 0x36, 20.0f);
-            baddie->fsa.logicState = RopeBaddie_LSTATE_1_Respawning;
-            baddie->fsa.enteredLogicState = TRUE;
+            baddie->fsa.aiState = RopeBaddie_LSTATE_1_Respawning;
+            baddie->fsa.enteredAIState = TRUE;
             self->opacity = 0;
         }
         return;
     }
 
     if (objData->initialRopeNode) {
-        gDLL_18_objfsa->vtbl->tick(self, &baddie->fsa, 1.0f, 1.0f, sAnimStateCallbacks, sLogicStateCallbacks);
+        dll_objfsa->Tick(self, &baddie->fsa, 1.0f, 1.0f, sAnimStateCallbacks, sLogicStateCallbacks);
 
         dll_DFropenode(objData->rope)->func8(objData->rope, objData->ropePosition, &self->srt.transl.x, &self->srt.transl.y, &self->srt.transl.z);
 
@@ -230,7 +230,7 @@ void RopeBaddie_obj_Control(Object* self) {
 
 // offset: 0x3F0 | func: 3 | export: 2
 void RopeBaddie_obj_Update(Object* self) {
-    gDLL_18_objfsa->vtbl->func2(self, self->data, sAnimStateCallbacks);
+    dll_objfsa->Func2(self, self->data, sAnimStateCallbacks);
 }
 
 // offset: 0x440 | func: 4 | export: 3
@@ -469,13 +469,13 @@ s32 RopeBaddie_animState0Walking(Object* self, ObjFSA_Data* fsa, f32 updateRate)
     baddie = self->data;
     objData = baddie->objdata;
 
-    if (fsa->enteredAnimState) {
+    if (fsa->enteredState) {
         objAnimSet(self, RopeBaddie_MODANIM_0_Walk_LOOP, 0.0f, 0);
-        fsa->unk33A = FALSE;
+        fsa->isAnimFinished = FALSE;
     }
     fsa->animTickDelta = 0.03f;
 
-    gDLL_18_objfsa->vtbl->func7(self, fsa, updateRate, 1);
+    dll_objfsa->Func7(self, fsa, updateRate, 1);
 
     dll_DFropenode(objData->rope)->func9(objData->rope, &objData->ropePosition, (1 - (objData->direction * 2)) * fsa->unk278);
 
@@ -489,7 +489,7 @@ s32 RopeBaddie_animState0Walking(Object* self, ObjFSA_Data* fsa, f32 updateRate)
         }
     }
 
-    if (((objData->direction != (0, objData->goalPosition <= objData->ropePosition)) != 0) && fsa->unk33A) { //fake
+    if (((objData->direction != (0, objData->goalPosition <= objData->ropePosition)) != 0) && fsa->isAnimFinished) { //fake
         return FSA_NEXT(RopeBaddie_ASTATE_2_Turning);
     }
 
@@ -507,12 +507,12 @@ s32 RopeBaddie_animState1Running(Object* self, ObjFSA_Data* fsa, f32 updateRate)
     baddie = self->data;
     objData = baddie->objdata;
 
-    if (fsa->enteredAnimState) {
+    if (fsa->enteredState) {
         objAnimSet(self, RopeBaddie_MODANIM_0_Walk_LOOP, 0.0f, 0);
-        fsa->unk33A = FALSE;
+        fsa->isAnimFinished = FALSE;
     }
 
-    gDLL_18_objfsa->vtbl->func7(self, fsa, updateRate, 0);
+    dll_objfsa->Func7(self, fsa, updateRate, 0);
 
     RopeBaddie_handleAnimRopeSound(self, fsa);
 
@@ -540,20 +540,20 @@ s32 RopeBaddie_animState2Turning(Object* self, ObjFSA_Data* fsa, f32 updateRate)
     baddie = self->data;
     objData = baddie->objdata;
 
-    if (fsa->enteredAnimState) {
+    if (fsa->enteredState) {
         objAnimSet(self, RopeBaddie_MODANIM_3_Turn, 0.0f, 0);
-        fsa->unk33A = FALSE;
+        fsa->isAnimFinished = FALSE;
     }
     fsa->animTickDelta = 0.03f;
 
-    gDLL_18_objfsa->vtbl->func7(self, fsa, updateRate, 9);
+    dll_objfsa->Func7(self, fsa, updateRate, 9);
 
     dll_DFropenode(objData->rope)->func9(objData->rope, &objData->ropePosition, (1 - (objData->direction * 2)) * fsa->unk278);
 
     RopeBaddie_clampRopePosition(objData);
     self->srt.pitch = RopeBaddie_getPitchAngle(objData) * (1.0f - (2.0f * self->animProgress));
 
-    if (fsa->unk33A) {
+    if (fsa->isAnimFinished) {
         dll_BaddieControl->func4(self, fsa->target, 0x10, &turnAmount, &yawDiff, &distance);
         objData->direction = 1 - objData->direction;
 
@@ -597,15 +597,15 @@ s32 RopeBaddie_animState3Idle(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     baddie = self->data;
     objData = baddie->objdata;
 
-    if (fsa->enteredAnimState) {
+    if (fsa->enteredState) {
         objAnimSet(self, RopeBaddie_MODANIM_2_Idle_LOOP, 0.0f, 0);
-        fsa->unk33A = FALSE;
+        fsa->isAnimFinished = FALSE;
     }
 
     fsa->animTickDelta = 0.025f;
     self->srt.pitch = RopeBaddie_getPitchAngle(objData);
 
-    if (fsa->unk33A) {
+    if (fsa->isAnimFinished) {
         return FSA_NEXT(RopeBaddie_ASTATE_0_Walking);
     } else {
         return 0;
@@ -620,15 +620,15 @@ s32 RopeBaddie_animState4CombatIdle(Object* self, ObjFSA_Data* fsa, f32 updateRa
     baddie = self->data;
     objData = baddie->objdata;
 
-    if (fsa->enteredAnimState) {
+    if (fsa->enteredState) {
         objAnimSet(self, RopeBaddie_MODANIM_5_Sway_LOOP, 0.0f, 0);
-        fsa->unk33A = FALSE;
+        fsa->isAnimFinished = FALSE;
     }
     fsa->animTickDelta = 0.03f;
 
     self->srt.pitch = RopeBaddie_getPitchAngle(objData);
 
-    if (fsa->unk33A) {
+    if (fsa->isAnimFinished) {
         return FSA_NEXT(RopeBaddie_ASTATE_5_Bite);
     } else {
         return 0;
@@ -643,13 +643,13 @@ s32 RopeBaddie_animState5Bite(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     baddie = self->data;
     objData = baddie->objdata;
 
-    if (fsa->enteredAnimState) {
+    if (fsa->enteredState) {
         objAnimSet(self, RopeBaddie_MODANIM_6_Bite, 0.0f, 0);
-        fsa->unk33A = FALSE;
+        fsa->isAnimFinished = FALSE;
     }
     fsa->animTickDelta = 0.03f;
 
-    gDLL_18_objfsa->vtbl->func12(self, fsa, 0, 0, dBiteSounds);
+    dll_objfsa->Func12(self, fsa, 0, 0, dBiteSounds);
     self->srt.pitch = RopeBaddie_getPitchAngle(objData);
 
     //@bug: the animState can get stuck here temporarily if the Baddie loses its target and stays in logicState0
@@ -670,27 +670,27 @@ s32 RopeBaddie_animState6Attack(Object* self, ObjFSA_Data* fsa, f32 updateRate) 
     func_80028D2C(self);
 
     if (mathRnd(0, 100) < 50) {
-        if (fsa->enteredAnimState) {
+        if (fsa->enteredState) {
             objAnimSet(self, RopeBaddie_MODANIM_1_Tackle, 0.0f, 0);
-            fsa->unk33A = FALSE;
+            fsa->isAnimFinished = FALSE;
         }
     } else {
-        if (fsa->enteredAnimState) {
+        if (fsa->enteredState) {
             objAnimSet(self, RopeBaddie_MODANIM_4_Punch, 0.0f, 0);
-            fsa->unk33A = FALSE;
+            fsa->isAnimFinished = FALSE;
         }
     }
 
     fsa->animTickDelta = 0.03f;
-    gDLL_18_objfsa->vtbl->func7(self, fsa, updateRate, 1);
-    gDLL_18_objfsa->vtbl->func12(self, fsa, 0, mathRnd(0, ARRAYCOUNT(dAttackSoundIDs) - 1), dAttackSoundIDs);
+    dll_objfsa->Func7(self, fsa, updateRate, 1);
+    dll_objfsa->Func12(self, fsa, 0, mathRnd(0, ARRAYCOUNT(dAttackSoundIDs) - 1), dAttackSoundIDs);
 
     dll_DFropenode(objData->rope)->func9(objData->rope, &objData->ropePosition, (1 - (objData->direction * 2)) * fsa->unk278);
 
     RopeBaddie_clampRopePosition(objData);
     self->srt.pitch = RopeBaddie_getPitchAngle(objData);
 
-    if (fsa->unk33A) {
+    if (fsa->isAnimFinished) {
         return FSA_NEXT(RopeBaddie_ASTATE_4_Combat_Idle);
     } else {
         return 0;
@@ -706,11 +706,11 @@ s32 RopeBaddie_animState7Hit(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     baddie = self->data;
     objData = baddie->objdata;
 
-    if (fsa->enteredAnimState) {
+    if (fsa->enteredState) {
         objAnimSet(self, RopeBaddie_MODANIM_7_Recoil, 0.0f, 0);
-        fsa->unk33A = FALSE;
+        fsa->isAnimFinished = FALSE;
     }
-    if (fsa->enteredAnimState) {
+    if (fsa->enteredState) {
         RopeBaddie_squawk(self);
     }
     fsa->animTickDelta = 0.018f;
@@ -726,7 +726,7 @@ s32 RopeBaddie_animState7Hit(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     fsa->unk278 = 0.0f;
     fsa->unk27C = 0.0f;
 
-    if (fsa->unk33A) {
+    if (fsa->isAnimFinished) {
         return FSA_NEXT(RopeBaddie_ASTATE_0_Walking);
     } else {
         return 0;
@@ -737,9 +737,9 @@ s32 RopeBaddie_animState7Hit(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
 s32 RopeBaddie_animState8Dying(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     Baddie* baddie = self->data;
 
-    if (fsa->enteredAnimState) {
+    if (fsa->enteredState) {
         objAnimSet(self, RopeBaddie_MODANIM_8_Dying, 0.0f, 0);
-        fsa->unk33A = FALSE;
+        fsa->isAnimFinished = FALSE;
     }
     fsa->animTickDelta = 0.048f;
 
@@ -761,19 +761,19 @@ s32 RopeBaddie_animState9Respawning(Object* self, ObjFSA_Data* fsa, f32 updateRa
     fsa->unk278 = 0.0f;
     fsa->unk27C = 0.0f;
 
-    if (fsa->enteredAnimState) {
+    if (fsa->enteredState) {
         dll_amSfx->Play(self, SOUND_B20_Low_Grunt, MAX_VOLUME, NULL, NULL, 0, NULL);
-        if (fsa->enteredAnimState) {
+        if (fsa->enteredState) {
             objAnimSet(self, RopeBaddie_MODANIM_2_Idle_LOOP, 0.0f, 0);
-            fsa->unk33A = FALSE;
+            fsa->isAnimFinished = FALSE;
         }
         fsa->animTickDelta = 0.025f;
-        fsa->unk33A = FALSE;
+        fsa->isAnimFinished = FALSE;
         self->opacity = OBJECT_OPACITY_MAX;
         baddie->unk3B2 |= 0x100;
     }
 
-    if (fsa->unk33A) {
+    if (fsa->isAnimFinished) {
         return FSA_NEXT(RopeBaddie_ASTATE_0_Walking);
     } else {
         return 0;
@@ -794,15 +794,15 @@ s32 RopeBaddie_logicState0Top(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     objData = baddie->objdata;
 
     if (target != NULL) {
-        if ((dll_player(target)->Func45(target) == objData->rope) && (fsa->animState != RopeBaddie_ASTATE_2_Turning) && ((4.0f * gUpdateRateF) < fsa->logicStateTime)) {
+        if ((dll_player(target)->Func45(target) == objData->rope) && (fsa->state != RopeBaddie_ASTATE_2_Turning) && ((4.0f * gUpdateRateF) < fsa->aiStateTime)) {
             dll_BaddieControl->func4(self, fsa->target, 0x10, &turnAmount, &yawDiff, &distance);
             if (turnAmount < 4 || turnAmount >= 12) {
                 return FSA_NEXT(RopeBaddie_LSTATE_2_Chase);
             }
 
-            gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, RopeBaddie_ASTATE_2_Turning);
+            dll_objfsa->SetState(self, fsa, RopeBaddie_ASTATE_2_Turning);
             fsa->animTickDelta = 0.028f;
-            fsa->unk33A = FALSE;
+            fsa->isAnimFinished = FALSE;
         }
     }
 
@@ -811,11 +811,11 @@ s32 RopeBaddie_logicState0Top(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
 
 // offset: 0x1E10 | func: 29
 s32 RopeBaddie_logicState1Respawning(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
-    if (fsa->enteredLogicState) {
-        gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, RopeBaddie_ASTATE_9_Respawning);
+    if (fsa->enteredAIState) {
+        dll_objfsa->SetState(self, fsa, RopeBaddie_ASTATE_9_Respawning);
     }
 
-    if (fsa->unk33A) {
+    if (fsa->isAnimFinished) {
         return FSA_NEXT(RopeBaddie_LSTATE_0_Top);
     } else {
         return 0;
@@ -834,11 +834,11 @@ s32 RopeBaddie_logicState2Chase(Object* self, ObjFSA_Data* fsa, f32 updateRate) 
 
     //Return to non-combat state if the target's lost, or if the player's no longer on a rope
     if ((target == NULL) || dll_player(target)->Func45(target) == NULL) {
-        gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, RopeBaddie_ASTATE_0_Walking);
+        dll_objfsa->SetState(self, fsa, RopeBaddie_ASTATE_0_Walking);
         return FSA_NEXT(RopeBaddie_LSTATE_0_Top);
     }
 
-    if (fsa->animState != RopeBaddie_ASTATE_6_Attack) {
+    if (fsa->state != RopeBaddie_ASTATE_6_Attack) {
         //Get the angle to the player
         dx = self->srt.transl.x - target->srt.transl.x;
         dz = self->srt.transl.z - target->srt.transl.z;
@@ -858,21 +858,21 @@ s32 RopeBaddie_logicState2Chase(Object* self, ObjFSA_Data* fsa, f32 updateRate) 
         }
 
         //Attack when the player's close
-        if (distance < 1.0f && (fsa->animState == RopeBaddie_ASTATE_1_Running || (fsa->animState == RopeBaddie_ASTATE_5_Bite && fsa->unk33A))) {
-            gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, RopeBaddie_ASTATE_6_Attack);
-        } else if (fsa->animState != RopeBaddie_ASTATE_1_Running) {
+        if (distance < 1.0f && (fsa->state == RopeBaddie_ASTATE_1_Running || (fsa->state == RopeBaddie_ASTATE_5_Bite && fsa->isAnimFinished))) {
+            dll_objfsa->SetState(self, fsa, RopeBaddie_ASTATE_6_Attack);
+        } else if (fsa->state != RopeBaddie_ASTATE_1_Running) {
             //Chase forward
-            if ((dx > 2.5f) && (fsa->animState != RopeBaddie_ASTATE_4_Combat_Idle) && (fsa->animState != RopeBaddie_ASTATE_5_Bite || fsa->unk33A)) {
-                gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, RopeBaddie_ASTATE_1_Running);
+            if ((dx > 2.5f) && (fsa->state != RopeBaddie_ASTATE_4_Combat_Idle) && (fsa->state != RopeBaddie_ASTATE_5_Bite || fsa->isAnimFinished)) {
+                dll_objfsa->SetState(self, fsa, RopeBaddie_ASTATE_1_Running);
             }
 
             //Backpedal if the player is too close
             if (dx < -2.5f) {
-                gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, RopeBaddie_ASTATE_1_Running);
+                dll_objfsa->SetState(self, fsa, RopeBaddie_ASTATE_1_Running);
             }
         }
 
-        if (fsa->animState == RopeBaddie_ASTATE_1_Running) {
+        if (fsa->state == RopeBaddie_ASTATE_1_Running) {
             if (dx > 0.0f) {
                 fsa->animTickDelta = 0.04f;
             } else {
@@ -896,8 +896,8 @@ s32 RopeBaddie_logicState3Hit(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
 
 // offset: 0x219C | func: 32
 s32 RopeBaddie_logicState4Dying(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
-    if (fsa->enteredLogicState) {
-        gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, RopeBaddie_ASTATE_8_Dying);
+    if (fsa->enteredAIState) {
+        dll_objfsa->SetState(self, fsa, RopeBaddie_ASTATE_8_Dying);
         fsa->target = NULL;
         fsa->unk4.mode = 0;
         fsa->unk33D = 0;
@@ -919,7 +919,7 @@ s32 RopeBaddie_logicState4Dying(Object* self, ObjFSA_Data* fsa, f32 updateRate) 
 s32 RopeBaddie_logicState5Dead(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     Baddie* baddie = self->data;
 
-    if (fsa->enteredLogicState) {
+    if (fsa->enteredAIState) {
         baddie->unk3B4 = 0;
         mainSetBits(baddie->unk39E, FALSE);
         mainSetBits(baddie->unk39C, TRUE);

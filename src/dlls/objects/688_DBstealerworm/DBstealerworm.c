@@ -228,8 +228,8 @@ void DBStealerWorm_obj_Setup(Object* self, Baddie_Setup* objSetup, s32 reset) {
     
     self->unkAF |= ARROW_FLAG_8_No_Targetting;
     
-    gDLL_18_objfsa->vtbl->set_anim_state(self, &baddie->fsa, DBStealerWorm_ASTATE_3_Stand_Still);
-    baddie->fsa.logicState = DBStealerWorm_LSTATE_0_Top;
+    dll_objfsa->SetState(self, &baddie->fsa, DBStealerWorm_ASTATE_3_Stand_Still);
+    baddie->fsa.aiState = DBStealerWorm_LSTATE_0_Top;
     baddie->fsa.unk4.mode = 1;
     
     func_8002674C(self);
@@ -288,7 +288,7 @@ void DBStealerWorm_obj_Control(Object* self) {
 
 // offset: 0x474 | func: 3 | export: 2
 void DBStealerWorm_obj_Update(Object* self) {
-    gDLL_18_objfsa->vtbl->func2(self, self->data, sAnimStateCallbacks);
+    dll_objfsa->Func2(self, self->data, sAnimStateCallbacks);
 }
 
 // offset: 0x4C4 | func: 4 | export: 3
@@ -346,7 +346,7 @@ u32 DBStealerWorm_obj_GetDataSize(Object* self, u32 offsetAddr) {
 // offset: 0x6DC | func: 8 | export: 7
 s16 DBStealerWorm_GetAnimState(Object* self, s32 unused) {
     Baddie* baddie = self->data;
-    return baddie->fsa.animState;
+    return baddie->fsa.state;
 }
 
 // offset: 0x6F0 | func: 9 | export: 8
@@ -386,7 +386,7 @@ void DBStealerWorm_func_72C(Object* self, Baddie* baddie, ObjFSA_Data* fsa) {
     }
     
     if (!(baddie->unk3B0 & 0x20)) {
-        gDLL_33_BaddieControl->vtbl->func14(self, (Baddie*)fsa, &baddie->unk3B2, 2, 3, baddie->unk3A4, baddie->unk3A6);
+        gDLL_33_BaddieControl->vtbl->func14(self, fsa, &baddie->unk3B2, 2, 3, baddie->unk3A4, baddie->unk3A6);
     }
     
     gDLL_33_BaddieControl->vtbl->func20(self, fsa, &baddie->unk34C, baddie->unk39E, NULL, 0, 0, 8);
@@ -418,12 +418,12 @@ void DBStealerWorm_func_A74(Object* self, Baddie* baddie, ObjFSA_Data* fsa) {
     gDLL_33_BaddieControl->vtbl->func10(self, fsa, 0.17f, 1);
     
     if ((objData->turnFlags & DBStealerWorm_TURNFLAG_4) == FALSE) {
-        gDLL_18_objfsa->vtbl->turn_to_target(self, fsa, gUpdateRateF, 4);
+        dll_objfsa->TurnToTarget(self, fsa, gUpdateRateF, 4);
     }
     
     baddie->unk3AC = self->animObj;
     self->animObj = NULL;
-    gDLL_18_objfsa->vtbl->tick(self, fsa, gUpdateRateF, gUpdateRateF, sAnimStateCallbacks, sLogicStateCallbacks);
+    dll_objfsa->Tick(self, fsa, gUpdateRateF, gUpdateRateF, sAnimStateCallbacks, sLogicStateCallbacks);
     self->animObj = baddie->unk3AC;
 }
 
@@ -461,7 +461,7 @@ void DBStealerWorm_func_BA0(Object* self, Baddie* baddie, ObjFSA_Data* fsa) {
     objData->turnFlags = 0;
     
     if (objData->resetTimer > 0.0f) {
-        if ((fsa->logicState != DBStealerWorm_LSTATE_3_Dead) || (baddie->unk3B0 & 1)) {
+        if ((fsa->aiState != DBStealerWorm_LSTATE_3_Dead) || (baddie->unk3B0 & 1)) {
             if (objData->resetTimer >= objData->resetTimeThreshold) {
                 gDLL_33_BaddieControl->vtbl->func9(self, fsa, &baddie->unk34C, baddie->unk39E, NULL, 0, 0, 8, -1);
                 objData->resetTimer = 0.0f;
@@ -670,7 +670,7 @@ static s32 DBStealerWorm_avoidObjects(Object* self, s32* objTypes, f32* avoidSca
     baddie->fsa.unk27C += ((rotateFactor1 * cos) - (rotateFactor2 * sin));
     baddie->fsa.unk278 += ((-rotateFactor2 * cos) - (rotateFactor1 * sin));
 
-    if (baddie->fsa.enteredAnimState) {}
+    if (baddie->fsa.enteredState) {}
     
     if (baddie->fsa.unk278 < -maxTurnSpeed) {
         baddie->fsa.unk278 = -maxTurnSpeed;
@@ -682,7 +682,7 @@ static s32 DBStealerWorm_avoidObjects(Object* self, s32* objTypes, f32* avoidSca
         if (baddie->fsa.unk278) {}
     }
 
-    if (baddie->fsa.enteredAnimState) {}
+    if (baddie->fsa.enteredState) {}
     
     if (baddie->fsa.unk27C < -maxTurnSpeed) {
         baddie->fsa.unk27C = -maxTurnSpeed;
@@ -723,16 +723,16 @@ s32 DBStealerWorm_animState0PopOutOfGround(Object* self, ObjFSA_Data* fsa, f32 u
     baddie = self->data;
     objData = baddie->objdata;
 
-    if (fsa->enteredAnimState) {
+    if (fsa->enteredState) {
         STUBBED_PRINTF("New State [%s]\n", "popOutOfGround");
     }
 
-    if (fsa->enteredAnimState) {
+    if (fsa->enteredState) {
         objAnimSet(self, 0xB, 0.0f, 0);
-        fsa->unk33A = 0;
+        fsa->isAnimFinished = 0;
     }
     
-    if (fsa->enteredAnimState) {
+    if (fsa->enteredState) {
         fsa->unk4.mode = 1;
         mainSetBits(baddie->unk39E, 1);
         self->unkAF &= ~ARROW_FLAG_8_No_Targetting;
@@ -747,7 +747,7 @@ s32 DBStealerWorm_animState0PopOutOfGround(Object* self, ObjFSA_Data* fsa, f32 u
         func_80028D2C(self);
     }
     
-    if (fsa->unk33A) {
+    if (fsa->isAnimFinished) {
         baddie->unk3B6 = TRUE;
         objData->flagChangeTarget = TRUE;
         objData->targetIdx++;
@@ -761,8 +761,8 @@ s32 DBStealerWorm_animState0PopOutOfGround(Object* self, ObjFSA_Data* fsa, f32 u
         objData->flags |= DBStealerWorm_FLAG_2_Create_Particle;
     }
     
-    gDLL_18_objfsa->vtbl->func12(self, fsa, 0, mathRnd(0, 1), dChirpSounds);
-    gDLL_18_objfsa->vtbl->func12(self, fsa, 7, 0, dBattleSounds);
+    dll_objfsa->Func12(self, fsa, 0, mathRnd(0, 1), dChirpSounds);
+    dll_objfsa->Func12(self, fsa, 7, 0, dBattleSounds);
     
     return 0;
 }
@@ -774,13 +774,13 @@ s32 DBStealerWorm_animState1BurstIntoGround(Object* self, ObjFSA_Data* fsa, f32 
 
     baddie = self->data;
     
-    if (fsa->enteredAnimState) {
+    if (fsa->enteredState) {
         STUBBED_PRINTF("New State [%s]\n", "burstIntoGround");
     }
 
-    if (fsa->enteredAnimState) {
+    if (fsa->enteredState) {
         objAnimSet(self, 0xE, 0.0f, 0);
-        fsa->unk33A = 0;
+        fsa->isAnimFinished = 0;
     }
     
     self->unkAF |= ARROW_FLAG_8_No_Targetting;
@@ -790,12 +790,12 @@ s32 DBStealerWorm_animState1BurstIntoGround(Object* self, ObjFSA_Data* fsa, f32 
         objData->flags |= DBStealerWorm_FLAG_2_Create_Particle;
     }
     
-    if (fsa->enteredAnimState) {
+    if (fsa->enteredState) {
         fsa->animTickDelta = 0.01f;
         fsa->unk278 = 0.0f;
     }
     
-    if (fsa->unk33A) {
+    if (fsa->isAnimFinished) {
         objData->resetTimer = 1.0f;
         mainSetBits(baddie->unk39E, 0);
         objAnimSet(self, 8, 0.0f, 0);
@@ -808,7 +808,7 @@ s32 DBStealerWorm_animState1BurstIntoGround(Object* self, ObjFSA_Data* fsa, f32 
         objData->targetIdx++;
     }
     
-    gDLL_18_objfsa->vtbl->func12(self, fsa, 7, 0, dBattleSounds);
+    dll_objfsa->Func12(self, fsa, 7, 0, dBattleSounds);
     
     return 0;
 }
@@ -820,13 +820,13 @@ s32 DBStealerWorm_animState2BiteAttack(Object* self, ObjFSA_Data* fsa, f32 updat
 
     baddie = self->data;
 
-    if (fsa->enteredAnimState) {
+    if (fsa->enteredState) {
         STUBBED_PRINTF("New State [%s]\n", "biteAttack");
     }
 
     objData = baddie->objdata;
 
-    if (fsa->enteredAnimState) {
+    if (fsa->enteredState) {
         func_8002674C(self);
     }
     
@@ -836,15 +836,15 @@ s32 DBStealerWorm_animState2BiteAttack(Object* self, ObjFSA_Data* fsa, f32 updat
     self->objhitInfo->unk5E = 1;
     func_80028D2C(self);
     
-    if (fsa->enteredAnimState) {
+    if (fsa->enteredState) {
         if (mathRnd(0, 1)) {
-            if (fsa->enteredAnimState) {
+            if (fsa->enteredState) {
                 objAnimSet(self, 6, 0.0f, 0);
-                fsa->unk33A = 0;
+                fsa->isAnimFinished = 0;
             }
-        } else if (fsa->enteredAnimState) {
+        } else if (fsa->enteredState) {
             objAnimSet(self, 7, 0.0f, 0);
-            fsa->unk33A = 0;
+            fsa->isAnimFinished = 0;
         }
         
         fsa->unk341 = 1;
@@ -853,24 +853,24 @@ s32 DBStealerWorm_animState2BiteAttack(Object* self, ObjFSA_Data* fsa, f32 updat
     
     fsa->unk278 = 0.0f;
     
-    if (fsa->unk33A) {
+    if (fsa->isAnimFinished) {
         objData->flagChangeTarget = TRUE;
     }
     
     objData->flags |= DBStealerWorm_FLAG_2_Create_Particle;
-    gDLL_18_objfsa->vtbl->func12(self, fsa, 0, mathRnd(0, 2), dChirpSounds);
-    gDLL_18_objfsa->vtbl->func12(self, fsa, 7, mathRnd(0, 2), dChirpSounds);
+    dll_objfsa->Func12(self, fsa, 0, mathRnd(0, 2), dChirpSounds);
+    dll_objfsa->Func12(self, fsa, 7, mathRnd(0, 2), dChirpSounds);
     
     return 0;
 }
 
 // offset: 0x1DA4 | func: 22
 s32 DBStealerWorm_animState3StandStill(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
-    if (fsa->enteredAnimState) {
+    if (fsa->enteredState) {
         STUBBED_PRINTF("New State [%s]\n", "standStill");
     }
 
-    if (fsa->enteredAnimState) {
+    if (fsa->enteredState) {
         func_8002674C(self);
     }
     
@@ -880,9 +880,9 @@ s32 DBStealerWorm_animState3StandStill(Object* self, ObjFSA_Data* fsa, f32 updat
     func_80028D2C(self);
     fsa->animTickDelta = 0.01f;
     
-    if (fsa->enteredAnimState != 0) {
+    if (fsa->enteredState != 0) {
         objAnimSet(self, 5, 0.0f, 0);
-        fsa->unk33A = 0;
+        fsa->isAnimFinished = 0;
     }
     
     fsa->unk341 = 1;
@@ -898,7 +898,7 @@ s32 DBStealerWorm_animState4StandAndSpit(Object* self, ObjFSA_Data* fsa, f32 upd
 
     baddie = self->data;
     
-    if (fsa->enteredAnimState) {
+    if (fsa->enteredState) {
         STUBBED_PRINTF("New State [%s]\n", "standAndSpit");
 
         func_8002674C(self);
@@ -910,10 +910,10 @@ s32 DBStealerWorm_animState4StandAndSpit(Object* self, ObjFSA_Data* fsa, f32 upd
     func_80028D2C(self);
     fsa->animTickDelta = 0.01f;
 
-    entered = fsa->enteredAnimState;
+    entered = fsa->enteredState;
     if (entered) {
         objAnimSet(self, 0xA, 0.0f, 0);
-        fsa->unk33A = 0;
+        fsa->isAnimFinished = 0;
     }
     
     fsa->unk341 = 1;
@@ -926,7 +926,7 @@ s32 DBStealerWorm_animState4StandAndSpit(Object* self, ObjFSA_Data* fsa, f32 upd
         dll_amSfx->Play(self, dChirpSounds[3], MAX_VOLUME, NULL, NULL, 0, NULL);
     }
     
-    if (fsa->unk33A != 0) {
+    if (fsa->isAnimFinished != 0) {
         objData->flagChangeTarget = TRUE;
     }
     
@@ -941,16 +941,16 @@ s32 DBStealerWorm_animState5Hit(Object* self, ObjFSA_Data* fsa, f32 updateRate) 
 
     baddie = self->data;
     
-    if (fsa->enteredAnimState) {
-        if (fsa->enteredAnimState) {
+    if (fsa->enteredState) {
+        if (fsa->enteredState) {
             STUBBED_PRINTF("New State [%s]\n", "hitFightMain");
         }
         
         objAnimSet(self, 0, 0.0f, 0);
-        fsa->unk33A = 0;
+        fsa->isAnimFinished = 0;
     }
     
-    if (fsa->enteredAnimState) {
+    if (fsa->enteredState) {
         objData = baddie->objdata;
         if (objData->stolenEgg != NULL) {
             objSendMesg(objData->stolenEgg, MSG_11, self, (void*)0x10);
@@ -971,7 +971,7 @@ s32 DBStealerWorm_animState5Hit(Object* self, ObjFSA_Data* fsa, f32 updateRate) 
     fsa->unk341 = 0x10;
     fsa->animTickDelta = 0.015f;
     fsa->unk278 = 0.0f;
-    if (fsa->unk33A != 0) {
+    if (fsa->isAnimFinished != 0) {
         objData = baddie->objdata;
         objData->flagChangeTarget = TRUE;
     }
@@ -988,8 +988,8 @@ s32 DBStealerWorm_animState6Dying(Object* self, ObjFSA_Data* fsa, f32 updateRate
     
     fsa->unk341 = 0x11;
 
-    if (fsa->enteredAnimState) {
-        if (fsa->enteredAnimState) {
+    if (fsa->enteredState) {
+        if (fsa->enteredState) {
             STUBBED_PRINTF("New State [%s]\n", "fight_die");
         }
 
@@ -1000,7 +1000,7 @@ s32 DBStealerWorm_animState6Dying(Object* self, ObjFSA_Data* fsa, f32 updateRate
         fsa->unk278 = 0.0f;
         self->unkAF |= ARROW_FLAG_8_No_Targetting;
 
-        gDLL_18_objfsa->vtbl->func21(self, fsa, PARTICLE_3C, 0xA, 0);
+        dll_objfsa->SpawnParticles(self, fsa, PARTICLE_3C, 10, 0);
         dll_amSfx->Play(self, SOUND_57_Dinosaur_Death_Roar, MAX_VOLUME, NULL, NULL, 0, NULL);
         func_800267A4(self);
 
@@ -1008,9 +1008,9 @@ s32 DBStealerWorm_animState6Dying(Object* self, ObjFSA_Data* fsa, f32 updateRate
         objData->stolenEgg = NULL;
     }
     
-    if (fsa->enteredAnimState) {
+    if (fsa->enteredState) {
         objAnimSet(self, 1, 0.0f, 0);
-        fsa->unk33A = 0;
+        fsa->isAnimFinished = 0;
     }
     
     fsa->animTickDelta = 0.008f;
@@ -1022,7 +1022,7 @@ s32 DBStealerWorm_animState6Dying(Object* self, ObjFSA_Data* fsa, f32 updateRate
     }
     
     //Start the respawn timer when the dying animation and opacity fade-out are finished
-    if ((fsa->unk33A != 0) && (self->opacity == 0)) {
+    if ((fsa->isAnimFinished != 0) && (self->opacity == 0)) {
         objData = baddie->objdata;
         if (objData->resetTimer == 0.0f) {
             objData->resetTimer = 1.0f;
@@ -1033,12 +1033,12 @@ s32 DBStealerWorm_animState6Dying(Object* self, ObjFSA_Data* fsa, f32 updateRate
             //Reset to initial state, waiting to respawn
             objAnimSet(self, 8, 0.0f, 0);
             baddie->unk3B6 = FALSE;
-            gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, DBStealerWorm_ASTATE_0_Pop_Out_of_Ground);
+            dll_objfsa->SetState(self, fsa, DBStealerWorm_ASTATE_0_Pop_Out_of_Ground);
         }
     }
     
-    gDLL_18_objfsa->vtbl->func12(self, fsa, 0, 2, dHurtSounds);
-    gDLL_18_objfsa->vtbl->func12(self, fsa, 7, 0, dBattleSounds);
+    dll_objfsa->Func12(self, fsa, 0, 2, dHurtSounds);
+    dll_objfsa->Func12(self, fsa, 7, 0, dBattleSounds);
     
     return 0;
 }
@@ -1057,7 +1057,7 @@ s32 DBStealerWorm_animState7RunToObject(Object* self, ObjFSA_Data* fsa, f32 upda
     objData->flags |= DBStealerWorm_FLAG_2_Create_Particle;
     objData->turnFlags &= ~DBStealerWorm_TURNFLAG_4;
     
-    if (fsa->enteredAnimState) {
+    if (fsa->enteredState) {
         STUBBED_PRINTF("New State [%s]\n", "run to object");
         func_8002674C(self);
         func_80026160(self);
@@ -1067,14 +1067,14 @@ s32 DBStealerWorm_animState7RunToObject(Object* self, ObjFSA_Data* fsa, f32 upda
     fsa->animTickDelta = 0.01f;
     
     if (objData->stolenEgg == NULL) {
-        if (fsa->enteredAnimState) {
+        if (fsa->enteredState) {
             objAnimSet(self, 0xF, 0.0f, 0);
-            fsa->unk33A = 0;
+            fsa->isAnimFinished = 0;
         }
     } else {
-        if (fsa->enteredAnimState) {
+        if (fsa->enteredState) {
             objAnimSet(self, 0x11, 0.0f, 0);
-            fsa->unk33A = 0;
+            fsa->isAnimFinished = 0;
         }
         fsa->animTickDelta = 0.018f;
     }
@@ -1127,7 +1127,7 @@ s32 DBStealerWorm_animState8PickUpEgg(Object* self, ObjFSA_Data* fsa, f32 update
     DBStealerWorm_DataActual* objData;
     Baddie* baddie;
 
-    if (fsa->enteredAnimState) {
+    if (fsa->enteredState) {
         STUBBED_PRINTF("New State [%s]\n", "pick up egg object");
     }
     
@@ -1147,12 +1147,12 @@ s32 DBStealerWorm_animState8PickUpEgg(Object* self, ObjFSA_Data* fsa, f32 update
     
     fsa->unk341 = 0x12;
     
-    if (fsa->enteredAnimState) {
+    if (fsa->enteredState) {
         objAnimSet(self, 0x10, 0.0f, 0);
-        fsa->unk33A = 0;
+        fsa->isAnimFinished = 0;
     }
     
-    if (fsa->unk33A) {
+    if (fsa->isAnimFinished) {
         objData->flagChangeTarget = TRUE;
         objData->targetIdx++;
     }
@@ -1165,7 +1165,7 @@ s32 DBStealerWorm_animState9ThrowEgg(Object* self, ObjFSA_Data* fsa, f32 updateR
     Baddie* baddie;
     DBStealerWorm_DataActual* objData;
 
-    if (fsa->enteredAnimState) {
+    if (fsa->enteredState) {
         STUBBED_PRINTF("New State [%s]\n", "throw egg object");
     }
     
@@ -1185,12 +1185,12 @@ s32 DBStealerWorm_animState9ThrowEgg(Object* self, ObjFSA_Data* fsa, f32 updateR
     
     fsa->unk341 = 0x11;
     
-    if (fsa->enteredAnimState != 0) {
+    if (fsa->enteredState != 0) {
         objAnimSet(self, 0x12, 0.0f, 0);
-        fsa->unk33A = 0;
+        fsa->isAnimFinished = 0;
     }
 
-    if (fsa->unk33A) {
+    if (fsa->isAnimFinished) {
         objData->flagChangeTarget = TRUE;
         objData->targetIdx++;
     }
@@ -1200,18 +1200,18 @@ s32 DBStealerWorm_animState9ThrowEgg(Object* self, ObjFSA_Data* fsa, f32 updateR
 
 // offset: 0x2B38 | func: 29
 s32 DBStealerWorm_logicState0Top(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
-    if (fsa->enteredLogicState) {
+    if (fsa->enteredAIState) {
         STUBBED_PRINTF("New AI State [%s]\n", "aiTop");
     }
 
     if (fsa->target != 0) {
-        if (fsa->enteredLogicState) {
+        if (fsa->enteredAIState) {
             fsa->unk27C = 0.0f;
             fsa->unk278 = 0.0f;
             return FSA_NEXT(DBStealerWorm_LSTATE_5_Engage);
         }
 
-        if (fsa->unk33A != 0) {
+        if (fsa->isAnimFinished != 0) {
             return FSA_NEXT(DBStealerWorm_LSTATE_5_Engage);
         }
     }
@@ -1226,7 +1226,7 @@ s32 DBStealerWorm_logicState1Hit(Object* self, ObjFSA_Data* fsa, f32 updateRate)
     
     baddie = self->data;
 
-    if (fsa->enteredLogicState) {
+    if (fsa->enteredAIState) {
         STUBBED_PRINTF("New AI State [%s]\n", "aiIveBeenHit");
     }
 
@@ -1234,7 +1234,7 @@ s32 DBStealerWorm_logicState1Hit(Object* self, ObjFSA_Data* fsa, f32 updateRate)
         return FSA_NEXT(DBStealerWorm_LSTATE_2_Dying);
     }
     
-    if (fsa->unk33A) {
+    if (fsa->isAnimFinished) {
         objData = baddie->objdata;
         objData->aggroCounter += 170.0f;
         return FSA_NEXT(DBStealerWorm_LSTATE_5_Engage);
@@ -1250,18 +1250,18 @@ s32 DBStealerWorm_logicState2Dying(Object* self, ObjFSA_Data* fsa, f32 updateRat
     
     baddie = self->data;
     
-    if (fsa->enteredLogicState) {
+    if (fsa->enteredAIState) {
         STUBBED_PRINTF("New AI State [%s]\n", "aiIamDying");
     }
 
-    if (fsa->enteredLogicState) {
+    if (fsa->enteredAIState) {
         objData = baddie->objdata;
         objData->roarSoundTimer = 0.0f;
         objData->roarSoundInterval = 0.0f;
         objData->resetTimer = 0.0f;
-        gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, DBStealerWorm_ASTATE_6_Dying);
+        dll_objfsa->SetState(self, fsa, DBStealerWorm_ASTATE_6_Dying);
         objData->targetIdx = 0;
-    } else if (fsa->unk33A) {
+    } else if (fsa->isAnimFinished) {
         objSendMesgMany(0, OBJMSG_SEND_IGNORE_SENDER | OBJMSG_SEND_ALL, self, MSG_Clear_Target, self);
         
         if (self->setup == NULL) {
@@ -1278,11 +1278,11 @@ s32 DBStealerWorm_logicState2Dying(Object* self, ObjFSA_Data* fsa, f32 updateRat
 s32 DBStealerWorm_logicState3Dead(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     Baddie* baddie = self->data;
     
-    if (fsa->enteredLogicState) {
+    if (fsa->enteredAIState) {
         STUBBED_PRINTF("New AI State [%s]\n", "aiIamDead");
     }
 
-    if (fsa->enteredLogicState) {
+    if (fsa->enteredAIState) {
         gDLL_33_BaddieControl->vtbl->drop_collectable(self, baddie->unk3E0, NO_GAMEBIT, 0);
     }
     
@@ -1296,12 +1296,12 @@ s32 DBStealerWorm_logicState4Dormant(Object* self, ObjFSA_Data* fsa, f32 updateR
 
     baddie = self->data;
 
-    if (fsa->enteredLogicState) {
+    if (fsa->enteredAIState) {
         STUBBED_PRINTF("New AI State [%s]\n", "aiDormant");
     }
  
-    if (fsa->enteredLogicState) {
-        gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, DBStealerWorm_ASTATE_1_Burst_Into_Ground);
+    if (fsa->enteredAIState) {
+        dll_objfsa->SetState(self, fsa, DBStealerWorm_ASTATE_1_Burst_Into_Ground);
         objData = baddie->objdata;
         objData->roarSoundTimer = 0.0f;
         objData->roarSoundInterval = 0.0f;
@@ -1325,12 +1325,12 @@ s32 DBStealerWorm_logicState5Engage(Object* self, ObjFSA_Data* fsa, f32 updateRa
     objSetup = (Baddie_Setup*)self->setup;
     distance = 1500.0f;
 
-    if (fsa->enteredLogicState) {
+    if (fsa->enteredAIState) {
         STUBBED_PRINTF("New AI State [%s]\n", "aiL2_MainEngageControl");
     }
     
     objData = baddie->objdata;
-    if (fsa->enteredLogicState || objData->flagChangeTarget) { 
+    if (fsa->enteredAIState || objData->flagChangeTarget) { 
         objData->turnFlags &= ~DBStealerWorm_TURNFLAG_4;
         objData->flagChangeTarget = FALSE;
         
@@ -1346,23 +1346,23 @@ s32 DBStealerWorm_logicState5Engage(Object* self, ObjFSA_Data* fsa, f32 updateRa
         }
         
         if (fsa->target != NULL) {
-            gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, dTargetAnimStates[objData->targetIdx]);
+            dll_objfsa->SetState(self, fsa, dTargetAnimStates[objData->targetIdx]);
         }
 
         targetIdx = objData->targetIdx;
         if (targetIdx >= 6) {
             objData->targetIdx = 0;
         }
-    } else if ((fsa->unk33A != 0) && (objData->stolenEgg == NULL)) {
+    } else if ((fsa->isAnimFinished != 0) && (objData->stolenEgg == NULL)) {
         if (objData->aggroCounter > 100.0f) {
             objData->aggroCounter -= 100.0f;
             distance = 200.0f;
             fsa->target = DBStealerWorm_findTarget(self, dObjTypes, ARRAYCOUNT(dObjTypes) - 1, &distance);
             if (fsa->target != NULL) {
                 if (distance < 50.0f) {
-                    gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, DBStealerWorm_ASTATE_2_Bite_Attack);
+                    dll_objfsa->SetState(self, fsa, DBStealerWorm_ASTATE_2_Bite_Attack);
                 } else {
-                    gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, DBStealerWorm_ASTATE_4_Stand_and_Spit);
+                    dll_objfsa->SetState(self, fsa, DBStealerWorm_ASTATE_4_Stand_and_Spit);
                 }
             }
         }

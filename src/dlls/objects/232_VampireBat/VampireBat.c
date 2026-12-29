@@ -133,9 +133,9 @@ void VampireBat_obj_Setup(Object* self, Baddie_Setup* setup, s32 reset) {
 
     objAnimSet(self, 0, 0, 0);
 
-    baddie->fsa.animState = VampireBat_ASTATE_0_Flying;
-    baddie->fsa.logicState = VampireBat_LSTATE_0_Top;
-    baddie->fsa.flags |= OBJFSA_FLAG_1000000;
+    baddie->fsa.state = VampireBat_ASTATE_0_Flying;
+    baddie->fsa.aiState = VampireBat_LSTATE_0_Top;
+    baddie->fsa.flags |= OBJFSA_Disable_Physics;
     baddie->fsa.hitpoints = 1;
     baddie->unk3B6 = 0;
     baddie->unk3B4 = 0;
@@ -184,7 +184,7 @@ void VampireBat_obj_Control(Object* self) {
     }
 
     //Do nothing when dead
-    if (baddie->fsa.logicState == VampireBat_LSTATE_4_Dead) {
+    if (baddie->fsa.aiState == VampireBat_LSTATE_4_Dead) {
         return;
     }
 
@@ -265,7 +265,7 @@ void VampireBat_obj_Control(Object* self) {
     dll_BaddieControl->func10(self, &baddie->fsa, 0.0f, -1);
     baddie->unk3AC = self->animObj;
     self->animObj = NULL;
-    gDLL_18_objfsa->vtbl->tick(self, &baddie->fsa, gUpdateRateF, gUpdateRateF, sAnimStateCallbacks, sLogicStateCallbacks);
+    dll_objfsa->Tick(self, &baddie->fsa, gUpdateRateF, gUpdateRateF, sAnimStateCallbacks, sLogicStateCallbacks);
     self->animObj = baddie->unk3AC;
 }
 
@@ -320,7 +320,7 @@ static s32 VampireBat_animState1Hit(Object* self, ObjFSA_Data* fsa, f32 updateRa
 
     fsa->unk341 = 3;
 
-    if (fsa->enteredAnimState) {
+    if (fsa->enteredState) {
         func_800267A4(self);
         self->velocity.x = -self->velocity.x;
         self->velocity.y += 5.0f;
@@ -330,7 +330,7 @@ static s32 VampireBat_animState1Hit(Object* self, ObjFSA_Data* fsa, f32 updateRa
         bat->dyingPitchSpeed = mathRnd(-4000, 4000);
         bat->dyingRollSpeed = mathRnd(-4000, 4000);
 
-        fsa->logicState = VampireBat_LSTATE_3_Dying;
+        fsa->aiState = VampireBat_LSTATE_3_Dying;
     }
 
     self->objhitInfo->unk5E = 0;
@@ -342,7 +342,7 @@ static s32 VampireBat_animState1Hit(Object* self, ObjFSA_Data* fsa, f32 updateRa
 static s32 VampireBat_logicState0Top(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     fsa->unk27C = 0.0f;
     fsa->unk278 = 0.0f;
-    fsa->animState = VampireBat_ASTATE_0_Flying;
+    fsa->state = VampireBat_ASTATE_0_Flying;
 
     return FSA_NEXT(VampireBat_LSTATE_1_Fly_Around_Randomly);
 }
@@ -473,7 +473,7 @@ static s32 VampireBat_logicState3Dying(Object* self, ObjFSA_Data* fsa, f32 updat
     self->velocity.y = (self->velocity.y - 0.4f) * 0.945f;
     self->velocity.z *= 0.985f;
 
-    fsa->flags |= OBJFSA_FLAG_4000;
+    fsa->flags |= OBJFSA_Disable_Upright;
 
     //Spin (@framerate-dependent)
     self->srt.yaw += objData->dyingYawSpeed;
@@ -497,9 +497,9 @@ static s32 VampireBat_logicState4Dead(Object* self, ObjFSA_Data* fsa, f32 update
     Baddie* baddie = self->data;
 
     //Drop a collectable
-    if (fsa->enteredLogicState) {
+    if (fsa->enteredAIState) {
         dll_BaddieControl->drop_collectable(self, baddie->unk3E0, -1, 0);
-        gDLL_18_objfsa->vtbl->func21(self, fsa, PARTICLE_3C, 10, 0);
+        dll_objfsa->SpawnParticles(self, fsa, PARTICLE_3C, 10, 0);
         baddie->unk3B4 = 0;
     }
 

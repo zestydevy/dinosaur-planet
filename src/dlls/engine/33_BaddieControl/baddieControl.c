@@ -271,7 +271,7 @@ s32 BaddieControl_func_8B4(Object* arg0, AnimObj_Data* arg1, Baddie* arg2, ObjFS
             arg1->unk62 = 0;
             arg1->prevTime = arg1->time - 1;
         } else {
-            gDLL_18_objfsa->vtbl->tick(arg0, &arg2->fsa, gUpdateRateF, gUpdateRateF, arg3, arg4);
+            dll_objfsa->Tick(arg0, &arg2->fsa, gUpdateRateF, gUpdateRateF, arg3, arg4);
         }
     } else {
         sp38 /= temp_fv0_2;
@@ -280,12 +280,12 @@ s32 BaddieControl_func_8B4(Object* arg0, AnimObj_Data* arg1, Baddie* arg2, ObjFS
         arg2->fsa.yAnalogInput = sp34 * var_fv1;
         arg0->srt.transl.x = arg1->unk4C.x + (sp30 * sp38);
         arg0->srt.transl.z = arg1->unk4C.z + (sp30 * sp34);
-        gDLL_18_objfsa->vtbl->tick(arg0, &arg2->fsa, gUpdateRateF, gUpdateRateF, arg3, arg4);
+        dll_objfsa->Tick(arg0, &arg2->fsa, gUpdateRateF, gUpdateRateF, arg3, arg4);
     }
     _data_0 = sp30;
     if (arg1->unk62 == 0) {
         arg2->unk3B4 = 0;
-        arg2->fsa.animState = arg5;
+        arg2->fsa.state = arg5;
         arg2->fsa.target = NULL;
         arg1->unk7A = -1;
         arg1->unk7A &= ~0x40;
@@ -320,11 +320,11 @@ s32 BaddieControl_func_C88(Object* arg0, Baddie* arg1, ObjFSA_StateCallback *arg
             arg1->fsa.yAnalogInput = sp28 * 50.0f;
             arg0->srt.transl.x += temp_fv0 * sp2C;
             arg0->srt.transl.z += temp_fv0 * sp28;
-            gDLL_18_objfsa->vtbl->tick(arg0, &arg1->fsa, gUpdateRateF, gUpdateRateF, arg2, arg3);
+            dll_objfsa->Tick(arg0, &arg1->fsa, gUpdateRateF, gUpdateRateF, arg2, arg3);
         }
         if (*arg7 == 0) {
             arg1->unk3B4 = 0;
-            arg1->fsa.animState = arg4;
+            arg1->fsa.state = arg4;
             arg1->fsa.target = NULL;
             arg1->fsa.unk4.mode = 0;
             mainSetBits(arg1->unk39E, 0);
@@ -338,7 +338,7 @@ s32 BaddieControl_func_C88(Object* arg0, Baddie* arg1, ObjFSA_StateCallback *arg
 // offset: 0xE30 | func: 9 | export: 10
 void BaddieControl_func_E30(Object* arg0, ObjFSA_Data* fsa, f32 arg2, s8 arg3) {
     fsa->unk324 = 0;
-    fsa->flags |= 0x8000;
+    fsa->flags |= OBJFSA_AI_Enabled;
     if (arg0->objhitInfo != NULL) {
         func_80026128(arg0, 0, 0, -1);
     }
@@ -383,7 +383,7 @@ s32 BaddieControl_func_F60(Object* obj, ObjFSA_Data* fsa, f32 maxTargetDist, s32
 
     player = objGetPlayer();
     outValue = FALSE;
-    if (fsa->unk33A != 0) {
+    if (fsa->isAnimFinished != 0) {
         if ((player == fsa->target) && (fsa->hitpoints != 0)) {
             if ((fsa->targetDist > maxTargetDist) && (checkTargetDist)) {
                 outValue = TRUE;
@@ -495,11 +495,11 @@ void BaddieControl_func_148C(Object* arg0, ObjFSA_Data* arg1, Unk80009024 *arg2,
         arg2->unk27 = 0x14;
     }
     if (arg5 != -1) {
-        arg1->logicState = arg5;
-        arg1->enteredLogicState = 1;
+        arg1->aiState = arg5;
+        arg1->enteredAIState = 1;
     }
     if (arg6 != -1) {
-        gDLL_18_objfsa->vtbl->set_anim_state(arg0, arg1, arg6);
+        dll_objfsa->SetState(arg0, arg1, arg6);
     }
     if (arg4 != 0) {
         *arg4 = 2;
@@ -708,7 +708,7 @@ s32 BaddieControl_check_hit(Object* obj, ObjFSA_Data* fsa, Unk80009024* arg2, s3
             baddie->unk3B2 |= 0x20;
             baddie->unk3E8 = 1.0f;
             baddie->unk3EC = 0.01f;
-            fsa->logicState = hitLogicState;
+            fsa->aiState = hitLogicState;
             fsa->hitpoints = 0;
         } else if (damage != 0) {
             if ((fsa->target == NULL) && dll_player(player)->Func66(player, 1)) {
@@ -719,8 +719,8 @@ s32 BaddieControl_check_hit(Object* obj, ObjFSA_Data* fsa, Unk80009024* arg2, s3
             baddie->unk3EC = 12.0f;
             if (hitAnimStateMap != 0) {
                 if (hitAnimStateMap[hitType - 2] != -1) {
-                    gDLL_18_objfsa->vtbl->set_anim_state(obj, fsa, hitAnimStateMap[hitType - 2]);
-                    fsa->logicState = hitLogicState;
+                    dll_objfsa->SetState(obj, fsa, hitAnimStateMap[hitType - 2]);
+                    fsa->aiState = hitLogicState;
                 }
             }
             fsa->lastHitType = hitType;
@@ -754,7 +754,7 @@ s32 BaddieControl_func_1D88(Object* obj, ObjFSA_Data* fsa, Unk80009024 *arg2, s1
                 break;
             case MSG_Clear_Target:
                 if (sender == fsa->target) {
-                    fsa->logicState = nextlogicStateA;
+                    fsa->aiState = nextlogicStateA;
                     fsa->target = NULL;
                     fsa->unk33D = 0;
                 }
@@ -764,19 +764,19 @@ s32 BaddieControl_func_1D88(Object* obj, ObjFSA_Data* fsa, Unk80009024 *arg2, s1
                 break;
             case MSG_1:
             case MSG_AnimMesg5:
-                if (nextlogicStateB != fsa->logicState) {
+                if (nextlogicStateB != fsa->aiState) {
                     BaddieControl_func_148C(obj, fsa, arg2, arg3, arg4, nextlogicStateA, arg7, 0, 1);
-                    fsa->logicState = nextlogicStateB;
+                    fsa->aiState = nextlogicStateB;
                     fsa->unk33D = 0;
                     fsa->target = sender;
                     return 1;
                 }
                 break;
             case MSG_3:
-                if (nextlogicStateB == fsa->logicState) {
+                if (nextlogicStateB == fsa->aiState) {
                     fsa->unk33D = 0;
                     fsa->target = NULL;
-                    fsa->logicState = nextlogicStateA;
+                    fsa->aiState = nextlogicStateA;
                     return 2;
                 }
                 break;
@@ -813,7 +813,7 @@ void BaddieControl_setup(Object* obj, Baddie_Setup* setup, Baddie* baddie, s32 t
         objAddObjectType(obj, OBJTYPE_Baddie);
         objInitMesgQueue(obj, 4);
     }
-    gDLL_18_objfsa->vtbl->func0(obj, &baddie->fsa, totalAnimStates, totalLogicStates);
+    dll_objfsa->Init(obj, &baddie->fsa, totalAnimStates, totalLogicStates);
     baddie->fsa.flags = 0;
     baddie->fsa.unk33D = 0;
     baddie->fsa.unk278 = 0.0f;

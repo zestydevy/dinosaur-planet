@@ -98,8 +98,8 @@ void BossDrakor_setup(Object *self, Baddie_Setup *setup, s32 arg2) {
     }
     gDLL_33_BaddieControl->vtbl->setup(self, setup, baddie, 2, 2, 0x108, (u8) var_v0, 20.0f);
     self->animCallback = BossDrakor_anim_callback;
-    baddie->fsa.animState = DRAKOR_ASTATE_0;
-    baddie->fsa.logicState = DRAKOR_LSTATE_0;
+    baddie->fsa.state = DRAKOR_ASTATE_0;
+    baddie->fsa.aiState = DRAKOR_LSTATE_0;
     if (self->shadow != NULL) {
         self->shadow->distFadeMaxOpacity = 0x64;
         self->shadow->distFadeMinOpacity = 0x96;
@@ -233,14 +233,14 @@ static void BossDrakor_func_55C(Object *self, Baddie *arg1, ObjFSA_Data *fsa) {
         return;
     }
     fsa->target = objGetPlayer();
-    if (fsa->logicState == DRAKOR_LSTATE_1) {
+    if (fsa->aiState == DRAKOR_LSTATE_1) {
         gDLL_33_BaddieControl->vtbl->func10(self, fsa, 0.17f, 1);
     } else {
         gDLL_33_BaddieControl->vtbl->func10(self, fsa, 0.0f, 1);
     }
     arg1->unk3AC = self->animObj;
     self->animObj = NULL;
-    gDLL_18_objfsa->vtbl->tick(self, fsa, gUpdateRateF, gUpdateRateF, sAnimStateCallbacks, sLogicStateCallbacks);
+    dll_objfsa->Tick(self, fsa, gUpdateRateF, gUpdateRateF, sAnimStateCallbacks, sLogicStateCallbacks);
     self->animObj = arg1->unk3AC;
     BossDrakor_func_768(self, arg1, objdata, fsa);
 }
@@ -250,10 +250,10 @@ static void BossDrakor_func_768(Object *self, Baddie *arg1, BossDrakor_ActualDat
     Object *laser;
 
     if (fsa->unk308 & 0x40) {
-        if (fsa->animState == DRAKOR_ASTATE_0) {
+        if (fsa->state == DRAKOR_ASTATE_0) {
             laser = objdata->laser;
             ((DLL_698_BossDrakor_Laser*)laser->dll)->vtbl->func7(laser, 0x78, 0xF0);
-        } else if (fsa->animState == DRAKOR_ASTATE_1) {
+        } else if (fsa->state == DRAKOR_ASTATE_1) {
             laser = objdata->laser;
             ((DLL_698_BossDrakor_Laser*)laser->dll)->vtbl->func7(laser, 0x78, 0xF0);
         }
@@ -270,8 +270,8 @@ static void BossDrakor_func_838(Object *self, Baddie *arg1, ObjFSA_Data *fsa) {
     s32 hitDamage;
 
     if (func_80025F40(self, &hitBy, &hitSphereID, &hitDamage) != 0) {
-        if ((hitBy->id != OBJ_BossDrakorAster) && (hitBy->id != OBJ_BossDrakorFlatR) && (fsa->logicState != DRAKOR_LSTATE_1)) {
-            fsa->logicState = DRAKOR_LSTATE_1;
+        if ((hitBy->id != OBJ_BossDrakorAster) && (hitBy->id != OBJ_BossDrakorFlatR) && (fsa->aiState != DRAKOR_LSTATE_1)) {
+            fsa->aiState = DRAKOR_LSTATE_1;
             objdata->animIndex = 0;
             BossDrakor_func_8E0(1);
         }
@@ -304,12 +304,12 @@ static s32 BossDrakor_anim_state_0(Object *self, ObjFSA_Data *fsa, f32 updateRat
     if (fsa->target != NULL) {
         objExpr_func_80032C0C(self, fsa->target, &baddie->unk3BC, 0x19);
     }
-    if ((fsa->enteredAnimState != 0) || (fsa->unk33A != 0)) {
+    if ((fsa->enteredState != 0) || (fsa->isAnimFinished != 0)) {
         objAnimSet(self, (s32) sAnimState0ModAnims[objdata->animIndex], 0.0f, 0);
     }
     fsa->animTickDelta = sAnimState0AnimTickDeltas[objdata->animIndex];
     self->srt.yaw += objdata->unk2;
-    gDLL_18_objfsa->vtbl->func7(self, fsa, updateRate, 0);
+    dll_objfsa->Func7(self, fsa, updateRate, 0);
     return 0;
 }
 
@@ -321,11 +321,11 @@ static s32 BossDrakor_anim_state_1(Object *self, ObjFSA_Data *fsa, f32 updateRat
     if (fsa->target != NULL) {
         objExpr_func_80032C0C(self, fsa->target, &baddie->unk3BC, 0x19);
     }
-    if ((fsa->enteredAnimState != 0) || (fsa->unk33A != 0)) {
+    if ((fsa->enteredState != 0) || (fsa->isAnimFinished != 0)) {
         objAnimSet(self, (s32) sAnimState1ModAnims[objdata->animIndex], 0.0f, 0);
     }
     fsa->animTickDelta = sAnimState1AnimTickDeltas[objdata->animIndex];
-    gDLL_18_objfsa->vtbl->func7(self, fsa, updateRate, 1);
+    dll_objfsa->Func7(self, fsa, updateRate, 1);
     return 0;
 }
 
@@ -334,9 +334,9 @@ static s32 BossDrakor_logic_state_0(Object *self, ObjFSA_Data *fsa, f32 updateRa
     Baddie *baddie = (Baddie*)self->data;
     BossDrakor_ActualData *objdata = (BossDrakor_ActualData*)baddie->objdata;
 
-    if (fsa->enteredLogicState != 0) {
-        gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, 0);
-    } else if (fsa->unk33A != 0) {
+    if (fsa->enteredAIState != 0) {
+        dll_objfsa->SetState(self, fsa, 0);
+    } else if (fsa->isAnimFinished != 0) {
         objdata->animIndex += 1;
         if (objdata->animIndex >= 8) {
             objdata->animIndex = 0;
@@ -350,10 +350,10 @@ static s32 BossDrakor_logic_state_1(Object *self, ObjFSA_Data *fsa, f32 updateRa
     Baddie *baddie = (Baddie*)self->data;
     BossDrakor_ActualData *objdata = (BossDrakor_ActualData*)baddie->objdata;
 
-    if (fsa->enteredLogicState != 0) {
-        gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, 1);
+    if (fsa->enteredAIState != 0) {
+        dll_objfsa->SetState(self, fsa, 1);
 
-    } else if (fsa->unk33A != 0) {
+    } else if (fsa->isAnimFinished != 0) {
         objdata->animIndex += 1;
         if (objdata->animIndex >= 13) {
             BossDrakor_func_8E0(0);

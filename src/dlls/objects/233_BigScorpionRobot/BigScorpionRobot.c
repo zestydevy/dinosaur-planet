@@ -112,9 +112,9 @@ void BigScorpionRobot_setup(Object* self, Baddie_Setup* setup, s32 reset) {
     objdata->enteredState = 1;
     objdata->spinSpeed = 0x10E1;
     objAnimSet(self, BIGSCORP_ROBO_MODANIM_2_Fold, 1.0f, 0);
-    baddie->fsa.animState = BIGSCORP_ROBO_STATE_0_Idle;
-    baddie->fsa.logicState = 0;
-    baddie->fsa.flags |= OBJFSA_FLAG_1000000;
+    baddie->fsa.state = BIGSCORP_ROBO_STATE_0_Idle;
+    baddie->fsa.aiState = 0;
+    baddie->fsa.flags |= OBJFSA_Disable_Physics;
     baddie->fsa.hitpoints = 50;
     baddie->unk3B6 = 0;
     baddie->unk3B4 = 0;
@@ -156,10 +156,10 @@ void BigScorpionRobot_control(Object* self) {
                 baddie->fsa.targetDist = sqrtf(SQ(targVec[0]) + SQ(targVec[1]) + SQ(targVec[2]));
             }
             if (!(baddie->unk3B0 & 0x20)) {
-                gDLL_33_BaddieControl->vtbl->func14(self, baddie, &baddie->unk3B2, -1, -1, baddie->unk3A6, baddie->unk3A4);
+                gDLL_33_BaddieControl->vtbl->func14(self, &baddie->fsa, &baddie->unk3B2, -1, -1, baddie->unk3A6, baddie->unk3A4);
             }
             gDLL_33_BaddieControl->vtbl->func20(self, &baddie->fsa, &baddie->unk34C, baddie->unk39E, NULL, 0, 0, 0);
-            if ((baddie->fsa.animState != BIGSCORP_ROBO_STATE_6_Dead) && (baddie->fsa.animState != BIGSCORP_ROBO_STATE_5_Dying)) {
+            if ((baddie->fsa.state != BIGSCORP_ROBO_STATE_6_Dead) && (baddie->fsa.state != BIGSCORP_ROBO_STATE_5_Dying)) {
                 if ((func_80025F40(self, &hitBy, &sp44, NULL) != 0) && (hitBy != NULL) && (hitBy->id == OBJ_projball)) {
                     if (sp44 == 1) {
                         objdata->hitCount++;
@@ -168,7 +168,7 @@ void BigScorpionRobot_control(Object* self) {
                         dll_amSfx->Play(self, SOUND_6E7_ScorpionRobot_Damaged, MAX_VOLUME, NULL, NULL, 0, NULL);
                         camUseShake();
                         camSetShakeOffset(1.0f);
-                        gDLL_18_objfsa->vtbl->set_anim_state(self, &baddie->fsa, BIGSCORP_ROBO_STATE_4_DamageRecoil);
+                        dll_objfsa->SetState(self, &baddie->fsa, BIGSCORP_ROBO_STATE_4_DamageRecoil);
                         objdata->enteredState = 1;
                     } else {
                         dll_amSfx->Play(self, SOUND_6E7_ScorpionRobot_Damaged, MAX_VOLUME, NULL, NULL, 0, NULL);
@@ -178,7 +178,7 @@ void BigScorpionRobot_control(Object* self) {
                     dll_amSfx->Play(self, SOUND_6F8_ScorpionRobot_Destroyed, MAX_VOLUME, NULL, NULL, 0, NULL);
                     camUseShake();
                     camSetShakeOffset(6.0f);
-                    gDLL_18_objfsa->vtbl->set_anim_state(self, &baddie->fsa, BIGSCORP_ROBO_STATE_5_Dying);
+                    dll_objfsa->SetState(self, &baddie->fsa, BIGSCORP_ROBO_STATE_5_Dying);
                     objdata->enteredState = 1;
                     baddie->fsa.target = NULL;
                 }
@@ -186,7 +186,7 @@ void BigScorpionRobot_control(Object* self) {
             gDLL_33_BaddieControl->vtbl->func10(self, &baddie->fsa, 0.0f, -1);
             baddie->unk3AC = self->animObj;
             self->animObj = NULL;
-            gDLL_18_objfsa->vtbl->tick(self, &baddie->fsa, gUpdateRateF, gUpdateRateF, sStateCallbacks, sAIStateCallbacks);
+            dll_objfsa->Tick(self, &baddie->fsa, gUpdateRateF, gUpdateRateF, sStateCallbacks, sAIStateCallbacks);
             self->animObj = baddie->unk3AC;
         }
     }
@@ -301,7 +301,7 @@ static s32 BigScorpionRobot_state_0_idle(Object* self, ObjFSA_Data* fsa, f32 upd
     
     fsa->unk341 = 0;
     if (BigScorpionRobot_is_obj_in_range(self, player, (f32) baddie->unk3E2) != 0) {
-        gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, BIGSCORP_ROBO_STATE_1_Unfold);
+        dll_objfsa->SetState(self, fsa, BIGSCORP_ROBO_STATE_1_Unfold);
         objdata->enteredState = 1;
         fsa->target = player;
     }
@@ -326,7 +326,7 @@ static s32 BigScorpionRobot_state_1_unfold(Object* self, ObjFSA_Data* fsa, f32 u
     self->objhitInfo->unk5E = 1;
     func_80028D2C(self);
     if ((self->curModAnimId == BIGSCORP_ROBO_MODANIM_0_Unfold) && (self->animProgress == 1.0f)) {
-        gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, BIGSCORP_ROBO_STATE_2_Attacking);
+        dll_objfsa->SetState(self, fsa, BIGSCORP_ROBO_STATE_2_Attacking);
         objdata->enteredState = 1;
     }
     BigScorpionRobot_ramp_down_spin_speed(objdata);
@@ -387,7 +387,7 @@ static s32 BigScorpionRobot_state_2_attacking(Object* self, ObjFSA_Data* fsa, f3
         }
     }
     if (BigScorpionRobot_is_obj_in_range(self, fsa->target, (f32) baddie->unk3E2 * 1.2f) == 0) {
-        gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, BIGSCORP_ROBO_STATE_3_Fold);
+        dll_objfsa->SetState(self, fsa, BIGSCORP_ROBO_STATE_3_Fold);
         objdata->enteredState = 1;
         fsa->target = NULL;
     }
@@ -412,7 +412,7 @@ static s32 BigScorpionRobot_state_3_fold(Object* self, ObjFSA_Data* fsa, f32 upd
     self->objhitInfo->unk5E = 1;
     func_80028D2C(self);
     if ((self->curModAnimId == BIGSCORP_ROBO_MODANIM_2_Fold) && (self->animProgress == 1.0f)) {
-        gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, BIGSCORP_ROBO_STATE_0_Idle);
+        dll_objfsa->SetState(self, fsa, BIGSCORP_ROBO_STATE_0_Idle);
         objdata->enteredState = 1;
         fsa->target = NULL;
     }
@@ -437,7 +437,7 @@ static s32 BigScorpionRobot_state_4_damage_recoil(Object* self, ObjFSA_Data* fsa
     self->objhitInfo->unk5E = 1;
     func_80028D2C(self);
     if ((self->curModAnimId == BIGSCORP_ROBO_MODANIM_4_DamageRecoil) && (self->animProgress == 1.0f)) {
-        gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, BIGSCORP_ROBO_STATE_2_Attacking);
+        dll_objfsa->SetState(self, fsa, BIGSCORP_ROBO_STATE_2_Attacking);
         objdata->enteredState = 1;
     }
     BigScorpionRobot_ramp_down_spin_speed(objdata);
@@ -460,7 +460,7 @@ static s32 BigScorpionRobot_state_5_dying(Object* self, ObjFSA_Data* fsa, f32 up
         objdata->playedDestroyedSound = 1;
     }
     if ((self->curModAnimId == BIGSCORP_ROBO_MODANIM_5_Die) && (self->animProgress == 1.0f)) {
-        gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, BIGSCORP_ROBO_STATE_6_Dead);
+        dll_objfsa->SetState(self, fsa, BIGSCORP_ROBO_STATE_6_Dead);
         objdata->enteredState = 1;
         fsa->target = NULL;
     }

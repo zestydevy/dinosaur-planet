@@ -68,8 +68,8 @@ void dll_517_setup(Object* self, Baddie_Setup* setup, s32 arg2) {
     }
     gDLL_33_BaddieControl->vtbl->setup(self, setup, baddie, 2, 1, 0x108, (u8) var_v0, 20.0f);
     self->animCallback = dll_517_func_2FC;
-    baddie->fsa.animState = 0;
-    baddie->fsa.logicState = 0;
+    baddie->fsa.state = 0;
+    baddie->fsa.aiState = 0;
     sp38 = baddie->objdata;
     sp38->unk8 = mathRnd(0, 1);
     if (self->shadow != NULL) {
@@ -143,7 +143,7 @@ static void dll_517_func_334(Object* arg0, Baddie* baddie, ObjFSA_Data* arg2) {
     gDLL_33_BaddieControl->vtbl->func10(arg0, arg2, 0.17f, 1);
     baddie->unk3AC = arg0->animObj;
     arg0->animObj = NULL;
-    gDLL_18_objfsa->vtbl->tick(arg0, arg2, gUpdateRateF, gUpdateRateF, _bss_0, _bss_8);
+    dll_objfsa->Tick(arg0, arg2, gUpdateRateF, gUpdateRateF, _bss_0, _bss_8);
     arg0->animObj = baddie->unk3AC;
 }
 
@@ -159,16 +159,16 @@ static s32 dll_517_func_4AC(Object* self, ObjFSA_Data* arg1, f32 arg2) {
         objExpr_func_80032C0C(self, sp24, &baddie -> unk3BC, 0x19);
     }
     sp28 = baddie->objdata;
-    if ((arg1->enteredAnimState != 0) || (arg1->unk33A != 0)) {
+    if ((arg1->enteredState != 0) || (arg1->isAnimFinished != 0)) {
         sp28->unk6 = mathRnd(0, 6);
         objAnimSet(self, _data_8[sp28->unk6], 0.0f, 0U);
     }
-    if (((s32) sp28->unk4 < (s32) baddie->unk3E2) && (arg1->logicState != 0)) {
+    if (((s32) sp28->unk4 < (s32) baddie->unk3E2) && (arg1->aiState != 0)) {
         arg1->animTickDelta = ( f32) _data_18[sp28->unk6] * 5.0f;
     } else {
         arg1->animTickDelta = ( f32 ) _data_18[sp28->unk6];
     }
-    gDLL_18_objfsa->vtbl->func7(self, arg1, arg2, 0);
+    dll_objfsa->Func7(self, arg1, arg2, 0);
     return 0;
 }
 
@@ -188,7 +188,7 @@ static s32 dll_517_func_628(Object* arg0, ObjFSA_Data* FSAData, f32 arg2) {
     }
     d517Data = baddie->objdata;
     sp36 = d517Data->unk2;
-    if ((FSAData->enteredAnimState != 0) || (FSAData->unk33A != 0)) {
+    if ((FSAData->enteredState != 0) || (FSAData->isAnimFinished != 0)) {
         if (sp36 < 0x7FFF) {
             objAnimSet(arg0, 0xE, 0.0f, 0U);
         } else {
@@ -206,7 +206,7 @@ static s32 dll_517_func_628(Object* arg0, ObjFSA_Data* FSAData, f32 arg2) {
         FSAData->animTickDelta = 0.01f;
     }
     arg0->srt.yaw += (s32) (( sp36 * gUpdateRateF) / 12.0f) & 0xFFFF & 0xFFFF;
-    gDLL_18_objfsa->vtbl->func7(arg0, FSAData, arg2, 0);
+    dll_objfsa->Func7(arg0, FSAData, arg2, 0);
     return 0;
 }
 
@@ -232,11 +232,11 @@ static s32 dll_517_func_7C4(Object* self, ObjFSA_Data* arg1, f32 arg2) {
                 sp28->unk8 = 0U;
             }
         }
-        if ((arg1->enteredLogicState != 0) || arg1->unk33A != 0) {
+        if ((arg1->enteredAIState != 0) || arg1->isAnimFinished != 0) {
             if (sp20 < 0x222) {
-                gDLL_18_objfsa->vtbl->set_anim_state(self, arg1, 0);
+                dll_objfsa->SetState(self, arg1, 0);
             } else {
-                gDLL_18_objfsa->vtbl->set_anim_state(self, arg1, 1);
+                dll_objfsa->SetState(self, arg1, 1);
             }
         }
     }

@@ -159,8 +159,8 @@ void GuardClaw_setup(Object* self, Baddie_Setup* setup, s32 reset) {
     }
     gDLL_33_BaddieControl->vtbl->setup(self, setup, baddie, 0xE, 4, 0x102, var_v0, 20.0f);
     self->animCallback = GuardClaw_anim_callback;
-    baddie->fsa.logicState = 0;
-    gDLL_18_objfsa->vtbl->set_anim_state(self, &baddie->fsa, 0);
+    baddie->fsa.aiState = 0;
+    dll_objfsa->SetState(self, &baddie->fsa, 0);
     baddie->unk3B6 = 0;
     objdata = baddie->objdata;
     bzero(objdata, sizeof(GuardClaw_Data));
@@ -227,7 +227,7 @@ void GuardClaw_control(Object* self) {
 // offset: 0x550 | func: 3 | export: 2
 void GuardClaw_update(Object* self) {
     Baddie* baddie = self->data;
-    gDLL_18_objfsa->vtbl->func2(self, &baddie->fsa, bss_0);
+    dll_objfsa->Func2(self, &baddie->fsa, bss_0);
 }
 
 // offset: 0x5A0 | func: 4 | export: 3
@@ -278,7 +278,7 @@ u32 GuardClaw_get_data_size(Object* self, u32 offsetAddr) {
 // offset: 0x7D0 | func: 8 | export: 7
 s16 GuardClaw_GetFSAState(Object* self) {
     Baddie* baddie = self->data;
-    return baddie->fsa.animState;
+    return baddie->fsa.state;
 }
 
 // offset: 0x7E0 | func: 9 | export: 8
@@ -294,7 +294,7 @@ void GuardClaw_SendMessage(Object* self, u8 arg1) {
         break;
     case 0x81:
         baddie->unk3B0 &= ~0x80;
-        gDLL_18_objfsa->vtbl->set_anim_state(self, &baddie->fsa, 13);
+        dll_objfsa->SetState(self, &baddie->fsa, 13);
         break;
     default:
         STUBBED_PRINTF("BADDIE:GuardClaw Unknown message [%d]\n", arg1);
@@ -358,8 +358,8 @@ static int GuardClaw_anim_callback(Object* actor, Object* animObj, AnimObj_Data*
                 animObjData->unk7A = 0;
                 GuardClaw_func_1128(actor, baddie, &baddie->fsa);
                 if (baddie->unk3B4 == 1) {
-                    baddie->fsa.logicState = 0;
-                    gDLL_18_objfsa->vtbl->tick(actor, &baddie->fsa, 1.0f, 1.0f, bss_0, bss_38);
+                    baddie->fsa.aiState = 0;
+                    dll_objfsa->Tick(actor, &baddie->fsa, 1.0f, 1.0f, bss_0, bss_38);
                     animObjData->unk62 = 0;
                 }
                 break;
@@ -387,22 +387,22 @@ static int GuardClaw_anim_callback(Object* actor, Object* animObj, AnimObj_Data*
 static void GuardClaw_func_C34(Object* self, Baddie* baddie, ObjFSA_Data* fsa, s32 arg3) {
     if (arg3 == 0) {
         fsa->unk4.mode = DLL27MODE_DISABLED;
-        fsa->logicState = 0;
+        fsa->aiState = 0;
         self->unkAF |= ARROW_FLAG_8_No_Targetting;
         mainSetBits(baddie->unk39E, 0);
     } else if (arg3 == 1) {
         fsa->unk4.mode = DLL27MODE_1;
-        fsa->logicState = 1;
+        fsa->aiState = 1;
         self->unkAF &= ~ARROW_FLAG_8_No_Targetting;
         mainSetBits(baddie->unk39E, 1);
     } else if (arg3 == 2) {
         fsa->unk4.mode = DLL27MODE_1;
-        fsa->logicState = 2;
+        fsa->aiState = 2;
         self->unkAF |= ARROW_FLAG_8_No_Targetting;
         mainSetBits(baddie->unk39E, 1);
     } else {
         fsa->unk4.mode = DLL27MODE_1;
-        fsa->logicState = 3;
+        fsa->aiState = 3;
         self->unkAF |= ARROW_FLAG_8_No_Targetting;
         mainSetBits(baddie->unk39E, 1);
     }
@@ -484,17 +484,17 @@ static void GuardClaw_func_1128(Object* self, Baddie* baddie, ObjFSA_Data* fsa) 
         dll_amSfx->Play(self, data_C[4], MAX_VOLUME, &baddie->unk3A8, NULL, 0, NULL);
     }
     if (baddie->unk3B0 & 0x50) {
-        if (fsa->logicState != 3) {
+        if (fsa->aiState != 3) {
             GuardClaw_func_C34(self, baddie, fsa, 3);
         }
         baddie->unk3BC.aimIsActive = 0;
     } else if (baddie->unk3B0 & 0x80) {
-        if (fsa->logicState != 2) {
+        if (fsa->aiState != 2) {
             GuardClaw_func_C34(self, baddie, fsa, 2);
         }
         baddie->unk3BC.aimIsActive = 0;
     } else {
-        if (fsa->logicState != 1) {
+        if (fsa->aiState != 1) {
             GuardClaw_func_C34(self, baddie, fsa, 1);
         }
         if (baddie->unk3B0 & 1) {
@@ -512,7 +512,7 @@ static void GuardClaw_func_1128(Object* self, Baddie* baddie, ObjFSA_Data* fsa) 
     baddie->unk3BC.headAimZ = fsa->target->globalPosition.z;
     baddie->unk3AC = self->animObj;
     self->animObj = NULL;
-    gDLL_18_objfsa->vtbl->tick(self, fsa, gUpdateRateF, gUpdateRateF, bss_0, bss_38);
+    dll_objfsa->Tick(self, fsa, gUpdateRateF, gUpdateRateF, bss_0, bss_38);
     self->animObj = baddie->unk3AC;
     if (sidekick != NULL) {
         ((DLL_ISidekick*)sidekick->dll)->vtbl->EnableCommand(sidekick, Sidekick_Command_INDEX_2_Distract);
@@ -532,7 +532,7 @@ static void GuardClaw_func_1520(Object* self, Baddie* baddie, ObjFSA_Data* fsa) 
     if (gDLL_33_BaddieControl->vtbl->check_hit(self, fsa, NULL, baddie->unk39E, data_28, data_98, 1, &baddie->unk3A8, NULL) >= 2) {
         dll_amSfx->Play(self, data_C[4], MAX_VOLUME, &baddie->unk3A8, NULL, 0, NULL);
     }
-    if ((fsa->unk33A != 0) && (fsa->logicState != 0)) {
+    if ((fsa->isAnimFinished != 0) && (fsa->aiState != 0)) {
         GuardClaw_func_C34(self, baddie, fsa, 0);
     }
     sp50 = mathSinfInterp(self->srt.yaw + 0x4000);
@@ -542,15 +542,15 @@ static void GuardClaw_func_1520(Object* self, Baddie* baddie, ObjFSA_Data* fsa) 
     baddie->unk3BC.aimIsActive = 0;
     baddie->unk3AC = self->animObj;
     self->animObj = NULL;
-    gDLL_18_objfsa->vtbl->tick(self, fsa, gUpdateRateF, gUpdateRateF, bss_0, bss_38);
+    dll_objfsa->Tick(self, fsa, gUpdateRateF, gUpdateRateF, bss_0, bss_38);
     self->animObj = baddie->unk3AC;
 }
 
 // offset: 0x1760 | func: 16 | state 0
 static s32 GuardClaw_func_1760(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
-    if (fsa->enteredAnimState != 0) {
+    if (fsa->enteredState != 0) {
         objAnimSet(self, 4, 0.0f, 0);
-        fsa->unk33A = 0;
+        fsa->isAnimFinished = 0;
     }
     fsa->animTickDelta = 0.005f;
     fsa->unk278 = 0.0f;
@@ -560,9 +560,9 @@ static s32 GuardClaw_func_1760(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
 
 // offset: 0x17E0 | func: 17 | state 1
 static s32 GuardClaw_func_17E0(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
-    if (fsa->enteredAnimState != 0) {
+    if (fsa->enteredState != 0) {
         objAnimSet(self, 5, 0.0f, 0);
-        fsa->unk33A = 0;
+        fsa->isAnimFinished = 0;
     }
     fsa->animTickDelta = 0.005f;
     fsa->unk278 = 0.0f;
@@ -572,11 +572,11 @@ static s32 GuardClaw_func_17E0(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
 
 // offset: 0x1860 | func: 18 | state 2
 static s32 GuardClaw_func_1860(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
-    if (fsa->enteredAnimState != 0) {
+    if (fsa->enteredState != 0) {
         objAnimSet(self, 6, 0.0f, 0);
-        fsa->unk33A = 0;
+        fsa->isAnimFinished = 0;
     }
-    gDLL_18_objfsa->vtbl->func12(self, fsa, 0, 0, data_C);
+    dll_objfsa->Func12(self, fsa, 0, 0, data_C);
     fsa->animTickDelta = 0.005f;
     fsa->unk278 = 0.0f;
     fsa->unk27C = 0.0f;
@@ -588,9 +588,9 @@ static s32 GuardClaw_func_191C(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     Baddie* baddie = self->data;
     GuardClaw_Data* objdata;
 
-    if (fsa->enteredAnimState != 0) {
+    if (fsa->enteredState != 0) {
         objAnimSet(self, 0, 0.0f, 0);
-        fsa->unk33A = 0;
+        fsa->isAnimFinished = 0;
     }
     objdata = baddie->objdata;
     if (objdata->unk8 < 0) {
@@ -608,9 +608,9 @@ static s32 GuardClaw_func_191C(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
         }
     }
     fsa->unk278 = 0.0f;
-    gDLL_18_objfsa->vtbl->func12(self, fsa, 1, 0, data_0);
-    gDLL_18_objfsa->vtbl->func12(self, fsa, 2, 1, data_0);
-    gDLL_18_objfsa->vtbl->func7(self, fsa, updateRate, 2);
+    dll_objfsa->Func12(self, fsa, 1, 0, data_0);
+    dll_objfsa->Func12(self, fsa, 2, 1, data_0);
+    dll_objfsa->Func7(self, fsa, updateRate, 2);
     return 0;
 }
 
@@ -619,9 +619,9 @@ static s32 GuardClaw_func_1AD4(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     Baddie* baddie = self->data;
     GuardClaw_Data* objdata;
     
-    if (fsa->enteredAnimState != 0) {
+    if (fsa->enteredState != 0) {
         objAnimSet(self, 1, 0.0f, 0);
-        fsa->unk33A = 0;
+        fsa->isAnimFinished = 0;
     }
     objdata = baddie->objdata;
     if (objdata->unk8 > 0) {
@@ -639,53 +639,53 @@ static s32 GuardClaw_func_1AD4(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
         }
     }
     fsa->unk278 = 0.0f;
-    gDLL_18_objfsa->vtbl->func12(self, fsa, 1, 0, data_0);
-    gDLL_18_objfsa->vtbl->func12(self, fsa, 2, 1, data_0);
-    gDLL_18_objfsa->vtbl->func7(self, fsa, updateRate, 2);
+    dll_objfsa->Func12(self, fsa, 1, 0, data_0);
+    dll_objfsa->Func12(self, fsa, 2, 1, data_0);
+    dll_objfsa->Func7(self, fsa, updateRate, 2);
     return 0;
 }
 
 // offset: 0x1C8C | func: 21 | state 5
 static s32 GuardClaw_func_1C8C(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
-    if (fsa->enteredAnimState != 0) {
+    if (fsa->enteredState != 0) {
         objAnimSet(self, 2, 0.0f, 0);
-        fsa->unk33A = 0;
+        fsa->isAnimFinished = 0;
     }
     self->objhitInfo->unk5F = 0xC;
     self->objhitInfo->unk60 = 1;
     func_80028D2C(self);
     fsa->animTickDelta = 0.0085f;
     fsa->unk278 = 0.0f;
-    gDLL_18_objfsa->vtbl->func12(self, fsa, 1, 0, data_0);
-    gDLL_18_objfsa->vtbl->func12(self, fsa, 2, 1, data_0);
-    gDLL_18_objfsa->vtbl->func7(self, fsa, updateRate, 2);
+    dll_objfsa->Func12(self, fsa, 1, 0, data_0);
+    dll_objfsa->Func12(self, fsa, 2, 1, data_0);
+    dll_objfsa->Func7(self, fsa, updateRate, 2);
     return 0;
 }
 
 // offset: 0x1DD8 | func: 22 | state 6
 static s32 GuardClaw_func_1DD8(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
-    if (fsa->enteredAnimState != 0) {
+    if (fsa->enteredState != 0) {
         objAnimSet(self, 3, 0.0f, 0);
-        fsa->unk33A = 0;
+        fsa->isAnimFinished = 0;
     }
     self->objhitInfo->unk5F = 0xB;
     self->objhitInfo->unk60 = 1;
     func_80028D2C(self);
     fsa->animTickDelta = 0.0085f;
     fsa->unk278 = 0.0f;
-    gDLL_18_objfsa->vtbl->func12(self, fsa, 1, 0, data_0);
-    gDLL_18_objfsa->vtbl->func12(self, fsa, 2, 1, data_0);
-    gDLL_18_objfsa->vtbl->func7(self, fsa, updateRate, 2);
+    dll_objfsa->Func12(self, fsa, 1, 0, data_0);
+    dll_objfsa->Func12(self, fsa, 2, 1, data_0);
+    dll_objfsa->Func7(self, fsa, updateRate, 2);
     return 0;
 }
 
 // offset: 0x1F24 | func: 23 | state 7
 static s32 GuardClaw_func_1F24(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
-    if (fsa->enteredAnimState != 0) {
+    if (fsa->enteredState != 0) {
         objAnimSet(self, 7, 0.0f, 0);
-        fsa->unk33A = 0;
+        fsa->isAnimFinished = 0;
     }
-    gDLL_18_objfsa->vtbl->func12(self, fsa, 0, mathRnd(1, 3), data_C);
+    dll_objfsa->Func12(self, fsa, 0, mathRnd(1, 3), data_C);
     fsa->animTickDelta = 0.01f;
     fsa->unk278 = 0.0f;
     fsa->unk27C = 0.0f;
@@ -694,14 +694,14 @@ static s32 GuardClaw_func_1F24(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
 
 // offset: 0x1FF8 | func: 24 | state 8
 static s32 GuardClaw_func_1FF8(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
-    if (fsa->enteredAnimState != 0) {
+    if (fsa->enteredState != 0) {
         objAnimSet(self, 9, 0.0f, 0);
-        fsa->unk33A = 0;
+        fsa->isAnimFinished = 0;
     }
     self->objhitInfo->unk5F = 0xB;
     self->objhitInfo->unk60 = 4;
     func_80028D2C(self);
-    gDLL_18_objfsa->vtbl->func12(self, fsa, 0, 2, data_0);
+    dll_objfsa->Func12(self, fsa, 0, 2, data_0);
     fsa->animTickDelta = 0.011f;
     fsa->unk278 = 0.0f;
     fsa->unk27C = 0.0f;
@@ -710,14 +710,14 @@ static s32 GuardClaw_func_1FF8(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
 
 // offset: 0x20E0 | func: 25 | state 9
 static s32 GuardClaw_func_20E0(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
-    if (fsa->enteredAnimState != 0) {
+    if (fsa->enteredState != 0) {
         objAnimSet(self, 8, 0.0f, 0);
-        fsa->unk33A = 0;
+        fsa->isAnimFinished = 0;
     }
     self->objhitInfo->unk5F = 0xC;
     self->objhitInfo->unk60 = 4;
     func_80028D2C(self);
-    gDLL_18_objfsa->vtbl->func12(self, fsa, 0, 2, data_0);
+    dll_objfsa->Func12(self, fsa, 0, 2, data_0);
     fsa->animTickDelta = 0.011f;
     fsa->unk278 = 0.0f;
     fsa->unk27C = 0.0f;
@@ -735,7 +735,7 @@ static s32 GuardClaw_func_21C8(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     Object* sidekick = objGetSidekick();
     GuardClaw_Data* objdata = baddie->objdata;
     
-    if (fsa->enteredAnimState != 0) {
+    if (fsa->enteredState != 0) {
         if (baddie->unk3B0 & 1) {
             sp48 = setup->x - (mathSinfInterp(self->srt.yaw) * (f32) objdata->unkC);
             sp44 = setup->z - (mathCosfInterp(self->srt.yaw) * (f32) objdata->unkC);
@@ -750,36 +750,36 @@ static s32 GuardClaw_func_21C8(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
             var_fv1_2 = mathRnd(-1, 1);
         }
         if ((var_fv1_2 < 0.0f) && (sp4C & 8)) {
-            if (fsa->enteredAnimState != 0) {
+            if (fsa->enteredState != 0) {
                 objAnimSet(self, 0, 0.0f, 0);
-                fsa->unk33A = 0;
+                fsa->isAnimFinished = 0;
             }
         } else if (sp4C & 2) {
-            if (fsa->enteredAnimState != 0) {
+            if (fsa->enteredState != 0) {
                 objAnimSet(self, 1, 0.0f, 0);
-                fsa->unk33A = 0;
+                fsa->isAnimFinished = 0;
             }
         } else {
-            if (fsa->enteredAnimState != 0) {
+            if (fsa->enteredState != 0) {
                 objAnimSet(self, 5, 0.0f, 0);
-                fsa->unk33A = 0;
+                fsa->isAnimFinished = 0;
             }
         }
         fsa->animTickDelta = 0.011f;
         fsa->unk278 = 0.0f;
         fsa->unk27C = 0.0f;
     }
-    gDLL_18_objfsa->vtbl->func12(self, fsa, 1, 0, data_0);
-    gDLL_18_objfsa->vtbl->func12(self, fsa, 2, 1, data_0);
-    gDLL_18_objfsa->vtbl->func7(self, fsa, updateRate, 2);
+    dll_objfsa->Func12(self, fsa, 1, 0, data_0);
+    dll_objfsa->Func12(self, fsa, 2, 1, data_0);
+    dll_objfsa->Func7(self, fsa, updateRate, 2);
     return 0;
 }
 
 // offset: 0x2564 | func: 27 | state 11
 static s32 GuardClaw_func_2564(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
-    if (fsa->enteredAnimState != 0) {
+    if (fsa->enteredState != 0) {
         objAnimSet(self, 0xC, 0.0f, 0);
-        fsa->unk33A = 0;
+        fsa->isAnimFinished = 0;
     }
     fsa->animTickDelta = 0.011f;
     fsa->unk278 = 0.0f;
@@ -789,9 +789,9 @@ static s32 GuardClaw_func_2564(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
 
 // offset: 0x25E4 | func: 28 | state 12
 static s32 GuardClaw_func_25E4(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
-    if (fsa->enteredAnimState != 0) {
+    if (fsa->enteredState != 0) {
         objAnimSet(self, 0xB, 0.0f, 0);
-        fsa->unk33A = 0;
+        fsa->isAnimFinished = 0;
     }
     fsa->animTickDelta = 0.011f;
     fsa->unk278 = 0.0f;
@@ -801,9 +801,9 @@ static s32 GuardClaw_func_25E4(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
 
 // offset: 0x2664 | func: 29 | state 13
 static s32 GuardClaw_func_2664(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
-    if (fsa->enteredAnimState != 0) {
+    if (fsa->enteredState != 0) {
         objAnimSet(self, 0xC, 1.0f, 0);
-        fsa->unk33A = 0;
+        fsa->isAnimFinished = 0;
     }
     fsa->animTickDelta = -0.011f;
     fsa->unk278 = 0.0f;
@@ -818,23 +818,23 @@ static s32 GuardClaw_func_26E0(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     
     self->objhitInfo->unk58 &= ~1;
     baddie->unk3B6 = 0;
-    if (fsa->unk33A != 0) {
+    if (fsa->isAnimFinished != 0) {
         objdata = baddie->objdata;
         if (objdata->unk8 < -10.0f) {
-            gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, 3);
+            dll_objfsa->SetState(self, fsa, 3);
         } else if (objdata->unk8 > 10.0f) {
-            gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, 4);
+            dll_objfsa->SetState(self, fsa, 4);
         } else {
             u8 temp_v1_2 = mathRnd(0, 6);
             switch (temp_v1_2) {
             case 0:
-                gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, 1);
+                dll_objfsa->SetState(self, fsa, 1);
                 break;
             case 1:
-                gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, 2);
+                dll_objfsa->SetState(self, fsa, 2);
                 break;
             default:
-                gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, 0);
+                dll_objfsa->SetState(self, fsa, 0);
                 break;
             }
         }
@@ -852,23 +852,23 @@ static s32 GuardClaw_func_2890(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     u8 sp39;
     
     self->objhitInfo->unk58 |= 1;
-    if ((fsa->unk33A != 0) || (fsa->animState == 0)) {
+    if ((fsa->isAnimFinished != 0) || (fsa->state == 0)) {
         objdata = baddie->objdata;
         sp39 = 0;
         if (objdata->unk8 < -15.0f) {
             if (objdata->unk8 < -65.0f && (gDLL_33_BaddieControl->vtbl->func5(self, fsa, 75.0f) & 8)) {
-                gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, 5);
+                dll_objfsa->SetState(self, fsa, 5);
                 sp39 = 1;
             } else if (gDLL_33_BaddieControl->vtbl->func5(self, fsa, 40.0f) & 8) {
-                gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, 3);
+                dll_objfsa->SetState(self, fsa, 3);
                 sp39 = 1;
             }
         } else if (objdata->unk8 > 15.0f) {
             if (objdata->unk8 > 65.0f && (gDLL_33_BaddieControl->vtbl->func5(self, fsa, 75.0f) & 2)) {
-                gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, 6);
+                dll_objfsa->SetState(self, fsa, 6);
                 sp39 = 1;
             } else if (gDLL_33_BaddieControl->vtbl->func5(self, fsa, 40.0f) & 2) {
-                gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, 4);
+                dll_objfsa->SetState(self, fsa, 4);
                 sp39 = 1;
             }
         }
@@ -876,16 +876,16 @@ static s32 GuardClaw_func_2890(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
             gDLL_33_BaddieControl->vtbl->func4(self, fsa->target, 8U, &sp3E, &sp3C, &sp3A);
             if ((sp3A < 0x38) && (baddie->unk3B0 & 4)) {
                 if (sp3E < 4) {
-                    gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, 8);
+                    dll_objfsa->SetState(self, fsa, 8);
                 } else {
-                    gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, 9);
+                    dll_objfsa->SetState(self, fsa, 9);
                 }
                 baddie->unk3B6 = 2;
             } else if ((baddie->unk3B6 == 0) && (baddie->unk3B0 & 2)) {
-                gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, 7);
+                dll_objfsa->SetState(self, fsa, 7);
                 baddie->unk3B6 = 1;
             } else {
-                gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, 0);
+                dll_objfsa->SetState(self, fsa, 0);
             }
         }
     }
@@ -897,13 +897,13 @@ static s32 GuardClaw_func_2C6C(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     Baddie* baddie = self->data;
     
     self->objhitInfo->unk58 |= 1;
-    if ((fsa->unk33A != 0) || (fsa->animState == 0)) {
-        if ((fsa->animState != 0xA) && (baddie->unk3B6 != 3)) {
-            gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, 0xA);
-        } else if (fsa->animState == 0xA) {
-            gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, 0xB);
-        } else if (fsa->animState == 0xB) {
-            gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, 0xC);
+    if ((fsa->isAnimFinished != 0) || (fsa->state == 0)) {
+        if ((fsa->state != 0xA) && (baddie->unk3B6 != 3)) {
+            dll_objfsa->SetState(self, fsa, 0xA);
+        } else if (fsa->state == 0xA) {
+            dll_objfsa->SetState(self, fsa, 0xB);
+        } else if (fsa->state == 0xB) {
+            dll_objfsa->SetState(self, fsa, 0xC);
         }
         baddie->unk3B6 = 3;
     }
@@ -924,9 +924,9 @@ static s32 GuardClaw_func_2D8C(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     Baddie* baddie = self->data;
     
     self->objhitInfo->unk58 |= 1;
-    if ((fsa->unk33A != 0) || (fsa->animState == 0)) {
-        if ((fsa->animState != 0xA) && (baddie->unk3B6 != 4)) {
-            gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, 0xA);
+    if ((fsa->isAnimFinished != 0) || (fsa->state == 0)) {
+        if ((fsa->state != 0xA) && (baddie->unk3B6 != 4)) {
+            dll_objfsa->SetState(self, fsa, 0xA);
         }
         baddie->unk3B6 = 4;
     }

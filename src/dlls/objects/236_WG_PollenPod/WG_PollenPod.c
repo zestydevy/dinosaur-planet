@@ -90,11 +90,11 @@ void WGPollenPod_setup(Object* self, Baddie_Setup* objSetup, s32 reset) {
     
     objAnimSet(self, 0, 0.5f, 0);
     
-    baddie->fsa.flags |= OBJFSA_FLAG_1000000;
-    baddie->fsa.animState = WGPollenPod_ASTATE_0;
-    baddie->fsa.logicState = WGPollenPod_LSTATE_0;
+    baddie->fsa.flags |= OBJFSA_Disable_Physics;
+    baddie->fsa.state = WGPollenPod_ASTATE_0;
+    baddie->fsa.aiState = WGPollenPod_LSTATE_0;
     baddie->fsa.hitpoints = 1;
-    baddie->fsa.flags |= OBJFSA_FLAG_4000;
+    baddie->fsa.flags |= OBJFSA_Disable_Upright;
 
     self->srt.pitch = M_90_DEGREES;
     baddie->unk3B6 = 0;
@@ -144,7 +144,7 @@ void WGPollenPod_control(Object* self) {
     baddie->fsa.targetDist = 0.0f;
     
     if (player != NULL) {
-        if ((baddie->fsa.animState != WGPollenPod_ASTATE_2) && (baddie->fsa.animState != WGPollenPod_ASTATE_3)) {
+        if ((baddie->fsa.state != WGPollenPod_ASTATE_2) && (baddie->fsa.state != WGPollenPod_ASTATE_3)) {
             d.f[0] = player->globalPosition.f[0] - self->globalPosition.f[0];
             d.f[1] = player->globalPosition.f[1] - self->globalPosition.f[1];
             d.f[2] = player->globalPosition.f[2] - self->globalPosition.f[2];
@@ -158,7 +158,7 @@ void WGPollenPod_control(Object* self) {
     }
     
     if ((baddie->unk3B0 & 0x20) == FALSE) {
-        gDLL_33_BaddieControl->vtbl->func14(self, baddie, &baddie->unk3B2, -1, -1, baddie->unk3A6, baddie->unk3A4);
+        gDLL_33_BaddieControl->vtbl->func14(self, &baddie->fsa, &baddie->unk3B2, -1, -1, baddie->unk3A6, baddie->unk3A4);
     }
 
     gDLL_33_BaddieControl->vtbl->func20(self, &baddie->fsa, &baddie->unk34C, baddie->unk39E, NULL, 0, 0, 0);
@@ -184,8 +184,8 @@ void WGPollenPod_control(Object* self) {
             }
         }
     } else {
-        if ((baddie->fsa.animState != WGPollenPod_ASTATE_3) && (baddie->fsa.animState != WGPollenPod_ASTATE_2)) {
-            gDLL_18_objfsa->vtbl->set_anim_state(self, &baddie->fsa, WGPollenPod_ASTATE_2);
+        if ((baddie->fsa.state != WGPollenPod_ASTATE_3) && (baddie->fsa.state != WGPollenPod_ASTATE_2)) {
+            dll_objfsa->SetState(self, &baddie->fsa, WGPollenPod_ASTATE_2);
             objData->changedState = TRUE;
         }
     }
@@ -193,7 +193,7 @@ void WGPollenPod_control(Object* self) {
     gDLL_33_BaddieControl->vtbl->func10(self, &baddie->fsa, 0.0f, -1);
     baddie->unk3AC = self->animObj;
     self->animObj = NULL;
-    gDLL_18_objfsa->vtbl->tick(self, &baddie->fsa, gUpdateRateF, gUpdateRateF, sAnimStates, sLogicStates);
+    dll_objfsa->Tick(self, &baddie->fsa, gUpdateRateF, gUpdateRateF, sAnimStates, sLogicStates);
     self->animObj = baddie->unk3AC;
 }
 
@@ -288,7 +288,7 @@ s32 WGPollenPod_anim_state_0(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     func_80028D2C(self);
 
     if (fsa->target != NULL) {
-        gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, WGPollenPod_ASTATE_1);
+        dll_objfsa->SetState(self, fsa, WGPollenPod_ASTATE_1);
         objData->changedState = TRUE;
     }
 
@@ -347,7 +347,7 @@ s32 WGPollenPod_anim_state_2(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     self->objhitInfo->unk5E = 0;
     
     if ((self->curModAnimId == 0) && (self->animProgress == 1.0f)) {
-        gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, WGPollenPod_ASTATE_3);
+        dll_objfsa->SetState(self, fsa, WGPollenPod_ASTATE_3);
         objData->changedState = TRUE;
     }
     
@@ -368,7 +368,7 @@ s32 WGPollenPod_anim_state_3(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
         objData->changedState = FALSE;
         objSendMesgMany(0, OBJMSG_SEND_IGNORE_SENDER | OBJMSG_SEND_ALL, self, MSG_Clear_Target, self);
         gDLL_33_BaddieControl->vtbl->drop_collectable(self, baddie->unk3E0, -1, 0);
-        gDLL_18_objfsa->vtbl->func21(self, fsa, PARTICLE_3C, 0xA, 0);
+        dll_objfsa->SpawnParticles(self, fsa, PARTICLE_3C, 10, 0);
         baddie->unk3B4 = 0;
     }
 

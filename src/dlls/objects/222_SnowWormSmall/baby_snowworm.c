@@ -181,8 +181,8 @@ void SnowWormSmall_obj_Setup(Object* self, Baddie_Setup* objSetup, s32 reset) {
 
     objAnimSet(self, 8, 0.0f, 0);
     self->unkAF |= ARROW_FLAG_8_No_Targetting;
-    gDLL_18_objfsa->vtbl->set_anim_state(self, &baddie->fsa, SnowWormSmall_ASTATE_0_Pop_Out_of_Ground);
-    baddie->fsa.logicState = SnowWormSmall_LSTATE_0_Top;
+    dll_objfsa->SetState(self, &baddie->fsa, SnowWormSmall_ASTATE_0_Pop_Out_of_Ground);
+    baddie->fsa.aiState = SnowWormSmall_LSTATE_0_Top;
     baddie->fsa.unk4.mode = 0;
     func_800267A4(self);
 }
@@ -199,14 +199,14 @@ void SnowWormSmall_obj_Control(Object* self) {
     fsa = &baddie->fsa;
     
     if (self->unkDC) {
-        if (((baddie->fsa.logicState != SnowWormSmall_LSTATE_3_Dead) || (baddie->unk3B0 & SnowWormSmall_LSTATE_1_Hit)) && 
+        if (((baddie->fsa.aiState != SnowWormSmall_LSTATE_3_Dead) || (baddie->unk3B0 & SnowWormSmall_LSTATE_1_Hit)) && 
             (gDLL_29_Gplay->vtbl->did_time_expire(objSetup->base.uID))
         ) {
             gDLL_33_BaddieControl->vtbl->setup(self, objSetup, baddie, 7, 6, 0x102, 0x26, 20.0f);
             baddie->unk3B6 = 0;
             dll_amSfx->Play(self, SOUND_B20_Low_Grunt, MAX_VOLUME, NULL, NULL, 0, NULL);
             objAnimSet(self, 8, 0.0f, 0x10);
-            baddie->fsa.unk33A = 0;
+            baddie->fsa.isAnimFinished = 0;
             self->opacity = OBJECT_OPACITY_MAX;
             self->unkAF |= ARROW_FLAG_8_No_Targetting;
         }
@@ -300,7 +300,7 @@ u32 SnowWormSmall_obj_GetDataSize(Object* self, u32 offsetAddr) {
 // offset: 0x7B0 | func: 8 | export: 7
 SnowWormSmall_AnimStates SnowWormSmall_GetAnimState(Object* self, s32 unused) {
     Baddie* baddie = self->data;
-    return baddie->fsa.animState;
+    return baddie->fsa.state;
 }
 
 // offset: 0x7C4 | func: 9 | export: 8
@@ -316,9 +316,9 @@ void SnowWormSmall_ReceiveMessage(Object* self, u8 message, s32 unused) {
         objData = baddie->objdata;
         objData->battleFlags |= SnowWormSmall_BATTLE_FLAG_2_Projectile_Struck;
         dll_amSfx->Play(self, dBattleSounds[1], MAX_VOLUME, NULL, NULL, 0, NULL);
-        gDLL_18_objfsa->vtbl->set_anim_state(self, &baddie->fsa, SnowWormSmall_ASTATE_1_Burst_Into_Ground);
-        baddie->fsa.logicState = SnowWormSmall_LSTATE_4_Dormant;
-        baddie->fsa.enteredLogicState = TRUE;
+        dll_objfsa->SetState(self, &baddie->fsa, SnowWormSmall_ASTATE_1_Burst_Into_Ground);
+        baddie->fsa.aiState = SnowWormSmall_LSTATE_4_Dormant;
+        baddie->fsa.enteredAIState = TRUE;
         break;
     case 0x81:
         baddie->unk3B0 &= ~4;
@@ -349,7 +349,7 @@ void SnowWormSmall_func_8B8(Object* self, Baddie* baddie, ObjFSA_Data* fsa) {
     }
     
     if ((baddie->unk3B0 & 0x20) == FALSE) {
-        gDLL_33_BaddieControl->vtbl->func14(self, (Baddie*)fsa, &baddie->unk3B2, 2, 3, baddie->unk3A4, baddie->unk3A6);
+        gDLL_33_BaddieControl->vtbl->func14(self, fsa, &baddie->unk3B2, 2, 3, baddie->unk3A4, baddie->unk3A6);
     }
     
     gDLL_33_BaddieControl->vtbl->func20(self, fsa, &baddie->unk34C, baddie->unk39E, NULL, 0, 0, 8);
@@ -378,10 +378,10 @@ void SnowWormSmall_func_8B8(Object* self, Baddie* baddie, ObjFSA_Data* fsa) {
 void SnowWormSmall_func_BF8(Object* self, Baddie* baddie, ObjFSA_Data* fsa) {
     SnowWormSmall_func_F50(self, baddie);
     gDLL_33_BaddieControl->vtbl->func10(self, fsa, 0.0f, -1);
-    gDLL_18_objfsa->vtbl->turn_to_target(self, fsa, gUpdateRateF, 4);
+    dll_objfsa->TurnToTarget(self, fsa, gUpdateRateF, 4);
     baddie->unk3AC = self->animObj;
     self->animObj = NULL;
-    gDLL_18_objfsa->vtbl->tick(self, fsa, gUpdateRateF, gUpdateRateF, sAnimStateCallbacks, sLogicStateCallbacks);
+    dll_objfsa->Tick(self, fsa, gUpdateRateF, gUpdateRateF, sAnimStateCallbacks, sLogicStateCallbacks);
     self->animObj = baddie->unk3AC;
 }
 
@@ -536,12 +536,12 @@ s32 SnowWormSmall_animState0PopOutOfGround(Object* self, ObjFSA_Data* fsa, f32 u
     baddie = self->data;
     objData = baddie->objdata;
     
-    if (fsa->enteredAnimState) {
+    if (fsa->enteredState) {
         objAnimSet(self, 0xB, 0.0f, 0);
-        fsa->unk33A = 0;
+        fsa->isAnimFinished = 0;
     }
     
-    if (fsa->enteredAnimState != 0) {
+    if (fsa->enteredState != 0) {
         fsa->unk4.mode = 1;
         mainSetBits(baddie->unk39E, 1);
         self->unkAF &= ~ARROW_FLAG_8_No_Targetting;
@@ -557,7 +557,7 @@ s32 SnowWormSmall_animState0PopOutOfGround(Object* self, ObjFSA_Data* fsa, f32 u
         func_80028D2C(self);
     }
     
-    if (fsa->unk33A != 0) {
+    if (fsa->isAnimFinished != 0) {
         baddie->unk3B6 = 1;
     }
 
@@ -570,8 +570,8 @@ s32 SnowWormSmall_animState0PopOutOfGround(Object* self, ObjFSA_Data* fsa, f32 u
         objData->flags |= SnowWormSmall_FLAG_2;
     }
     
-    gDLL_18_objfsa->vtbl->func12(self, fsa, 0, mathRnd(0, 1), dChirpSounds);
-    gDLL_18_objfsa->vtbl->func12(self, fsa, 7, 0, dBattleSounds);
+    dll_objfsa->Func12(self, fsa, 0, mathRnd(0, 1), dChirpSounds);
+    dll_objfsa->Func12(self, fsa, 7, 0, dBattleSounds);
     
     return 0;
 }
@@ -583,9 +583,9 @@ s32 SnowWormSmall_animState1BurstIntoGround(Object* self, ObjFSA_Data* fsa, f32 
 
     baddie = self->data;
     
-    if (fsa->enteredAnimState) {
+    if (fsa->enteredState) {
         objAnimSet(self, 0xE, 0.0f, 0);
-        fsa->unk33A = 0;
+        fsa->isAnimFinished = 0;
     }
     
     if (self->animProgress > 0.25f) {
@@ -593,13 +593,13 @@ s32 SnowWormSmall_animState1BurstIntoGround(Object* self, ObjFSA_Data* fsa, f32 
         objData->flags |= SnowWormSmall_FLAG_2;
     }
     
-    if (fsa->enteredAnimState) {
+    if (fsa->enteredState) {
         func_800267A4(self);
         fsa->animTickDelta = 0.01f;
         fsa->unk278 = 0.0f;
     }
     
-    if (fsa->unk33A) {
+    if (fsa->isAnimFinished) {
         mainSetBits(baddie->unk39E, 0);
         objAnimSet(self, 8, 0.0f, 0);
         fsa->target = NULL;
@@ -612,7 +612,7 @@ s32 SnowWormSmall_animState1BurstIntoGround(Object* self, ObjFSA_Data* fsa, f32 
         }
     }
     
-    gDLL_18_objfsa->vtbl->func12(self, fsa, 7, 0, dBattleSounds);
+    dll_objfsa->Func12(self, fsa, 7, 0, dBattleSounds);
     
     return 0;
 }
@@ -623,7 +623,7 @@ s32 SnowWormSmall_animState2BiteAttack(Object* self, ObjFSA_Data* fsa, f32 updat
 
     baddie = self->data;
     
-    if (fsa->enteredAnimState) {
+    if (fsa->enteredState) {
         func_8002674C(self);
     }
     
@@ -632,18 +632,18 @@ s32 SnowWormSmall_animState2BiteAttack(Object* self, ObjFSA_Data* fsa, f32 updat
     self->objhitInfo->unk5E = 1;
     func_80028D2C(self);
     
-    if (fsa->enteredAnimState) {
+    if (fsa->enteredState) {
         SnowWormSmall_wormToWormCommunication(self);
         
         if (mathRnd(0, 1)) {
-            if (fsa->enteredAnimState) {
+            if (fsa->enteredState) {
                 objAnimSet(self, 6, 0.0f, 0);
-                fsa->unk33A = 0;
+                fsa->isAnimFinished = 0;
             }
         } else {
-            if (fsa->enteredAnimState) {
+            if (fsa->enteredState) {
                 objAnimSet(self, 7, 0.0f, 0);
-                fsa->unk33A = 0;
+                fsa->isAnimFinished = 0;
             }
         }
         
@@ -653,15 +653,15 @@ s32 SnowWormSmall_animState2BiteAttack(Object* self, ObjFSA_Data* fsa, f32 updat
     
     fsa->unk278 = 0.0f;
     
-    gDLL_18_objfsa->vtbl->func12(self, fsa, 0, mathRnd(0, 2), dChirpSounds);
-    gDLL_18_objfsa->vtbl->func12(self, fsa, 7, mathRnd(0, 2), dChirpSounds);
+    dll_objfsa->Func12(self, fsa, 0, mathRnd(0, 2), dChirpSounds);
+    dll_objfsa->Func12(self, fsa, 7, mathRnd(0, 2), dChirpSounds);
     
     return 0;
 }
 
 // offset: 0x1A1C | func: 20
 s32 SnowWormSmall_animState3StandStill(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
-    if (fsa->enteredAnimState) {
+    if (fsa->enteredState) {
         func_8002674C(self);
     }
     
@@ -671,9 +671,9 @@ s32 SnowWormSmall_animState3StandStill(Object* self, ObjFSA_Data* fsa, f32 updat
     func_80028D2C(self);
     fsa->animTickDelta = 0.01f;
     
-    if (fsa->enteredAnimState) {
+    if (fsa->enteredState) {
         objAnimSet(self, 5, 0.0f, 0);
-        fsa->unk33A = 0;
+        fsa->isAnimFinished = 0;
     }
     
     fsa->unk341 = 1;
@@ -688,7 +688,7 @@ s32 SnowWormSmall_animState4StandAndSpit(Object* self, ObjFSA_Data* fsa, f32 upd
 
     baddie = self->data;
     
-    if (fsa->enteredAnimState) {
+    if (fsa->enteredState) {
         func_8002674C(self);
     }
     
@@ -697,15 +697,15 @@ s32 SnowWormSmall_animState4StandAndSpit(Object* self, ObjFSA_Data* fsa, f32 upd
     self->objhitInfo->unk5E = 1;
     func_80028D2C(self);
     
-    if (fsa->enteredAnimState) {
+    if (fsa->enteredState) {
         SnowWormSmall_wormToWormCommunication(self);
     }
     
     fsa->animTickDelta = 0.01f;
     
-    if (fsa->enteredAnimState) {
+    if (fsa->enteredState) {
         objAnimSet(self, 0xA, 0.0f, 0);
-        fsa->unk33A = 0;
+        fsa->isAnimFinished = 0;
     }
     
     fsa->unk341 = 1;
@@ -723,12 +723,12 @@ s32 SnowWormSmall_animState4StandAndSpit(Object* self, ObjFSA_Data* fsa, f32 upd
 s32 SnowWormSmall_animState5Hit(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     Object* weapon;
 
-    if (fsa->enteredAnimState) {
+    if (fsa->enteredState) {
         objAnimSet(self, 0, 0.0f, 0);
-        fsa->unk33A = 0;
+        fsa->isAnimFinished = 0;
     }
     
-    if (fsa->enteredAnimState) {
+    if (fsa->enteredState) {
         SnowWormSmall_wormToWormCommunication(self);
 
         weapon = objGetPlayer()->linkedObject;
@@ -758,9 +758,9 @@ s32 SnowWormSmall_animState6Dying(Object* self, ObjFSA_Data* fsa, f32 updateRate
     fsa->unk278 = 0.0f;
     fsa->unk27C = 0.0f;
     
-    if (fsa->enteredAnimState) {
+    if (fsa->enteredState) {
         objAnimSet(self, 1, 0.0f, 0);
-        fsa->unk33A = 0;
+        fsa->isAnimFinished = 0;
     }
     
     if ((fsa->unk34A & 1) == FALSE) {
@@ -782,13 +782,13 @@ s32 SnowWormSmall_animState6Dying(Object* self, ObjFSA_Data* fsa, f32 updateRate
 // offset: 0x20A4 | func: 24
 s32 SnowWormSmall_logicState0Top(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     if (fsa->target != NULL) {
-        if (fsa->enteredLogicState) {
+        if (fsa->enteredAIState) {
             fsa->unk27C = 0.0f;
             fsa->unk278 = 0.0f;
-            gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, SnowWormSmall_ASTATE_0_Pop_Out_of_Ground);
+            dll_objfsa->SetState(self, fsa, SnowWormSmall_ASTATE_0_Pop_Out_of_Ground);
         }
         
-        if (fsa->unk33A) {
+        if (fsa->isAnimFinished) {
             return FSA_NEXT(SnowWormSmall_LSTATE_5_Engage);
         }
     }
@@ -802,7 +802,7 @@ s32 SnowWormSmall_logicState1Hit(Object* self, ObjFSA_Data* fsa, f32 updateRate)
         return FSA_NEXT(SnowWormSmall_LSTATE_2_Dying);
     }
 
-    if (fsa->unk33A != 0) {
+    if (fsa->isAnimFinished != 0) {
         return FSA_NEXT(SnowWormSmall_LSTATE_5_Engage);
     }
 
@@ -816,17 +816,17 @@ s32 SnowWormSmall_logicState2Dying(Object* self, ObjFSA_Data* fsa, f32 updateRat
 
     baddie = self->data;
     
-    if (fsa->enteredLogicState) {
+    if (fsa->enteredAIState) {
         objData = baddie->objdata;
         objData->soundTimer = 0.0f;
         objData->soundTimerThreshold = 0.0f;
-        gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, SnowWormSmall_ASTATE_6_Dying);
+        dll_objfsa->SetState(self, fsa, SnowWormSmall_ASTATE_6_Dying);
         fsa->target = NULL;
         fsa->unk4.mode = 0;
         fsa->unk33D = 0;
         func_800267A4(self);
         self->unkAF |= ARROW_FLAG_8_No_Targetting;
-    } else if (fsa->unk33A) {
+    } else if (fsa->isAnimFinished) {
         objSendMesgMany(0, OBJMSG_SEND_IGNORE_SENDER | OBJMSG_SEND_ALL, self, MSG_Clear_Target, self);
 
         if (self->setup == NULL) {
@@ -843,7 +843,7 @@ s32 SnowWormSmall_logicState2Dying(Object* self, ObjFSA_Data* fsa, f32 updateRat
 s32 SnowWormSmall_logicState3Dead(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     Baddie* baddie;
 
-    if (fsa->enteredLogicState) {
+    if (fsa->enteredAIState) {
         baddie = self->data;
         baddie->unk3B4 = 0;
 
@@ -866,8 +866,8 @@ s32 SnowWormSmall_logicState4Dormant(Object* self, ObjFSA_Data* fsa, f32 updateR
 
     baddie = self->data;
     
-    if (fsa->enteredLogicState) {
-        gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, SnowWormSmall_ASTATE_1_Burst_Into_Ground);
+    if (fsa->enteredAIState) {
+        dll_objfsa->SetState(self, fsa, SnowWormSmall_ASTATE_1_Burst_Into_Ground);
         objData = baddie->objdata;
         objData->soundTimer = 0.0f;
         objData->soundTimerThreshold = 0.0f;
@@ -887,7 +887,7 @@ s32 SnowWormSmall_logicState5Engage(Object* self, ObjFSA_Data* fsa, f32 updateRa
 
     baddie = self->data;
     
-    if (fsa->unk33A || fsa->enteredLogicState) {
+    if (fsa->isAnimFinished || fsa->enteredAIState) {
         objData = baddie->objdata;
 
         if (gDLL_33_BaddieControl->vtbl->func16(self, fsa, baddie->unk3E2, 1)) {
@@ -903,17 +903,17 @@ s32 SnowWormSmall_logicState5Engage(Object* self, ObjFSA_Data* fsa, f32 updateRa
             if (baddie->unk3B0 & 2) {
                 objData->battleFlags |= SnowWormSmall_BATTLE_FLAG_1_Prioritise_Spit;
             }
-            gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, SnowWormSmall_ASTATE_4_Stand_and_Spit);
+            dll_objfsa->SetState(self, fsa, SnowWormSmall_ASTATE_4_Stand_and_Spit);
         } else if (random > 32) {
             if (numAlliesSpitting > 1) {
-                gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, SnowWormSmall_ASTATE_2_Bite_Attack);
+                dll_objfsa->SetState(self, fsa, SnowWormSmall_ASTATE_2_Bite_Attack);
             } else {
-                gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, SnowWormSmall_ASTATE_4_Stand_and_Spit);
+                dll_objfsa->SetState(self, fsa, SnowWormSmall_ASTATE_4_Stand_and_Spit);
             }
         } else if (random > 16) {
-            gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, SnowWormSmall_ASTATE_2_Bite_Attack);
+            dll_objfsa->SetState(self, fsa, SnowWormSmall_ASTATE_2_Bite_Attack);
         } else {
-            gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, SnowWormSmall_ASTATE_3_Stand_Still);
+            dll_objfsa->SetState(self, fsa, SnowWormSmall_ASTATE_3_Stand_Still);
         }
     }
     

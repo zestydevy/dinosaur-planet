@@ -131,16 +131,16 @@ void capy_obj_Setup(Object* self, Baddie_Setup* setup, s32 reset) {
 
     self->animCallback = capy_animCallback;
 
-    baddie->fsa.animState = CAPY_ASTATE_1_Burrowed;
-    baddie->fsa.logicState = CAPY_LSTATE_0_Init;
-    baddie->fsa.unk33A = FALSE;
+    baddie->fsa.state = CAPY_ASTATE_1_Burrowed;
+    baddie->fsa.aiState = CAPY_LSTATE_0_Init;
+    baddie->fsa.isAnimFinished = FALSE;
 }
 
 // offset: 0x1DC | func: 2 | export: 1
 void capy_obj_Control(Object* self) {
     Baddie* baddie = self->data;
     
-    gDLL_18_objfsa->vtbl->tick(self, &baddie->fsa, 1.0f, 1.0f, sAnimCallbacks, sLogicCallbacks);
+    dll_objfsa->Tick(self, &baddie->fsa, 1.0f, 1.0f, sAnimCallbacks, sLogicCallbacks);
     
     capy_findFoodTarget(self, baddie, &baddie->fsa);
 
@@ -153,7 +153,7 @@ void capy_obj_Control(Object* self) {
 
 // offset: 0x2D4 | func: 3 | export: 2
 void capy_obj_Update(Object* self) {
-    gDLL_18_objfsa->vtbl->func2(self, self->data, sAnimCallbacks);
+    dll_objfsa->Func2(self, self->data, sAnimCallbacks);
 }
 
 // offset: 0x324 | func: 4 | export: 3
@@ -270,17 +270,17 @@ s32 capy_animState0Standing(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     baddie = self->data;
     objData = baddie->objdata;
 
-    if (fsa->enteredAnimState) {
+    if (fsa->enteredState) {
         objAnimSet(self, CAPY_MODANIM_3_Standing, 0.0f, 0);
-        fsa->unk33A = FALSE;
+        fsa->isAnimFinished = FALSE;
     }
     fsa->animTickDelta = 0.03f;
 
     fsa->unk278 = 0.0f;
     fsa->unk27C = 0.0f;
-    gDLL_18_objfsa->vtbl->turn_to_target(self, fsa, updateRate, 5);
+    dll_objfsa->TurnToTarget(self, fsa, updateRate, 5);
 
-    if (fsa->enteredAnimState) {
+    if (fsa->enteredState) {
         objData->timer = 0;
     }
 
@@ -288,9 +288,9 @@ s32 capy_animState0Standing(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
 
     if ((objGetPlayer() == fsa->target) && (objData->timer > 60)) {
         if (objData->ateMagicPlant) {
-            fsa->enteredAnimState = TRUE;
-            fsa->unk33A = FALSE;
-            fsa->logicState = CAPY_LSTATE_5_Underground;
+            fsa->enteredState = TRUE;
+            fsa->isAnimFinished = FALSE;
+            fsa->aiState = CAPY_LSTATE_5_Underground;
             return FSA_NEXT(CAPY_ASTATE_3_Burrow);
         }
 
@@ -314,9 +314,9 @@ s32 capy_animState1Burrowed(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
 
     objData = baddie->objdata;
 
-    if (fsa->enteredAnimState) {
+    if (fsa->enteredState) {
         objAnimSet(self, CAPY_MODANIM_1_Unburrow, 0.0f, 0);
-        fsa->unk33A = FALSE;
+        fsa->isAnimFinished = FALSE;
     }
 
     if (objData->timer != 0) {
@@ -332,17 +332,17 @@ s32 capy_animState1Burrowed(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
 
 // offset: 0xA0C | func: 14
 s32 capy_animState2Unburrow(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
-    if (fsa->enteredAnimState) {
+    if (fsa->enteredState) {
         objAnimSet(self, CAPY_MODANIM_1_Unburrow, 0.0f, 0);
-        fsa->unk33A = FALSE;
+        fsa->isAnimFinished = FALSE;
     }
     fsa->animTickDelta = 0.04f;
 
     fsa->unk278 = 0.0f;
     fsa->unk27C = 0.0f;
 
-    if (fsa->unk33A) {
-        fsa->logicState = CAPY_LSTATE_4_Idle;
+    if (fsa->isAnimFinished) {
+        fsa->aiState = CAPY_LSTATE_4_Idle;
     }
 
     return 0;
@@ -360,16 +360,16 @@ s32 capy_animState3Burrow(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     baddie = self->data;
     objData = baddie->objdata;
 
-    if (fsa->enteredAnimState) {
+    if (fsa->enteredState) {
         objAnimSet(self, CAPY_MODANIM_0_Burrow, 0.0f, 0);
-        fsa->unk33A = FALSE;
+        fsa->isAnimFinished = FALSE;
     }
     fsa->animTickDelta = 0.04f;
 
     fsa->unk278 = 0.0f;
     fsa->unk27C = 0.0f;
 
-    if (fsa->unk33A) {
+    if (fsa->isAnimFinished) {
         curveType = 0x25;
         curveUID = gDLL_26_Curves->vtbl->func_1E4(self->srt.transl.f[0], self->srt.transl.f[1], self->srt.transl.f[2], &curveType, 1, 0);
         if (curveUID != -1) {
@@ -393,9 +393,9 @@ s32 capy_animState4Sniff(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     baddie = self->data;
     objData = baddie->objdata;
 
-    if (fsa->enteredAnimState) {
+    if (fsa->enteredState) {
         objAnimSet(self, CAPY_MODANIM_5_Sniffing, 0.0f, 0);
-        fsa->unk33A = FALSE;
+        fsa->isAnimFinished = FALSE;
     }
     fsa->animTickDelta = 0.04f;
 
@@ -408,7 +408,7 @@ s32 capy_animState4Sniff(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
         dll_amSfx->SetPitch(objData->soundHandle, (mathRnd(-10, 10) / 100.0f) + 1.0f);
     }
 
-    if (fsa->unk33A) {
+    if (fsa->isAnimFinished) {
         return FSA_NEXT(CAPY_ASTATE_5_Eat);
     } else {
         return 0;
@@ -426,9 +426,9 @@ s32 capy_animState5Eat(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     baddie = self->data;
     objData = baddie->objdata;
 
-    if (fsa->enteredAnimState) {
+    if (fsa->enteredState) {
         objAnimSet(self, CAPY_MODANIM_6_Eating, 0.0f, 0);
-        fsa->unk33A = FALSE;
+        fsa->isAnimFinished = FALSE;
     }
     fsa->animTickDelta = 0.1f;
 
@@ -437,7 +437,7 @@ s32 capy_animState5Eat(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     fsa->unk27C = 0.0f;
 
     if (target != NULL) {
-        if (fsa->enteredAnimState) {
+        if (fsa->enteredState) {
             func_8002635C(target, NULL, 7, 1, 0);
         }
         target->srt.scale *= 0.97f;
@@ -448,7 +448,7 @@ s32 capy_animState5Eat(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
         objData->soundHandle = dll_amSfx->Play(self, SOUND_77D_Capy_Eat, MAX_VOLUME, NULL, NULL, 0, NULL);
         dll_amSfx->SetPitch(objData->soundHandle, (mathRnd(-10, 10) / 100.0f) + 1.0f);
     }
-    if (fsa->unk33A) {
+    if (fsa->isAnimFinished) {
         if (target != NULL) {
             if (target->srt.scale > 0.01f) {
                 return 0;
@@ -479,22 +479,22 @@ s32 capy_animState6DoneEating(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
 
     baddie = self->data;
 
-    if (fsa->enteredAnimState) {
+    if (fsa->enteredState) {
         objAnimSet(self, CAPY_MODANIM_7_DoneEating, 0.0f, 0);
-        fsa->unk33A = FALSE;
+        fsa->isAnimFinished = FALSE;
     }
     fsa->animTickDelta = 0.08f;
 
     fsa->unk278 = 0.0f;
     fsa->unk27C = 0.0f;
 
-    if (fsa->unk33A) {
+    if (fsa->isAnimFinished) {
         if ((gDLL_26_Curves->vtbl->func_4288(baddie->unk3F8, self, 150.0f, dCurveTypes, -1) == 0) 
                 && (mainGetBits(sTunnelGamebits[baddie->unk3F8->unk9C->unk18]) == FALSE)) {
-            fsa->logicState = CAPY_LSTATE_2_GoToDigSpot;
+            fsa->aiState = CAPY_LSTATE_2_GoToDigSpot;
             return FSA_NEXT(CAPY_ASTATE_8_Walking);
         } else {
-            fsa->logicState = CAPY_LSTATE_4_Idle;
+            fsa->aiState = CAPY_LSTATE_4_Idle;
             return FSA_NEXT(CAPY_ASTATE_0_Standing);
         }
     }
@@ -510,9 +510,9 @@ s32 capy_animState7DigWall(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     baddie = self->data;
     objData = baddie->objdata;
 
-    if (fsa->enteredAnimState) {
+    if (fsa->enteredState) {
         objAnimSet(self, CAPY_MODANIM_2_DigWall, 0.0f, 0);
-        fsa->unk33A = FALSE;
+        fsa->isAnimFinished = FALSE;
     }
     fsa->animTickDelta = 0.015f;
 
@@ -529,8 +529,8 @@ s32 capy_animState7DigWall(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
         mainSetBits(sTunnelGamebits[baddie->unk3F8->unk9C->unk18], 1);
     }
 
-    if (fsa->unk33A) {
-        fsa->logicState = CAPY_LSTATE_4_Idle;
+    if (fsa->isAnimFinished) {
+        fsa->aiState = CAPY_LSTATE_4_Idle;
         return FSA_NEXT(CAPY_ASTATE_0_Standing);
     }
 
@@ -547,12 +547,12 @@ s32 capy_animState8Walking(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     baddie = self->data;
     objData = baddie->objdata;
 
-    if (fsa->enteredAnimState) {
+    if (fsa->enteredState) {
         objAnimSet(self, CAPY_MODANIM_4_Walking, 0.0f, 0);
-        fsa->unk33A = FALSE;
+        fsa->isAnimFinished = FALSE;
     }
 
-    if (fsa->enteredAnimState) {
+    if (fsa->enteredState) {
         objData->timer = 0;
         objData->prevX = self->srt.transl.x;
         objData->prevZ = self->srt.transl.z;
@@ -564,21 +564,21 @@ s32 capy_animState8Walking(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     objData->prevX = self->srt.transl.x;
     objData->prevZ = self->srt.transl.z;
 
-    if (((SQ(dx) + SQ(dz)) < 0.1f) && (fsa->logicState != CAPY_LSTATE_2_GoToDigSpot)) {
+    if (((SQ(dx) + SQ(dz)) < 0.1f) && (fsa->aiState != CAPY_LSTATE_2_GoToDigSpot)) {
         objData->timer++; //@framerate-dependent
     } else {
         objData->timer = 0;
     }
 
     if (objData->timer >= 13) {
-        fsa->enteredAnimState = TRUE;
-        fsa->unk33A = FALSE;
-        fsa->logicState = CAPY_LSTATE_5_Underground;
+        fsa->enteredState = TRUE;
+        fsa->isAnimFinished = FALSE;
+        fsa->aiState = CAPY_LSTATE_5_Underground;
         return FSA_NEXT(CAPY_ASTATE_3_Burrow);
     }
 
     fsa->animTickDelta = 0.08f;
-    gDLL_18_objfsa->vtbl->func7(self, fsa, updateRate, 1);
+    dll_objfsa->Func7(self, fsa, updateRate, 1);
     gDLL_33_BaddieControl->vtbl->func3(self, fsa, baddie, 2.0f, 12.0f);
 
     return 0;
@@ -611,10 +611,10 @@ s32 capy_logicState2GoToDigSpot(Object* self, ObjFSA_Data* fsa, f32 updateRate) 
 
     startDig = curves_func_800053B0(&baddieCurves->unk0, 5.0f / (SQ(baddieCurves->unk0.unk68.f[2] - self->srt.transl.f[2]) + SQ(baddieCurves->unk0.unk68.f[0] - self->srt.transl.f[0])));
     if ((startDig || baddieCurves->unk0.unk10) && gDLL_26_Curves->vtbl->func_4704(baddieCurves)) {
-        fsa->animState = CAPY_ASTATE_7_DigWall;
-        fsa->enteredAnimState = FALSE;
-        fsa->unk33A = FALSE;
-        fsa->logicState = CAPY_LSTATE_1_DigWall;
+        fsa->state = CAPY_ASTATE_7_DigWall;
+        fsa->enteredState = FALSE;
+        fsa->isAnimFinished = FALSE;
+        fsa->aiState = CAPY_LSTATE_1_DigWall;
 
         if (self){} // @fake
 
@@ -649,8 +649,8 @@ s32 capy_logicState2GoToDigSpot(Object* self, ObjFSA_Data* fsa, f32 updateRate) 
         //Use turn speed as movement speed too
         fsa->speed = fsa->unk278;
 
-        gDLL_18_objfsa->vtbl->func6(self, fsa, baddieCurves->unk0.unk68.f[0], baddieCurves->unk0.unk68.f[2], 0, 0, 60.0f);
-        fsa->animState = CAPY_ASTATE_8_Walking;
+        dll_objfsa->Func6(self, fsa, baddieCurves->unk0.unk68.f[0], baddieCurves->unk0.unk68.f[2], 0, 0, 60.0f);
+        fsa->state = CAPY_ASTATE_8_Walking;
 
         return 0;
     }
@@ -658,10 +658,10 @@ s32 capy_logicState2GoToDigSpot(Object* self, ObjFSA_Data* fsa, f32 updateRate) 
 
 // offset: 0x1698 | func: 24
 s32 capy_logicState3Eating(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
-    if ((fsa->animState != CAPY_ASTATE_6_DoneEating) && (fsa->target == NULL || objGetPlayer() == fsa->target)) {
-        fsa->animState = CAPY_ASTATE_3_Burrow;
-        fsa->enteredAnimState = TRUE;
-        fsa->unk33A = FALSE;
+    if ((fsa->state != CAPY_ASTATE_6_DoneEating) && (fsa->target == NULL || objGetPlayer() == fsa->target)) {
+        fsa->state = CAPY_ASTATE_3_Burrow;
+        fsa->enteredState = TRUE;
+        fsa->isAnimFinished = FALSE;
         return FSA_NEXT(CAPY_LSTATE_5_Underground);
     }
 
@@ -680,7 +680,7 @@ s32 capy_logicState4Idle(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
 
     if (fsa->target != NULL) {
         isTargetPlayer = objGetPlayer() == fsa->target;
-        fsa->animState = CAPY_ASTATE_8_Walking;
+        fsa->state = CAPY_ASTATE_8_Walking;
         fsa->xAnalogInput = 0.0f;
         fsa->yAnalogInput = 0.0f;
         voxData = &baddie->unk34C;
@@ -690,27 +690,27 @@ s32 capy_logicState4Idle(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
 
         if (isTargetPlayer) {
             if ((fsa->targetDist < 50.0f) || !objData->fed) {
-                fsa->animState = CAPY_ASTATE_0_Standing;
+                fsa->state = CAPY_ASTATE_0_Standing;
             }
         } else { 
             if ((fsa->targetDist < 20.0f) || ((objData->timer >= 11) && (fsa->targetDist < 30.0f))) {
-                fsa->animState = CAPY_ASTATE_4_Sniff;
+                fsa->state = CAPY_ASTATE_4_Sniff;
                 fsa->target->unkAF |= ARROW_FLAG_8_No_Targetting;
                 return FSA_NEXT(CAPY_LSTATE_3_Eating);
             }
         }
 
         if (voxData->unk25 == 0) {
-            gDLL_18_objfsa->vtbl->func6(self, fsa, voxData->unk18.x, voxData->unk18.z, 0.0f, 0.0f, 60.0f);
+            dll_objfsa->Func6(self, fsa, voxData->unk18.x, voxData->unk18.z, 0.0f, 0.0f, 60.0f);
         } else if (isTargetPlayer) {
-            gDLL_18_objfsa->vtbl->func6(self, fsa, voxData->unk18.x, voxData->unk18.z, 20.0f, 30.0f, 60.0f);
+            dll_objfsa->Func6(self, fsa, voxData->unk18.x, voxData->unk18.z, 20.0f, 30.0f, 60.0f);
         } else {
-            gDLL_18_objfsa->vtbl->func6(self, fsa, voxData->unk18.x, voxData->unk18.z, 10.0f, 10.0f, 60.0f);
+            dll_objfsa->Func6(self, fsa, voxData->unk18.x, voxData->unk18.z, 10.0f, 10.0f, 60.0f);
         }
     } else {
-        fsa->animState = CAPY_ASTATE_3_Burrow;
-        fsa->enteredAnimState = TRUE;
-        fsa->unk33A = FALSE;
+        fsa->state = CAPY_ASTATE_3_Burrow;
+        fsa->enteredState = TRUE;
+        fsa->isAnimFinished = FALSE;
         return FSA_NEXT(CAPY_LSTATE_5_Underground);
     }
     
@@ -722,11 +722,11 @@ s32 capy_logicState5Underground(Object* self, ObjFSA_Data* fsa, f32 updateRate) 
     Baddie* baddie = self->data;
     capy_data* objData = baddie->objdata;
     
-    if ((fsa->target != NULL) && (fsa->animState == CAPY_ASTATE_1_Burrowed) && (objData->timer == 0)) {
-        gDLL_18_objfsa->vtbl->turn_to_target(self, fsa, 3.0f, 1);
-        fsa->animState = CAPY_ASTATE_2_Unburrow;
-        fsa->enteredAnimState = TRUE;
-        fsa->unk33A = FALSE;
+    if ((fsa->target != NULL) && (fsa->state == CAPY_ASTATE_1_Burrowed) && (objData->timer == 0)) {
+        dll_objfsa->TurnToTarget(self, fsa, 3.0f, 1);
+        fsa->state = CAPY_ASTATE_2_Unburrow;
+        fsa->enteredState = TRUE;
+        fsa->isAnimFinished = FALSE;
     }
 
     return 0;

@@ -141,8 +141,8 @@ void dll_243_setup(Object *self, Baddie_Setup *setup, s32 arg2) {
     temp_s2 = baddie->objdata;
     objAnimSet(self, 4, 0.0f, 0);
     self->unkAF |= 8;
-    gDLL_18_objfsa->vtbl->set_anim_state(self, &baddie->fsa, LUNAIMAR_ASTATE_0);
-    baddie->fsa.logicState = LUNAIMAR_LSTATE_0;
+    dll_objfsa->SetState(self, &baddie->fsa, LUNAIMAR_ASTATE_0);
+    baddie->fsa.aiState = LUNAIMAR_LSTATE_0;
     baddie->fsa.unk4.mode = 0;
     func_800267A4(self);
     temp_s2->unk0 = mathRnd(0xA0, 0x12C);
@@ -160,13 +160,13 @@ void dll_243_control(Object *self) {
     baddie = (Baddie*)self->data;
     setup = (Lunaimar_Setup*)self->setup;
     if (self->unkDC != 0) {
-        if (baddie->fsa.logicState != LUNAIMAR_LSTATE_3) {
+        if (baddie->fsa.aiState != LUNAIMAR_LSTATE_3) {
             if (gDLL_29_Gplay->vtbl->did_time_expire(setup->base.base.uID) != 0) {
                 gDLL_33_BaddieControl->vtbl->setup(self, &setup->base, baddie, 6, 6, 0, 0x26, 20.0f);
                 baddie->unk3B6 = 0;
                 dll_amSfx->Play(self, SOUND_B20_Low_Grunt, MAX_VOLUME, NULL, NULL, 0, NULL);
                 objAnimSet(self, 4, 0.0f, 0x10);
-                baddie->fsa.unk33A = 0;
+                baddie->fsa.isAnimFinished = 0;
                 self->opacity = 0xFF;
                 baddie->unk3B6 = 0;
                 self->unkAF |= 8;
@@ -231,7 +231,7 @@ u32 dll_243_get_data_size(Object *self, u32 a1) {
 // offset: 0x6D8 | func: 8 | export: 7
 s16 dll_243_func_6D8(Object *self, UNK_TYPE_32 a1) {
     Baddie *baddie = self->data;
-    return baddie->fsa.animState;
+    return baddie->fsa.state;
 }
 
 // offset: 0x6EC | func: 9 | export: 8
@@ -324,10 +324,10 @@ static void dll_243_func_C44(Object *self, Baddie *baddie, ObjFSA_Data *fsa) {
     }
     dll_243_func_11C0(self, baddie, fsa);
     gDLL_33_BaddieControl->vtbl->func10(self, fsa, 0.0f, -1);
-    gDLL_18_objfsa->vtbl->turn_to_target(self, fsa, gUpdateRateF, 5);
+    dll_objfsa->TurnToTarget(self, fsa, gUpdateRateF, 5);
     baddie->unk3AC = self->animObj;
     self->animObj = NULL;
-    gDLL_18_objfsa->vtbl->tick(self, fsa, gUpdateRateF, gUpdateRateF, sAnimStateCallbacks, sLogicStateCallbacks);
+    dll_objfsa->Tick(self, fsa, gUpdateRateF, gUpdateRateF, sAnimStateCallbacks, sLogicStateCallbacks);
     self->animObj = baddie->unk3AC;
 }
 
@@ -459,11 +459,11 @@ static s32 dll_243_anim_state_0(Object *self, ObjFSA_Data *fsa, f32 updateRate) 
     Baddie *baddie;
 
     baddie = self->data;
-    if (fsa->enteredAnimState != 0) {
+    if (fsa->enteredState != 0) {
         objAnimSet(self, 4, 0.0f, 0);
-        fsa->unk33A = 0;
+        fsa->isAnimFinished = 0;
     }
-    if (fsa->enteredAnimState != 0) {
+    if (fsa->enteredState != 0) {
         fsa->unk4.mode = 1;
         mainSetBits(baddie->unk39E, 1);
         self->unkAF &= ~0x8;
@@ -476,7 +476,7 @@ static s32 dll_243_anim_state_0(Object *self, ObjFSA_Data *fsa, f32 updateRate) 
         self->objhitInfo->unk5D = 0xA;
         self->objhitInfo->unk5E = 1;
         func_80028D2C(self);
-        if (fsa->unk33A != 0) {
+        if (fsa->isAnimFinished != 0) {
             baddie->unk3B6 = 1;
         }
     }
@@ -488,16 +488,16 @@ static s32 dll_243_anim_state_1(Object *self, ObjFSA_Data *fsa, f32 updateRate) 
     Baddie *baddie;
 
     baddie = self->data;
-    if (fsa->enteredAnimState != 0) {
+    if (fsa->enteredState != 0) {
         objAnimSet(self, 5, 0.0f, 0);
-        fsa->unk33A = 0;
+        fsa->isAnimFinished = 0;
     }
-    if (fsa->enteredAnimState != 0) {
+    if (fsa->enteredState != 0) {
         func_800267A4(self);
         fsa->animTickDelta = 0.01f;
         fsa->unk278 = 0.0f;
     }
-    if (fsa->unk33A != 0) {
+    if (fsa->isAnimFinished != 0) {
         mainSetBits(baddie->unk39E, 0);
         objAnimSet(self, 4, 0.0f, 0);
         fsa->target = NULL;
@@ -515,10 +515,10 @@ static s32 dll_243_anim_state_2(Object *self, ObjFSA_Data *fsa, f32 updateRate) 
 
     baddie = self->data;
     objdata = baddie->objdata;
-    if (fsa->enteredAnimState != 0) {
-        if (fsa->enteredAnimState != 0) {
+    if (fsa->enteredState != 0) {
+        if (fsa->enteredState != 0) {
             objAnimSet(self, (s32) _data_C[mathRnd(0, 4)], 0.0f, 0);
-            fsa->unk33A = 0;
+            fsa->isAnimFinished = 0;
         }
         func_8002674C(self);
         objdata->unk10 = 4;
@@ -534,11 +534,11 @@ static s32 dll_243_anim_state_2(Object *self, ObjFSA_Data *fsa, f32 updateRate) 
 
 // offset: 0x1B40 | func: 19
 static s32 dll_243_anim_state_3(Object *self, ObjFSA_Data *fsa, f32 updateRate) {
-    if (fsa->enteredAnimState != 0) {
+    if (fsa->enteredState != 0) {
         func_8002674C(self);
-        if (fsa->enteredAnimState != 0) {
+        if (fsa->enteredState != 0) {
             objAnimSet(self, mathRnd(6, 7), 0.0f, 0);
-            fsa->unk33A = 0;
+            fsa->isAnimFinished = 0;
         }
     }
     func_80026128(self, 0xA, 1, -1);
@@ -554,11 +554,11 @@ static s32 dll_243_anim_state_3(Object *self, ObjFSA_Data *fsa, f32 updateRate) 
 static s32 dll_243_anim_state_4(Object *self, ObjFSA_Data *fsa, f32 updateRate) {
     Baddie *baddie;
 
-    if (fsa->enteredAnimState != 0) {
+    if (fsa->enteredState != 0) {
         baddie = self->data;
-        if (fsa->enteredAnimState != 0) {
+        if (fsa->enteredState != 0) {
             objAnimSet(self, 3, 0.0f, 0);
-            fsa->unk33A = 0;
+            fsa->isAnimFinished = 0;
         }
         dll_amSfx->Play(self, SOUND_A83_Lunaimar_Grunt, MAX_VOLUME, &baddie->unk3A8, NULL, 0, NULL);
         dll_amSfx->Play(self, SOUND_AA5_Heavy_Thwack, MAX_VOLUME, &baddie->unk3A8, NULL, 0, NULL);
@@ -578,9 +578,9 @@ static s32 dll_243_anim_state_5(Object *self, ObjFSA_Data *fsa, f32 updateRate) 
     fsa->animTickDelta = 0.008f;
     fsa->unk278 = 0.0f;
     fsa->unk27C = 0.0f;
-    if (fsa->enteredAnimState != 0) {
+    if (fsa->enteredState != 0) {
         objAnimSet(self, 5, 0.0f, 0);
-        fsa->unk33A = 0;
+        fsa->isAnimFinished = 0;
     }
     if (!(fsa->unk34A & 1)) {
         dll_amSfx->Play(self, SOUND_A83_Lunaimar_Grunt, MAX_VOLUME, &baddie->unk3A8, NULL, 0, NULL);
@@ -599,12 +599,12 @@ static s32 dll_243_anim_state_5(Object *self, ObjFSA_Data *fsa, f32 updateRate) 
 // offset: 0x1F54 | func: 22
 static s32 dll_243_logic_state_0(Object *self, ObjFSA_Data *fsa, f32 updateRate) {
     if (fsa->target != NULL) {
-        if (fsa->enteredLogicState != 0) {
+        if (fsa->enteredAIState != 0) {
             fsa->unk27C = 0.0f;
             fsa->unk278 = 0.0f;
-            gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, LUNAIMAR_ASTATE_0);
+            dll_objfsa->SetState(self, fsa, LUNAIMAR_ASTATE_0);
         }
-        if (fsa->unk33A != 0) {
+        if (fsa->isAnimFinished != 0) {
             return LUNAIMAR_LSTATE_5 + 1;
         }
     }
@@ -618,7 +618,7 @@ static s32 dll_243_logic_state_1(Object *self, ObjFSA_Data *fsa, f32 updateRate)
     if (fsa->hitpoints <= 0) {
         return LUNAIMAR_LSTATE_2 + 1;
     }
-    if (fsa->unk33A != 0) {
+    if (fsa->isAnimFinished != 0) {
         return LUNAIMAR_LSTATE_5 + 1;
     }
     return 0;
@@ -626,14 +626,14 @@ static s32 dll_243_logic_state_1(Object *self, ObjFSA_Data *fsa, f32 updateRate)
 
 // offset: 0x2020 | func: 24
 static s32 dll_243_logic_state_2(Object *self, ObjFSA_Data *fsa, f32 updateRate) {
-    if (fsa->enteredLogicState != 0) {
-        gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, LUNAIMAR_ASTATE_5);
+    if (fsa->enteredAIState != 0) {
+        dll_objfsa->SetState(self, fsa, LUNAIMAR_ASTATE_5);
         fsa->target = NULL;
         fsa->unk4.mode = 0;
         fsa->unk33D = 0;
         func_800267A4(self);
         self->unkAF |= 8;
-    } else if (fsa->unk33A != 0) {
+    } else if (fsa->isAnimFinished != 0) {
         if (self->setup == NULL) {
             objFreeObject(self);
         }
@@ -647,7 +647,7 @@ static s32 dll_243_logic_state_2(Object *self, ObjFSA_Data *fsa, f32 updateRate)
 static s32 dll_243_logic_state_3(Object *self, ObjFSA_Data *fsa, f32 updateRate) {
     Baddie *baddie;
 
-    if (fsa->enteredLogicState != 0) {
+    if (fsa->enteredAIState != 0) {
         baddie = self->data;
         baddie->unk3B4 = 0;
         mainSetBits(baddie->unk39E, 0);
@@ -658,8 +658,8 @@ static s32 dll_243_logic_state_3(Object *self, ObjFSA_Data *fsa, f32 updateRate)
 
 // offset: 0x2170 | func: 26
 static s32 dll_243_logic_state_4(Object *self, ObjFSA_Data *fsa, f32 updateRate) {
-    if (fsa->enteredLogicState != 0) {
-        gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, LUNAIMAR_ASTATE_1);
+    if (fsa->enteredAIState != 0) {
+        dll_objfsa->SetState(self, fsa, LUNAIMAR_ASTATE_1);
     }
     return 0;
 }
@@ -672,13 +672,13 @@ static s32 dll_243_logic_state_5(Object *self, ObjFSA_Data *fsa, f32 updateRate)
 
     baddie = self->data;
     objdata = baddie->objdata;
-    if (fsa->animState == LUNAIMAR_ASTATE_2) {
+    if (fsa->state == LUNAIMAR_ASTATE_2) {
         objdata->unk0 -= gUpdateRateF;
         if (objdata->unk0 <= 0.0f) {
-            fsa->unk33A = 1;
+            fsa->isAnimFinished = 1;
         }
     }
-    if ((fsa->unk33A != 0) || (fsa->enteredLogicState != 0)) {
+    if ((fsa->isAnimFinished != 0) || (fsa->enteredAIState != 0)) {
         if (baddie->unk3B2 & 4) {
             if ((f32) baddie->unk3E2 < fsa->targetDist) {
                 return LUNAIMAR_LSTATE_4 + 1;
@@ -690,10 +690,10 @@ static s32 dll_243_logic_state_5(Object *self, ObjFSA_Data *fsa, f32 updateRate)
         }
         setup = (Lunaimar_Setup*)self->setup;
         if (mathRnd(0, 0x63) < (s32) setup->base.unk2F) {
-            gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, LUNAIMAR_ASTATE_3);
+            dll_objfsa->SetState(self, fsa, LUNAIMAR_ASTATE_3);
         } else {
             objdata->unk0 = (f32) mathRnd(0xA0, 0x12C);
-            gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, LUNAIMAR_ASTATE_2);
+            dll_objfsa->SetState(self, fsa, LUNAIMAR_ASTATE_2);
         }
     }
 

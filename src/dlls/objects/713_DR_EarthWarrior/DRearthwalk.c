@@ -191,7 +191,7 @@ void DRearthwalk_setup(Object* self, Generic_Setup* setup, s32 arg2) {
         self->shadow->flags |= (OBJ_SHADOW_FLAG_TOP_DOWN | OBJ_SHADOW_FLAG_USE_OBJ_YAW | OBJ_SHADOW_FLAG_CUSTOM_DIR);
         self->shadow->maxDistScale = self->shadow->scale * 0.4f;
     }
-    gDLL_18_objfsa->vtbl->func0(self, &objdata->fsa, 8, 1);
+    dll_objfsa->Init(self, &objdata->fsa, 8, 1);
     objdata->fsa.unk29C = 0.17f;
     objdata->fsa.unk4.mode = DLL27MODE_DISABLED;
     gDLL_27->vtbl->init(&objdata->fsa.unk4, DLL27FLAG_4000000 | DLL27FLAG_2000000 | DLL27FLAG_4, DLL27FLAG_NONE, DLL27MODE_DISABLED);
@@ -295,7 +295,7 @@ void DRearthwalk_control(Object* self) {
             objdata->movedata.unk4A9 |= 1;
         }
         if (gDLL_1_cmdmenu->vtbl->was_this_item_used(BIT_Inventory_Blue_Mushrooms) != 0) {
-            if (fsa->animState == 2) {
+            if (fsa->state == 2) {
                 gDLL_3_Animation->vtbl->start_obj_sequence(EWSEQ_0_EatBlueMushroom_Laying, self, -1);
                 joyDisableButtons(0, A_BUTTON);
             } else {
@@ -358,7 +358,7 @@ static void DRearthwalk_func_B54(Object* self, s32 fsaUpdateRate, s32 arg2) {
     sp54 = camGetMain();
     objdata = self->data;
     objdata->fsa.hitpoints = 0;
-    objdata->fsa.flags &= ~OBJFSA_FLAG_8000;
+    objdata->fsa.flags &= ~OBJFSA_AI_Enabled;
     if (objdata->unkA5A == 2) {
         objdata->fsa.xAnalogInput = (f32) joyGetStickXBuffered(0, arg2);
         objdata->fsa.yAnalogInput = (f32) joyGetStickYBuffered(0, arg2);
@@ -391,7 +391,7 @@ static void DRearthwalk_func_B54(Object* self, s32 fsaUpdateRate, s32 arg2) {
                     if (gDLL_26_Curves->vtbl->func_4704(sp28) != 0) {
                         objdata->unkA58 &= ~0x140;
                         objdata->movedata.unk4A9 &= ~0x2;
-                        gDLL_18_objfsa->vtbl->set_anim_state(self, &objdata->fsa, 7);
+                        dll_objfsa->SetState(self, &objdata->fsa, 7);
                     }
                 } else {
                     sp30 = 0.0f;
@@ -415,11 +415,11 @@ static void DRearthwalk_func_B54(Object* self, s32 fsaUpdateRate, s32 arg2) {
         objdata->fsa.xAnalogInput = 0.0f;
         objdata->fsa.yAnalogInput = 0.0f;
     }
-    objdata->fsa.flags |= OBJFSA_FLAG_400000;
+    objdata->fsa.flags |= OBJFSA_Disable_Collider;
     if (sp50 != 0) {
-        objdata->fsa.flags &= ~OBJFSA_FLAG_400000;
+        objdata->fsa.flags &= ~OBJFSA_Disable_Collider;
     }
-    gDLL_18_objfsa->vtbl->tick(self, &objdata->fsa, (f32) fsaUpdateRate, gUpdateRateF, sAnimStateCallbacks, sLogicStateCallbacks);
+    dll_objfsa->Tick(self, &objdata->fsa, (f32) fsaUpdateRate, gUpdateRateF, sAnimStateCallbacks, sLogicStateCallbacks);
     DRearthwalk_func_1684(self, objdata, &objdata->fsa);
 }
 
@@ -438,7 +438,7 @@ void DRearthwalk_update(Object* self) {
         return;
     }
     
-    if (fsa->animState != 6) {
+    if (fsa->state != 6) {
         dmgType = func_80025F40(self, &hitBy, NULL, NULL);
         if (dmgType != 0) {
             if ((dmgType == Damage_Type_Flame_Command) || (objGetPlayer() == hitBy) || (hitBy->id == OBJ_sword)) {
@@ -452,7 +452,7 @@ void DRearthwalk_update(Object* self) {
             } else {
                 objdata->unkA60_0 = 1;
             }
-            gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, 6);
+            dll_objfsa->SetState(self, fsa, 6);
         }
     }
 
@@ -781,7 +781,7 @@ static s32 DRearthwalk_func_21DC(Object* self, ObjFSA_Data* fsa, f32 updateRate)
     s32 temp_v0;
     
     DRearthwalk_func_2174(self, fsa);
-    if (fsa->unk33A != 0) {
+    if (fsa->isAnimFinished != 0) {
         // idle or idle attack(?) anims
         if (mathRnd(0, 5) == 0) {
             temp_v0 = mathRnd(0, 1);
@@ -802,8 +802,8 @@ static s32 DRearthwalk_func_21DC(Object* self, ObjFSA_Data* fsa, f32 updateRate)
     if (objdata->energy <= 0) {
         return 2 + 1;
     }
-    if (fsa->enteredAnimState != 0) {
-        fsa->animStateTime = 0;
+    if (fsa->enteredState != 0) {
+        fsa->stateTime = 0;
         fsa->animTickDelta = 0.01f;
         fsa->unk2B0 = 18.0f;
         if (self->curModAnimId != _data_DC[0]) {
@@ -828,12 +828,12 @@ static s32 DRearthwalk_func_21DC(Object* self, ObjFSA_Data* fsa, f32 updateRate)
 static s32 DRearthwalk_func_2454(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     DRearthwalk_Data* objdata = self->data;
 
-    fsa->flags |= OBJFSA_FLAG_200000;
+    fsa->flags |= OBJFSA_No_Gravity;
     objdata->talkSeq = EWSEQ_3_INeedEnergy;
     switch (self->curModAnimId) {
     case 10:
         self->unkAF |= ARROW_FLAG_8_No_Targetting;
-        if (fsa->unk33A != 0) {
+        if (fsa->isAnimFinished != 0) {
             // laying anim
             objAnimSet(self, 0xE, 0.0f, 0);
             fsa->animTickDelta = 0.01f;
@@ -858,7 +858,7 @@ static s32 DRearthwalk_func_2454(Object* self, ObjFSA_Data* fsa, f32 updateRate)
         }
         break;
     case 11:
-        if (fsa->unk33A != 0) {
+        if (fsa->isAnimFinished != 0) {
             objdata->movedata.unk4A9 &= ~0x2;
             if (objdata->unkA58 & 0x20) {
                 objdata->rideable = 1;
@@ -890,7 +890,7 @@ static s32 DRearthwalk_func_2704(Object* self, ObjFSA_Data* fsa, f32 updateRate)
     DRearthwalk_Data* objdata = self->data;
     s16 temp_ft1;
     
-    fsa->flags |= OBJFSA_FLAG_200000;
+    fsa->flags |= OBJFSA_No_Gravity;
     if ((fsa->unk328 < (objdata->unkA52 / 3)) || (fsa->analogInputPower == 0.0f)) {
         return 4 + 1;
     }
@@ -928,8 +928,8 @@ static s32 DRearthwalk_func_2860(Object* self, ObjFSA_Data* fsa, f32 updateRate)
 
     sp2C = self->data;
     sp20 = 1;
-    fsa->flags |= OBJFSA_FLAG_200000;
-    if (fsa->enteredAnimState != 0) {
+    fsa->flags |= OBJFSA_No_Gravity;
+    if (fsa->enteredState != 0) {
         fsa->unk32A = 0;
         fsa->unk328 = 0;
     }
@@ -1017,8 +1017,8 @@ static s32 DRearthwalk_func_2D80(Object* self, ObjFSA_Data* fsa, f32 updateRate)
 
     hit = self->objhitInfo;
     objdata = self->data;
-    fsa->flags |= OBJFSA_FLAG_200000;
-    if (fsa->enteredAnimState != 0) {
+    fsa->flags |= OBJFSA_No_Gravity;
+    if (fsa->enteredState != 0) {
         objdata->unkA58 &= ~0x8;
         hit->unk58 |= 0x200;
         if (fsa->unk278 > 0.45f) {
@@ -1039,12 +1039,12 @@ static s32 DRearthwalk_func_2D80(Object* self, ObjFSA_Data* fsa, f32 updateRate)
         }
     }
     hit->unk5F = 5;
-    if (fsa->unk33A != 0) {
+    if (fsa->isAnimFinished != 0) {
         objdata->unkA60_5 = 0;
         return 1 + 1;
     }
     if (self->curModAnimId == 0x14) {
-        gDLL_18_objfsa->vtbl->func7(self, fsa, updateRate, 1);
+        dll_objfsa->Func7(self, fsa, updateRate, 1);
     }
     return 0;
 }
@@ -1054,7 +1054,7 @@ static s32 DRearthwalk_func_2F90(Object* self, ObjFSA_Data* fsa, f32 updateRate)
     DRearthwalk_Data* objdata = self->data;
 
     DRearthwalk_func_2174(self, fsa);
-    if (fsa->enteredAnimState != 0) {
+    if (fsa->enteredState != 0) {
         if (objdata->energy > 0) {
             // hurt while standing anims
             if (objdata->unkA60_0 != 0) {
@@ -1089,7 +1089,7 @@ static s32 DRearthwalk_func_2F90(Object* self, ObjFSA_Data* fsa, f32 updateRate)
 static s32 DRearthwalk_func_311C(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     DRearthwalk_Data* objdata = self->data;
     
-    if (fsa->enteredAnimState != 0) {
+    if (fsa->enteredState != 0) {
         DRearthwalk_func_2174(self, fsa);
         objAnimSet(self, _data_DC[0], 0.0f, 0);
     }

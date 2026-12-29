@@ -72,7 +72,7 @@ void WCTrex_setup(Object* self, Baddie_Setup* setup, s32 reset) {
     ((DLL_53_movelib*)gTempDLLInsts[1])->vtbl->func6(&objdata->movedata, sp3C, sp4C, 8);
     objdata->movedata.unk4A9 |= 0x22;
     gDLL_26_Curves->vtbl->func_4288(&objdata->unk828, self, 1000.0f, &sp38, -1);
-    gDLL_18_objfsa->vtbl->func0(self, &objdata->fsa, 4, 4);
+    dll_objfsa->Init(self, &objdata->fsa, 4, 4);
     objAddObjectType(self, OBJTYPE_Baddie);
 }
 
@@ -81,8 +81,8 @@ void WCTrex_control(Object* self) {
     WCTrex_Data* objdata = self->data;
 
     objdata->playerDist = vec3DistanceXZ(&self->globalPosition, &objGetPlayer()->globalPosition);
-    objdata->fsa.flags |= OBJFSA_FLAG_2000000;
-    gDLL_18_objfsa->vtbl->tick(self, &objdata->fsa, gUpdateRateF, gUpdateRateF, bss_0, bss_10);
+    objdata->fsa.flags |= OBJFSA_2000000;
+    dll_objfsa->Tick(self, &objdata->fsa, gUpdateRateF, gUpdateRateF, bss_0, bss_10);
     if (objdata->flags & 1) {
         objdata->movedata.unk4A9 &= ~1;
     } else {
@@ -148,7 +148,7 @@ static s32 WCTrex_func_584(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
 
 // offset: 0x59C | func: 10 | anim state 1
 static s32 WCTrex_func_59C(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
-    if (fsa->enteredAnimState != 0) {
+    if (fsa->enteredState != 0) {
         objAnimSet(self, 0, 0.0f, 0);
         fsa->animTickDelta = 0.005f;
     }
@@ -160,7 +160,7 @@ static s32 WCTrex_func_608(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     WCTrex_Data* objdata = self->data;
     UnkCurvesStruct* curveStruct = &objdata->unk828;
     
-    if (fsa->enteredAnimState != 0) {
+    if (fsa->enteredState != 0) {
         objAnimSet(self, 1, 0.0f, 0);
     }
     self->velocity.x = (curveStruct->unk0.unk68.x - self->srt.transl.x) * gUpdateRateInverseF;
@@ -178,7 +178,7 @@ static s32 WCTrex_func_728(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     s32 angle;
     f32 xDiff, zDiff;
 
-    if (fsa->enteredAnimState != 0) {
+    if (fsa->enteredState != 0) {
         fsa->animTickDelta = 0.012f;
         xDiff = self->srt.transl.x - player->srt.transl.x;
         zDiff = self->srt.transl.z - player->srt.transl.z;
@@ -199,9 +199,9 @@ static s32 WCTrex_func_800(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     WCTrex_Data* objdata = self->data;
     UnkCurvesStruct* temp_a0 = &objdata->unk828;
 
-    if (fsa->enteredLogicState != 0) {
+    if (fsa->enteredAIState != 0) {
         objdata->flags &= ~1;
-        gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, 2);
+        dll_objfsa->SetState(self, fsa, 2);
     }
     if ((curves_func_800053B0(&temp_a0->unk0, 0.5f) != 0) || (temp_a0->unk0.unk10 != 0)) {
         if (gDLL_26_Curves->vtbl->func_4704(temp_a0) != 0) {
@@ -218,9 +218,9 @@ static s32 WCTrex_func_800(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
 static s32 WCTrex_func_8DC(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     WCTrex_Data* objdata = self->data;
 
-    if (fsa->enteredLogicState != 0) {
+    if (fsa->enteredAIState != 0) {
         objdata->flags |= 1;
-        gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, 1);
+        dll_objfsa->SetState(self, fsa, 1);
     }
     objdata->attackCooldown -= gUpdateRateF;
     if (objdata->playerDist > 220.0f) {
@@ -237,11 +237,11 @@ static s32 WCTrex_func_8DC(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
 static s32 WCTrex_func_9E4(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     WCTrex_Data* objdata = self->data;
 
-    if (fsa->enteredLogicState != 0) {
+    if (fsa->enteredAIState != 0) {
         objdata->flags &= ~1;
-        gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, 3);
+        dll_objfsa->SetState(self, fsa, 3);
     } else {
-        if (fsa->unk33A != 0) {
+        if (fsa->isAnimFinished != 0) {
             return 2 + 1;
         }
     }

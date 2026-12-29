@@ -347,8 +347,8 @@ void dll_702_setup(Object* self, KTrex_Setup* setup, s32 arg2) {
     }
     gDLL_33_BaddieControl->vtbl->setup(self, &setup->base, baddie, 9, 0xC, 0x100, (u8) var_v0, 20.0f);
     self->animCallback = dll_702_func_119C;
-    gDLL_18_objfsa->vtbl->set_anim_state(self, &baddie->fsa, KT_ASTATE_0);
-    baddie->fsa.logicState = KT_LSTATE_2_WALK; // set initial state
+    dll_objfsa->SetState(self, &baddie->fsa, KT_ASTATE_0);
+    baddie->fsa.aiState = KT_LSTATE_2_WALK; // set initial state
     baddie->fsa.target = NULL;
     baddie->fsa.unk4.mode = 0;
     baddie->fsa.unk33D = 0;
@@ -423,7 +423,7 @@ void dll_702_control(Object* self) {
         dll_702_fx_tick(self);
         gDLL_33_BaddieControl->vtbl->func10(self, &baddie->fsa, 0.0f, 0);
         func_80026128(self, 0x17, 1, -1);
-        gDLL_18_objfsa->vtbl->tick(self, &baddie->fsa, gUpdateRateF, gUpdateRateF, sAnimStateCallbacks, sLogicStateCallbacks);
+        dll_objfsa->Tick(self, &baddie->fsa, gUpdateRateF, gUpdateRateF, sAnimStateCallbacks, sLogicStateCallbacks);
         self->srt.transl.y = sKTData->pos.y;
     }
 }
@@ -486,7 +486,7 @@ s16 dll_702_get_fsa_anim_state(Object* self) {
     Baddie *baddie;
     
     baddie = (sBaddie = (Baddie*)self->data);
-    return baddie->fsa.animState;
+    return baddie->fsa.state;
 }
 
 // offset: 0xB88 | func: 9 | export: 8
@@ -911,7 +911,7 @@ static void dll_702_func_1EF0(Object* self, ObjFSA_Data* fsa) {
 
 // offset: 0x23EC | func: 22
 static s32 dll_702_anim_state_0(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
-    if (fsa->enteredAnimState) {
+    if (fsa->enteredState) {
         objAnimSet(self, KTANIM_Idle, 0.0f, 0);
     }
     fsa->animTickDelta = 0.01f;
@@ -925,7 +925,7 @@ static s32 dll_702_anim_state_1(Object* self, ObjFSA_Data* fsa, f32 updateRate) 
     f32 temp_fv0;
     s32 speakFxFlags;
 
-    if (fsa->enteredAnimState) {
+    if (fsa->enteredState) {
         objAnimSet(self, sWalkModAnims[sKTData->anger], 0.0f, 0);
         fsa->unk278 = 0.0f;
         fsa->unk27C = 0.0f;
@@ -955,7 +955,7 @@ static s32 dll_702_anim_state_2(Object* self, ObjFSA_Data* fsa, f32 updateRate) 
     u16 reversed;
 
     reversed = sKTData->flags & KTFLAG_REVERSED;
-    if (fsa->enteredAnimState) {
+    if (fsa->enteredState) {
         objAnimSet(self, sTurn90ModAnims[sKTData->anger & 0xFFFF][reversed], 0.0f, 0);
         fsa->animTickDelta = sTurn90AnimTickDeltas[sKTData->anger];
         sKTData->turnStartYaw = self->srt.yaw;
@@ -965,7 +965,7 @@ static s32 dll_702_anim_state_2(Object* self, ObjFSA_Data* fsa, f32 updateRate) 
     dll_702_anim_event_to_fx(KTANIM_EVT_0_Speak, KTFX_Sound_68E); // on event 1 -> little noise he makes on the corner
     dll_702_anim_event_to_fx(KTANIM_EVT_7, KTFX_Sound_WallSlam); // on event 7 -> wall slam fx
     fsa->unk340 |= 1;
-    gDLL_18_objfsa->vtbl->func7(self, fsa, gUpdateRateF, 3);
+    dll_objfsa->Func7(self, fsa, gUpdateRateF, 3);
     tempSRT.yaw = sKTData->turnStartYaw;
     tempSRT.pitch = 0;
     tempSRT.roll = 0;
@@ -989,7 +989,7 @@ static s32 dll_702_anim_state_3(Object* self, ObjFSA_Data* fsa, f32 updateRate) 
     u16 reversed;
 
     reversed = sKTData->flags & KTFLAG_REVERSED;
-    if (fsa->enteredAnimState) {
+    if (fsa->enteredState) {
         objAnimSet(self, KTANIM_Turn_180, 0.0f, 0);
         fsa->animTickDelta = 0.005f;
         fsa->unk278 = 0.0f;
@@ -1007,7 +1007,7 @@ static s32 dll_702_anim_state_3(Object* self, ObjFSA_Data* fsa, f32 updateRate) 
 // offset: 0x29D0 | func: 26
 /** Roar, standing in place. */
 static s32 dll_702_anim_state_4(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
-    if (fsa->enteredAnimState) {
+    if (fsa->enteredState) {
         objAnimSet(self, sRoarModAnims[sKTData->roarType], 0.0f, 0);
         fsa->animTickDelta = sRoarAnimTickDeltas[sKTData->roarType];
         fsa->unk278 = 0.0f;
@@ -1022,7 +1022,7 @@ static s32 dll_702_anim_state_4(Object* self, ObjFSA_Data* fsa, f32 updateRate) 
 // offset: 0x2AF0 | func: 27
 /** Roar, after completing a charge. */
 static s32 dll_702_anim_state_5(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
-    if (fsa->enteredAnimState) {
+    if (fsa->enteredState) {
         objAnimSet(self, sChargeEndModAnims[sKTData->anger], 0.0f, 0);
         fsa->animTickDelta = 0.005f;
         fsa->unk278 = 0.0f;
@@ -1037,7 +1037,7 @@ static s32 dll_702_anim_state_5(Object* self, ObjFSA_Data* fsa, f32 updateRate) 
 // offset: 0x2BA4 | func: 28
 /** Zapped, fall down. */
 static s32 dll_702_anim_state_6(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
-    if (fsa->enteredAnimState) {
+    if (fsa->enteredState) {
         objAnimSet(self, KTANIM_FallDown, 0.0f, 0);
         fsa->animTickDelta = 0.006f;
         fsa->unk278 = 0.0f;
@@ -1051,7 +1051,7 @@ static s32 dll_702_anim_state_6(Object* self, ObjFSA_Data* fsa, f32 updateRate) 
 // offset: 0x2C54 | func: 29
 /** Knocked over on the ground. */
 static s32 dll_702_anim_state_7(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
-    if (fsa->enteredAnimState) {
+    if (fsa->enteredState) {
         objAnimSet(self, KTANIM_FlailOnGround, 0.0f, 0);
         fsa->animTickDelta = 0.01f;
     }
@@ -1063,7 +1063,7 @@ static s32 dll_702_anim_state_7(Object* self, ObjFSA_Data* fsa, f32 updateRate) 
 // offset: 0x2CF8 | func: 30
 /** Standing back up, after being zapped and knocked down. */
 static s32 dll_702_anim_state_8(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
-    if (fsa->enteredAnimState) {
+    if (fsa->enteredState) {
         objAnimSet(self, KTANIM_GetBackUp, 0.0f, 0);
         fsa->animTickDelta = 0.0017f;
     }
@@ -1079,7 +1079,7 @@ static s32 dll_702_logic_state_0(Object *self, ObjFSA_Data* fsa, f32 updateRate)
 // offset: 0x2D98 | func: 32
 /** Boss defeated. */
 static s32 dll_702_logic_state_1(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
-    if (fsa->enteredLogicState) {
+    if (fsa->enteredAIState) {
         gDLL_28_ScreenFade->vtbl->fade(30, SCREEN_FADE_BLACK);
         main_func_80013FB4();
         self->unkAF |= 8;
@@ -1098,8 +1098,8 @@ static s32 dll_702_logic_state_2(Object* self, ObjFSA_Data* fsa, f32 updateRate)
     s32 reversed;
 
     objsetup = (KTrex_Setup*)self->setup;
-    if (fsa->enteredLogicState) {
-        gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, KT_ASTATE_1_MOVING_STRAIGHT);
+    if (fsa->enteredAIState) {
+        dll_objfsa->SetState(self, fsa, KT_ASTATE_1_MOVING_STRAIGHT);
         sKTData->anger = 0;
         sKTData->flags &= ~KTFLAG_ROLLED_CHANCE;
         fsa->speed = objsetup->speeds[sKTData->anger] / 1000.0f;
@@ -1142,9 +1142,9 @@ static s32 dll_702_logic_state_2(Object* self, ObjFSA_Data* fsa, f32 updateRate)
 // offset: 0x3160 | func: 34
 /** Turn 90 degrees around a corner. */
 static s32 dll_702_logic_state_3(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
-    if (fsa->enteredLogicState) {
-        gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, KT_ASTATE_2_TURN_90);
-    } else if (fsa->unk33A != 0) {
+    if (fsa->enteredAIState) {
+        dll_objfsa->SetState(self, fsa, KT_ASTATE_2_TURN_90);
+    } else if (fsa->isAnimFinished != 0) {
         sKTData->segmentPos = dll_702_get_obj_segment_pos(self, sKTData);
         return dll_702_pop_state() + 1;
     }
@@ -1160,15 +1160,15 @@ static s32 dll_702_logic_state_4(Object* self, ObjFSA_Data* fsa, f32 updateRate)
     u16 temp_t3;
 
     objsetup = (KTrex_Setup*)self->setup;
-    if (fsa->enteredLogicState) {
-        gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, KT_ASTATE_4_ROAR);
+    if (fsa->enteredAIState) {
+        dll_objfsa->SetState(self, fsa, KT_ASTATE_4_ROAR);
         sKTData->timer = (f32) objsetup->roarTime[sKTData->roarType];
     } else {
         sKTData->timer -= gUpdateRateF;
         if (sKTData->timer < 0.0f) {
             sKTData->timer = 0.0f;
         }
-        if ((fsa->unk33A != 0) && (sKTData->timer <= 0.0f)) {
+        if ((fsa->isAnimFinished != 0) && (sKTData->timer <= 0.0f)) {
             return dll_702_pop_state() + 1;
         }
     }
@@ -1181,8 +1181,8 @@ static s32 dll_702_logic_state_5(Object* self, ObjFSA_Data* fsa, f32 updateRate)
     KTrex_Setup* objsetup;
 
     objsetup = (KTrex_Setup*)self->setup;
-    if (fsa->enteredLogicState) {
-        gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, KT_ASTATE_1_MOVING_STRAIGHT);
+    if (fsa->enteredAIState) {
+        dll_objfsa->SetState(self, fsa, KT_ASTATE_1_MOVING_STRAIGHT);
         sKTData->anger = 1;
         fsa->speed = objsetup->speeds[sKTData->anger] / 1000.0f;
     }
@@ -1204,9 +1204,9 @@ static s32 dll_702_logic_state_5(Object* self, ObjFSA_Data* fsa, f32 updateRate)
 // offset: 0x3490 | func: 37
 /** Handle end of a charge. */
 static s32 dll_702_logic_state_6(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
-    if (fsa->enteredLogicState) {
-        gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, KT_ASTATE_5_CHARGE_END);
-    } else if (fsa->unk33A != 0) {
+    if (fsa->enteredAIState) {
+        dll_objfsa->SetState(self, fsa, KT_ASTATE_5_CHARGE_END);
+    } else if (fsa->isAnimFinished != 0) {
         return dll_702_pop_state() + 1;
     }
 
@@ -1216,10 +1216,10 @@ static s32 dll_702_logic_state_6(Object* self, ObjFSA_Data* fsa, f32 updateRate)
 // offset: 0x3518 | func: 38
 /** Got zapped, fall down. */
 static s32 dll_702_logic_state_7(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
-    if (fsa->enteredLogicState) {
-        gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, KT_ASTATE_6_ZAPPED);
+    if (fsa->enteredAIState) {
+        dll_objfsa->SetState(self, fsa, KT_ASTATE_6_ZAPPED);
         self->unkAF &= ~0x8;
-    } else if (fsa->unk33A != 0) {
+    } else if (fsa->isAnimFinished != 0) {
         return KT_LSTATE_8_ON_GROUND + 1;
     }
 
@@ -1232,8 +1232,8 @@ static s32 dll_702_logic_state_8(Object* self, ObjFSA_Data* fsa, f32 updateRate)
     KTrex_Setup* objsetup;
 
     objsetup = (KTrex_Setup*)self->setup;
-    if (fsa->enteredLogicState) {
-        gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, KT_ASTATE_7_ON_GROUND);
+    if (fsa->enteredAIState) {
+        dll_objfsa->SetState(self, fsa, KT_ASTATE_7_ON_GROUND);
         sKTData->timer = (f32) objsetup->vulnerableTime[sKTData->fightProgress >> 1];
         sKTData->flags |= KTFLAG_VULNERABLE;
         sKTData->flags &= ~KTFLAG_DAMAGED;
@@ -1259,9 +1259,9 @@ static s32 dll_702_logic_state_8(Object* self, ObjFSA_Data* fsa, f32 updateRate)
 static s32 dll_702_logic_state_9(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     u16 ktflags;
     
-    if (fsa->enteredLogicState) {
-        gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, KT_ASTATE_8_STAND_UP);
-    } else if (fsa->unk33A != 0) {
+    if (fsa->enteredAIState) {
+        dll_objfsa->SetState(self, fsa, KT_ASTATE_8_STAND_UP);
+    } else if (fsa->isAnimFinished != 0) {
         if (sKTData->flags & KTFLAG_DAMAGED) {
             sKTData->fightProgress += 1;
             mainSetBits(BIT_572_KT_FightProgress, sKTData->fightProgress);
@@ -1285,8 +1285,8 @@ static s32 dll_702_logic_state_10(Object* self, ObjFSA_Data* fsa, f32 updateRate
     objsetup = (KTrex_Setup*)self->setup;
     segment = KTFLAG_GET_SEGMENT(sKTData->flags);
     reversed = sKTData->flags & KTFLAG_REVERSED;
-    if (fsa->enteredLogicState) {
-        gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, KT_ASTATE_1_MOVING_STRAIGHT);
+    if (fsa->enteredAIState) {
+        dll_objfsa->SetState(self, fsa, KT_ASTATE_1_MOVING_STRAIGHT);
         sKTData->anger = 2;
         fsa->speed = objsetup->speeds[sKTData->anger] / 1000.0f;
     }
@@ -1318,9 +1318,9 @@ static s32 dll_702_logic_state_10(Object* self, ObjFSA_Data* fsa, f32 updateRate
 // offset: 0x3AA0 | func: 42
 /** Turn 180 to reverse direction to move around the arena. */
 static s32 dll_702_logic_state_11(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
-    if (fsa->enteredLogicState) {
-        gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, KT_ASTATE_3_TURN_180);
-    } else if (fsa->unk33A != 0) {
+    if (fsa->enteredAIState) {
+        dll_objfsa->SetState(self, fsa, KT_ASTATE_3_TURN_180);
+    } else if (fsa->isAnimFinished != 0) {
         sKTData->flags ^= KTFLAG_REVERSED;
         if (sKTData->flags & KTFLAG_REVERSED) {
             sKTData->segA_X = sKTData->segEndCCW_X;

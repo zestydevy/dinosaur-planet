@@ -165,8 +165,8 @@ void Tentacle_obj_Setup(Object* self, Baddie_Setup* setup, s32 reset) {
         var_s1_2 += 1;
     }
     objAnimSet(self, 0, 0.0f, 0);
-    baddie->fsa.animState = 0;
-    baddie->fsa.logicState = 0;
+    baddie->fsa.state = 0;
+    baddie->fsa.aiState = 0;
     baddie->unk3B6 = 0;
     baddie->unk3B4 = 0;
     baddie->fsa.unk4.mode = 0;
@@ -323,7 +323,7 @@ static void Tentacle_func_C8C(Object* self) {
     self->srt.yaw = 0;
     objdata->unk468 += (objdata->unk46C * gUpdateRate);
     if ((objdata->unk468 + (objdata->unk46C * gUpdateRate)) > 0x186A0) {
-        if (baddie->fsa.logicState == 2) {
+        if (baddie->fsa.aiState == 2) {
             if (player != NULL) {
                 temp_s6 = mathAtan2f(self->srt.transl.x - player->srt.transl.x, self->srt.transl.z - player->srt.transl.z) + 0x8000;
                 var_s4 = 0x7FFFFFFF;
@@ -506,7 +506,7 @@ void Tentacle_obj_Control(Object* self) {
             dll_BaddieControl->func10(self, &baddie->fsa, 0.0f, -1);
             baddie->unk3AC = self->animObj;
             self->animObj = NULL;
-            gDLL_18_objfsa->vtbl->tick(self, &baddie->fsa, gUpdateRateF, gUpdateRateF, bss_0, bss_8);
+            dll_objfsa->Tick(self, &baddie->fsa, gUpdateRateF, gUpdateRateF, bss_0, bss_8);
             self->animObj = baddie->unk3AC;
         }
     }
@@ -747,8 +747,8 @@ u32 Tentacle_obj_GetDataSize(Object* self, u32 offsetAddr) {
 // offset: 0x2724 | func: 16
 static s32 Tentacle_func_2724(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     fsa->unk341 = 1;
-    if (fsa->enteredAnimState) {}
-    if (fsa->enteredAnimState) {
+    if (fsa->enteredState) {}
+    if (fsa->enteredState) {
         func_8002674C(self);
     }
     func_80026128(self, 0xA, 1, -1);
@@ -761,7 +761,7 @@ static s32 Tentacle_func_2724(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
 // offset: 0x27C8 | func: 17
 static s32 Tentacle_func_27C8(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     if (fsa->target != NULL) {
-        fsa->animState = 0;
+        fsa->state = 0;
         fsa->unk27C = 0.0f;
         fsa->unk278 = 0.0f;
         return FSA_NEXT(1);

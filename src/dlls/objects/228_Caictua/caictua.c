@@ -164,8 +164,8 @@ void Caictua_obj_Setup(Object* self, Baddie_Setup* objSetup, s32 reset) {
     
     objAnimSet(self, 0, 0.0f, 0);
     
-    baddie->fsa.animState = Caictua_ASTATE_0_Idle;
-    baddie->fsa.logicState = Caictua_LSTATE_0_Top;
+    baddie->fsa.state = Caictua_ASTATE_0_Idle;
+    baddie->fsa.aiState = Caictua_LSTATE_0_Top;
     baddie->fsa.unk4.mode = 0;
     
     func_800267A4(self);
@@ -268,7 +268,7 @@ u32 Caictua_obj_GetDataSize(Object* self, u32 offsetAddr) {
 // offset: 0x5D4 | func: 8 | export: 7
 s16 Caictua_GetAnimState(Object* self, s32 unused) {
     Baddie* baddie = self->data;
-    return baddie->fsa.animState;
+    return baddie->fsa.state;
 }
 
 // offset: 0x5E8 | func: 9 | export: 8
@@ -302,7 +302,7 @@ void Caictua_checkHit(Object* self, Baddie* baddie, ObjFSA_Data* fsa) {
     }
     
     if (!(baddie->unk3B0 & 0x20)) {
-        gDLL_33_BaddieControl->vtbl->func14(self, (Baddie*)fsa, &baddie->unk3B2, 2, 3, baddie->unk3A6, baddie->unk3A4);
+        gDLL_33_BaddieControl->vtbl->func14(self, fsa, &baddie->unk3B2, 2, 3, baddie->unk3A6, baddie->unk3A4);
     }
 
     gDLL_33_BaddieControl->vtbl->func20(self, fsa, &baddie->unk34C, baddie->unk39E, NULL, 0, 0, 0);
@@ -474,7 +474,7 @@ void Caictua_tickWithTarget(Object* self, Baddie* baddie, ObjFSA_Data* fsa) {
     gDLL_33_BaddieControl->vtbl->func10(self, fsa, 0.0f, -1);
     baddie->unk3AC = self->animObj;
     self->animObj = NULL;
-    gDLL_18_objfsa->vtbl->tick(self, fsa, gUpdateRateF, gUpdateRateF, sAnimStateCallbacks, sLogicStateCallbacks);
+    dll_objfsa->Tick(self, fsa, gUpdateRateF, gUpdateRateF, sAnimStateCallbacks, sLogicStateCallbacks);
     self->animObj = baddie->unk3AC;
 }
 
@@ -498,7 +498,7 @@ void Caictua_tickWithoutTarget(Object* self, Baddie* baddie, ObjFSA_Data* fsa) {
     }
     
     //Respawn after a while
-    if ((objData->respawnTimer > 0.0f) && ((fsa->logicState != Caictua_LSTATE_3_Dead) || (baddie->unk3B0 & 1))) {
+    if ((objData->respawnTimer > 0.0f) && ((fsa->aiState != Caictua_LSTATE_3_Dead) || (baddie->unk3B0 & 1))) {
         if (objData->respawnTimer >= objData->respawnDuration) {
             gDLL_33_BaddieControl->vtbl->func9(self, fsa, &baddie->unk34C, baddie->unk39E, NULL, 0, 0, 0, -1);
             objData->respawnTimer = 0.0f;
@@ -610,7 +610,7 @@ s32 Caictua_animState0Idle(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     
     fsa->unk341 = 1;
     
-    if (fsa->enteredAnimState) {
+    if (fsa->enteredState) {
         func_8002674C(self);
     }
     
@@ -658,9 +658,9 @@ s32 Caictua_animState1Attacking(Object* self, ObjFSA_Data* fsa, f32 updateRate) 
     
     fsa->unk341 = 1;
 
-    if (fsa->enteredAnimState) {
+    if (fsa->enteredState) {
         objAnimSet(self, 0, 0.0f, 0);
-        fsa->unk33A = FALSE;
+        fsa->isAnimFinished = FALSE;
     }
     
     fsa->animTickDelta = 0.015f;
@@ -671,7 +671,7 @@ s32 Caictua_animState1Attacking(Object* self, ObjFSA_Data* fsa, f32 updateRate) 
         dll_amSfx->Play(self, SOUND_71F, MAX_VOLUME, NULL, NULL, 0, NULL);
     }
     
-    if (fsa->unk33A) {
+    if (fsa->isAnimFinished) {
         return FSA_NEXT(Caictua_ASTATE_0_Idle);
     } else {
         return 0;
@@ -682,14 +682,14 @@ s32 Caictua_animState1Attacking(Object* self, ObjFSA_Data* fsa, f32 updateRate) 
 s32 Caictua_animState2Hit(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     fsa->unk341 = 3;
     
-    if (fsa->enteredAnimState) {
+    if (fsa->enteredState) {
         objAnimSet(self, 0, 0.0f, 0);
-        fsa->unk33A = FALSE;
+        fsa->isAnimFinished = FALSE;
     }
     
     fsa->animTickDelta = 0.015f;
     
-    if (fsa->enteredAnimState) {
+    if (fsa->enteredState) {
         Caictua_cactusToCactusCommunication(self);
         dll_amSfx->Play(self, SOUND_720, MAX_VOLUME, NULL, NULL, 0, NULL);
     }
@@ -707,19 +707,19 @@ s32 Caictua_animState3Dying(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     
     fsa->unk341 = 3;
     
-    if (fsa->enteredAnimState) {
+    if (fsa->enteredState) {
         fsa->target = NULL;
         fsa->unk4.mode = 0;
         fsa->unk33D = 0;
         self->unkAF |= ARROW_FLAG_8_No_Targetting;
-        gDLL_18_objfsa->vtbl->func21(self, fsa, 60, 10, 0);
+        dll_objfsa->SpawnParticles(self, fsa, PARTICLE_3C, 10, 0);
         dll_amSfx->Play(self, SOUND_723, MAX_VOLUME, NULL, NULL, 0, NULL);
         func_800267A4(self);
     }
     
-    if (fsa->enteredAnimState) {
+    if (fsa->enteredState) {
         objAnimSet(self, 0, 0.0f, 0);
-        fsa->unk33A = FALSE;
+        fsa->isAnimFinished = FALSE;
     }
     
     fsa->animTickDelta = 0.0f;
@@ -730,13 +730,13 @@ s32 Caictua_animState3Dying(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
         self->opacity = 0;
     }
     
-    if (fsa->unk33A && (self->opacity == 0) && (objData->respawnTimer == 0.0f)) {
+    if (fsa->isAnimFinished && (self->opacity == 0) && (objData->respawnTimer == 0.0f)) {
         objData->respawnTimer = 1.0f;
         mainSetBits(baddie->unk39E, FALSE);
         mainSetBits(baddie->unk39C, TRUE);
         objAnimSet(self, 0, 0.0f, 0);
         baddie->unk3B6 = FALSE;
-        fsa->animState = Caictua_ASTATE_0_Idle;
+        fsa->state = Caictua_ASTATE_0_Idle;
     }
     
     return 0;
@@ -759,7 +759,7 @@ s32 Caictua_logicState1Hit(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
         return FSA_NEXT(Caictua_LSTATE_2_Dying);
     }
     
-    if (fsa->unk33A) {
+    if (fsa->isAnimFinished) {
         return FSA_NEXT(Caictua_LSTATE_5_Engage);
     }
     
@@ -774,12 +774,12 @@ s32 Caictua_logicState3Dying(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     baddie = self->data;
     objData = baddie->objdata;
     
-    if (fsa->enteredLogicState) {
+    if (fsa->enteredAIState) {
         objData->respawnTimer = 0.0f;
         objData->unkC = 0.0f;
         objData->unk8 = 0.0f;
-        fsa->animState = Caictua_ASTATE_3_Dying;
-    } else if (fsa->unk33A) {
+        fsa->state = Caictua_ASTATE_3_Dying;
+    } else if (fsa->isAnimFinished) {
         objSendMesgMany(0, 3, self, MSG_Clear_Target, self);
         
         //@bug?: freeing before reaching next state, so a collectable won't be dropped?
@@ -798,7 +798,7 @@ s32 Caictua_logicState3Dead(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     Baddie* baddie = self->data;
     
     //Drop a collectable
-    if (fsa->enteredLogicState) {
+    if (fsa->enteredAIState) {
         gDLL_33_BaddieControl->vtbl->drop_collectable(self, baddie->unk3E0, -1, 0);
     }
     
@@ -813,11 +813,11 @@ s32 Caictua_logicState4Disengage(Object* self, ObjFSA_Data* fsa, f32 updateRate)
     baddie = self->data;
     objData = baddie->objdata;
     
-    if (fsa->enteredLogicState) {
+    if (fsa->enteredAIState) {
         objData->respawnTimer = 0.0f;
         objData->unkC = 0.0f;
         objData->unk8 = 0.0f;
-        fsa->animState = Caictua_ASTATE_0_Idle;
+        fsa->state = Caictua_ASTATE_0_Idle;
     }
 
     return 0;
@@ -827,12 +827,12 @@ s32 Caictua_logicState4Disengage(Object* self, ObjFSA_Data* fsa, f32 updateRate)
 s32 Caictua_logicState5Engage(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     Baddie* baddie = self->data;
 
-    if (fsa->unk33A || fsa->enteredLogicState) {
+    if (fsa->isAnimFinished || fsa->enteredAIState) {
         if (gDLL_33_BaddieControl->vtbl->func16(self, fsa, baddie->unk3E2, TRUE)) {
             return FSA_NEXT(Caictua_LSTATE_4_Disengage);
         }
         
-        fsa->animState = Caictua_ASTATE_0_Idle;
+        fsa->state = Caictua_ASTATE_0_Idle;
     }
     
     return 0;

@@ -116,9 +116,9 @@ void ScorpionRobot_setup(Object* self, Baddie_Setup* setup, s32 reset) {
     objdata->spinSpeed = 0x10E1;
 
     objAnimSet(self, SCORP_ROBO_MODANIM_2_Fold, 1.0f, 0);
-    baddie->fsa.animState = SCORP_ROBO_STATE_0_Spinning;
-    baddie->fsa.logicState = 0;
-    baddie->fsa.flags |= OBJFSA_FLAG_1000000;
+    baddie->fsa.state = SCORP_ROBO_STATE_0_Spinning;
+    baddie->fsa.aiState = 0;
+    baddie->fsa.flags |= OBJFSA_Disable_Physics;
     baddie->fsa.hitpoints = 12;
     baddie->unk3B6 = 0;
     baddie->unk3B4 = 0;
@@ -170,7 +170,7 @@ void ScorpionRobot_control(Object* self) {
                 baddie->fsa.targetDist = sqrtf(SQ(sp70[0]) + SQ(sp70[1]) + SQ(sp70[2]));
             }
             if (!(baddie->unk3B0 & 0x20)) {
-                gDLL_33_BaddieControl->vtbl->func14(self, baddie, &baddie->unk3B2, -1, -1,  baddie->unk3A6, baddie->unk3A4);
+                gDLL_33_BaddieControl->vtbl->func14(self, &baddie->fsa, &baddie->unk3B2, -1, -1,  baddie->unk3A6, baddie->unk3A4);
             }
             gDLL_33_BaddieControl->vtbl->func20(self, &baddie->fsa, &baddie->unk34C, baddie->unk39E, NULL, 0, 0, 0);
             if (baddie->fsa.hitpoints > 0) {
@@ -193,9 +193,9 @@ void ScorpionRobot_control(Object* self) {
                     dll_amSfx->Play(self, SOUND_6E7_ScorpionRobot_Damaged, MAX_VOLUME, NULL, NULL, 0, NULL);
                 }
             } else {
-                if ((baddie->fsa.animState != SCORP_ROBO_STATE_7_Dead) && (baddie->fsa.animState != SCORP_ROBO_STATE_6_Dying)) {
+                if ((baddie->fsa.state != SCORP_ROBO_STATE_7_Dead) && (baddie->fsa.state != SCORP_ROBO_STATE_6_Dying)) {
                     dll_amSfx->Play(self, SOUND_6F8_ScorpionRobot_Destroyed, MAX_VOLUME, NULL, NULL, 0, NULL);
-                    gDLL_18_objfsa->vtbl->set_anim_state(self, &baddie->fsa, SCORP_ROBO_STATE_6_Dying);
+                    dll_objfsa->SetState(self, &baddie->fsa, SCORP_ROBO_STATE_6_Dying);
                     objdata->enteredState = 1;
                     baddie->fsa.target = NULL;
                 }
@@ -203,7 +203,7 @@ void ScorpionRobot_control(Object* self) {
             gDLL_33_BaddieControl->vtbl->func10(self, &baddie->fsa, 0.0f, -1);
             baddie->unk3AC = self->animObj;
             self->animObj = NULL;
-            gDLL_18_objfsa->vtbl->tick(self, &baddie->fsa, gUpdateRateF, gUpdateRateF, sStateCallbacks, sAIStateCallbacks);
+            dll_objfsa->Tick(self, &baddie->fsa, gUpdateRateF, gUpdateRateF, sStateCallbacks, sAIStateCallbacks);
             self->animObj = baddie->unk3AC;
         }
     }
@@ -311,7 +311,7 @@ static s32 ScorpionRobot_state_0_spinning(Object* self, ObjFSA_Data* fsa, f32 up
         baddie->unk3B6 = 0;
         if ((baddie->unk3F8 != NULL) && (gDLL_26_Curves->vtbl->func_4288(baddie->unk3F8, self, 500.0f, data_24, -1) != 0)) {
             baddie->unk3B2 &= ~8;
-            gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, SCORP_ROBO_STATE_1_WaitForPlayer);
+            dll_objfsa->SetState(self, fsa, SCORP_ROBO_STATE_1_WaitForPlayer);
             objdata->enteredState = 1;
             return 0;
         }
@@ -326,7 +326,7 @@ static s32 ScorpionRobot_state_0_spinning(Object* self, ObjFSA_Data* fsa, f32 up
                 && (gDLL_26_Curves->vtbl->func_4704(sp54) != 0) 
                 && (gDLL_26_Curves->vtbl->func_4288(baddie->unk3F8, self, 500.0f, data_24, -1) != 0)) {
             baddie->unk3B2 &= ~8;
-            gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, SCORP_ROBO_STATE_1_WaitForPlayer);
+            dll_objfsa->SetState(self, fsa, SCORP_ROBO_STATE_1_WaitForPlayer);
             objdata->enteredState = 1;
             return 0;
         }
@@ -348,7 +348,7 @@ static s32 ScorpionRobot_state_0_spinning(Object* self, ObjFSA_Data* fsa, f32 up
 
     self->velocity.x *= 0.97f;
     self->velocity.z *= 0.97f;
-    fsa->flags |= 0x4000;
+    fsa->flags |= OBJFSA_Disable_Upright;
     temp_fs0 = self->velocity.x - sp50;
     temp_fa1 = self->velocity.z - sp4C;
     self->srt.yaw = Arctanf(temp_fs0, temp_fa1);
@@ -359,7 +359,7 @@ static s32 ScorpionRobot_state_0_spinning(Object* self, ObjFSA_Data* fsa, f32 up
     func_80028D2C(self);
     objMove(self, self->velocity.x, self->velocity.y, self->velocity.z);
     if (ScorpionRobot_is_obj_in_range(self, player, (f32) baddie->unk3E2) != 0) {
-        gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, SCORP_ROBO_STATE_2_Unfold);
+        dll_objfsa->SetState(self, fsa, SCORP_ROBO_STATE_2_Unfold);
         objdata->enteredState = 1;
         fsa->target = player;
     }
@@ -375,7 +375,7 @@ static s32 ScorpionRobot_state_1_wait_for_player(Object* self, ObjFSA_Data* fsa,
     
     fsa->unk341 = 0;
     if (ScorpionRobot_is_obj_in_range(self, player, (f32) baddie->unk3E2) != 0) {
-        gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, SCORP_ROBO_STATE_2_Unfold);
+        dll_objfsa->SetState(self, fsa, SCORP_ROBO_STATE_2_Unfold);
         objdata->enteredState = 1;
         fsa->target = player;
     }
@@ -397,7 +397,7 @@ static s32 ScorpionRobot_state_2_unfold(Object* self, ObjFSA_Data* fsa, f32 upda
     }
     self->velocity.x *= 0.97f;
     self->velocity.z *= 0.97f;
-    fsa->flags |= 0x4000;
+    fsa->flags |= OBJFSA_Disable_Upright;
     self->srt.pitch -= (self->srt.pitch >> 2);
     func_80026128(self, 0xA, 1, -1);
     self->objhitInfo->unk5D = 0xA;
@@ -405,7 +405,7 @@ static s32 ScorpionRobot_state_2_unfold(Object* self, ObjFSA_Data* fsa, f32 upda
     func_80028D2C(self);
     objMove(self, self->velocity.x, self->velocity.y, self->velocity.z);
     if ((self->curModAnimId == SCORP_ROBO_MODANIM_0_Unfold) && (self->animProgress == 1.0f)) {
-        gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, SCORP_ROBO_STATE_3_Attacking);
+        dll_objfsa->SetState(self, fsa, SCORP_ROBO_STATE_3_Attacking);
         objdata->enteredState = 1;
     }
     ScorpionRobot_ramp_down_spin_speed(objdata);
@@ -426,7 +426,7 @@ static s32 ScorpionRobot_state_3_attacking(Object* self, ObjFSA_Data* fsa, f32 u
     }
     self->velocity.x *= 0.85f;
     self->velocity.z *= 0.85f;
-    fsa->flags |= 0x4000;
+    fsa->flags |= OBJFSA_Disable_Upright;
     self->srt.pitch -= (self->srt.pitch >> 2);
     func_80026128(self, 0xA, 1, -1);
     self->objhitInfo->unk5D = 0xA;
@@ -471,7 +471,7 @@ static s32 ScorpionRobot_state_3_attacking(Object* self, ObjFSA_Data* fsa, f32 u
         }
     }
     if (ScorpionRobot_is_obj_in_range(self, fsa->target, (f32) baddie->unk3E2 * 1.5f) == 0) {
-        gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, SCORP_ROBO_STATE_4_Fold);
+        dll_objfsa->SetState(self, fsa, SCORP_ROBO_STATE_4_Fold);
         objdata->enteredState = 1;
         fsa->target = NULL;
     }
@@ -493,7 +493,7 @@ static s32 ScorpionRobot_state_4_fold(Object* self, ObjFSA_Data* fsa, f32 update
     }
     self->velocity.x *= 0.97f;
     self->velocity.z *= 0.97f;
-    fsa->flags |= 0x4000;
+    fsa->flags |= OBJFSA_Disable_Upright;
     self->srt.pitch -= (self->srt.pitch >> 2);
     func_80026128(self, 0xA, 1, -1);
     self->objhitInfo->unk5D = 0xA;
@@ -501,7 +501,7 @@ static s32 ScorpionRobot_state_4_fold(Object* self, ObjFSA_Data* fsa, f32 update
     func_80028D2C(self);
     objMove(self, self->velocity.x, self->velocity.y, self->velocity.z);
     if ((self->curModAnimId == SCORP_ROBO_MODANIM_2_Fold) && (self->animProgress == 1.0f)) {
-        gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, SCORP_ROBO_STATE_0_Spinning);
+        dll_objfsa->SetState(self, fsa, SCORP_ROBO_STATE_0_Spinning);
         objdata->enteredState = 1;
         fsa->target = NULL;
     }
@@ -525,7 +525,7 @@ static s32 ScorpionRobot_state_5_damage_recoil(Object* self, ObjFSA_Data* fsa, f
     self->objhitInfo->unk5E = 1;
     func_80028D2C(self);
     if ((self->curModAnimId == SCORP_ROBO_MODANIM_4_DamageRecoil) && (self->animProgress == 1.0f)) {
-        gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, SCORP_ROBO_STATE_3_Attacking);
+        dll_objfsa->SetState(self, fsa, SCORP_ROBO_STATE_3_Attacking);
         objdata->enteredState = 1;
     }
     ScorpionRobot_ramp_down_spin_speed(objdata);
@@ -545,11 +545,11 @@ static s32 ScorpionRobot_state_6_dying(Object* self, ObjFSA_Data* fsa, f32 updat
     }
     self->velocity.x *= 0.97f;
     self->velocity.z *= 0.97f;
-    fsa->flags |= OBJSTATE_PRINT_DISABLED;
+    fsa->flags |= OBJFSA_Disable_Upright;
     self->srt.pitch -= (self->srt.pitch >> 2);
     objMove(self, self->velocity.x, self->velocity.y, self->velocity.z);
     if ((self->curModAnimId == SCORP_ROBO_MODANIM_5_Die) && (self->animProgress == 1.0f)) {
-        gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, SCORP_ROBO_STATE_7_Dead);
+        dll_objfsa->SetState(self, fsa, SCORP_ROBO_STATE_7_Dead);
         objdata->enteredState = 1;
         fsa->target = NULL;
     }
@@ -566,7 +566,7 @@ static s32 ScorpionRobot_state_7_dead(Object* self, ObjFSA_Data* fsa, f32 update
     if (objdata->enteredState) {
         objdata->enteredState = 0;
         gDLL_33_BaddieControl->vtbl->drop_collectable(self, baddie->unk3E0, -1, 0);
-        gDLL_18_objfsa->vtbl->func21(self, fsa, 0x3C, 0xA, 0);
+        dll_objfsa->SpawnParticles(self, fsa, PARTICLE_3C, 10, 0);
         baddie->unk3B4 = 0;
         mainSetBits(baddie->unk39C, 1);
         if (self->setup == NULL) {

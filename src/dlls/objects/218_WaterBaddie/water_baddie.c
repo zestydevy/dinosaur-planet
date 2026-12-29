@@ -145,8 +145,8 @@ void WaterBaddie_obj_Setup(Object* self, Baddie_Setup* objSetup, s32 reset) {
     gDLL_33_BaddieControl->vtbl->setup(self, objSetup, baddie, 3, 5, 0x100, flags, 20.0f);
     
     self->animCallback = WaterBaddie_animCallback;
-    gDLL_18_objfsa->vtbl->set_anim_state(self, &baddie->fsa, WaterBaddie_ASTATE_0_Turn_To_Target);
-    baddie->fsa.logicState = WaterBaddie_LSTATE_4_Top;
+    dll_objfsa->SetState(self, &baddie->fsa, WaterBaddie_ASTATE_0_Turn_To_Target);
+    baddie->fsa.aiState = WaterBaddie_LSTATE_4_Top;
     
     objData = baddie->objdata;
     objData->prevYaw = self->srt.yaw;
@@ -182,7 +182,7 @@ void WaterBaddie_obj_Control(Object* self) {
         if (gDLL_29_Gplay->vtbl->did_time_expire(objSetup->base.uID)) {
             gDLL_33_BaddieControl->vtbl->setup(self, objSetup, baddie, 3, 5, 0x100, 0x30, 20.0f);
             dll_amSfx->Play(self, SOUND_B20_Low_Grunt, MAX_VOLUME, NULL, NULL, 0, NULL);
-            baddie->fsa.unk33A = FALSE;
+            baddie->fsa.isAnimFinished = FALSE;
             self->opacity = OBJECT_OPACITY_MAX;
             self->unkAF |= ARROW_FLAG_8_No_Targetting;
             baddie->unk3B2 |= 0x100;
@@ -216,7 +216,7 @@ void WaterBaddie_obj_Control(Object* self) {
 
 // offset: 0x648 | func: 3 | export: 2
 void WaterBaddie_obj_Update(Object* self) {
-    gDLL_18_objfsa->vtbl->func2(self, self->data, sAnimStateCallbacks);
+    dll_objfsa->Func2(self, self->data, sAnimStateCallbacks);
 }
 
 // offset: 0x698 | func: 4 | export: 3
@@ -273,7 +273,7 @@ u32 WaterBaddie_obj_GetDataSize(Object* self, u32 offsetAddr) {
 // offset: 0x9B0 | func: 8 | export: 7
 s16 WaterBaddie_GetAnimState(Object* self) {
     Baddie* baddie = self->data;
-    return baddie->fsa.animState;
+    return baddie->fsa.state;
 }
 
 // offset: 0x9C0 | func: 9 | export: 8
@@ -310,8 +310,8 @@ int WaterBaddie_animCallback(Object* self, Object* animObj, AnimObj_Data* animDa
             animData->unk7A = 0;
             WaterBaddie_engageTarget(self, animData, baddie, &baddie->fsa);
             if (baddie->unk3B4 == 1) {
-                baddie->fsa.logicState = WaterBaddie_LSTATE_4_Top;
-                gDLL_18_objfsa->vtbl->tick(self, &baddie->fsa, 1.0f, 1.0f, sAnimStateCallbacks, sLogicStateCallbacks);
+                baddie->fsa.aiState = WaterBaddie_LSTATE_4_Top;
+                dll_objfsa->Tick(self, &baddie->fsa, 1.0f, 1.0f, sAnimStateCallbacks, sLogicStateCallbacks);
                 animData->unk62 = 0;
             }
             break;
@@ -366,7 +366,7 @@ void WaterBaddie_tick(Object* self, Baddie* baddie, ObjFSA_Data* fsa) {
     WaterBaddie_handleEffects(self, baddie, fsa);
     
     if (!(baddie->unk3B0 & 1)) {
-        gDLL_33_BaddieControl->vtbl->func14(self, (Baddie*)fsa, &baddie->unk3B2, 1, 2, baddie->unk3A6, baddie->unk3A4);
+        gDLL_33_BaddieControl->vtbl->func14(self, fsa, &baddie->unk3B2, 1, 2, baddie->unk3A6, baddie->unk3A4);
     }
     
     gDLL_33_BaddieControl->vtbl->func20(self, fsa, &baddie->unk34C, baddie->unk39E, &baddie->unk3B4, 4, 4, 0);
@@ -402,7 +402,7 @@ void WaterBaddie_engageTarget(Object* self, AnimObj_Data* animData, Baddie* badd
     self->objhitInfo->unk58 |= 1;
     
     if (fsa->hitpoints != 0) {
-        fsa->unk33A = TRUE;
+        fsa->isAnimFinished = TRUE;
         if (gDLL_33_BaddieControl->vtbl->func16(self, fsa, baddie->unk3E2 + 50.0f, 1)) {
             fsa->target = baddie->unk3AC;
             fsa->unk33D = 0;
@@ -420,7 +420,7 @@ void WaterBaddie_engageTarget(Object* self, AnimObj_Data* animData, Baddie* badd
     
     baddie->unk3AC = self->animObj;
     self->animObj = NULL;
-    gDLL_18_objfsa->vtbl->tick(self, fsa, gUpdateRateF, gUpdateRateF, sAnimStateCallbacks, sLogicStateCallbacks);
+    dll_objfsa->Tick(self, fsa, gUpdateRateF, gUpdateRateF, sAnimStateCallbacks, sLogicStateCallbacks);
     self->animObj = baddie->unk3AC;
 }
 
@@ -435,7 +435,7 @@ void WaterBaddie_searchForTarget(Object* self, Baddie* baddie, ObjFSA_Data* fsa)
     
     if (fsa->hitpoints != 0) {
         if (baddie->unk3B2 & 8) {
-            fsa->logicState = WaterBaddie_LSTATE_3_Swimming;
+            fsa->aiState = WaterBaddie_LSTATE_3_Swimming;
         }
 
         target = gDLL_33_BaddieControl->vtbl->func17(self, fsa, baddie->unk3E2, 0x8000);
@@ -452,7 +452,7 @@ void WaterBaddie_searchForTarget(Object* self, Baddie* baddie, ObjFSA_Data* fsa)
     
     baddie->unk3AC = self->animObj;
     self->animObj = NULL;
-    gDLL_18_objfsa->vtbl->tick(self, fsa, gUpdateRateF, gUpdateRateF, sAnimStateCallbacks, sLogicStateCallbacks);
+    dll_objfsa->Tick(self, fsa, gUpdateRateF, gUpdateRateF, sAnimStateCallbacks, sLogicStateCallbacks);
     self->animObj = baddie->unk3AC;
 }
 
@@ -617,7 +617,7 @@ void WaterBaddie_handleEffects(Object* self, Baddie* baddie, ObjFSA_Data* fsa) {
 // offset: 0x1C48 | func: 16
 s32 WaterBaddie_animState0TurnToTarget(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     fsa->unk27C = 0.0f;
-    gDLL_18_objfsa->vtbl->turn_to_target(self, fsa, updateRate, 5);
+    dll_objfsa->TurnToTarget(self, fsa, updateRate, 5);
     
     return 0;
 }
@@ -635,7 +635,7 @@ s32 WaterBaddie_animState2Hit(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
 
     baddie = self->data;
     
-    if (fsa->enteredAnimState) {
+    if (fsa->enteredState) {
         objData = baddie->objdata;
         fsa->unk27C = 0.0f;
         if (self->animProgress > 0.35f) {
@@ -653,9 +653,9 @@ s32 WaterBaddie_animState2Hit(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
 s32 WaterBaddie_logicState0Hit(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
 /*40*/ static f32 sStunnedTimer; //@bug?: won't this affect all WaterBaddies when there are multiple of them?
     
-    if (fsa->enteredLogicState) {
+    if (fsa->enteredAIState) {
         sStunnedTimer = 0.0f;
-        gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, WaterBaddie_ASTATE_2_Hit);
+        dll_objfsa->SetState(self, fsa, WaterBaddie_ASTATE_2_Hit);
     }
     
     if (fsa->hitpoints <= 0) {
@@ -674,7 +674,7 @@ s32 WaterBaddie_logicState0Hit(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
 
 // offset: 0x1E50 | func: 20
 s32 WaterBaddie_logicState1Dying(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
-    if (fsa->enteredLogicState) {
+    if (fsa->enteredAIState) {
         objSendMesg(objGetPlayer(), MSG_Clear_Target, self, NULL);
         fsa->target = NULL;
         fsa->unk4.mode = 0;
@@ -692,7 +692,7 @@ s32 WaterBaddie_logicState1Dying(Object* self, ObjFSA_Data* fsa, f32 updateRate)
 s32 WaterBaddie_logicState2Dead(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     Baddie* baddie;
 
-    if (fsa->enteredLogicState) {
+    if (fsa->enteredAIState) {
         baddie = self->data;
         if (baddie->unk39E != NO_GAMEBIT) {
             mainSetBits(baddie->unk39E, FALSE);
@@ -723,7 +723,7 @@ s32 WaterBaddie_logicState3Swimming(Object* self, ObjFSA_Data* fsa, f32 updateRa
     WaterBaddie_DataActual* objData;
 
     baddie = self->data;
-    gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, WaterBaddie_ASTATE_1_Swimming);
+    dll_objfsa->SetState(self, fsa, WaterBaddie_ASTATE_1_Swimming);
     curves = baddie->unk3F8;
     objData = baddie->objdata;
     
@@ -781,7 +781,7 @@ s32 WaterBaddie_logicState3Swimming(Object* self, ObjFSA_Data* fsa, f32 updateRa
         objData->pitchAcceleration /= 1.04f;
     }
     
-    gDLL_18_objfsa->vtbl->func6(self, fsa, curves->unk0.unk68.x, curves->unk0.unk68.z, 0, 0, 60.0f);
+    dll_objfsa->Func6(self, fsa, curves->unk0.unk68.x, curves->unk0.unk68.z, 0, 0, 60.0f);
 
     turnSpeed = objData->turnSpeed;
     if (objData->turnSpeed) {

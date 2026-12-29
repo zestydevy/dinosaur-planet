@@ -58,7 +58,7 @@ void WCqueenearthwalker_obj_Control(Object* self) {
     WCqueenearthwalker_Data* objdata = self->data;
     
     objdata->playerDist = vec3DistanceXZ(&self->globalPosition, &objGetPlayer()->globalPosition);
-    gDLL_18_objfsa->vtbl->tick(self, &objdata->fsa, gUpdateRateF, gUpdateRateF, sAnimStateCallbacks, sLogicStateCallbacks);
+    dll_objfsa->Tick(self, &objdata->fsa, gUpdateRateF, gUpdateRateF, sAnimStateCallbacks, sLogicStateCallbacks);
     ((DLL_53_movelib*)gTempDLLInsts[1])->vtbl->func0(self, &objdata->moveData);
     objExprEyeIdle(self, &objdata->unk804);
     WCqueenearthwalker_updateShadow(self);
@@ -117,7 +117,7 @@ static s32 WCqueenearthwalker_animState0(Object* self, ObjFSA_Data* fsa, f32 upd
 
 // offset: 0x44C | func: 10
 static s32 WCqueenearthwalker_animState1(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
-    if (fsa->enteredAnimState != 0) {
+    if (fsa->enteredState != 0) {
         objAnimSet(self, 0x1C, 0.0f, 0);
         fsa->animTickDelta = 0.005f;
     }
@@ -133,9 +133,9 @@ static s32 WCqueenearthwalker_logicState0(Object* self, ObjFSA_Data* fsa, f32 up
 static s32 WCqueenearthwalker_logicState1(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     WCqueenearthwalker_Data* objdata = self->data;
     
-    if (fsa->enteredLogicState != 0) {
+    if (fsa->enteredAIState != 0) {
         objdata->moveData.unk4A9 |= 1;
-        gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, 1);
+        dll_objfsa->SetState(self, fsa, 1);
     }
     if (objdata->playerDist < 100.0f) {
         return FSA_NEXT(2);
@@ -147,7 +147,7 @@ static s32 WCqueenearthwalker_logicState1(Object* self, ObjFSA_Data* fsa, f32 up
 static s32 WCqueenearthwalker_logicState2(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     WCqueenearthwalker_Data* objdata = self->data;
 
-    if (fsa->enteredLogicState != 0) {
+    if (fsa->enteredAIState != 0) {
         objdata->moveData.unk4A9 &= ~1;
     }
     return 0;

@@ -82,8 +82,8 @@ void WallCrawler_obj_Setup(Object* self, Baddie_Setup* setup, s32 reset) {
     self->srt.roll = setup->initialWeaponID << 8;
     gDLL_33_BaddieControl->vtbl->setup(self, setup, baddie, 4, 6, 0x82, var_v0, 20.0f);
     self->animCallback = WallCrawler_animCallback;
-    gDLL_18_objfsa->vtbl->set_anim_state(self, &baddie->fsa, 0);
-    baddie->fsa.logicState = 0;
+    dll_objfsa->SetState(self, &baddie->fsa, 0);
+    baddie->fsa.aiState = 0;
     if (baddie->unk3E2 < 50) {
         baddie->unk3E2 = 50;
     }
@@ -116,7 +116,7 @@ void WallCrawler_obj_Control(Object* self) {
 // offset: 0x334 | func: 3 | export: 2
 void WallCrawler_obj_Update(Object* self) {
     Baddie* baddie = self->data;
-    gDLL_18_objfsa->vtbl->func2(self, &baddie->fsa, sStateFuncs);
+    dll_objfsa->Func2(self, &baddie->fsa, sStateFuncs);
 }
 
 // offset: 0x384 | func: 4 | export: 3
@@ -151,7 +151,7 @@ u32 WallCrawler_obj_GetDataSize(Object* self, u32 offsetAddr) {
 // offset: 0x4AC | func: 8 | export: 7
 s16 WallCrawler_baddie_GetState(Object* self) {
     Baddie* baddie = self->data;
-    return baddie->fsa.animState;
+    return baddie->fsa.state;
 }
 
 // offset: 0x4BC | func: 9 | export: 8
@@ -183,8 +183,8 @@ static int WallCrawler_animCallback(Object* self, Object* animObj, AnimObj_Data*
             animObjData->unk7A = 0;
             WallCrawler_func_964(self, animObjData, baddie, &baddie->fsa);
             if (baddie->unk3B4 == 1) {
-                baddie->fsa.logicState = 5;
-                gDLL_18_objfsa->vtbl->tick(self, &baddie->fsa, 1.0f, 1.0f, sStateFuncs, sAIStateFuncs);
+                baddie->fsa.aiState = 5;
+                dll_objfsa->Tick(self, &baddie->fsa, 1.0f, 1.0f, sStateFuncs, sAIStateFuncs);
                 animObjData->unk62 = 0;
             }
             break;
@@ -237,7 +237,7 @@ static void WallCrawler_func_768(Object* self, Baddie* baddie, ObjFSA_Data* fsa)
 static void WallCrawler_func_964(Object* self, AnimObj_Data* animObjData, Baddie* baddie, ObjFSA_Data* fsa) {
     Baddie_Setup* setup = (Baddie_Setup*)self->setup;
 
-    fsa->unk33A = 1;
+    fsa->isAnimFinished = 1;
     if (gDLL_33_BaddieControl->vtbl->func16(self, fsa, baddie->unk3E2, 1) != 0) {
         fsa->target = baddie->unk3AC;
         fsa->unk33D = 0;
@@ -253,7 +253,7 @@ static void WallCrawler_func_964(Object* self, AnimObj_Data* animObjData, Baddie
     gDLL_33_BaddieControl->vtbl->func10(self, fsa, 0.17f, 1);
     baddie->unk3AC = self->animObj;
     self->animObj = NULL;
-    gDLL_18_objfsa->vtbl->tick(self, fsa, gUpdateRateF, gUpdateRateF, sStateFuncs, sAIStateFuncs);
+    dll_objfsa->Tick(self, fsa, gUpdateRateF, gUpdateRateF, sStateFuncs, sAIStateFuncs);
     self->animObj = baddie->unk3AC;
 }
 
@@ -284,7 +284,7 @@ static s32 WallCrawler_state0(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     fsa->animTickDelta = 0;
     self->srt.roll = fsa->unk4.relativeFloorRollSmooth;
     self->srt.pitch = fsa->unk4.relativeFloorPitchSmooth;
-    gDLL_18_objfsa->vtbl->turn_to_target(self, fsa, updateRate, 5);
+    dll_objfsa->TurnToTarget(self, fsa, updateRate, 5);
     return 0;
 }
 
@@ -292,9 +292,9 @@ static s32 WallCrawler_state0(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
 static s32 WallCrawler_state1(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     Baddie* baddie = self->data;
 
-    if (fsa->enteredAnimState != 0) {
+    if (fsa->enteredState != 0) {
         objAnimSet(self, 0, 0.0f, 0);
-        fsa->unk33A = 0;
+        fsa->isAnimFinished = 0;
     }
     fsa->unk4.mode = 1;
     self->srt.roll = fsa->unk4.relativeFloorRollSmooth;
@@ -344,8 +344,8 @@ static s32 WallCrawler_aiState1(Object* self, ObjFSA_Data* fsa, f32 updateRate) 
 }
 // offset: 0xEB0 | func: 20
 static s32 WallCrawler_aiState2(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
-    if (fsa->enteredLogicState) {
-        gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, 3);
+    if (fsa->enteredAIState) {
+        dll_objfsa->SetState(self, fsa, 3);
         fsa->target = NULL;
         fsa->unk4.mode = 0;
         fsa->unk33D = 0;
@@ -366,7 +366,7 @@ static s32 WallCrawler_aiState2(Object* self, ObjFSA_Data* fsa, f32 updateRate) 
 static s32 WallCrawler_aiState3(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     Baddie* baddie = self->data;
 
-    if (fsa->enteredLogicState) {
+    if (fsa->enteredAIState) {
         gDLL_33_BaddieControl->vtbl->drop_collectable(self, baddie->unk3E0, -1, 0);
     }
     return 0;
@@ -374,8 +374,8 @@ static s32 WallCrawler_aiState3(Object* self, ObjFSA_Data* fsa, f32 updateRate) 
 
 // offset: 0x1010 | func: 22
 static s32 WallCrawler_aiState4(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
-    if (fsa->enteredLogicState) {
-        gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, 0);
+    if (fsa->enteredAIState) {
+        dll_objfsa->SetState(self, fsa, 0);
         self->velocity.y = 5.0f;
         fsa->unk278 = 5.0f;
         fsa->speed = 5.0f;
@@ -398,7 +398,7 @@ static s32 WallCrawler_aiState5(Object* self, ObjFSA_Data* fsa, f32 updateRate) 
     Baddie* baddie = self->data;
 
     if (fsa->target != NULL) {
-        gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, 1);
+        dll_objfsa->SetState(self, fsa, 1);
         temp_s0 = &baddie->unk34C;
         fsa->xAnalogInput = 0.0f;
         fsa->yAnalogInput = 0.0f;
@@ -409,13 +409,13 @@ static s32 WallCrawler_aiState5(Object* self, ObjFSA_Data* fsa, f32 updateRate) 
             return FSA_NEXT(4);
         }
         if (temp_s0->unk25 == 0) {
-            gDLL_18_objfsa->vtbl->func6(self, fsa, temp_s0->unk18.x, temp_s0->unk18.z, 0.0f, 0.0f, 60.0f);
+            dll_objfsa->Func6(self, fsa, temp_s0->unk18.x, temp_s0->unk18.z, 0.0f, 0.0f, 60.0f);
         } else {
-            gDLL_18_objfsa->vtbl->func6(self, fsa, temp_s0->unk18.x, temp_s0->unk18.z, 15.0f, 30.0f, 60.0f);
+            dll_objfsa->Func6(self, fsa, temp_s0->unk18.x, temp_s0->unk18.z, 15.0f, 30.0f, 60.0f);
         }
     } else {
-        gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, 0);
-        fsa->unk33A = 0;
+        dll_objfsa->SetState(self, fsa, 0);
+        fsa->isAnimFinished = 0;
     }
     return 0;
 }

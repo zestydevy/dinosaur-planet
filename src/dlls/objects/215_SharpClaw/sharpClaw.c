@@ -338,8 +338,8 @@ void SharpClaw_obj_Setup(Object* self, Baddie_Setup* objSetup, s32 reset) {
     self->animCallback = SharpClaw_animCallback;
 
     objData = baddie->objdata;
-    baddie->fsa.animState = SharpClaw_ASTATE_0_Idle;
-    baddie->fsa.logicState = SharpClaw_LSTATE_0_Top;
+    baddie->fsa.state = SharpClaw_ASTATE_0_Idle;
+    baddie->fsa.aiState = SharpClaw_LSTATE_0_Top;
     baddie->unk3B6 = 150;
     objData->unk0 = 0;
     objData->maxTurnAcceleration = objSetup->unk2F;
@@ -372,8 +372,8 @@ void SharpClaw_obj_Control(Object* self) {
         //Wait to respawn
         if (gDLL_29_Gplay->vtbl->did_time_expire(objSetup->base.uID)) {
             dll_BaddieControl->setup(self, objSetup, baddie, 0x19, 0xE, 0x10E, 0x36, 20.0f);
-            baddie->fsa.logicState = SharpClaw_LSTATE_1_Respawn;
-            baddie->fsa.enteredLogicState = TRUE;
+            baddie->fsa.aiState = SharpClaw_LSTATE_1_Respawn;
+            baddie->fsa.enteredAIState = TRUE;
             self->opacity = 0;
             baddie->unk3B6 = 150;
         }
@@ -396,7 +396,7 @@ void SharpClaw_obj_Control(Object* self) {
         if (!(baddie->unk3B0 & SharpClaw_FLAG_4)) {
             dll_BaddieControl->func9(self, &baddie->fsa, &baddie->unk34C, baddie->unk39E, (s8*)&baddie->unk3B4, 0, 0, 0, 1);
             if (baddie->unk3B2 & SharpClaw_OTHERFLAG_4) {
-                baddie->fsa.logicState = SharpClaw_LSTATE_13;
+                baddie->fsa.aiState = SharpClaw_LSTATE_13;
             }
         }
 
@@ -428,7 +428,7 @@ void SharpClaw_obj_Update(Object* self) {
     baddie = self->data;
     fsa = &((Baddie*)self->data)->fsa;
 
-    gDLL_18_objfsa->vtbl->func2(self, fsa, sAnimStateCallbacks);
+    dll_objfsa->Func2(self, fsa, sAnimStateCallbacks);
     if (fsa->unk341 == 1) {
         if (self->linkedObject != NULL) {
             objhitInfo = self->linkedObject->objhitInfo;
@@ -513,7 +513,7 @@ u32 SharpClaw_obj_GetDataSize(Object* self, u32 offsetAddr) {
 // offset: 0xA30 | func: 8 | export: 7
 s16 SharpClaw_GetLogicState(Object* self) {
     Baddie* baddie = self->data;
-    return baddie->fsa.logicState;
+    return baddie->fsa.aiState;
 }
 
 // offset: 0xA40 | func: 9 | export: 8
@@ -565,7 +565,7 @@ int SharpClaw_animCallback(Object* self, Object* animObj, AnimObj_Data* animData
                 ((DLL_ISidekick*)sidekick->dll)->vtbl->Func21(sidekick, 1, self);
                 baddie->unk3B2 |= SharpClaw_OTHERFLAG_4;
                 baddie->unk3B4 = 2;
-                baddie->fsa.logicState = SharpClaw_LSTATE_13;
+                baddie->fsa.aiState = SharpClaw_LSTATE_13;
             }
             break;
         case 2:
@@ -597,8 +597,8 @@ int SharpClaw_animCallback(Object* self, Object* animObj, AnimObj_Data* animData
             animData->unk7A = 0;
             SharpClaw_func_14C0(self, animData, baddie, &baddie->fsa);
             if (baddie->unk3B4 == 1) {
-                baddie->fsa.logicState = SharpClaw_LSTATE_11;
-                gDLL_18_objfsa->vtbl->tick(self, &baddie->fsa, 1.0f, 1.0f, sAnimStateCallbacks, sLogicStateCallbacks);
+                baddie->fsa.aiState = SharpClaw_LSTATE_11;
+                dll_objfsa->Tick(self, &baddie->fsa, 1.0f, 1.0f, sAnimStateCallbacks, sLogicStateCallbacks);
                 animData->unk62 = 0;
             }
             break;
@@ -665,9 +665,9 @@ void SharpClaw_func_E88(Object* self, Baddie* baddie, ObjFSA_Data* fsa) {
         baddie->unk3B2 &= ~SharpClaw_OTHERFLAG_4;
     }
 
-    if ((fsa->animState == SharpClaw_ASTATE_16_Attack_Anticlockwise) ||
-        (fsa->animState == SharpClaw_ASTATE_17_Attack_Clockwise) ||
-        (fsa->animState == SharpClaw_ASTATE_18_Attack_Overhead)
+    if ((fsa->state == SharpClaw_ASTATE_16_Attack_Anticlockwise) ||
+        (fsa->state == SharpClaw_ASTATE_17_Attack_Clockwise) ||
+        (fsa->state == SharpClaw_ASTATE_18_Attack_Overhead)
     ) {
         func_80028D2C(self);
     } else {
@@ -677,9 +677,9 @@ void SharpClaw_func_E88(Object* self, Baddie* baddie, ObjFSA_Data* fsa) {
     objData->hitComboTimer += gUpdateRateF;
 
     if (baddie->unk3B0 & SharpClaw_FLAG_80_Vulnerable_During_Attack) {
-        if ((fsa->animState == SharpClaw_ASTATE_16_Attack_Anticlockwise) ||
-            (fsa->animState == SharpClaw_ASTATE_17_Attack_Clockwise) ||
-            (fsa->animState == SharpClaw_ASTATE_18_Attack_Overhead) ||
+        if ((fsa->state == SharpClaw_ASTATE_16_Attack_Anticlockwise) ||
+            (fsa->state == SharpClaw_ASTATE_17_Attack_Clockwise) ||
+            (fsa->state == SharpClaw_ASTATE_18_Attack_Overhead) ||
             (baddie->unk3B2 & SharpClaw_OTHERFLAG_10)
         ) {
             hit = dll_BaddieControl->check_hit(self, fsa, &baddie->unk34C, baddie->unk39E, dHitAnimStateMap, dHitDamageMap, SharpClaw_LSTATE_7_Hit, &baddie->unk3A8, &sFXTransform);
@@ -693,7 +693,7 @@ void SharpClaw_func_E88(Object* self, Baddie* baddie, ObjFSA_Data* fsa) {
             }
         }
     } else {
-        if (((fsa->animState == SharpClaw_ASTATE_15_Battle_Idle) || (fsa->animState == SharpClaw_ASTATE_5_Hop_Backward))
+        if (((fsa->state == SharpClaw_ASTATE_15_Battle_Idle) || (fsa->state == SharpClaw_ASTATE_5_Hop_Backward))
             && !(baddie->unk3B2 & SharpClaw_OTHERFLAG_10)
         ) {
             hit = dll_BaddieControl->check_hit(self, fsa, &baddie->unk34C, baddie->unk39E, NULL, NULL, SharpClaw_LSTATE_7_Hit, &baddie->unk3A8, &sFXTransform);
@@ -743,8 +743,8 @@ void SharpClaw_func_E88(Object* self, Baddie* baddie, ObjFSA_Data* fsa) {
             //Dodge after being struck three times in succession
             if (objData->hitCombo >= 2) {
                 objData->hitCombo = 0;
-                fsa->logicState = SharpClaw_LSTATE_8_Dodge;
-                fsa->enteredLogicState = TRUE;
+                fsa->aiState = SharpClaw_LSTATE_8_Dodge;
+                fsa->enteredAIState = TRUE;
                 if (SharpClaw_areAnyAlliesAttacking(SharpClaw_MESSAGE_2_Had_Priority_Over_Allies, self)) {
                     objData->messageReceived = SharpClaw_MESSAGE_1_Others_Attacking;
                 }
@@ -801,9 +801,9 @@ void SharpClaw_func_14C0(Object* self, AnimObj_Data* animData, Baddie* baddie, O
                 if (sidekick != NULL) {
                     ((DLL_ISidekick*)sidekick->dll)->vtbl->Func21(sidekick, 1, self);
                 }
-                fsa->logicState = SharpClaw_LSTATE_13;
+                fsa->aiState = SharpClaw_LSTATE_13;
             } else {
-                fsa->logicState = SharpClaw_LSTATE_11;
+                fsa->aiState = SharpClaw_LSTATE_11;
             }
         }
     }
@@ -815,7 +815,7 @@ void SharpClaw_func_14C0(Object* self, AnimObj_Data* animData, Baddie* baddie, O
     dll_BaddieControl->func10(self, fsa, 0.17f, 1);
     baddie->unk3AC = self->animObj;
     self->animObj = NULL;
-    gDLL_18_objfsa->vtbl->tick(self, fsa, gUpdateRateF, gUpdateRateF, sAnimStateCallbacks, sLogicStateCallbacks);
+    dll_objfsa->Tick(self, fsa, gUpdateRateF, gUpdateRateF, sAnimStateCallbacks, sLogicStateCallbacks);
     self->animObj = baddie->unk3AC;
 }
 
@@ -867,8 +867,8 @@ void SharpClaw_func_18EC(Object* self, Baddie* baddie, ObjFSA_Data* fsa) {
 
     dll_BaddieControl->func10(self, fsa, 0.17f, 1);
 
-    if (((baddie->unk3B2 & SharpClaw_OTHERFLAG_4) == FALSE) && (fsa->logicState != SharpClaw_LSTATE_1_Respawn)) {
-        fsa->logicState = SharpClaw_LSTATE_2;
+    if (((baddie->unk3B2 & SharpClaw_OTHERFLAG_4) == FALSE) && (fsa->aiState != SharpClaw_LSTATE_1_Respawn)) {
+        fsa->aiState = SharpClaw_LSTATE_2;
         if (baddie->unk3B2 & SharpClaw_OTHERFLAG_8) {
             dx = curves->unk0.unk68.x - self->srt.transl.x;
             dz = curves->unk0.unk68.z - self->srt.transl.z;
@@ -897,15 +897,15 @@ void SharpClaw_func_18EC(Object* self, Baddie* baddie, ObjFSA_Data* fsa) {
 
             fsa->unk278 *= objData->turnAcceleration / 100.0f;
             fsa->speed = fsa->unk278;
-            gDLL_18_objfsa->vtbl->func6(self, fsa, curves->unk0.unk68.x, curves->unk0.unk68.f[2], 0.0f, 0.0f, 60.0f);
-            if ((fsa->enteredAnimState) || (fsa->unk33A)) {
-                gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, SharpClaw_ASTATE_1_Walk);
+            dll_objfsa->Func6(self, fsa, curves->unk0.unk68.x, curves->unk0.unk68.f[2], 0.0f, 0.0f, 60.0f);
+            if ((fsa->enteredState) || (fsa->isAnimFinished)) {
+                dll_objfsa->SetState(self, fsa, SharpClaw_ASTATE_1_Walk);
             }
-        } else if ((fsa->enteredAnimState) || (fsa->unk33A)) {
-            gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, SharpClaw_ASTATE_0_Idle);
+        } else if ((fsa->enteredState) || (fsa->isAnimFinished)) {
+            dll_objfsa->SetState(self, fsa, SharpClaw_ASTATE_0_Idle);
         }
 
-        if ((fsa->enteredAnimState || fsa->unk33A) && !(baddie->unk3B0 & SharpClaw_FLAG_40) && (dll_player(player)->GetCurrentSpell(player) != BIT_Spell_Illusion)) {
+        if ((fsa->enteredState || fsa->isAnimFinished) && !(baddie->unk3B0 & SharpClaw_FLAG_40) && (dll_player(player)->GetCurrentSpell(player) != BIT_Spell_Illusion)) {
             target = dll_BaddieControl->func17(self, fsa, baddie->unk3E2, M_180_DEGREES);
             if (target != NULL) {
                 dll_BaddieControl->func9(self, fsa, &baddie->unk34C, baddie->unk39E, (s8*)&baddie->unk3B4, 0, 0, 0, 1);
@@ -920,7 +920,7 @@ void SharpClaw_func_18EC(Object* self, Baddie* baddie, ObjFSA_Data* fsa) {
 
     baddie->unk3AC = self->animObj;
     self->animObj = NULL;
-    gDLL_18_objfsa->vtbl->tick(self, fsa, gUpdateRateF, gUpdateRateF, sAnimStateCallbacks, sLogicStateCallbacks);
+    dll_objfsa->Tick(self, fsa, gUpdateRateF, gUpdateRateF, sAnimStateCallbacks, sLogicStateCallbacks);
     self->animObj = baddie->unk3AC;
 }
 
@@ -1086,25 +1086,25 @@ s32 SharpClaw_areAnyAlliesAttacking(u8 message, Object* self) {
 s32 SharpClaw_animState0Idle(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     s16 modAnimIdx;
 
-    if ((fsa->enteredAnimState) || (fsa->unk33A)) {
-        fsa->enteredAnimState = TRUE;
+    if ((fsa->enteredState) || (fsa->isAnimFinished)) {
+        fsa->enteredState = TRUE;
         if (mathRnd(0, 2) == 0) {
             modAnimIdx = dIdleAnims[mathRnd(0, 3)];
-            if (fsa->enteredAnimState) {
+            if (fsa->enteredState) {
                 objAnimSet(self, modAnimIdx, 0.0f, 0);
-                fsa->unk33A = FALSE;
+                fsa->isAnimFinished = FALSE;
             }
         } else {
-            if (fsa->enteredAnimState) {
+            if (fsa->enteredState) {
                 objAnimSet(self, SharpClaw_MODANIM0_22_Club_Idle_LOOP, 0.0f, 0);
-                fsa->unk33A = FALSE;
+                fsa->isAnimFinished = FALSE;
             }
-            fsa->unk33A = FALSE;
+            fsa->isAnimFinished = FALSE;
         }
 
-        fsa->unk33A = FALSE;
-        fsa->enteredAnimState = FALSE;
-        fsa->enteredLogicState = FALSE;
+        fsa->isAnimFinished = FALSE;
+        fsa->enteredState = FALSE;
+        fsa->enteredAIState = FALSE;
         fsa->speed = 0.0f;
         fsa->unk278 = 0.0f;
         fsa->unk27C = 0.0f;
@@ -1125,7 +1125,7 @@ s32 SharpClaw_animState0Idle(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
         return FSA_NEXT_ASYNC(SharpClaw_ASTATE_1_Walk);
     }
 
-    gDLL_18_objfsa->vtbl->func7(self, fsa, updateRate, 0);
+    dll_objfsa->Func7(self, fsa, updateRate, 0);
 
     return 0;
 }
@@ -1143,7 +1143,7 @@ s32 SharpClaw_animState1Walk(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     fsa->animTickDelta = 0.025f;
 
     //Pick different walk animations depending on logic state
-    if (fsa->logicState == SharpClaw_LSTATE_2) {
+    if (fsa->aiState == SharpClaw_LSTATE_2) {
         modAnims = dWalkAnimsPatrol;
     } else {
         modAnims = dWalkAnims;
@@ -1197,7 +1197,7 @@ s32 SharpClaw_animState2(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
 
     baddie = self->data;
 
-    if (fsa->enteredAnimState || fsa->unk33A) {
+    if (fsa->enteredState || fsa->isAnimFinished) {
         if (fsa->targetDist < 80.0f) {
             //Hop backward when too close to the target
             if (mathRnd(0, 4) == 0) {
@@ -1206,33 +1206,33 @@ s32 SharpClaw_animState2(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
                 objData->messageReceived = SharpClaw_MESSAGE_2_Had_Priority_Over_Allies;
             }
 
-            if (fsa->enteredAnimState) {
+            if (fsa->enteredState) {
                 objAnimSet(self, SharpClaw_MODANIM1_3_Hop_Backward, 0.0f, 0);
-                fsa->unk33A = FALSE;
+                fsa->isAnimFinished = FALSE;
             }
 
-            fsa->unk33A = FALSE;
+            fsa->isAnimFinished = FALSE;
         } else if (fsa->targetDist > 110.0f) {
             //Walk forward until close enough to the target
-            if (fsa->enteredAnimState) {
+            if (fsa->enteredState) {
                 objAnimSet(self, SharpClaw_MODANIM0_4_Fast_Walk_LOOP, 0.0f, 0);
-                fsa->unk33A = FALSE;
+                fsa->isAnimFinished = FALSE;
             }
 
-            fsa->unk33A = FALSE;
+            fsa->isAnimFinished = FALSE;
         } else {
-            if (fsa->enteredAnimState) {
+            if (fsa->enteredState) {
                 objAnimSet(self, SharpClaw_MODANIM1_36_Hunched_Ready_LOOP, 0.0f, 0);
-                fsa->unk33A = FALSE;
+                fsa->isAnimFinished = FALSE;
             }
 
-            fsa->unk33A = FALSE;
+            fsa->isAnimFinished = FALSE;
         }
 
-        fsa->unk33A = FALSE;
+        fsa->isAnimFinished = FALSE;
 
-        fsa->enteredAnimState = FALSE;
-        fsa->enteredLogicState = FALSE;
+        fsa->enteredState = FALSE;
+        fsa->enteredAIState = FALSE;
         fsa->speed = 0.0f;
         fsa->unk278 = 0.0f;
         fsa->unk27C = 0.0f;
@@ -1243,8 +1243,8 @@ s32 SharpClaw_animState2(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
         self->velocity.z = 0.0f;
     }
 
-    gDLL_18_objfsa->vtbl->func7(self, fsa, updateRate, 1);
-    gDLL_18_objfsa->vtbl->turn_to_target(self, fsa, updateRate, 2);
+    dll_objfsa->Func7(self, fsa, updateRate, 1);
+    dll_objfsa->TurnToTarget(self, fsa, updateRate, 2);
 
     return 0;
 }
@@ -1256,9 +1256,9 @@ s32 SharpClaw_animState3(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
 
     baddie = self->data;
 
-    if (fsa->enteredAnimState) {
+    if (fsa->enteredState) {
         objAnimSet(self, SharpClaw_MODANIM0_4_Fast_Walk_LOOP, 0.0f, 0);
-        fsa->unk33A = FALSE;
+        fsa->isAnimFinished = FALSE;
     }
 
     fsa->unk341 = 1;
@@ -1268,76 +1268,76 @@ s32 SharpClaw_animState3(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     if (fsa->target != NULL) {
         objData = baddie->objdata;
         if (objData->targetDistance <= 25) {
-            fsa->unk33A = TRUE;
-            gDLL_18_objfsa->vtbl->tick(self, fsa, 1.0f, 1.0f, sAnimStateCallbacks, sLogicStateCallbacks);
+            fsa->isAnimFinished = TRUE;
+            dll_objfsa->Tick(self, fsa, 1.0f, 1.0f, sAnimStateCallbacks, sLogicStateCallbacks);
         }
     }
 
-    gDLL_18_objfsa->vtbl->turn_to_target(self, fsa, updateRate, 4);
-    gDLL_18_objfsa->vtbl->func7(self, fsa, updateRate, 1);
+    dll_objfsa->TurnToTarget(self, fsa, updateRate, 4);
+    dll_objfsa->Func7(self, fsa, updateRate, 1);
 
     return 0;
 }
 
 // offset: 0x2EA8 | func: 23
 s32 SharpClaw_animState4HopForward(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
-    if (fsa->enteredAnimState) {
+    if (fsa->enteredState) {
         objAnimSet(self, SharpClaw_MODANIM1_2_Hop_Forward, 0.0f, 0);
-        fsa->unk33A = FALSE;
+        fsa->isAnimFinished = FALSE;
     }
 
-    gDLL_18_objfsa->vtbl->func12(self, fsa, 0, 5, dAttackSounds);
+    dll_objfsa->Func12(self, fsa, 0, 5, dAttackSounds);
 
     fsa->unk341 = 1;
     fsa->animTickDelta = 0.035f;
     fsa->unk278 = 1.0f;
 
-    gDLL_18_objfsa->vtbl->func7(self, fsa, updateRate, 1);
+    dll_objfsa->Func7(self, fsa, updateRate, 1);
 
     return 0;
 }
 
 // offset: 0x2F98 | func: 24
 s32 SharpClaw_animState5HopBackward(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
-    if (fsa->enteredAnimState) {
+    if (fsa->enteredState) {
         objAnimSet(self, SharpClaw_MODANIM1_3_Hop_Backward, 0.0f, 0);
-        fsa->unk33A = FALSE;
+        fsa->isAnimFinished = FALSE;
     }
 
-    gDLL_18_objfsa->vtbl->func12(self, fsa, 0, 2, dAttackSounds);
+    dll_objfsa->Func12(self, fsa, 0, 2, dAttackSounds);
 
     fsa->unk341 = 1;
     fsa->animTickDelta = 0.035f;
     fsa->unk278 = -1.0f;
     fsa->unk27C = 0.0f;
 
-    gDLL_18_objfsa->vtbl->func7(self, fsa, updateRate, 1);
+    dll_objfsa->Func7(self, fsa, updateRate, 1);
 
     return 0;
 }
 
 // offset: 0x3090 | func: 25
 s32 SharpClaw_animState6HopLeft(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
-    if (fsa->enteredAnimState) {
+    if (fsa->enteredState) {
         objAnimSet(self, SharpClaw_MODANIM1_4_Hop_L, 0.0f, 0);
-        fsa->unk33A = FALSE;
+        fsa->isAnimFinished = FALSE;
     }
 
     fsa->unk341 = 1;
     fsa->animTickDelta = 0.0336f;
     fsa->unk278 = 0.0f;
     fsa->unk27C = 0.0f;
-    gDLL_18_objfsa->vtbl->turn_to_target(self, fsa, updateRate, 4);
-    gDLL_18_objfsa->vtbl->func7(self, fsa, updateRate, 3);
+    dll_objfsa->TurnToTarget(self, fsa, updateRate, 4);
+    dll_objfsa->Func7(self, fsa, updateRate, 3);
 
     return 0;
 }
 
 // offset: 0x3178 | func: 26
 s32 SharpClaw_animState7HopRight(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
-    if (fsa->enteredAnimState) {
+    if (fsa->enteredState) {
         objAnimSet(self, SharpClaw_MODANIM1_5_Hop_R, 0.0f, 0);
-        fsa->unk33A = FALSE;
+        fsa->isAnimFinished = FALSE;
     }
 
     fsa->unk341 = 1;
@@ -1345,15 +1345,15 @@ s32 SharpClaw_animState7HopRight(Object* self, ObjFSA_Data* fsa, f32 updateRate)
     fsa->unk278 = 0.0f;
     fsa->unk27C = 0.0f;
 
-    gDLL_18_objfsa->vtbl->turn_to_target(self, fsa, updateRate, 4);
-    gDLL_18_objfsa->vtbl->func7(self, fsa, updateRate, 3);
+    dll_objfsa->TurnToTarget(self, fsa, updateRate, 4);
+    dll_objfsa->Func7(self, fsa, updateRate, 3);
 
     return 0;
 }
 
 // offset: 0x3260 | func: 27
 s32 SharpClaw_animState8Turn90Right(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
-    if (fsa->enteredAnimState) {
+    if (fsa->enteredState) {
         fsa->unk341 = 1;
         fsa->animTickDelta = 0.027999999f;
         fsa->unk278 = 0.0f;
@@ -1369,7 +1369,7 @@ s32 SharpClaw_animState8Turn90Right(Object* self, ObjFSA_Data* fsa, f32 updateRa
 
 // offset: 0x330C | func: 28
 s32 SharpClaw_animState9Turn90Left(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
-    if (fsa->enteredAnimState) {
+    if (fsa->enteredState) {
         fsa->unk341 = 1;
         fsa->animTickDelta = 0.027999999f;
         fsa->unk278 = 0.0f;
@@ -1385,34 +1385,34 @@ s32 SharpClaw_animState9Turn90Left(Object* self, ObjFSA_Data* fsa, f32 updateRat
 
 // offset: 0x33B8 | func: 29
 s32 SharpClaw_animState10StrafeLeft(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
-    if (fsa->enteredAnimState) {
+    if (fsa->enteredState) {
         objAnimSet(self, SharpClaw_MODANIM1_44_Hunched_Turn_Left, 0.0f, 0);
-        fsa->unk33A = FALSE;
+        fsa->isAnimFinished = FALSE;
     }
 
     fsa->unk341 = 1;
     fsa->animTickDelta = 0.049f;
     fsa->unk278 = 0.0f;
     fsa->unk27C = 0.0f;
-    gDLL_18_objfsa->vtbl->turn_to_target(self, fsa, updateRate, 8);
-    gDLL_18_objfsa->vtbl->func7(self, fsa, updateRate, 0);
+    dll_objfsa->TurnToTarget(self, fsa, updateRate, 8);
+    dll_objfsa->Func7(self, fsa, updateRate, 0);
 
     return 0;
 }
 
 // offset: 0x34A0 | func: 30
 s32 SharpClaw_animState10StrafeRight(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
-    if (fsa->enteredAnimState) {
+    if (fsa->enteredState) {
         objAnimSet(self, SharpClaw_MODANIM1_47_Hunched_Strafe_R, 0.0f, 0);
-        fsa->unk33A = FALSE;
+        fsa->isAnimFinished = FALSE;
     }
 
     fsa->unk341 = 1;
     fsa->animTickDelta = 0.049f;
     fsa->unk278 = 0.0f;
     fsa->unk27C = 0.0f;
-    gDLL_18_objfsa->vtbl->turn_to_target(self, fsa, updateRate, 8);
-    gDLL_18_objfsa->vtbl->func7(self, fsa, updateRate, 0);
+    dll_objfsa->TurnToTarget(self, fsa, updateRate, 8);
+    dll_objfsa->Func7(self, fsa, updateRate, 0);
 
     return 0;
 }
@@ -1421,12 +1421,12 @@ s32 SharpClaw_animState10StrafeRight(Object* self, ObjFSA_Data* fsa, f32 updateR
 s32 SharpClaw_animState12Taunt1(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     Baddie* baddie = self->data;
 
-    if (fsa->enteredAnimState) {
+    if (fsa->enteredState) {
         objAnimSet(self, SharpClaw_MODANIM1_45_Taunt, 0.0f, 0);
-        fsa->unk33A = FALSE;
+        fsa->isAnimFinished = FALSE;
     }
 
-    if (fsa->enteredAnimState) {
+    if (fsa->enteredState) {
         dll_amSfx->Play(self, dTauntSounds[0], MAX_VOLUME, &baddie->unk3A8, NULL, 0, NULL);
     }
 
@@ -1435,8 +1435,8 @@ s32 SharpClaw_animState12Taunt1(Object* self, ObjFSA_Data* fsa, f32 updateRate) 
     fsa->unk27C = 0.0f;
     fsa->animTickDelta = 0.0039f;
 
-    gDLL_18_objfsa->vtbl->turn_to_target(self, fsa, updateRate, 4);
-    gDLL_18_objfsa->vtbl->func7(self, fsa, updateRate, 0);
+    dll_objfsa->TurnToTarget(self, fsa, updateRate, 4);
+    dll_objfsa->Func7(self, fsa, updateRate, 0);
 
     return 0;
 }
@@ -1445,12 +1445,12 @@ s32 SharpClaw_animState12Taunt1(Object* self, ObjFSA_Data* fsa, f32 updateRate) 
 s32 SharpClaw_animState13Taunt2(Object* self, ObjFSA_Data* fsa, f32 arg2) {
     Baddie* baddie = self->data;
 
-    if (fsa->enteredAnimState) {
+    if (fsa->enteredState) {
         objAnimSet(self, SharpClaw_MODANIM1_35_Taunt_Intro, 0.0f, 0);
-        fsa->unk33A = FALSE;
+        fsa->isAnimFinished = FALSE;
     }
 
-    if (fsa->enteredAnimState) {
+    if (fsa->enteredState) {
         dll_amSfx->Play(self, dTauntSounds[1], MAX_VOLUME, &baddie->unk3A8, NULL, 0, NULL);
     }
 
@@ -1459,8 +1459,8 @@ s32 SharpClaw_animState13Taunt2(Object* self, ObjFSA_Data* fsa, f32 arg2) {
     fsa->unk27C = 0.0f;
     fsa->animTickDelta = 0.0045f;
 
-    gDLL_18_objfsa->vtbl->turn_to_target(self, fsa, arg2, 4);
-    gDLL_18_objfsa->vtbl->func7(self, fsa, arg2, 0);
+    dll_objfsa->TurnToTarget(self, fsa, arg2, 4);
+    dll_objfsa->Func7(self, fsa, arg2, 0);
 
     return 0;
 }
@@ -1469,12 +1469,12 @@ s32 SharpClaw_animState13Taunt2(Object* self, ObjFSA_Data* fsa, f32 arg2) {
 s32 SharpClaw_animState14Taunt3(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     Baddie* baddie = self->data;
 
-    if (fsa->enteredAnimState) {
+    if (fsa->enteredState) {
         objAnimSet(self, SharpClaw_MODANIM1_46_Taunt, 0.0f, 0);
-        fsa->unk33A = FALSE;
+        fsa->isAnimFinished = FALSE;
     }
 
-    if (fsa->enteredAnimState) {
+    if (fsa->enteredState) {
         dll_amSfx->Play(self, dTauntSounds[2], MAX_VOLUME, &baddie->unk3A8, NULL, 0, NULL);
     }
 
@@ -1483,17 +1483,17 @@ s32 SharpClaw_animState14Taunt3(Object* self, ObjFSA_Data* fsa, f32 updateRate) 
     fsa->unk27C = 0.0f;
     fsa->animTickDelta = 0.006f;
 
-    gDLL_18_objfsa->vtbl->turn_to_target(self, fsa, updateRate, 4);
-    gDLL_18_objfsa->vtbl->func7(self, fsa, updateRate, 0);
+    dll_objfsa->TurnToTarget(self, fsa, updateRate, 4);
+    dll_objfsa->Func7(self, fsa, updateRate, 0);
 
     return 0;
 }
 
 // offset: 0x393C | func: 34
 s32 SharpClaw_animState15BattleIdle(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
-    if (fsa->enteredAnimState) {
+    if (fsa->enteredState) {
         objAnimSet(self, SharpClaw_MODANIM1_36_Hunched_Ready_LOOP, 0.0f, 0);
-        fsa->unk33A = FALSE;
+        fsa->isAnimFinished = FALSE;
     }
 
     fsa->unk341 = 1;
@@ -1501,8 +1501,8 @@ s32 SharpClaw_animState15BattleIdle(Object* self, ObjFSA_Data* fsa, f32 updateRa
     fsa->unk27C = 0.0f;
     fsa->animTickDelta = 0.021f;
 
-    gDLL_18_objfsa->vtbl->turn_to_target(self, fsa, updateRate, 8);
-    gDLL_18_objfsa->vtbl->func7(self, fsa, updateRate, 0);
+    dll_objfsa->TurnToTarget(self, fsa, updateRate, 8);
+    dll_objfsa->Func7(self, fsa, updateRate, 0);
 
     return 0;
 }
@@ -1511,20 +1511,20 @@ s32 SharpClaw_animState15BattleIdle(Object* self, ObjFSA_Data* fsa, f32 updateRa
 s32 SharpClaw_animState16AttackAnticlockwise(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     func_80026128(self, 0xB, 1, -1);
 
-    if (fsa->enteredAnimState) {
+    if (fsa->enteredState) {
         objAnimSet(self, SharpClaw_MODANIM1_6_Attack_Anticlockwise, 0.24f, 0);
-        fsa->unk33A = FALSE;
+        fsa->isAnimFinished = FALSE;
     }
 
-    gDLL_18_objfsa->vtbl->func12(self, fsa, 0, mathRnd(0, 2), dAttackSounds);
-    gDLL_18_objfsa->vtbl->func12(self, fsa, 6, 0, dWeaponSounds);
+    dll_objfsa->Func12(self, fsa, 0, mathRnd(0, 2), dAttackSounds);
+    dll_objfsa->Func12(self, fsa, 6, 0, dWeaponSounds);
 
     fsa->unk341 = 1;
     fsa->unk278 = 0.0f;
     fsa->unk27C = 0.0f;
     fsa->animTickDelta = 0.0112000005f;
 
-    gDLL_18_objfsa->vtbl->func7(self, fsa, updateRate, 0);
+    dll_objfsa->Func7(self, fsa, updateRate, 0);
 
     return 0;
 }
@@ -1533,20 +1533,20 @@ s32 SharpClaw_animState16AttackAnticlockwise(Object* self, ObjFSA_Data* fsa, f32
 s32 SharpClaw_animState17AttackClockwise(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     func_80026128(self, 0xA, 1, -1);
 
-    if (fsa->enteredAnimState) {
+    if (fsa->enteredState) {
         objAnimSet(self, SharpClaw_MODANIM1_7_Attack_Clockwise, 0.0f, 0);
-        fsa->unk33A = FALSE;
+        fsa->isAnimFinished = FALSE;
     }
 
-    gDLL_18_objfsa->vtbl->func12(self, fsa, 0, mathRnd(0, 2), dAttackSounds);
-    gDLL_18_objfsa->vtbl->func12(self, fsa, 6, 2, dWeaponSounds);
+    dll_objfsa->Func12(self, fsa, 0, mathRnd(0, 2), dAttackSounds);
+    dll_objfsa->Func12(self, fsa, 6, 2, dWeaponSounds);
 
     fsa->unk341 = 1;
     fsa->unk278 = 0.0f;
     fsa->unk27C = 0.0f;
     fsa->animTickDelta = 0.0182f;
 
-    gDLL_18_objfsa->vtbl->func7(self, fsa, updateRate, 0);
+    dll_objfsa->Func7(self, fsa, updateRate, 0);
 
     return 0;
 }
@@ -1555,20 +1555,20 @@ s32 SharpClaw_animState17AttackClockwise(Object* self, ObjFSA_Data* fsa, f32 upd
 s32 SharpClaw_animState18AttackOverhead(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     func_80026128(self, 0xA, 1, -1);
 
-    if (fsa->enteredAnimState) {
+    if (fsa->enteredState) {
         objAnimSet(self, SharpClaw_MODANIM1_8_Attack_Overhead, 0.0f, 0);
-        fsa->unk33A = FALSE;
+        fsa->isAnimFinished = FALSE;
     }
 
-    gDLL_18_objfsa->vtbl->func12(self, fsa, 0, mathRnd(0, 2), dAttackSounds);
-    gDLL_18_objfsa->vtbl->func12(self, fsa, 6, 3, dWeaponSounds);
+    dll_objfsa->Func12(self, fsa, 0, mathRnd(0, 2), dAttackSounds);
+    dll_objfsa->Func12(self, fsa, 6, 3, dWeaponSounds);
 
     fsa->unk341 = 1;
     fsa->unk278 = 0.0f;
     fsa->unk27C = 0.0f;
     fsa->animTickDelta = 0.0182f;
 
-    gDLL_18_objfsa->vtbl->func7(self, fsa, updateRate, 0);
+    dll_objfsa->Func7(self, fsa, updateRate, 0);
 
     return 0;
 }
@@ -1577,9 +1577,9 @@ s32 SharpClaw_animState18AttackOverhead(Object* self, ObjFSA_Data* fsa, f32 upda
 s32 SharpClaw_animState19Hit(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     Baddie* baddie = self->data;
 
-    if (fsa->enteredAnimState) {
+    if (fsa->enteredState) {
         objAnimSet(self, dHitReactAnims[baddie->unk3F0], 0.0f, 0);
-        fsa->unk33A = FALSE;
+        fsa->isAnimFinished = FALSE;
     }
 
     fsa->unk341 = 3;
@@ -1587,7 +1587,7 @@ s32 SharpClaw_animState19Hit(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     fsa->unk278 = 0.0f;
     fsa->unk27C = 0.0f;
 
-    gDLL_18_objfsa->vtbl->func7(self, fsa, updateRate, 0);
+    dll_objfsa->Func7(self, fsa, updateRate, 0);
 
     return 0;
 }
@@ -1603,9 +1603,9 @@ s32 SharpClaw_animState20(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
 
 // offset: 0x3F4C | func: 40
 s32 SharpClaw_animState21KnockedDown(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
-    if (fsa->enteredAnimState) {
+    if (fsa->enteredState) {
         objAnimSet(self, SharpClaw_MODANIM1_42_Knocked_Over_Intro, 0.0f, 0);
-        fsa->unk33A = FALSE;
+        fsa->isAnimFinished = FALSE;
     }
 
     fsa->unk341 = 3;
@@ -1613,16 +1613,16 @@ s32 SharpClaw_animState21KnockedDown(Object* self, ObjFSA_Data* fsa, f32 updateR
     fsa->unk278 = 0.0f;
     fsa->unk27C = 0.0f;
 
-    gDLL_18_objfsa->vtbl->func7(self, fsa, updateRate, 3);
+    dll_objfsa->Func7(self, fsa, updateRate, 3);
 
     return 0;
 }
 
 // offset: 0x4008 | func: 41
 s32 SharpClaw_animState22GettingUp(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
-    if (fsa->enteredAnimState) {
+    if (fsa->enteredState) {
         objAnimSet(self, SharpClaw_MODANIM1_43_Knocked_Over_Outro, 0.0f, 0);
-        fsa->unk33A = FALSE;
+        fsa->isAnimFinished = FALSE;
     }
 
     fsa->unk341 = 3;
@@ -1630,7 +1630,7 @@ s32 SharpClaw_animState22GettingUp(Object* self, ObjFSA_Data* fsa, f32 updateRat
     fsa->unk278 = 0.0f;
     fsa->unk27C = 0.0f;
 
-    gDLL_18_objfsa->vtbl->func7(self, fsa, updateRate, 3);
+    dll_objfsa->Func7(self, fsa, updateRate, 3);
 
     return 0;
 }
@@ -1644,9 +1644,9 @@ s32 SharpClaw_animState23Dying(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     fsa->unk278 = 0.0f;
     fsa->unk27C = 0.0f;
 
-    if (fsa->enteredAnimState) {
+    if (fsa->enteredState) {
         objAnimSet(self, SharpClaw_MODANIM1_1_Die, 0.0f, 0);
-        fsa->unk33A = FALSE;
+        fsa->isAnimFinished = FALSE;
     }
 
     if (!(fsa->unk34A & 1)) {
@@ -1673,15 +1673,15 @@ s32 SharpClaw_animState24Dead(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     fsa->unk278 = 0.0f;
     fsa->unk27C = 0.0f;
 
-    if (fsa->enteredAnimState) {
+    if (fsa->enteredState) {
         dll_amSfx->Play(self, SOUND_B20_Low_Grunt, MAX_VOLUME, NULL, NULL, 0, NULL);
         objAnimSet(self, SharpClaw_MODANIM1_43_Knocked_Over_Outro, 0.0f, 0x10);
-        fsa->unk33A = FALSE;
+        fsa->isAnimFinished = FALSE;
         self->opacity = OBJECT_OPACITY_MAX;
         baddie->unk3B2 |= SharpClaw_OTHERFLAG_100;
     }
 
-    if (fsa->unk33A) {
+    if (fsa->isAnimFinished) {
         return FSA_NEXT(SharpClaw_ASTATE_0_Idle);
     } else {
         return 0;
@@ -1691,12 +1691,12 @@ s32 SharpClaw_animState24Dead(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
 // offset: 0x433C | func: 44
 s32 SharpClaw_logicState0Top(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     if (fsa->target != NULL) {
-        if (fsa->logicStateTime > (4.0f * gUpdateRateF)) {
+        if (fsa->aiStateTime > (4.0f * gUpdateRateF)) {
             return FSA_NEXT(SharpClaw_LSTATE_3);
         }
 
-        gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, SharpClaw_ASTATE_1_Walk);
-        gDLL_18_objfsa->vtbl->turn_to_target(self, fsa, updateRate, 4);
+        dll_objfsa->SetState(self, fsa, SharpClaw_ASTATE_1_Walk);
+        dll_objfsa->TurnToTarget(self, fsa, updateRate, 4);
 
     }
 
@@ -1705,11 +1705,11 @@ s32 SharpClaw_logicState0Top(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
 
 // offset: 0x4408 | func: 45
 s32 SharpClaw_logicState1Respawn(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
-    if (fsa->enteredLogicState) {
-        gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, SharpClaw_ASTATE_24_Dead);
+    if (fsa->enteredAIState) {
+        dll_objfsa->SetState(self, fsa, SharpClaw_ASTATE_24_Dead);
     }
 
-    if (fsa->unk33A) {
+    if (fsa->isAnimFinished) {
         return FSA_NEXT(SharpClaw_LSTATE_0_Top);
     } else {
         return 0;
@@ -1726,9 +1726,9 @@ s32 SharpClaw_logicState3(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     Baddie* baddie;
 
     baddie = self->data;
-    if (fsa->enteredLogicState) {
+    if (fsa->enteredAIState) {
         if (baddie->unk3B0 & SharpClaw_FLAG_1) {
-            gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, SharpClaw_ASTATE_12_Taunt1);
+            dll_objfsa->SetState(self, fsa, SharpClaw_ASTATE_12_Taunt1);
         } else if (baddie->unk3B0 & SharpClaw_FLAG_2) {
             dll_amSfx->Play(self, dTauntSounds[0], MAX_VOLUME, &baddie->unk3A8, NULL, 0, NULL);
             return FSA_NEXT(SharpClaw_LSTATE_4);
@@ -1737,7 +1737,7 @@ s32 SharpClaw_logicState3(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
         }
     }
 
-    if (fsa->unk33A) {
+    if (fsa->isAnimFinished) {
         return FSA_NEXT(SharpClaw_LSTATE_4);
     } else {
         return 0;
@@ -1766,11 +1766,11 @@ s32 SharpClaw_logicState5(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
 
     target = gDLL_2_Camera->vtbl->get_target_object();
 
-    if (fsa->enteredLogicState) {
+    if (fsa->enteredAIState) {
         objData = baddie->objdata;
         objData->unk0 = 1;
         if ((target != self) && (baddie->unk3B0 & SharpClaw_FLAG_1)) {
-            gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, SharpClaw_ASTATE_13_Taunt2);
+            dll_objfsa->SetState(self, fsa, SharpClaw_ASTATE_13_Taunt2);
         } else {
             return FSA_NEXT(SharpClaw_LSTATE_12_Attack);
         }
@@ -1778,7 +1778,7 @@ s32 SharpClaw_logicState5(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
         return FSA_NEXT(SharpClaw_LSTATE_12_Attack);
     }
 
-    gDLL_18_objfsa->vtbl->turn_to_target(self, fsa, updateRate, 4);
+    dll_objfsa->TurnToTarget(self, fsa, updateRate, 4);
 
     return 0;
 }
@@ -1810,10 +1810,10 @@ s32 SharpClaw_logicState7Hit(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     } else if (fsa->hitpoints <= 0) {
         //Die when out of health
         return FSA_NEXT(SharpClaw_LSTATE_9_Dying);
-    } else if (fsa->unk33A) {
-        if (fsa->animState == SharpClaw_ASTATE_21_Knocked_Down) {
+    } else if (fsa->isAnimFinished) {
+        if (fsa->state == SharpClaw_ASTATE_21_Knocked_Down) {
             //Get up after being knocked down
-            gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, SharpClaw_ASTATE_22_Getting_Up);
+            dll_objfsa->SetState(self, fsa, SharpClaw_ASTATE_22_Getting_Up);
         } else if (fsa->hitpoints < mathRnd(2, 4)) {
             //Dodge back when at low health
             return FSA_NEXT(SharpClaw_LSTATE_8_Dodge);
@@ -1830,9 +1830,9 @@ s32 SharpClaw_logicState7Hit(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
 // offset: 0x4858 | func: 52
 s32 SharpClaw_logicState8Dodge(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     //Hop backwards, then attack
-    if (fsa->enteredLogicState) {
-        gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, SharpClaw_ASTATE_5_Hop_Backward);
-    } else if (fsa->unk33A) {
+    if (fsa->enteredAIState) {
+        dll_objfsa->SetState(self, fsa, SharpClaw_ASTATE_5_Hop_Backward);
+    } else if (fsa->isAnimFinished) {
         return FSA_NEXT(SharpClaw_LSTATE_12_Attack);
     }
 
@@ -1844,8 +1844,8 @@ s32 SharpClaw_logicState9Dying(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     Baddie* baddie;
 
     baddie = self->data;
-    if (fsa->enteredLogicState) {
-        gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, SharpClaw_ASTATE_23_Dying);
+    if (fsa->enteredAIState) {
+        dll_objfsa->SetState(self, fsa, SharpClaw_ASTATE_23_Dying);
         fsa->target = NULL;
         fsa->unk4.mode = 0;
         fsa->unk33D = 0;
@@ -1870,7 +1870,7 @@ s32 SharpClaw_logicState9Dying(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
 s32 SharpClaw_logicState10Dead(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     Baddie* baddie = self->data;
 
-    if (fsa->enteredLogicState) {
+    if (fsa->enteredAIState) {
         baddie->unk3B4 = 0;
         mainSetBits(baddie->unk39E, FALSE);
         mainSetBits(baddie->unk39C, TRUE);
@@ -1889,8 +1889,8 @@ s32 SharpClaw_logicState11(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     fsa->speed = 1.0f;
 
     if (fsa->target != NULL) {
-        if (fsa->enteredLogicState) {
-            gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, SharpClaw_ASTATE_1_Walk);
+        if (fsa->enteredAIState) {
+            dll_objfsa->SetState(self, fsa, SharpClaw_ASTATE_1_Walk);
         }
 
         vox = &baddie->unk34C;
@@ -1906,12 +1906,12 @@ s32 SharpClaw_logicState11(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
         }
 
         if (vox->unk25 == 0) {
-            gDLL_18_objfsa->vtbl->func6(self, fsa, vox->unk18.x, vox->unk18.f[2], 0.0f, 0.0f, 60.0f);
+            dll_objfsa->Func6(self, fsa, vox->unk18.x, vox->unk18.f[2], 0.0f, 0.0f, 60.0f);
         } else {
-            gDLL_18_objfsa->vtbl->func6(self, fsa, vox->unk18.x, vox->unk18.f[2], 15.0f, 30.0f, 60.0f);
+            dll_objfsa->Func6(self, fsa, vox->unk18.x, vox->unk18.f[2], 15.0f, 30.0f, 60.0f);
         }
-    } else if (fsa->enteredLogicState) {
-        gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, SharpClaw_ASTATE_0_Idle);
+    } else if (fsa->enteredAIState) {
+        dll_objfsa->SetState(self, fsa, SharpClaw_ASTATE_0_Idle);
     }
 
     return 0;
@@ -1927,16 +1927,16 @@ s32 SharpClaw_logicState12Attack(Object* self, ObjFSA_Data* fsa, f32 updateRate)
 
     baddie = self->data;
 
-    if (fsa->enteredLogicState) {
+    if (fsa->enteredAIState) {
         fsa->animTickDelta *= 4.0f;
     }
 
-    if ((fsa->unk33A) || (fsa->enteredLogicState)) {
+    if ((fsa->isAnimFinished) || (fsa->enteredAIState)) {
         objData = baddie->objdata;
 
         //Don't attack while other SharpClaw are attacking
         if (objData->messageReceived == SharpClaw_MESSAGE_1_Others_Attacking) {
-            gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, SharpClaw_ASTATE_2);
+            dll_objfsa->SetState(self, fsa, SharpClaw_ASTATE_2);
             return 0;
         }
 
@@ -1945,7 +1945,7 @@ s32 SharpClaw_logicState12Attack(Object* self, ObjFSA_Data* fsa, f32 updateRate)
         if (gDLL_2_Camera->vtbl->get_target_object() != self) {
             if (objData->unk0 >= 7) {
                 if (baddie->unk3B0 & SharpClaw_FLAG_1) {
-                    gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, SharpClaw_ASTATE_14_Taunt3);
+                    dll_objfsa->SetState(self, fsa, SharpClaw_ASTATE_14_Taunt3);
                 }
                 objData->unk0 = 0;
 
@@ -1964,18 +1964,18 @@ s32 SharpClaw_logicState12Attack(Object* self, ObjFSA_Data* fsa, f32 updateRate)
         if ((objData->turnAmount < 2) || (objData->turnAmount >= 14)) {
             if (flags & 1) {
                 if (objData->targetDistance > 85) {
-                    gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, SharpClaw_ASTATE_4_Hop_Forward);
+                    dll_objfsa->SetState(self, fsa, SharpClaw_ASTATE_4_Hop_Forward);
                 } else if (objData->targetDistance > 43) {
-                    gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, SharpClaw_ASTATE_3);
+                    dll_objfsa->SetState(self, fsa, SharpClaw_ASTATE_3);
                 } else if (objData->targetDistance <= 25) {
                     if ((objData->turnAmount >= 14) && (flags & 8)) {
-                        gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, SharpClaw_ASTATE_6_Hop_Left);
+                        dll_objfsa->SetState(self, fsa, SharpClaw_ASTATE_6_Hop_Left);
                     } else if (flags & 2) {
-                        gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, SharpClaw_ASTATE_7_Hop_Right);
+                        dll_objfsa->SetState(self, fsa, SharpClaw_ASTATE_7_Hop_Right);
                     } else if (flags & 4) {
-                        gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, SharpClaw_ASTATE_5_Hop_Backward);
+                        dll_objfsa->SetState(self, fsa, SharpClaw_ASTATE_5_Hop_Backward);
                     } else {
-                        gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, SharpClaw_ASTATE_17_Attack_Clockwise);
+                        dll_objfsa->SetState(self, fsa, SharpClaw_ASTATE_17_Attack_Clockwise);
                     }
                 } else {
                     if ((objData->turnAmount == 1) || (objData->turnAmount == 14)) {
@@ -1986,13 +1986,13 @@ s32 SharpClaw_logicState12Attack(Object* self, ObjFSA_Data* fsa, f32 updateRate)
 
                     switch (random) {
                     case 0:
-                        gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, SharpClaw_ASTATE_16_Attack_Anticlockwise);
+                        dll_objfsa->SetState(self, fsa, SharpClaw_ASTATE_16_Attack_Anticlockwise);
                         break;
                     case 1:
-                        gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, SharpClaw_ASTATE_17_Attack_Clockwise);
+                        dll_objfsa->SetState(self, fsa, SharpClaw_ASTATE_17_Attack_Clockwise);
                         break;
                     default:
-                        gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, SharpClaw_ASTATE_18_Attack_Overhead);
+                        dll_objfsa->SetState(self, fsa, SharpClaw_ASTATE_18_Attack_Overhead);
                         break;
                     }
                     baddie->unk3B6 = 400;
@@ -2000,37 +2000,37 @@ s32 SharpClaw_logicState12Attack(Object* self, ObjFSA_Data* fsa, f32 updateRate)
             } else {
                 if (mathRnd(0, 1)) {
                     if ((objData->turnAmount >= 14) && (flags & 8)) {
-                        gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, SharpClaw_ASTATE_6_Hop_Left);
+                        dll_objfsa->SetState(self, fsa, SharpClaw_ASTATE_6_Hop_Left);
                     } else if (flags & 2) {
-                        gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, SharpClaw_ASTATE_7_Hop_Right);
+                        dll_objfsa->SetState(self, fsa, SharpClaw_ASTATE_7_Hop_Right);
                     } else if (flags & 4) {
-                        gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, SharpClaw_ASTATE_5_Hop_Backward);
+                        dll_objfsa->SetState(self, fsa, SharpClaw_ASTATE_5_Hop_Backward);
                     } else {
-                        gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, SharpClaw_ASTATE_17_Attack_Clockwise);
+                        dll_objfsa->SetState(self, fsa, SharpClaw_ASTATE_17_Attack_Clockwise);
                     }
                 } else {
                     switch (mathRnd(0, 2)) {
                     case 0:
-                        gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, SharpClaw_ASTATE_16_Attack_Anticlockwise);
+                        dll_objfsa->SetState(self, fsa, SharpClaw_ASTATE_16_Attack_Anticlockwise);
                         break;
                     case 1:
-                        gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, SharpClaw_ASTATE_17_Attack_Clockwise);
+                        dll_objfsa->SetState(self, fsa, SharpClaw_ASTATE_17_Attack_Clockwise);
                         break;
                     default:
-                        gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, SharpClaw_ASTATE_18_Attack_Overhead);
+                        dll_objfsa->SetState(self, fsa, SharpClaw_ASTATE_18_Attack_Overhead);
                         break;
                     }
                     baddie->unk3B6 = 400;
                 }
             }
         } else if ((objData->turnAmount > 1) && (objData->turnAmount <= 3)) {
-            gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, SharpClaw_ASTATE_10_Strafe_Left);
+            dll_objfsa->SetState(self, fsa, SharpClaw_ASTATE_10_Strafe_Left);
         } else if ((objData->turnAmount > 3) && (objData->turnAmount <= 7)) {
-            gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, SharpClaw_ASTATE_9_Turn_90_Left);
+            dll_objfsa->SetState(self, fsa, SharpClaw_ASTATE_9_Turn_90_Left);
         } else if ((objData->turnAmount > 7) && (objData->turnAmount <= 11)) {
-            gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, SharpClaw_ASTATE_8_Turn_90_Right);
+            dll_objfsa->SetState(self, fsa, SharpClaw_ASTATE_8_Turn_90_Right);
         } else {
-            gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, SharpClaw_ASTATE_11_Strafe_Right);
+            dll_objfsa->SetState(self, fsa, SharpClaw_ASTATE_11_Strafe_Right);
         }
     }
 
@@ -2064,7 +2064,7 @@ s32 SharpClaw_logicState13(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
         return FSA_NEXT(SharpClaw_LSTATE_3);
     }
 
-    gDLL_18_objfsa->vtbl->set_anim_state(self, fsa, SharpClaw_ASTATE_1_Walk);
+    dll_objfsa->SetState(self, fsa, SharpClaw_ASTATE_1_Walk);
     fsa->xAnalogInput = 0.0f;
     fsa->yAnalogInput = 0.0f;
 
@@ -2074,9 +2074,9 @@ s32 SharpClaw_logicState13(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     vox_func_80009024(&baddie->unk34C, &baddie->unk374);
 
     if (vox->unk25 == 0) {
-        gDLL_18_objfsa->vtbl->func6(self, fsa, vox->unk18.x, vox->unk18.z, 0.0f, 0.0f, 60.0f);
+        dll_objfsa->Func6(self, fsa, vox->unk18.x, vox->unk18.z, 0.0f, 0.0f, 60.0f);
     } else {
-        gDLL_18_objfsa->vtbl->func6(self, fsa, vox->unk18.x, vox->unk18.z, 15.0f, 30.0f, 60.0f);
+        dll_objfsa->Func6(self, fsa, vox->unk18.x, vox->unk18.z, 15.0f, 30.0f, 60.0f);
     }
 
     return 0;

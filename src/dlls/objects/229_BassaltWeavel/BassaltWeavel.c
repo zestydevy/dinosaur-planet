@@ -99,8 +99,8 @@ void BassaltWeavel_obj_Setup(Object* self, Baddie_Setup* setup, s32 reset) {
     objdata->unk0 = 0.0f;
     objdata->unk4 = 0.0f;
     objAnimSet(self, 0, 0.0f, 0);
-    baddie->fsa.animState = 0;
-    baddie->fsa.logicState = 0;
+    baddie->fsa.state = 0;
+    baddie->fsa.aiState = 0;
     baddie->unk3B6 = 0;
     baddie->unk3B4 = 0;
     baddie->fsa.unk4.mode = 0;
@@ -230,7 +230,7 @@ void BassaltWeavel_obj_Control(Object* self) {
             dll_BaddieControl->func10(self, &baddie->fsa, 0.0f, -1);
             baddie->unk3AC = self->animObj;
             self->animObj = NULL;
-            gDLL_18_objfsa->vtbl->tick(self, &baddie->fsa, gUpdateRateF, gUpdateRateF, sStateFuncs, sAIStateFuncs);
+            dll_objfsa->Tick(self, &baddie->fsa, gUpdateRateF, gUpdateRateF, sStateFuncs, sAIStateFuncs);
             self->animObj = baddie->unk3AC;
         }
     }
@@ -591,7 +591,7 @@ u32 BassaltWeavel_obj_GetDataSize(Object* self, u32 offsetAddr) {
 // offset: 0x1FD8 | func: 20 | export: 7
 s16 BassaltWeavel_Func_1FD8(Object* self, s32 arg1) {
     Baddie* baddie = self->data;
-    return baddie->fsa.animState;
+    return baddie->fsa.state;
 }
 
 // offset: 0x1FEC | func: 21 | export: 8
@@ -602,7 +602,7 @@ void BassaltWeavel_Func_1FEC(Object* self, u8 message, s32 arg2) {
 // offset: 0x2000 | func: 22
 static s32 BassaltWeavel_state0(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     fsa->unk341 = 1;
-    if (fsa->enteredAnimState != 0) {
+    if (fsa->enteredState != 0) {
         func_8002674C(self);
     }
     func_80026128(self, 0xA, 1, -1);
@@ -616,7 +616,7 @@ static s32 BassaltWeavel_state0(Object* self, ObjFSA_Data* fsa, f32 updateRate) 
 static s32 BassaltWeavel_aiState0(Object* self, ObjFSA_Data* fsa, f32 updateRate) {
     fsa->unk27C = 0.0f;
     fsa->unk278 = 0.0f;
-    fsa->animState = 0;
+    fsa->state = 0;
     return FSA_NEXT(1);
 }
 
@@ -628,7 +628,7 @@ static s32 BassaltWeavel_aiState1(Object* self, ObjFSA_Data* fsa, f32 updateRate
 
     baddie = self->data;
     objdata = baddie->objdata;
-    if (fsa->enteredLogicState) {
+    if (fsa->enteredAIState) {
         objdata->unk19 = 0;
         objdata->unk0 = 0.0f;
         objdata->unk4 = 0.01f;
@@ -659,7 +659,7 @@ static s32 BassaltWeavel_aiState2(Object* self, ObjFSA_Data* fsa, f32 updateRate
 
     baddie = self->data;
     objdata = baddie->objdata;
-    if (fsa->enteredLogicState) {
+    if (fsa->enteredAIState) {
         objdata->unk19 = 5;
         objdata->unk0 = 0.0f;
         objdata->unk4 = 0.04f;
@@ -686,7 +686,7 @@ static s32 BassaltWeavel_aiState3(Object* self, ObjFSA_Data* fsa, f32 updateRate
 
     baddie = self->data;
     objdata = baddie->objdata;
-    if (fsa->enteredLogicState) {
+    if (fsa->enteredAIState) {
         objdata->unk19 = 6;
         objdata->unk0 = 0.0f;
         objdata->unk4 = 0.03f;
@@ -715,7 +715,7 @@ static s32 BassaltWeavel_aiState4(Object* self, ObjFSA_Data* fsa, f32 updateRate
 
     baddie = self->data;
     objdata = baddie->objdata;
-    if (fsa->enteredLogicState) {
+    if (fsa->enteredAIState) {
         objdata->unk19 = 7;
         objdata->unk0 = 0.0f;
         objdata->unk4 = 0.04f;
@@ -735,7 +735,7 @@ static s32 BassaltWeavel_aiState5(Object* self, ObjFSA_Data* fsa, f32 updateRate
 
     baddie = self->data;
     objdata = baddie->objdata;
-    if (fsa->enteredLogicState) {
+    if (fsa->enteredAIState) {
         temp_v0 = mathRnd(-8000, 8000);
         if (temp_v0 > 0) {
             temp_v0 = temp_v0 + 0x1388;
@@ -850,7 +850,7 @@ static s32 BassaltWeavel_aiState7(Object* self, ObjFSA_Data* fsa, f32 updateRate
     objdata = baddie->objdata;
     new_var = (u16)mathAtan2f(self->srt.transl.x - baddie->unk34C.unk18.x, self->srt.transl.z - baddie->unk34C.unk18.z);
     sp38 = mathDiffAngle(self->srt.yaw, new_var + 0x8000);
-    if (fsa->enteredLogicState) {
+    if (fsa->enteredAIState) {
         objdata->unk19 = 2;
         objdata->unk0 = 0.0f;
         objdata->unk4 = 0.05f;
@@ -887,7 +887,7 @@ static s32 BassaltWeavel_aiState8(Object* self, ObjFSA_Data* fsa, f32 updateRate
 
     baddie = self->data;
     objdata = baddie->objdata;
-    if (fsa->enteredLogicState) {
+    if (fsa->enteredAIState) {
         objdata->unk19 = 3;
         objdata->unk0 = 0.0f;
         objdata->unk4 = 0.03f;
@@ -923,7 +923,7 @@ static s32 BassaltWeavel_aiState9(Object* self, ObjFSA_Data* fsa, f32 updateRate
 
     baddie = self->data;
     objdata = baddie->objdata;
-    if (fsa->enteredLogicState) {
+    if (fsa->enteredAIState) {
         objdata->unk19 = 4;
         objdata->unk0 = 0.0f;
         objdata->unk4 = 0.05f;
