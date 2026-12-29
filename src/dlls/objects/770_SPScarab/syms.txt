@@ -1,0 +1,12 @@
+.text = 0x0:
+SPScarab_ctor = 0x0;
+SPScarab_dtor = 0xC;
+SPScarab_obj_Setup = 0x18;
+SPScarab_obj_Control = 0x128;
+SPScarab_obj_Update = 0x41C;
+SPScarab_obj_Print = 0x428;
+SPScarab_obj_Free = 0x440;
+SPScarab_obj_GetModelFlags = 0x450;
+SPScarab_obj_GetDataSize = 0x460;
+
+.rodata = 0x4D4:

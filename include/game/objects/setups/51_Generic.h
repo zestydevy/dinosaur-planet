@@ -139,8 +139,8 @@ GENERIC_SETUP(Scarab_Setup,
 
 GENERIC_SETUP(SPScarab_Setup, 
 /*18*/ s8 yaw;
-/*19*/ s8 unk19;
-/*1A*/ s16 unk1A;
+/*19*/ s8 modelno;
+/*1A*/ s16 floorY;
 /*1C*/ s16 unused2;
 /*1E*/ s16 unused3;
 /*20*/ s16 unused4;

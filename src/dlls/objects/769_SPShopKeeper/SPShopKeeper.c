@@ -199,7 +199,7 @@ static void SPShopKeeper_spawnScarabs(Object* self, SPShopKeeper_Data* objdata, 
         scarab->base.y = self->srt.transl.y;
         scarab->base.z = self->srt.transl.z;
         scarab->yaw = mathRnd(-128, 127);
-        scarab->unk1A = self->srt.transl.y - height;
+        scarab->floorY = self->srt.transl.y - height;
         scarab->base.fadeFlags = OBJSETUP_FADE_MANUAL;
         scarab->base.fadeDistance = 255;
         scarab->base.loadFlags = OBJSETUP_LOAD_IN_MAP_OBJGROUP;
@@ -216,12 +216,12 @@ static void SPShopKeeper_spawnScarabs(Object* self, SPShopKeeper_Data* objdata, 
         scarab->base.y = self->srt.transl.y;
         scarab->base.z = self->srt.transl.z;
         scarab->yaw = mathRnd(-128, 127);
-        scarab->unk1A = self->srt.transl.y - height;
+        scarab->floorY = self->srt.transl.y - height;
         scarab->base.fadeFlags = OBJSETUP_FADE_MANUAL;
         scarab->base.fadeDistance = 255;
         scarab->base.loadFlags = OBJSETUP_LOAD_IN_MAP_OBJGROUP;
         scarab->base.mapObjGroup = 6;
-        scarab->unk19 = 1;
+        scarab->modelno = 1;
         scarab->base.uID = (s32)objdata->levCtrl;
         objSetupObject(&scarab->base, OBJINIT_STANDALONE | OBJINIT_FLAG4, self->mapID, -1, self->parent);
         i++;

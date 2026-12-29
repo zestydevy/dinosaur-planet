@@ -614,6 +614,7 @@
 767 = objects/767_SPItem
 768 = objects/768_SPShop
 769 = objects/769_SPShopKeeper
+770 = objects/770_SPScarab
 771 = objects/771_SPDrape
 772 = objects/772_SPItemBeam
 773 = objects/773_WCQueenEarthWalker
