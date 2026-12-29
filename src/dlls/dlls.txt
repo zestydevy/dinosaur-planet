@@ -637,5 +637,6 @@
 791 = objects/791_WCFloorTile
 792 = objects/792
 793 = objects/793_BWlog
+794 = objects/794_BWAlphaAnim
 795 = objects/795_BWLevelControl
 796 = objects/796_AMLevelControl

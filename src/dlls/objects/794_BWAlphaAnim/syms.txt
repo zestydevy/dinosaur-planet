@@ -1,0 +1,14 @@
+.text = 0x0:
+BWAlphaAnim_ctor = 0x0;
+BWAlphaAnim_dtor = 0xC;
+BWAlphaAnim_obj_Setup = 0x18;
+BWAlphaAnim_obj_Control = 0x2C;
+BWAlphaAnim_animate = 0x178;
+BWAlphaAnim_obj_Update = 0x37C;
+BWAlphaAnim_obj_Print = 0x388;
+BWAlphaAnim_obj_Free = 0x3A0;
+BWAlphaAnim_obj_GetModelFlags = 0x3B0;
+BWAlphaAnim_obj_GetDataSize = 0x3C0;
+
+.rodata = 0x41C:
+str_0 = 0x0; // absolute:0x41C
