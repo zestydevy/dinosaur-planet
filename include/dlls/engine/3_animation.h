@@ -40,7 +40,7 @@ DLL_INTERFACE(DLL_3_animation) {
 /*29*/ s32 (*func29)(Object* arg0, AnimObj_Data* arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6);
 /*30*/ s32 (*set_variable_obj)(s32 objID, Object *arg1, s32 arg2); //Assigns an objectID to use for VariableObject in sequences
 /*31*/ s32 (*func31)(f32 arg0, f32 arg1, f32 arg2);
-/*32*/ s32 (*func32)(s32 arg0, s32 arg1);
+/*32*/ s32 (*func32)(Object* arg0, s32 arg1);
 };
 
 #define dll_anim (gDLL_3_Animation->vtbl)

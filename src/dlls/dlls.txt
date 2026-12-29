@@ -611,6 +611,7 @@
 762 = objects/762_DRSpecialLoader
 764 = objects/764_DR_CloudPerch
 765 = objects/765_DR_EarthCallPad
+766 = objects/766_DR_BarrelPosition
 767 = objects/767_SPItem
 768 = objects/768_SPShop
 769 = objects/769_SPShopKeeper

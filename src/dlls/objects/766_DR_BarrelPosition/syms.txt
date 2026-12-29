@@ -1,0 +1,14 @@
+.text = 0x0:
+DRBarrelPosition_ctor = 0x0;
+DRBarrelPosition_dtor = 0xC;
+DRBarrelPosition_obj_Setup = 0x18;
+DRBarrelPosition_obj_Control = 0xCC;
+DRBarrelPosition_obj_Update = 0x31C;
+DRBarrelPosition_obj_Print = 0x374;
+DRBarrelPosition_obj_Free = 0x3C8;
+DRBarrelPosition_obj_GetModelFlags = 0x408;
+DRBarrelPosition_obj_GetDataSize = 0x418;
+DRBarrelPosition_animCallback = 0x42C;
+
+.rodata = 0x558:
+str_0 = 0x0; // absolute:0x558

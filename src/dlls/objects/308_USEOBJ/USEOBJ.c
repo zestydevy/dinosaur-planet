@@ -10,16 +10,6 @@
 #include "dll.h"
 #include "sys/joypad.h"
 
-typedef enum  {
-    USEOBJ_HideIfAlreadyUsed = 0x1,
-    USEOBJ_SeqControlsUsedBit = 0x4,
-    USEOBJ_DisableAfterUse = 0x8,
-    USEOBJ_NoTargetingWhenDisabled = 0x10,
-    USEOBJ_ReplayIncludeActor2 = 0x20,
-    USEOBJ_ReplayIncludeActor3 = 0x40,
-    USEOBJ_ReplayIncludeActor4 = 0x80
-} UseObjFlags;
-
 typedef struct {
     u8 used;
 } UseObj_Data;

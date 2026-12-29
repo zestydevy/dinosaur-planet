@@ -73,7 +73,7 @@ enum ObjType {
     OBJTYPE_DR_Shackle = 57, // DR_Shackle (DLL 747)
     OBJTYPE_DR_Platform = 58, // DR_Platform (DLL 749)
     OBJTYPE_DinoCallSpot = 59, // DR_CloudPerch, DR_EarthCallPad
-    OBJTYPE_DR_BarrelPositi = 60, // DR_BarrelPositi
+    OBJTYPE_DR_BarrelPosition = 60, // DR_BarrelPositi
     OBJTYPE_NWice = 61, // NWice (DLL 499)
     OBJTYPE_NWanimice = 62, // NWanimice (DLL 498)
     OBJTYPE_63 = 63, // SharpClaw, Crate (DLL 282), MagicPlant

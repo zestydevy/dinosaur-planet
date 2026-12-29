@@ -4184,7 +4184,7 @@ static void anim_func_9EC8(Object* actor, SeqJoint* seqJoint, s32 seqJointIDCoun
 }
 
 // offset: 0x9F90 | func: 73 | export: 32
-s32 anim_func_9F90(s32 arg0, s32 arg1) {
+s32 anim_func_9F90(Object* arg0, s32 arg1) {
     switch (arg1) {
         case 0:
             _bss_1D88.unk0_8 = 1;
