@@ -1,0 +1,6 @@
+.text = 0x0:
+dll_201_ctor = 0x0;
+dll_201_dtor = 0xC;
+dll_201_projgfx_Spawn = 0x18;
+
+.rodata = 0x4C8:
