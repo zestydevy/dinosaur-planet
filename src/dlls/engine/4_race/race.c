@@ -119,7 +119,7 @@ void dll_4_func_200(Object* arg0, RaceStruct* arg1, s32 arg2) {
         var_s5 = 1;
         sp154[0] = sp258;
     } else {
-        for (var_s2 = 0; var_s2 < _bss_6A0; var_s2++) {
+        for (var_s2 = 0; var_s2 < _bss_6A0; ) {
             temp_s0 = _bss_60[var_s2].setup;
             if (sp8C[var_s2] != FALSE) {
                 continue;
@@ -140,6 +140,7 @@ void dll_4_func_200(Object* arg0, RaceStruct* arg1, s32 arg2) {
                 }
             }
         }
+        var_s2++;
     }
     for (var_s2 = 0; var_s2 < _bss_6A0; var_s2++) {
         sp8C[var_s2] = FALSE;

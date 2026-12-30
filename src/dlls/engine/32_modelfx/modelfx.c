@@ -516,16 +516,11 @@
 /*0x1840*/ static u32 _data_1840 = 0x00000000;
 /*0x1844*/ static u32 _data_1844 = 0x00000000;
 /*0x1848*/ static u32 _data_1848 = 0x00000000;
-/*0x184C*/ static u32 _data_184C[] = {
-    0xbf800000, 0x00000000, 0x00000000
-};
-/*0x1858*/ static u32 _data_1858[] = {
-    0x00000000, 0x00000000, 0x3f800000
-};
-/*0x1864*/ static s32 _data_1864 = 0;
 
 /*0x0*/ static u8 _bss_0[0x1c];
 /*0x1C*/ static u8 _bss_1C[0x4];
+
+static s32 dll_32_func_1D3C(Vec3f* A, Vec3f* B, f32* arg2);
 
 // offset: 0x0 | ctor
 void dll_32_ctor(void *dll);
@@ -583,12 +578,6 @@ void dll_32_func_2DC(Object* obj, s32 particleID, void* partFxConfig) {
 #pragma GLOBAL_ASM("asm/nonmatchings/dlls/engine/32_modelfx/dll_32_func_92C.s")
 
 // offset: 0x1314 | func: 5 | export: 5
-#ifndef NON_MATCHING
-#pragma GLOBAL_ASM("asm/nonmatchings/dlls/engine/32_modelfx/dll_32_func_1314.s")
-#else
-/*static*/ s32 dll_32_func_1D3C(Vec3f* A, Vec3f* B, f32* arg2);
-
-// https://decomp.me/scratch/ocR7s
 void dll_32_func_1314(Gfx** gdl, Mtx** mtxs, Object* a2) {
     s32 temp_t0;
     s32 direction;
@@ -611,10 +600,13 @@ void dll_32_func_1314(Gfx** gdl, Mtx** mtxs, Object* a2) {
     Object* player;
     s16 temp_a2;
     MtxF *temp;
+    /*0x1864*/ static s32 _data_1864 = 0;
 
     sp90 = 0x15;\
     sp8C = 8;
     player = objGetPlayer();
+    // @fake
+    if (player) {}
     if (a2->modelInstIdx != 0) {
         return;
     }
@@ -669,7 +661,8 @@ void dll_32_func_1314(Gfx** gdl, Mtx** mtxs, Object* a2) {
                     spD8.transl.y /= temp_t0;
                     spD8.transl.z /= temp_t0;
                     pad = temp_s0->jointID_A;
-                    temp = (MtxF *) ((f32**)(temp_s3->matrices)[(temp_s3->unk34 & 1)] + (temp_s0->jointID_A << 4));
+                    pad = temp_s0->jointID_A << 1 << 3;
+                    temp = (MtxF*) ((f32**)(temp_s3->matrices[(temp_s3->unk34 & 1)]) + (0,pad));
                     mathMtxXFMF(temp,
                                    spD8.transl.x, spD8.transl.y, spD8.transl.z, 
                                    &spD8.transl.x, &spD8.transl.y, &spD8.transl.z);
@@ -702,7 +695,8 @@ void dll_32_func_1314(Gfx** gdl, Mtx** mtxs, Object* a2) {
         spD8.transl.z += mathRnd(-5, 5);
         spD8.scale = 1.0f;
         pad = temp_s0->jointID_A;
-        temp = (MtxF *) &(((f32 **)temp_s3->matrices)[(temp_s3->unk34 & 1)][temp_s0->jointID_A << 4]);
+        pad = temp_s0->jointID_A << 1 << 3;
+        temp = (MtxF*) ((f32**)(temp_s3->matrices[(temp_s3->unk34 & 1)]) + (0,pad));
         mathMtxXFMF(temp, 
                        spD8.transl.x, spD8.transl.y, spD8.transl.z, 
                        &spD8.transl.x, &spD8.transl.y, &spD8.transl.z);
@@ -718,10 +712,9 @@ void dll_32_func_1314(Gfx** gdl, Mtx** mtxs, Object* a2) {
         gDLL_17_partfx->vtbl->spawn(a2, 0x19C, &spD8, 0x200000, -1, NULL);
     }
 }
-#endif
 
 // offset: 0x1D3C | func: 6
-s32 dll_32_func_1D3C(Vec3f* A, Vec3f* B, f32* arg2) {
+static s32 dll_32_func_1D3C(Vec3f* A, Vec3f* B, f32* arg2) {
     f32 dotProduct;
     f32 v1MagnitudeSq;
     f32 v2MagnitudeSq;
