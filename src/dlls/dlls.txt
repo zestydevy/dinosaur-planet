@@ -209,6 +209,10 @@
 203 = projgfx/203
 204 = projgfx/204
 205 = projgfx/205
+206 = projgfx/206
+207 = projgfx/207
+208 = projgfx/208
+209 = projgfx/209
 
 
 # objects
